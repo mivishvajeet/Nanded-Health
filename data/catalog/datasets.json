@@ -109,6 +109,22 @@
       "status": "partial_named_roster_not_complete_inventory",
       "contains_person_level_data": false,
       "aggregation_policy": "Do not interpret CHO roster as proof of current facility operation. Keep 377 district aggregate separate from partial named list. No coordinates or map markers until independently verified."
+    },
+    {
+      "dataset_id": "nanded-urban-health-facility-register",
+      "title": "Nanded urban health facility register baseline",
+      "source_ids": [
+        "CAG-MH-PH-AUDIT-2024",
+        "NWCMC-HYDERBAGH-UCHC-2023",
+        "MOHFW-RHS-2022-23"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility_candidate",
+      "measure_class": "urban_facility_directory",
+      "status": "partial_named_audit_and_municipal_baseline",
+      "contains_person_level_data": false,
+      "aggregation_policy": "The three UPHC names are from a selected CAG audit inventory and are not a complete/current municipal directory. Hyderbagh UCHC has a municipal institutional disclosure. Keep the 16 urban PHC and 1 urban CHC district aggregates as a separate 2023-03-31 snapshot. No coordinates or map markers until independently verified."
     }
   ]
 }
