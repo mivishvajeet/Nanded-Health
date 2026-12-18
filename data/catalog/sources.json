@@ -8,7 +8,12 @@
       "title": "Weekly outbreak reports archive",
       "landing_url": "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&lid=3689&linkid=406",
       "source_type": "official_bulletin_archive",
-      "geography_level": ["state", "district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "state",
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "coverage_start": "2025",
       "coverage_end": "2026",
       "reuse_status": "review_required",
@@ -22,10 +27,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/59012980081759128805.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2025-08",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF page 25"],
+      "verified_locators": [
+        "PDF page 25"
+      ],
       "notes": "Contains Nanded Elegaon chikungunya event MH/NAN/2025/33/1525. Preserve the PDF and page locator in any later archival release."
     },
     {
@@ -34,7 +45,11 @@
       "title": "HMIS Data Analytics / Analyzer",
       "landing_url": "https://www.shsrcmaharashtra.in/data-analytics.php",
       "source_type": "official_analytics_portal",
-      "geography_level": ["state", "district", "subdistrict_if_available"],
+      "geography_level": [
+        "state",
+        "district",
+        "subdistrict_if_available"
+      ],
       "reuse_status": "review_required",
       "verification_status": "portal_discovered",
       "notes": "Inspect public export, data dictionary, indicator definitions and reporting coverage before ingestion."
@@ -47,7 +62,10 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2013-14",
       "coverage_end": "2021-22",
-      "geography_level": ["district", "subdistrict"],
+      "geography_level": [
+        "district",
+        "subdistrict"
+      ],
       "reuse_status": "review_required",
       "verification_status": "discovered_not_reconciled",
       "notes": "Use as a discovery and QA mirror only until reconciled against the original MoHFW HMIS export."
@@ -60,7 +78,10 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2008-09",
       "coverage_end": "2021-22",
-      "geography_level": ["district", "subdistrict_if_present"],
+      "geography_level": [
+        "district",
+        "subdistrict_if_present"
+      ],
       "reuse_status": "review_required",
       "verification_status": "discovered_not_reconciled",
       "notes": "Monthly rows are not automatically additive. Validate indicator flow/stock semantics and missing/provisional flags."
@@ -73,7 +94,10 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2021-22",
       "coverage_end": "2021-22",
-      "geography_level": ["district", "subdistrict"],
+      "geography_level": [
+        "district",
+        "subdistrict"
+      ],
       "reuse_status": "review_required",
       "verification_status": "discovered_not_reconciled",
       "notes": "Keep as a separate extract/edition until compared with the broad monthly series."
@@ -86,7 +110,9 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2014-15",
       "coverage_end": "2019-20",
-      "geography_level": ["subdistrict"],
+      "geography_level": [
+        "subdistrict"
+      ],
       "reuse_status": "review_required",
       "verification_status": "discovered_not_reconciled",
       "notes": "Older schema and indicator set; do not merge into newer extracts without a documented crosswalk."
@@ -97,7 +123,10 @@
       "title": "Health GIS project",
       "landing_url": "https://mrsac.gov.in/MRSAC/flipbook/project/health-gis",
       "source_type": "official_gis_project",
-      "geography_level": ["district", "facility"],
+      "geography_level": [
+        "district",
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "project_confirmed_bulk_layers_unverified",
       "notes": "Project description confirms health-facility GIS objectives, not a downloadable dataset. Verify layer metadata, CRS, update date and reuse terms."
@@ -108,7 +137,9 @@
       "title": "Hospital directory",
       "landing_url": "https://nanded.gov.in/en/public-utility-category/hospitals/",
       "source_type": "official_directory",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "directory_discovered",
       "notes": "Directory presence does not prove current operation, service availability or coordinate accuracy. Exclude veterinary facilities from human healthcare listings."
@@ -119,7 +150,10 @@
       "title": "NFHS-6 factsheet release portal",
       "landing_url": "https://www.nfhsiips.in/nfhsuser/release-details.php",
       "source_type": "official_survey_portal",
-      "geography_level": ["state", "district"],
+      "geography_level": [
+        "state",
+        "district"
+      ],
       "reuse_status": "review_required",
       "verification_status": "portal_discovered_district_sheet_pending",
       "notes": "Import Nanded district factsheet only; preserve survey design, denominators and uncertainty. State estimates are not district estimates."
@@ -130,10 +164,108 @@
       "title": "Clinical material disclosures",
       "landing_url": "https://www.drscgmcnanded.in/public/index.php/nmcclinicalmaterial%28l%29",
       "source_type": "official_facility_disclosure",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "portal_discovered_specific_edition_review_pending",
       "notes": "Preserve edition and reporting period. Hospital workload is not district disease prevalence."
+    },
+    {
+      "source_id": "MOHFW-RHS-2022-23",
+      "publisher": "Ministry of Health and Family Welfare, Government of India",
+      "title": "Health Dynamics of India 2022-23 (Rural Health Statistics)",
+      "landing_url": "https://nhm.tn.gov.in/wp-content/uploads/2026/Key_Statistics/RHS/RHS%202022-23.pdf",
+      "source_type": "official_national_statistics_pdf",
+      "publication_date": "2024",
+      "reference_date": "2023-03-31",
+      "geography_level": [
+        "state",
+        "district"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "district_row_verified",
+      "verified_locators": [
+        "Nanded district row",
+        "printed page 104"
+      ],
+      "notes": "Reports aggregate functional counts: 14 rural CHCs, 1 urban CHC and 4 SDHs. Does not name the individual CHCs."
+    },
+    {
+      "source_id": "GIPE-NAN-PIP-2018-19",
+      "publisher": "Gokhale Institute of Politics and Economics / National Health Mission",
+      "title": "Monitoring and Evaluation of Programme Implementation Plan, 2018-19: Nanded",
+      "landing_url": "https://gipe.ac.in/wp-content/uploads/2024/03/PIP-Nanded-2018-19.pdf",
+      "source_type": "historical_district_monitoring_report",
+      "publication_date": "2018",
+      "reference_period": "2018-19",
+      "geography_level": [
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "historical_facility_names_and_beds_verified",
+      "verified_locators": [
+        "Health Infrastructure section",
+        "PDF page 10"
+      ],
+      "notes": "Names four SDHs and historical bed capacities. Contains inconsistent RH count (12 vs 13); do not use as a current directory."
+    },
+    {
+      "source_id": "CAG-MH-PH-AUDIT-2024",
+      "publisher": "Comptroller and Auditor General of India",
+      "title": "Maharashtra Public Health Infrastructure and Management of Health Services, Report No. 2 of 2024",
+      "landing_url": "https://saiindia.gov.in/webroot/uploads/download_audit_report/2024/Report-No.-2-of-2024_PA-on-PHIMHS_Mumbai_Marathi%2BEnglish-0676d2f97745df0.99240443.pdf",
+      "source_type": "official_performance_audit",
+      "publication_date": "2024",
+      "geography_level": [
+        "state",
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "selected_nanded_facility_names_verified",
+      "verified_locators": [
+        "Appendix facility inventory",
+        "PDF page 409"
+      ],
+      "notes": "Selected audited facilities only; names RH Bhokar and RH Naigaon. Not a complete district list."
+    },
+    {
+      "source_id": "MH-PH-STAFFING-POSTS-2023",
+      "publisher": "Public Health Department, Government of Maharashtra",
+      "title": "Post-cadre sanctioned, vacant and likely vacant posts",
+      "landing_url": "https://officertransfer.maha-arogya.com/published_list/mo_a_vacancy_240323.pdf",
+      "source_type": "official_staffing_posting_pdf",
+      "publication_date": "2023-05-25",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "facility_names_and_classification_conflict_flagged",
+      "verified_locators": [
+        "PDF page 106"
+      ],
+      "notes": "Names RH Mahur, RH Barad, RH Mudkhed, RH Umri and a Loha facility labelled SDH. Another directory labels Loha RH; classification unresolved."
+    },
+    {
+      "source_id": "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022",
+      "publisher": "Central Medical Services Society",
+      "title": "NTEP tender directory of district TB units and linked health facilities",
+      "landing_url": "https://www.cmss.gov.in/wp-content/uploads/2022/10/TED-3.pdf",
+      "source_type": "official_administrative_directory",
+      "publication_date": "2022",
+      "geography_level": [
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "nanded_entries_verified",
+      "verified_locators": [
+        "PDF page 68",
+        "Nanded entries 491-497"
+      ],
+      "notes": "Administrative address directory names several Nanded hospitals. Not evidence of current operation or service availability."
     }
   ]
 }
