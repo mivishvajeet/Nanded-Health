@@ -1,0 +1,139 @@
+{
+  "catalog_version": 1,
+  "last_reviewed": "2026-12-18",
+  "sources": [
+    {
+      "source_id": "IDSP-WEEKLY-OUTBREAKS",
+      "publisher": "Integrated Disease Surveillance Programme, Ministry of Health and Family Welfare",
+      "title": "Weekly outbreak reports archive",
+      "landing_url": "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&lid=3689&linkid=406",
+      "source_type": "official_bulletin_archive",
+      "geography_level": ["state", "district", "subdistrict", "village_when_reported"],
+      "coverage_start": "2025",
+      "coverage_end": "2026",
+      "reuse_status": "review_required",
+      "verification_status": "archive_located",
+      "notes": "Event reports are episodes, not annual incidence. Capture bulletin week, page, event ID, dates, cases, deaths, status and response narrative."
+    },
+    {
+      "source_id": "IDSP-W33-2025",
+      "publisher": "Integrated Disease Surveillance Programme, Ministry of Health and Family Welfare",
+      "title": "Weekly outbreak report, week 33 of 2025",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/59012980081759128805.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2025-08",
+      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": ["PDF page 25"],
+      "notes": "Contains Nanded Elegaon chikungunya event MH/NAN/2025/33/1525. Preserve the PDF and page locator in any later archival release."
+    },
+    {
+      "source_id": "SHSRC-HMIS-ANALYZER",
+      "publisher": "State Health Systems Resource Centre, Maharashtra",
+      "title": "HMIS Data Analytics / Analyzer",
+      "landing_url": "https://www.shsrcmaharashtra.in/data-analytics.php",
+      "source_type": "official_analytics_portal",
+      "geography_level": ["state", "district", "subdistrict_if_available"],
+      "reuse_status": "review_required",
+      "verification_status": "portal_discovered",
+      "notes": "Inspect public export, data dictionary, indicator definitions and reporting coverage before ingestion."
+    },
+    {
+      "source_id": "DATAFUL-HMIS-ANNUAL-13816",
+      "publisher": "Dataful (republished HMIS data)",
+      "title": "Nanded HMIS annual/subdistrict dataset",
+      "landing_url": "https://dataful.in/datasets/13816/",
+      "source_type": "secondary_dataset",
+      "coverage_start": "2013-14",
+      "coverage_end": "2021-22",
+      "geography_level": ["district", "subdistrict"],
+      "reuse_status": "review_required",
+      "verification_status": "discovered_not_reconciled",
+      "notes": "Use as a discovery and QA mirror only until reconciled against the original MoHFW HMIS export."
+    },
+    {
+      "source_id": "DATAFUL-HMIS-MONTHLY-16308",
+      "publisher": "Dataful (republished HMIS data)",
+      "title": "Nanded HMIS monthly dataset, broad historical series",
+      "landing_url": "https://dataful.in/datasets/16308/",
+      "source_type": "secondary_dataset",
+      "coverage_start": "2008-09",
+      "coverage_end": "2021-22",
+      "geography_level": ["district", "subdistrict_if_present"],
+      "reuse_status": "review_required",
+      "verification_status": "discovered_not_reconciled",
+      "notes": "Monthly rows are not automatically additive. Validate indicator flow/stock semantics and missing/provisional flags."
+    },
+    {
+      "source_id": "DATAFUL-HMIS-MONTHLY-2021-22-10157",
+      "publisher": "Dataful (republished HMIS data)",
+      "title": "Nanded HMIS monthly dataset FY 2021-22",
+      "landing_url": "https://dataful.in/datasets/10157/",
+      "source_type": "secondary_dataset",
+      "coverage_start": "2021-22",
+      "coverage_end": "2021-22",
+      "geography_level": ["district", "subdistrict"],
+      "reuse_status": "review_required",
+      "verification_status": "discovered_not_reconciled",
+      "notes": "Keep as a separate extract/edition until compared with the broad monthly series."
+    },
+    {
+      "source_id": "DATAFUL-HMIS-SUBDISTRICT-16982",
+      "publisher": "Dataful (republished HMIS data)",
+      "title": "Nanded HMIS historical subdistrict dataset",
+      "landing_url": "https://dataful.in/datasets/16982/",
+      "source_type": "secondary_dataset",
+      "coverage_start": "2014-15",
+      "coverage_end": "2019-20",
+      "geography_level": ["subdistrict"],
+      "reuse_status": "review_required",
+      "verification_status": "discovered_not_reconciled",
+      "notes": "Older schema and indicator set; do not merge into newer extracts without a documented crosswalk."
+    },
+    {
+      "source_id": "MRSAC-HEALTH-GIS",
+      "publisher": "Maharashtra Remote Sensing Application Centre",
+      "title": "Health GIS project",
+      "landing_url": "https://mrsac.gov.in/MRSAC/flipbook/project/health-gis",
+      "source_type": "official_gis_project",
+      "geography_level": ["district", "facility"],
+      "reuse_status": "review_required",
+      "verification_status": "project_confirmed_bulk_layers_unverified",
+      "notes": "Project description confirms health-facility GIS objectives, not a downloadable dataset. Verify layer metadata, CRS, update date and reuse terms."
+    },
+    {
+      "source_id": "NANDED-COLLECTOR-HOSPITAL-DIRECTORY",
+      "publisher": "District Administration, Nanded",
+      "title": "Hospital directory",
+      "landing_url": "https://nanded.gov.in/en/public-utility-category/hospitals/",
+      "source_type": "official_directory",
+      "geography_level": ["facility"],
+      "reuse_status": "review_required",
+      "verification_status": "directory_discovered",
+      "notes": "Directory presence does not prove current operation, service availability or coordinate accuracy. Exclude veterinary facilities from human healthcare listings."
+    },
+    {
+      "source_id": "NFHS6-IIPS-RELEASES",
+      "publisher": "International Institute for Population Sciences",
+      "title": "NFHS-6 factsheet release portal",
+      "landing_url": "https://www.nfhsiips.in/nfhsuser/release-details.php",
+      "source_type": "official_survey_portal",
+      "geography_level": ["state", "district"],
+      "reuse_status": "review_required",
+      "verification_status": "portal_discovered_district_sheet_pending",
+      "notes": "Import Nanded district factsheet only; preserve survey design, denominators and uncertainty. State estimates are not district estimates."
+    },
+    {
+      "source_id": "GMC-NANDED-CLINICAL-MATERIAL",
+      "publisher": "Government Medical College, Nanded",
+      "title": "Clinical material disclosures",
+      "landing_url": "https://www.drscgmcnanded.in/public/index.php/nmcclinicalmaterial%28l%29",
+      "source_type": "official_facility_disclosure",
+      "geography_level": ["facility"],
+      "reuse_status": "review_required",
+      "verification_status": "portal_discovered_specific_edition_review_pending",
+      "notes": "Preserve edition and reporting period. Hospital workload is not district disease prevalence."
+    }
+  ]
+}

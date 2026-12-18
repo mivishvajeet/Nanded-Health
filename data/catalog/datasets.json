@@ -1,0 +1,65 @@
+{
+  "catalog_version": 1,
+  "datasets": [
+    {
+      "dataset_id": "nanded-idsp-outbreak-events",
+      "title": "Nanded district IDSP outbreak events",
+      "source_ids": ["IDSP-WEEKLY-OUTBREAKS", "IDSP-W33-2025"],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "event_locality_as_reported",
+      "measure_class": "programme_notification",
+      "status": "one_record_curated",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Do not convert event counts into annual incidence or village prevalence."
+    },
+    {
+      "dataset_id": "nanded-hmis-annual-subdistrict",
+      "title": "Nanded HMIS annual/subdistrict observations",
+      "source_ids": ["SHSRC-HMIS-ANALYZER", "DATAFUL-HMIS-ANNUAL-13816"],
+      "storage_layer": "incoming",
+      "format": "csv_or_portal_export",
+      "geography_grain": "subdistrict_or_district_as_source",
+      "measure_class": "administrative_service_activity",
+      "status": "source_discovered_not_imported",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Do not treat as prevalence; reconcile original HMIS export, reporting coverage, units and duplicate totals before publishing."
+    },
+    {
+      "dataset_id": "nanded-hmis-monthly-historical",
+      "title": "Nanded HMIS monthly historical observations",
+      "source_ids": ["DATAFUL-HMIS-MONTHLY-16308", "DATAFUL-HMIS-MONTHLY-2021-22-10157"],
+      "storage_layer": "incoming",
+      "format": "csv",
+      "geography_grain": "source_defined",
+      "measure_class": "administrative_service_activity",
+      "status": "source_discovered_not_imported",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Keep extract editions separate. Monthly totals must not be summed without indicator-specific flow/stock rules."
+    },
+    {
+      "dataset_id": "nanded-health-facility-directory",
+      "title": "Nanded health facility directory candidates",
+      "source_ids": ["MRSAC-HEALTH-GIS", "NANDED-COLLECTOR-HOSPITAL-DIRECTORY"],
+      "storage_layer": "incoming",
+      "format": "portal_or_csv",
+      "geography_grain": "facility",
+      "measure_class": "facility_directory",
+      "status": "candidate_sources_only",
+      "contains_person_level_data": false,
+      "aggregation_policy": "No map marker until facility identity and coordinate evidence are recorded separately."
+    },
+    {
+      "dataset_id": "nanded-nfhs6-district-indicators",
+      "title": "Nanded NFHS-6 district survey indicators",
+      "source_ids": ["NFHS6-IIPS-RELEASES"],
+      "storage_layer": "incoming",
+      "format": "pdf_or_xlsx",
+      "geography_grain": "district",
+      "measure_class": "survey_estimate",
+      "status": "district_factsheet_pending",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Preserve denominators, confidence intervals and survey metadata; never downscale to villages."
+    }
+  ]
+}

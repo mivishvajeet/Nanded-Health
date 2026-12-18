@@ -1,0 +1,25 @@
+name: Data catalog validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "scripts/validate_data_catalog.py"
+      - ".github/workflows/data-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "scripts/validate_data_catalog.py"
+      - ".github/workflows/data-validation.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/validate_data_catalog.py

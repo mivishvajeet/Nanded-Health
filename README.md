@@ -17,18 +17,27 @@ npm run build
 - English/Marathi toggle and 16 taluka names
 - Find care, disease records and hospital activity navigation
 - Explicit pending-boundary and local-record-coverage states
-- Elegaon event summary from the project brief, clearly marked as not yet source-page verified
+- Elegaon chikungunya outbreak record curated from IDSP Week 33, 2025, PDF page 25
 
-## Not yet imported
+## Data status
 
-The research ZIP, official boundary polygons/MBTiles, source PDFs, verified facility coordinates and resulting database are not yet imported. The map intentionally does not draw invented boundaries or unverified facility markers.
+- Source and dataset catalogs are now machine-readable under `data/catalog/`.
+- One reviewed public-safe event record is stored under `data/curated/disease-events/`.
+- HMIS, NFHS-6, MRSAC GIS and facility-directory sources are registered, but their datasets have **not** been imported or reconciled.
+- Research ZIP, official boundary polygons/MBTiles, source PDFs, verified facility coordinates and production database are not yet present. The map intentionally does not draw invented boundaries or unverified facility markers.
+
+## Data management
+
+See [data workspace guide](data/README.md), [data management plan](docs/data-management.md), [data model](docs/data-model.md), [ingestion workflow](docs/ingestion.md) and [source discovery register](docs/source-discovery.md).
+
+Run the catalog validator locally:
+
+```bash
+python scripts/validate_data_catalog.py
+```
+
+A dedicated GitHub Actions workflow runs this check when data or its validator changes.
 
 ## Evidence rules
 
 Missing is not zero. District totals are not distributed to villages. Nanded district, Nanded taluka, NWCMC and the TB programme reporting unit are separate geographies. Service mandate, documented delivery, opening hours and current availability are separate facts. Every published number must link to its source locator and reporting period.
-
-See [data model](docs/data-model.md) and [ingestion workflow](docs/ingestion.md).
-
-## Research sources
-
-See the expanded [source discovery register](docs/source-discovery.md) for additional HMIS, SHSRC, NHSRC, IDSP, MRSAC, Collector and NFHS-6 sources, including a verified Elegaon outbreak citation at IDSP Week 33, 2025 PDF page 25.
