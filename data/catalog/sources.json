@@ -324,6 +324,24 @@
         "Printed pages 132 and 135"
       ],
       "notes": "Historical master list indexed on a third-party document mirror. Use only for reconciliation, not as a current authoritative directory."
+    },
+    {
+      "source_id": "NWCMC-HYDERBAGH-UCHC-2023",
+      "publisher": "Nanded Waghala City Municipal Corporation",
+      "title": "Hyderbagh Urban Community Health Centre institutional disclosure",
+      "landing_url": "https://nwcmc.gov.in/web/upload_files/website/news_event/news_pdfec8956637a99787bd197eacd77acce5e.pdf",
+      "source_type": "official_municipal_facility_disclosure",
+      "publication_date": "2023",
+      "geography_level": [
+        "city",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "UCHC_name_address_and_role_contact_verified_in_municipal_document",
+      "verified_locators": [
+        "PDF page 1"
+      ],
+      "notes": "Identifies Hyderbagh UCHC at NWCMC water tank, Degloor Naka, Nanded 431604; office contact 02462-234404 and public email. Does not establish current operating status or current service availability."
     }
   ]
 }
