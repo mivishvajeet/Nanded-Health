@@ -54,7 +54,7 @@ def main() -> int:
         counts = event.get("counts", {})
         require(counts.get("reported_cases") is not None, f"{path.name}: reported_cases must be explicit", errors)
         require(counts.get("reported_deaths") is not None, f"{path.name}: reported_deaths must be explicit", errors)
-        require(counts.get("laboratory_samples_tested") != counts.get("reported_cases"), f"{path.name}: sample count must not be conflated with case count", errors)
+        require(counts.get("case_count_basis") == "bulletin_reported_cases" and counts.get("sample_counts_are_not_case_counts") is True, f"{path.name}: case and laboratory sample counts must be explicitly distinguished", errors)
         for facility in event.get("facility_roles", []):
             require(facility.get("coordinate_status") == "unverified" or facility.get("coordinate_evidence"), f"{path.name}: facility coordinate evidence missing", errors)
             if facility.get("coordinate_status") == "unverified":
