@@ -4,7 +4,10 @@
     {
       "dataset_id": "nanded-idsp-outbreak-events",
       "title": "Nanded district IDSP outbreak events",
-      "source_ids": ["IDSP-WEEKLY-OUTBREAKS", "IDSP-W33-2025"],
+      "source_ids": [
+        "IDSP-WEEKLY-OUTBREAKS",
+        "IDSP-W33-2025"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "event_locality_as_reported",
@@ -16,7 +19,10 @@
     {
       "dataset_id": "nanded-hmis-annual-subdistrict",
       "title": "Nanded HMIS annual/subdistrict observations",
-      "source_ids": ["SHSRC-HMIS-ANALYZER", "DATAFUL-HMIS-ANNUAL-13816"],
+      "source_ids": [
+        "SHSRC-HMIS-ANALYZER",
+        "DATAFUL-HMIS-ANNUAL-13816"
+      ],
       "storage_layer": "incoming",
       "format": "csv_or_portal_export",
       "geography_grain": "subdistrict_or_district_as_source",
@@ -28,7 +34,10 @@
     {
       "dataset_id": "nanded-hmis-monthly-historical",
       "title": "Nanded HMIS monthly historical observations",
-      "source_ids": ["DATAFUL-HMIS-MONTHLY-16308", "DATAFUL-HMIS-MONTHLY-2021-22-10157"],
+      "source_ids": [
+        "DATAFUL-HMIS-MONTHLY-16308",
+        "DATAFUL-HMIS-MONTHLY-2021-22-10157"
+      ],
       "storage_layer": "incoming",
       "format": "csv",
       "geography_grain": "source_defined",
@@ -40,7 +49,10 @@
     {
       "dataset_id": "nanded-health-facility-directory",
       "title": "Nanded health facility directory candidates",
-      "source_ids": ["MRSAC-HEALTH-GIS", "NANDED-COLLECTOR-HOSPITAL-DIRECTORY"],
+      "source_ids": [
+        "MRSAC-HEALTH-GIS",
+        "NANDED-COLLECTOR-HOSPITAL-DIRECTORY"
+      ],
       "storage_layer": "incoming",
       "format": "portal_or_csv",
       "geography_grain": "facility",
@@ -52,7 +64,9 @@
     {
       "dataset_id": "nanded-nfhs6-district-indicators",
       "title": "Nanded NFHS-6 district survey indicators",
-      "source_ids": ["NFHS6-IIPS-RELEASES"],
+      "source_ids": [
+        "NFHS6-IIPS-RELEASES"
+      ],
       "storage_layer": "incoming",
       "format": "pdf_or_xlsx",
       "geography_grain": "district",
@@ -60,6 +74,24 @@
       "status": "district_factsheet_pending",
       "contains_person_level_data": false,
       "aggregation_policy": "Preserve denominators, confidence intervals and survey metadata; never downscale to villages."
+    },
+    {
+      "dataset_id": "nanded-rh-chc-sdh-facility-register",
+      "title": "Nanded Rural Hospital, CHC and Sub-District Hospital register baseline",
+      "source_ids": [
+        "MOHFW-RHS-2022-23",
+        "GIPE-NAN-PIP-2018-19",
+        "CAG-MH-PH-AUDIT-2024",
+        "MH-PH-STAFFING-POSTS-2023",
+        "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility_candidate",
+      "measure_class": "facility_directory",
+      "status": "partial_historical_and_administrative_baseline",
+      "contains_person_level_data": false,
+      "aggregation_policy": "The ten named records are a source-backed subset, not a complete current inventory. Keep aggregate CHC counts separate from named records; null bed values mean not verified, not zero. No map marker until coordinates are independently verified."
     }
   ]
 }
