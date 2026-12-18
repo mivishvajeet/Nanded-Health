@@ -1,0 +1,680 @@
+{
+  "dataset_id": "nanded-phc-named-register-legacy",
+  "title": "Named Nanded Primary Health Centres from Maharashtra functional PHC register",
+  "geography_grain": "facility",
+  "record_count": 65,
+  "source": {
+    "publisher": "Government of Maharashtra, National Rural Health Mission construction tracker",
+    "title": "List of Functional PHCs",
+    "url": "https://nrhmconstructiontracker.maharashtra.gov.in/PHC1.pdf",
+    "locator": "PDF page 23 onward; Nanded entries serial numbers 869–933",
+    "publication_date": null,
+    "source_date": "undated; web document available by approximately 2020",
+    "source_type": "official_state_register",
+    "verification_status": "historical_named_list_not_currently_reconciled"
+  },
+  "interpretation": {
+    "important": "This is a named historical candidate list, not a current complete facility census. The Government of India Health Dynamics of India 2022-23 reports 68 rural and 16 urban functional PHCs for Nanded as of 2023-03-31. The difference in coverage means this 65-name list must not be treated as the complete current inventory.",
+    "do_not_infer": [
+      "current operation",
+      "current ownership or management changes",
+      "facility coordinates",
+      "service availability",
+      "bed capacity",
+      "catchment villages",
+      "current staffing"
+    ]
+  },
+  "records": [
+    {
+      "source_name": "Ardhapur",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Ardhapur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Malegaon",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Ardhapur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Bhosi",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Bhokar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Kini",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Bhokar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Moghali",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Bhokar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Khatgaon",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Biloli",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Kundalwadi",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Biloli",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Lohgaon",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Biloli",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Shankarnagar",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Biloli",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Sagroli",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Biloli",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Hanegaon",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Deglur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Markhel",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Deglur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Shahapur",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Deglur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Karkheli",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Dharmabad",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Ashti",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Hadgaon",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Baradshewala",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Hadgaon",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Koli",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Hadgaon",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Nimgaon",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Hadgaon",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Tamsa",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Hadgaon",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Waipana",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Hadgaon",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Chinchodi",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Himayatnagar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Sarsam",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Himayatnagar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Barul",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kandhar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Kurla",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kandhar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Osmannagar",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kandhar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Panshewdi",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kandhar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Pethwadaj",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kandhar",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Apparao Peth",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Bodhdi Bk",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Dahelitanda",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Islapur",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Jaldhara",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Mandvi Kothari",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Rajgad",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Shivani",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Umaribazar",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Kalambar",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Loha",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Kapsi",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Loha",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Malakoli",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Loha",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Penur",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Loha",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Sonkhed",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Loha",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Ashta",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Iwleshwar",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Sindkhed",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Wai",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Wanola",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Mugut",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mudkhed",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Rohi Pimpalgaon",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mudkhed",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Barhali",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mukhed",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Betmogra",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mukhed",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Chandola",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mukhed",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Jamb Bk",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mukhed",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Rajura Bk",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mukhed",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Savarmal",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mukhed",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Sawargaon",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Mukhed",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Barbada",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Naigaon",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Kuntoor",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Naigaon",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Manjram",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Naigaon",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Limbgaon",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Nanded",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Nila",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Nanded",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Rahati",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Nanded",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Tuppa",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Nanded",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Vishnupuri",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Nanded",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Wadgaon",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Nanded",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    },
+    {
+      "source_name": "Sindhi",
+      "facility_type": "primary_health_centre",
+      "district": "Nanded",
+      "taluka": "Umri",
+      "source_status": "listed_in_functional_PHC_register",
+      "operational_status": "not_currently_verified",
+      "coordinates_status": "not_verified",
+      "services_status": "not_verified"
+    }
+  ]
+}
