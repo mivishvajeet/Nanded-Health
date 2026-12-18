@@ -266,6 +266,64 @@
         "Nanded entries 491-497"
       ],
       "notes": "Administrative address directory names several Nanded hospitals. Not evidence of current operation or service availability."
+    },
+    {
+      "source_id": "NHM-NANDED-CHO-VACANCY-SC-2025",
+      "publisher": "National Health Mission, Health Department, Zilla Parishad Nanded",
+      "title": "Vacancy Sub Center for CHO",
+      "landing_url": "https://cdnbbs.s3waas.gov.in/s3f7696a9b362ac5a51c3dc8f098b73923/uploads/2025/06/20250617543371666.pdf",
+      "source_type": "official_district_staffing_roster",
+      "publication_date": "2025-06",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "67_named_subcentre_locations_extracted",
+      "verified_locators": [
+        "PDF pages 1-2"
+      ],
+      "notes": "Lists taluka, parent PHC and approved Sub-Centre name for CHO vacancy locations. Not a full operational facility census."
+    },
+    {
+      "source_id": "NHM-NANDED-CHO-SENIORITY-2025",
+      "publisher": "National Health Mission, Health Department, Zilla Parishad Nanded",
+      "title": "Inter-district transfer eligible-candidate seniority list with Sub-Centre details",
+      "landing_url": "https://cdnbbs.s3waas.gov.in/s3f7696a9b362ac5a51c3dc8f098b73923/uploads/2025/06/20250617912899955.pdf",
+      "source_type": "official_district_staffing_roster",
+      "publication_date": "2025-06",
+      "reference_date": "2025-02-28",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "38_nanded_facility_attribute_rows_extracted",
+      "verified_locators": [
+        "PDF pages 1-2"
+      ],
+      "notes": "Contains co-location, building status, area type and CHO-post occupancy for selected Sub-Centres. Individual staff names excluded."
+    },
+    {
+      "source_id": "DHS-MH-SUBCENTRE-MASTER-2008",
+      "publisher": "Directorate of Health Services, Government of Maharashtra",
+      "title": "District-wise locations of Subcentres",
+      "landing_url": "https://www.yumpu.com/xx/document/view/12310254/district-wise-locations-of-subcentres-government-of-maharashtra-",
+      "source_type": "historical_official_directory_mirror",
+      "publication_date": "2008-08-25",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "historical_indexed_mirror_only",
+      "verified_locators": [
+        "Printed pages 132 and 135"
+      ],
+      "notes": "Historical master list indexed on a third-party document mirror. Use only for reconciliation, not as a current authoritative directory."
     }
   ]
 }
