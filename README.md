@@ -28,3 +28,7 @@ The research ZIP, official boundary polygons/MBTiles, source PDFs, verified faci
 Missing is not zero. District totals are not distributed to villages. Nanded district, Nanded taluka, NWCMC and the TB programme reporting unit are separate geographies. Service mandate, documented delivery, opening hours and current availability are separate facts. Every published number must link to its source locator and reporting period.
 
 See [data model](docs/data-model.md) and [ingestion workflow](docs/ingestion.md).
+
+## Research sources
+
+See the expanded [source discovery register](docs/source-discovery.md) for additional HMIS, SHSRC, NHSRC, IDSP, MRSAC, Collector and NFHS-6 sources, including a verified Elegaon outbreak citation at IDSP Week 33, 2025 PDF page 25.
