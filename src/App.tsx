@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   ArrowUpRight,
@@ -9,11 +9,14 @@ import {
   Languages,
   MapPin,
   Menu,
+  Moon,
   Phone,
   Search,
   ShieldCheck,
+  Sun,
 } from "lucide-react";
 import { AtlasMap } from "./components/AtlasMap";
+import { DataCharts } from "./components/DataCharts";
 import { curatedDiseaseEvents } from "./lib/curatedData";
 import {
   CATEGORY_COLORS,
@@ -216,6 +219,7 @@ const text = {
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("en");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [view, setView] = useState<View>("care");
   const [query, setQuery] = useState("");
   const [talukaVillageFilter, setTalukaVillageFilter] = useState("");
@@ -224,6 +228,15 @@ export default function App() {
   const [selectedFacilityId, setSelectedFacilityId] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
+  const workspaceRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  const scrollToMap = () => {
+    workspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const t = text[lang];
   const foundTalukas = useMemo(() => searchTalukas(query), [query]);
@@ -398,6 +411,15 @@ export default function App() {
           <button
             type="button"
             className="lang"
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+            title={theme === "light" ? "Dark theme" : "Light theme"}
+            onClick={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
+          >
+            {theme === "light" ? <Moon size={15} /> : <Sun size={15} />}
+          </button>
+          <button
+            type="button"
+            className="lang"
             onClick={() => setLang(lang === "en" ? "mr" : "en")}
           >
             <Languages size={16} />
@@ -468,7 +490,7 @@ export default function App() {
         )}
       </nav>
 
-      <section className="workspace">
+      <section ref={workspaceRef} className="workspace">
         <nav className={menuOpen ? "rail show" : "rail"} aria-label={t.railTitle}>
           <div className="tabs">
             {tabs.map(([id, label, Icon]) => (
@@ -612,6 +634,7 @@ export default function App() {
 
         <AtlasMap
           lang={lang}
+          theme={theme}
           view={view}
           selectedTaluka={talukaFeature?.properties.name_en ?? null}
           selectedVillageLgd={villageEntry?.vil_lgd ?? null}
@@ -1112,6 +1135,20 @@ export default function App() {
           </p>
         </aside>
       </section>
+
+      <DataCharts
+        lang={lang}
+        selectedTaluka={talukaFeature?.properties.name_en ?? null}
+        onSelectTaluka={(name) => {
+          handleSelectTaluka(name);
+          scrollToMap();
+        }}
+        onJumpElegaon={() => {
+          setView("disease");
+          handleSelectVillage("544884");
+          scrollToMap();
+        }}
+      />
 
       <footer>
         <span>NANDED HEALTHCARE ATLAS</span>
