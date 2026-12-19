@@ -124,6 +124,49 @@ def main() -> int:
                     errors.append(f"taluka {code}: unexpected geometry type {geom.get('type')}")
             require(seen_codes == EXPECTED_TALUKA_LGD_CODES, f"nanded-talukas.geojson: missing LGD codes {sorted(EXPECTED_TALUKA_LGD_CODES - seen_codes)}", errors)
 
+        village_index_path = GEOGRAPHY / "nanded-villages-index.json"
+        villages_dir = GEOGRAPHY / "villages"
+        if village_index_path.exists():
+            geo_count += 1
+            v_doc = load_json(village_index_path)
+            require(v_doc.get("source_id") in source_id_set, "nanded-villages-index.json: unknown source_id", errors)
+            villages = v_doc.get("villages", [])
+            require(len(villages) == v_doc.get("village_count"), "nanded-villages-index.json: village_count mismatch", errors)
+            seen_vlgd: set[str] = set()
+            counts_by_taluka: dict[str, int] = {}
+            for v in villages:
+                vl = str(v.get("vil_lgd", ""))
+                require(vl and vl not in seen_vlgd, f"nanded-villages-index.json: duplicate or empty vil_lgd {vl}", errors)
+                seen_vlgd.add(vl)
+                sc = str(v.get("subdt_lgd", ""))
+                require(sc in EXPECTED_TALUKA_LGD_CODES, f"village {vl}: invalid subdt_lgd {sc}", errors)
+                counts_by_taluka[sc] = counts_by_taluka.get(sc, 0) + 1
+                lon, lat = v.get("lon"), v.get("lat")
+                require(
+                    isinstance(lon, (int, float)) and isinstance(lat, (int, float)) and 76.8 <= lon <= 78.5 and 18.2 <= lat <= 20.0,
+                    f"village {vl}: centroid out of Nanded extent ({lon}, {lat})",
+                    errors,
+                )
+            if villages_dir.exists():
+                for code in sorted(EXPECTED_TALUKA_LGD_CODES):
+                    p = villages_dir / f"{code}.geojson"
+                    require(p.exists(), f"missing per-taluka village GeoJSON: {p.name}", errors)
+                    if p.exists():
+                        geo_count += 1
+                        fc = load_json(p)
+                        feats = fc.get("features", [])
+                        require(len(feats) == counts_by_taluka.get(code, 0), f"{p.name}: count mismatch vs index", errors)
+                        for feat in feats:
+                            geom = feat.get("geometry", {})
+                            vl = feat.get("properties", {}).get("vil_lgd", "?")
+                            if geom.get("type") == "Polygon":
+                                check_rings(geom.get("coordinates", []), f"village {vl}")
+                            elif geom.get("type") == "MultiPolygon":
+                                for poly in geom.get("coordinates", []):
+                                    check_rings(poly, f"village {vl}")
+                            else:
+                                errors.append(f"village {vl}: unexpected geometry type {geom.get('type')}")
+
     if errors:
         print("DATA CATALOG VALIDATION FAILED")
         for error in errors:

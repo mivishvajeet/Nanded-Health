@@ -1,0 +1,1385 @@
+{
+  "generated_date": "2026-12-19",
+  "sources": {
+    "lgd_villages": "RAMSERAPH-LGD-VILLAGES",
+    "census_2011_villages": "RAMSERAPH-CENSUS-2011-VILLAGES",
+    "datameet_mh_csv": "DATAMEET-MH-VILLAGES-CSV"
+  },
+  "summary_counts": {
+    "lgd_raw_rows_in_nanded": 1660,
+    "lgd_split_fragment_rows_dissolved": 51,
+    "lgd_unassigned_null_or_zero_code_parcels": 21,
+    "lgd_distinct_valid_villages": 1588,
+    "lgd_invalidated_flagged_within_distinct": 15,
+    "lgd_invalid_geometries_repaired_via_buffer0": 1,
+    "lgd_repaired_village": "544256 Ambadi Tanda (Kinwat) — area preserved 3.1072 sq km",
+    "census_2011_villages_rows": 1609,
+    "census_2011_rural_pop_sum_across_matched_file": 2436822,
+    "datameet_mh_csv_nanded_rows": 1723,
+    "lgd_matched_in_census_2011": 1560,
+    "lgd_matched_in_datameet": 1560,
+    "census_2011_codes_absent_from_lgd": 49,
+    "lgd_villages_absent_from_census_2011": 28,
+    "datameet_codes_absent_from_lgd": 42,
+    "repo_doc_reference_common_village_master": 1628,
+    "repo_doc_reference_supplied_archive": 1620,
+    "supplied_archive_locally_present": false
+  },
+  "elegaon_disambiguation": {
+    "event_id": "MH/NAN/2025/33/1525",
+    "reported_locality": "Elegaon, SC-Moghali, Bhokar, Nanded",
+    "matched_vil_lgd": "544884",
+    "matched_vilcode11": "544884",
+    "matched_name_lgd": "Ilegaon Patti Bhokar",
+    "matched_name_soi": "Elegaon",
+    "matched_gp_name": "ELEGAON (P.B.)",
+    "adjacent_moghali_vil_lgd": "544885",
+    "confidence": "high_multi_field_match",
+    "excluded_homonyms": [
+      {
+        "vil_lgd": "544664",
+        "name": "Yelegaon",
+        "name_soi": "Elegaon",
+        "taluka": "Ardhapur"
+      },
+      {
+        "vil_lgd": "544967",
+        "name": "Elegaon",
+        "name_soi": "Vilegaon (D)",
+        "taluka": "Dharmabad"
+      }
+    ]
+  },
+  "per_taluka": [
+    {
+      "subdistrict_lgd_code": "4095",
+      "taluka": "Mahur",
+      "lgd_distinct_villages": 83,
+      "lgd_invalidated_flagged": 3,
+      "lgd_unassigned_parcels": 1,
+      "census_2011_rows": 93,
+      "census_2011_village_pop_sum": 94150,
+      "datameet_mh_csv_rows": 93
+    },
+    {
+      "subdistrict_lgd_code": "4096",
+      "taluka": "Kinwat",
+      "lgd_distinct_villages": 176,
+      "lgd_invalidated_flagged": 4,
+      "lgd_unassigned_parcels": 4,
+      "census_2011_rows": 187,
+      "census_2011_village_pop_sum": 209189,
+      "datameet_mh_csv_rows": 197
+    },
+    {
+      "subdistrict_lgd_code": "4097",
+      "taluka": "Himayatnagar",
+      "lgd_distinct_villages": 72,
+      "lgd_invalidated_flagged": 1,
+      "lgd_unassigned_parcels": 0,
+      "census_2011_rows": 77,
+      "census_2011_village_pop_sum": 108904,
+      "datameet_mh_csv_rows": 75
+    },
+    {
+      "subdistrict_lgd_code": "4098",
+      "taluka": "Hadgaon",
+      "lgd_distinct_villages": 151,
+      "lgd_invalidated_flagged": 0,
+      "lgd_unassigned_parcels": 1,
+      "census_2011_rows": 152,
+      "census_2011_village_pop_sum": 229882,
+      "datameet_mh_csv_rows": 163
+    },
+    {
+      "subdistrict_lgd_code": "4099",
+      "taluka": "Ardhapur",
+      "lgd_distinct_villages": 55,
+      "lgd_invalidated_flagged": 0,
+      "lgd_unassigned_parcels": 1,
+      "census_2011_rows": 55,
+      "census_2011_village_pop_sum": 106610,
+      "datameet_mh_csv_rows": 58
+    },
+    {
+      "subdistrict_lgd_code": "4100",
+      "taluka": "Nanded",
+      "lgd_distinct_villages": 96,
+      "lgd_invalidated_flagged": 0,
+      "lgd_unassigned_parcels": 10,
+      "census_2011_rows": 93,
+      "census_2011_village_pop_sum": 170461,
+      "datameet_mh_csv_rows": 112
+    },
+    {
+      "subdistrict_lgd_code": "4101",
+      "taluka": "Mudkhed",
+      "lgd_distinct_villages": 56,
+      "lgd_invalidated_flagged": 2,
+      "lgd_unassigned_parcels": 0,
+      "census_2011_rows": 53,
+      "census_2011_village_pop_sum": 90841,
+      "datameet_mh_csv_rows": 62
+    },
+    {
+      "subdistrict_lgd_code": "4102",
+      "taluka": "Bhokar",
+      "lgd_distinct_villages": 85,
+      "lgd_invalidated_flagged": 1,
+      "lgd_unassigned_parcels": 0,
+      "census_2011_rows": 82,
+      "census_2011_village_pop_sum": 102187,
+      "datameet_mh_csv_rows": 88
+    },
+    {
+      "subdistrict_lgd_code": "4103",
+      "taluka": "Umri",
+      "lgd_distinct_villages": 67,
+      "lgd_invalidated_flagged": 0,
+      "lgd_unassigned_parcels": 0,
+      "census_2011_rows": 67,
+      "census_2011_village_pop_sum": 84845,
+      "datameet_mh_csv_rows": 68
+    },
+    {
+      "subdistrict_lgd_code": "4104",
+      "taluka": "Dharmabad",
+      "lgd_distinct_villages": 56,
+      "lgd_invalidated_flagged": 0,
+      "lgd_unassigned_parcels": 0,
+      "census_2011_rows": 51,
+      "census_2011_village_pop_sum": 61632,
+      "datameet_mh_csv_rows": 57
+    },
+    {
+      "subdistrict_lgd_code": "4105",
+      "taluka": "Biloli",
+      "lgd_distinct_villages": 91,
+      "lgd_invalidated_flagged": 0,
+      "lgd_unassigned_parcels": 0,
+      "census_2011_rows": 91,
+      "census_2011_village_pop_sum": 136338,
+      "datameet_mh_csv_rows": 90
+    },
+    {
+      "subdistrict_lgd_code": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lgd_distinct_villages": 90,
+      "lgd_invalidated_flagged": 0,
+      "lgd_unassigned_parcels": 0,
+      "census_2011_rows": 91,
+      "census_2011_village_pop_sum": 182112,
+      "datameet_mh_csv_rows": 108
+    },
+    {
+      "subdistrict_lgd_code": "4107",
+      "taluka": "Loha",
+      "lgd_distinct_villages": 126,
+      "lgd_invalidated_flagged": 0,
+      "lgd_unassigned_parcels": 2,
+      "census_2011_rows": 128,
+      "census_2011_village_pop_sum": 217106,
+      "datameet_mh_csv_rows": 137
+    },
+    {
+      "subdistrict_lgd_code": "4108",
+      "taluka": "Kandhar",
+      "lgd_distinct_villages": 126,
+      "lgd_invalidated_flagged": 3,
+      "lgd_unassigned_parcels": 1,
+      "census_2011_rows": 124,
+      "census_2011_village_pop_sum": 221974,
+      "datameet_mh_csv_rows": 140
+    },
+    {
+      "subdistrict_lgd_code": "4109",
+      "taluka": "Mukhed",
+      "lgd_distinct_villages": 147,
+      "lgd_invalidated_flagged": 1,
+      "lgd_unassigned_parcels": 1,
+      "census_2011_rows": 151,
+      "census_2011_village_pop_sum": 252062,
+      "datameet_mh_csv_rows": 152
+    },
+    {
+      "subdistrict_lgd_code": "4110",
+      "taluka": "Deglur",
+      "lgd_distinct_villages": 111,
+      "lgd_invalidated_flagged": 0,
+      "lgd_unassigned_parcels": 0,
+      "census_2011_rows": 114,
+      "census_2011_village_pop_sum": 168529,
+      "datameet_mh_csv_rows": 123
+    }
+  ],
+  "unassigned_null_code_parcels": [
+    {
+      "sdtcode11": "04095",
+      "subdt_lgd": "4095",
+      "sdtname": "Mahoor",
+      "vilnam_soi": "Wanjarwadi",
+      "area_sqkm": 4.566,
+      "lon": 78.0114,
+      "lat": 19.85792
+    },
+    {
+      "sdtcode11": "04096",
+      "subdt_lgd": "4096",
+      "sdtname": "Kinwat",
+      "vilnam_soi": "Ambadi",
+      "area_sqkm": 0.087,
+      "lon": 78.21987,
+      "lat": 19.7
+    },
+    {
+      "sdtcode11": "04096",
+      "subdt_lgd": "4096",
+      "sdtname": "Kinwat",
+      "vilnam_soi": "Chikhli Kh",
+      "area_sqkm": 6.915,
+      "lon": 78.24049,
+      "lat": 19.53523
+    },
+    {
+      "sdtcode11": "04096",
+      "subdt_lgd": "4096",
+      "sdtname": "Kinwat",
+      "vilnam_soi": "Kanakitanda (N.V.)",
+      "area_sqkm": 4.728,
+      "lon": 78.31904,
+      "lat": 19.76579
+    },
+    {
+      "sdtcode11": "04096",
+      "subdt_lgd": "4096",
+      "sdtname": "Kinwat",
+      "vilnam_soi": "Shivani Islapur",
+      "area_sqkm": 22.768,
+      "lon": 78.15752,
+      "lat": 19.38984
+    },
+    {
+      "sdtcode11": "04098",
+      "subdt_lgd": "4098",
+      "sdtname": "Hadgaon",
+      "vilnam_soi": "Nilkanthwadi",
+      "area_sqkm": 0.815,
+      "lon": 77.43627,
+      "lat": 19.29673
+    },
+    {
+      "sdtcode11": "04099",
+      "subdt_lgd": "4099",
+      "sdtname": "Ardhapur",
+      "vilnam_soi": "Wadi Mugat",
+      "area_sqkm": 0.795,
+      "lon": 77.43221,
+      "lat": 19.25563
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Asaegen",
+      "area_sqkm": 3.041,
+      "lon": 77.29248,
+      "lat": 19.12814
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Asaegen",
+      "area_sqkm": 4.024,
+      "lon": 77.30333,
+      "lat": 19.10295
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Asdullabad",
+      "area_sqkm": 4.322,
+      "lon": 77.31717,
+      "lat": 19.17547
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Bruhmapuri",
+      "area_sqkm": 3.47,
+      "lon": 77.34535,
+      "lat": 19.15586
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Fattejangpur",
+      "area_sqkm": 0.965,
+      "lon": 77.30289,
+      "lat": 19.12241
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Kautha",
+      "area_sqkm": 6.444,
+      "lon": 77.29868,
+      "lat": 19.13778
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Mahalja",
+      "area_sqkm": 1.888,
+      "lon": 77.34305,
+      "lat": 19.17479
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Taroda Bk.",
+      "area_sqkm": 5.025,
+      "lon": 77.31037,
+      "lat": 19.19896
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Wasri",
+      "area_sqkm": 3.746,
+      "lon": 77.31477,
+      "lat": 19.12895
+    },
+    {
+      "sdtcode11": "04100",
+      "subdt_lgd": "4100",
+      "sdtname": "Nanded",
+      "vilnam_soi": "Wazirabad",
+      "area_sqkm": 4.948,
+      "lon": 77.29766,
+      "lat": 19.15978
+    },
+    {
+      "sdtcode11": "04107",
+      "subdt_lgd": "4107",
+      "sdtname": "Loha",
+      "vilnam_soi": "Bhopalwadi",
+      "area_sqkm": 1.239,
+      "lon": 77.24983,
+      "lat": 18.96115
+    },
+    {
+      "sdtcode11": "04107",
+      "subdt_lgd": "4107",
+      "sdtname": "Loha",
+      "vilnam_soi": "Poga Tanda",
+      "area_sqkm": 0.165,
+      "lon": 76.99289,
+      "lat": 18.89267
+    },
+    {
+      "sdtcode11": "04108",
+      "subdt_lgd": "4108",
+      "sdtname": "Kandhar",
+      "vilnam_soi": "Kot Bazar",
+      "area_sqkm": 0.005,
+      "lon": 77.20852,
+      "lat": 18.87263
+    },
+    {
+      "sdtcode11": "04109",
+      "subdt_lgd": "4109",
+      "sdtname": "Mukhed",
+      "vilnam_soi": "Kundral",
+      "area_sqkm": 0.008,
+      "lon": 77.32985,
+      "lat": 18.63976
+    }
+  ],
+  "invalidated_lgd_villages": [
+    {
+      "vil_lgd": "544104",
+      "vilcode11": "544104",
+      "name": "Shekapur",
+      "name_soi": "Shekapur",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "gp_name": "SEKAPUR",
+      "remarks": "village invalidated",
+      "area_sqkm": 1.72
+    },
+    {
+      "vil_lgd": "544126",
+      "vilcode11": "544126",
+      "name": "Hiwalani",
+      "name_soi": "Hiwalani",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "gp_name": "PAPALWADI",
+      "remarks": "village invalidated",
+      "area_sqkm": 2.026
+    },
+    {
+      "vil_lgd": "544149",
+      "vilcode11": "544149",
+      "name": "Dahegaon (Sa.)",
+      "name_soi": "Dahegaon (Sa.) (N.V.)",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "gp_name": "SAKUR",
+      "remarks": "village invalidated",
+      "area_sqkm": 5.447
+    },
+    {
+      "vil_lgd": "544230",
+      "vilcode11": "544230",
+      "name": "Lalu Naik Tanda",
+      "name_soi": "Lalu Naik Tanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "gp_name": "PALSHI",
+      "remarks": "village invalidated",
+      "area_sqkm": 4.175
+    },
+    {
+      "vil_lgd": "544231",
+      "vilcode11": "544231",
+      "name": "Palshi Tanda",
+      "name_soi": "Bhilgaon",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "gp_name": "PALSHI",
+      "remarks": "village invalidated",
+      "area_sqkm": 9.87
+    },
+    {
+      "vil_lgd": "544243",
+      "vilcode11": "544243",
+      "name": "Jarur Tanda",
+      "name_soi": "Jarur Tanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "gp_name": "JARUR TANDA",
+      "remarks": "village invalidated",
+      "area_sqkm": 2.496
+    },
+    {
+      "vil_lgd": "544347",
+      "vilcode11": "544347",
+      "name": "Dongargaon Tanda",
+      "name_soi": "Bellori (chikhli)",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "gp_name": "DONGARGAON",
+      "remarks": "village invalidated",
+      "area_sqkm": 8.413
+    },
+    {
+      "vil_lgd": "544331",
+      "vilcode11": "544331",
+      "name": "Pangari Tanda",
+      "name_soi": "Pinchodi",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "gp_name": "PANGRI",
+      "remarks": "village invalidated",
+      "area_sqkm": 5.067
+    },
+    {
+      "vil_lgd": "544791",
+      "vilcode11": "544791",
+      "name": "Gopalwadi",
+      "name_soi": "Gopalwadi (N.V.) (176)",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "gp_name": "GOPALWADI",
+      "remarks": "village invalidated",
+      "area_sqkm": 3.517
+    },
+    {
+      "vil_lgd": "912820",
+      "vilcode11": "912820",
+      "name": "Chikala Tanda (N.V.)(Lahan)",
+      "name_soi": "Chikala Tanda (N.V.)(Lahan)",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "gp_name": "CHIKALA TANDA (Lahan)",
+      "remarks": "village invalidated",
+      "area_sqkm": 0.456
+    },
+    {
+      "vil_lgd": "544839",
+      "vilcode11": "544839",
+      "name": "Singarwadi",
+      "name_soi": "Sigarwadi",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "gp_name": "SOMTHANA",
+      "remarks": "village invalidated",
+      "area_sqkm": 4.864
+    },
+    {
+      "vil_lgd": "545341",
+      "vilcode11": "545341",
+      "name": "Anandwadi",
+      "name_soi": "Tolyachiwadi",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "gp_name": "NAGALGAON",
+      "remarks": "village invalidated",
+      "area_sqkm": 6.925
+    },
+    {
+      "vil_lgd": "545355",
+      "vilcode11": "545355",
+      "name": "Telangwadi",
+      "name_soi": "Telangwadi",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "gp_name": "TELANGWADI",
+      "remarks": "village invalidated",
+      "area_sqkm": 3.503
+    },
+    {
+      "vil_lgd": "545413",
+      "vilcode11": "545413",
+      "name": "Shriganwadi",
+      "name_soi": "Nagalgaon",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "gp_name": "NAGALGAON",
+      "remarks": "village invalidated",
+      "area_sqkm": 13.278
+    },
+    {
+      "vil_lgd": "545541",
+      "vilcode11": "545541",
+      "name": "Paismal",
+      "name_soi": "Paismal",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "gp_name": "SUGAON (KH)",
+      "remarks": "village invalidated",
+      "area_sqkm": 5.564
+    }
+  ],
+  "census_only_villages": [
+    {
+      "vilcode11": "543558",
+      "vilname": "Nimdeli",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 0,
+      "gp_name": "CHANAKHA"
+    },
+    {
+      "vilcode11": "544113",
+      "vilname": "Gondegoan Tanda",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 765,
+      "gp_name": "GOKUL GONDEGAON"
+    },
+    {
+      "vilcode11": "544117",
+      "vilname": "Banjara Tanda",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 979,
+      "gp_name": "BANJARA TANDA"
+    },
+    {
+      "vilcode11": "544118",
+      "vilname": "Dasunaik Tanda",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 0,
+      "gp_name": "MACHINDRA PARDI"
+    },
+    {
+      "vilcode11": "544120",
+      "vilname": "Dasunaik Tanda",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 0,
+      "gp_name": "ASHTA"
+    },
+    {
+      "vilcode11": "544133",
+      "vilname": "Tandala",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 1799,
+      "gp_name": "TANDALA"
+    },
+    {
+      "vilcode11": "544153",
+      "vilname": "Vanola Tanda",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 0,
+      "gp_name": "WANOLA"
+    },
+    {
+      "vilcode11": "544159",
+      "vilname": "Rampur (Mu.)",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 0,
+      "gp_name": "MUNGASI"
+    },
+    {
+      "vilcode11": "544163",
+      "vilname": "Bondgavhan",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 162,
+      "gp_name": "SAVARKHED"
+    },
+    {
+      "vilcode11": "544173",
+      "vilname": "Haradap Tanda",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "t_pop2011": 0,
+      "gp_name": "HARDAP"
+    },
+    {
+      "vilcode11": "544201",
+      "vilname": "Mathura Tanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 0,
+      "gp_name": "KHAMBALA"
+    },
+    {
+      "vilcode11": "544244",
+      "vilname": "Kanakitanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 0,
+      "gp_name": "KANKI"
+    },
+    {
+      "vilcode11": "544246",
+      "vilname": "Pimpalgaon (Sindkhed)",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 1238,
+      "gp_name": "PIMPALGAON (SI)"
+    },
+    {
+      "vilcode11": "544259",
+      "vilname": "Navakheda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 0,
+      "gp_name": "GHOTI"
+    },
+    {
+      "vilcode11": "544267",
+      "vilname": "Bellori (kinwat)",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 329,
+      "gp_name": "BELLORI (DHA)"
+    },
+    {
+      "vilcode11": "544301",
+      "vilname": "Hudi (D)",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 0,
+      "gp_name": "KARANJI (E)"
+    },
+    {
+      "vilcode11": "544335",
+      "vilname": "Nakhatewadi",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 0,
+      "gp_name": "MULZARA"
+    },
+    {
+      "vilcode11": "544339",
+      "vilname": "Jaldhara Tanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 370,
+      "gp_name": "JALDHARA"
+    },
+    {
+      "vilcode11": "544359",
+      "vilname": "Lokhandwadi",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 788,
+      "gp_name": "KARANJI (E)"
+    },
+    {
+      "vilcode11": "544362",
+      "vilname": "Tallari Tanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 479,
+      "gp_name": "TALLARI"
+    },
+    {
+      "vilcode11": "544363",
+      "vilname": "Sonpeth",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 0,
+      "gp_name": "KUPTI (BK)"
+    },
+    {
+      "vilcode11": "544366",
+      "vilname": "D. Dhanora Tanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 0,
+      "gp_name": "DAYAL DHANORA"
+    },
+    {
+      "vilcode11": "544369",
+      "vilname": "Malkajam Tanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 991,
+      "gp_name": "MALAKJAM TANDA"
+    },
+    {
+      "vilcode11": "544374",
+      "vilname": "Vyankatramnaik Tanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "t_pop2011": 0,
+      "gp_name": "ANDHBORI (E)"
+    },
+    {
+      "vilcode11": "544175",
+      "vilname": "Wai Tanda",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "t_pop2011": 0,
+      "gp_name": "WAI"
+    },
+    {
+      "vilcode11": "544400",
+      "vilname": "Himayatnagar",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "t_pop2011": 20285,
+      "gp_name": ""
+    },
+    {
+      "vilcode11": "544406",
+      "vilname": "Pinchodi",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "t_pop2011": 499,
+      "gp_name": "KARLA (P)"
+    },
+    {
+      "vilcode11": "542959",
+      "vilname": "Karodi",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "t_pop2011": 6,
+      "gp_name": "BITARGAON KD"
+    },
+    {
+      "vilcode11": "544492",
+      "vilname": "Hadgaon (Rural)",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "t_pop2011": 162,
+      "gp_name": ""
+    },
+    {
+      "vilcode11": "544553",
+      "vilname": "Nilkanthwadi (D)",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "t_pop2011": 0,
+      "gp_name": ""
+    },
+    {
+      "vilcode11": "544582",
+      "vilname": "Dhakyachiwadi",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "t_pop2011": 795,
+      "gp_name": "SHENDAN"
+    },
+    {
+      "vilcode11": "544586",
+      "vilname": "Mandwa (D)",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "t_pop2011": 0,
+      "gp_name": "MANDVA"
+    },
+    {
+      "vilcode11": "544651",
+      "vilname": "Amarabad Tanda",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "t_pop2011": 0,
+      "gp_name": "AMRABAD TANDA"
+    },
+    {
+      "vilcode11": "544655",
+      "vilname": "Mugatwadi (D)",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "t_pop2011": 0,
+      "gp_name": "BARASGAON"
+    },
+    {
+      "vilcode11": "545590",
+      "vilname": "Sawali",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "t_pop2011": 0,
+      "gp_name": "SAWALI"
+    },
+    {
+      "vilcode11": "544786",
+      "vilname": "Mugat",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "t_pop2011": 6422,
+      "gp_name": "MUGAT"
+    },
+    {
+      "vilcode11": "545136",
+      "vilname": "Rajgadnagar (N.V.)",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "t_pop2011": 0,
+      "gp_name": "RAJGADNAGAR"
+    },
+    {
+      "vilcode11": "545331",
+      "vilname": "Talyachiwadi",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "t_pop2011": 1712,
+      "gp_name": "TALYACHIWADI"
+    },
+    {
+      "vilcode11": "545414",
+      "vilname": "Nagalgaon",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "t_pop2011": 3863,
+      "gp_name": "NAGALGAON"
+    },
+    {
+      "vilcode11": "545450",
+      "vilname": "Vasantnagar",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "t_pop2011": 0,
+      "gp_name": "KOTGYAL"
+    },
+    {
+      "vilcode11": "545459",
+      "vilname": "Bavanwadi",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "t_pop2011": 645,
+      "gp_name": "BAWANWADI"
+    },
+    {
+      "vilcode11": "545560",
+      "vilname": "Hiranagar",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "t_pop2011": 0,
+      "gp_name": "HIRANAGAR"
+    },
+    {
+      "vilcode11": "560984",
+      "vilname": "Dhadaknal",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "t_pop2011": 1459,
+      "gp_name": "DHADAKNAL"
+    },
+    {
+      "vilcode11": "560985",
+      "vilname": "Borgaon Bk.",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "t_pop2011": 1459,
+      "gp_name": "BORGAON (BK)"
+    },
+    {
+      "vilcode11": "545662",
+      "vilname": "Wadikarkhed",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "t_pop2011": 409,
+      "gp_name": "KARADKHED WADI"
+    },
+    {
+      "vilcode11": "545665",
+      "vilname": "Naiktanda",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "t_pop2011": 0,
+      "gp_name": "GAVANDGAON"
+    },
+    {
+      "vilcode11": "545679",
+      "vilname": "Kinitanda",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "t_pop2011": 0,
+      "gp_name": "KINI"
+    },
+    {
+      "vilcode11": "545695",
+      "vilname": "Chavanwadi",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "t_pop2011": 0,
+      "gp_name": "HANEGAON"
+    },
+    {
+      "vilcode11": "545704",
+      "vilname": "Yedur Kh.",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "t_pop2011": 0,
+      "gp_name": "YEDUR (BK)"
+    }
+  ],
+  "lgd_only_not_in_census_count": 28,
+  "lgd_only_sample": [
+    {
+      "vil_lgd": "802735",
+      "vilcode11": "802735",
+      "name": "Kinwat (M Cl)",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "544319",
+      "vilcode11": "544319",
+      "name": "Roda Naik Tanda",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "gp_name": "RODA NA. TANDA",
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802736",
+      "vilcode11": "802736",
+      "name": "Hadgaon (M Cl)",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "544507",
+      "vilcode11": "544507",
+      "name": "Newarwadi",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "gp_name": "NEWARWADI",
+      "remarks": null
+    },
+    {
+      "vil_lgd": "944220",
+      "vilcode11": "944220",
+      "name": "Lahan Tanda",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943143",
+      "vilcode11": "943143",
+      "name": "Gopalchavdi",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "944251",
+      "vilcode11": "944251",
+      "name": "Hadidadpur",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943122",
+      "vilcode11": "943122",
+      "name": "Jangamwadi",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943125",
+      "vilcode11": "943125",
+      "name": "Nanded",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802737",
+      "vilcode11": "802737",
+      "name": "Nanded Waghala (M Corp.)",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943140",
+      "vilcode11": "943140",
+      "name": "Rahimpur Tarf Jamrun",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943144",
+      "vilcode11": "943144",
+      "name": "Sangvi Kh.",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943123",
+      "vilcode11": "943123",
+      "name": "Taroda Khurd",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "912820",
+      "vilcode11": "912820",
+      "name": "Chikala Tanda (N.V.)(Lahan)",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "gp_name": "CHIKALA TANDA (Lahan)",
+      "remarks": "village invalidated"
+    },
+    {
+      "vil_lgd": "802738",
+      "vilcode11": "802738",
+      "name": "Mudkhed (M Cl)",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802746",
+      "vilcode11": "802746",
+      "name": "Mukhed (M Cl)",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943149",
+      "vilcode11": "943149",
+      "name": "Nyahali",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802739",
+      "vilcode11": "802739",
+      "name": "Bhokar (M Cl)",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943147",
+      "vilcode11": "943147",
+      "name": "Koddevnagar",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943148",
+      "vilcode11": "943148",
+      "name": "Pimpaldhav",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802740",
+      "vilcode11": "802740",
+      "name": "Peth Umri (M Cl)",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943116",
+      "vilcode11": "943116",
+      "name": "Balapur",
+      "subdt_lgd": "4104",
+      "taluka": "Dharmabad",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802741",
+      "vilcode11": "802741",
+      "name": "Dharmabad (M Cl)",
+      "subdt_lgd": "4104",
+      "taluka": "Dharmabad",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802743",
+      "vilcode11": "802743",
+      "name": "Biloli (M Cl)",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802742",
+      "vilcode11": "802742",
+      "name": "Kundalwadi (M Cl)",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802744",
+      "vilcode11": "802744",
+      "name": "Loha (M Cl)",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "943113",
+      "vilcode11": "943113",
+      "name": "Kandhar (M Cl)",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "gp_name": null,
+      "remarks": null
+    },
+    {
+      "vil_lgd": "802747",
+      "vilcode11": "802747",
+      "name": "Deglur (M Cl)",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "gp_name": null,
+      "remarks": null
+    }
+  ],
+  "datameet_only_code_count": 42,
+  "datameet_only_sample": [
+    {
+      "vilcode11": "544113",
+      "name": "Gondegoan Tanda"
+    },
+    {
+      "vilcode11": "544117",
+      "name": "Banjara Tanda"
+    },
+    {
+      "vilcode11": "544118",
+      "name": "Dasunaik Tanda"
+    },
+    {
+      "vilcode11": "544133",
+      "name": "Tandala"
+    },
+    {
+      "vilcode11": "544153",
+      "name": "Vanola Tanda"
+    },
+    {
+      "vilcode11": "544159",
+      "name": "Rampur (Mu.)"
+    },
+    {
+      "vilcode11": "544163",
+      "name": "Bondgavhan"
+    },
+    {
+      "vilcode11": "544173",
+      "name": "Haradap Tanda"
+    },
+    {
+      "vilcode11": "544175",
+      "name": "Wai Tanda"
+    },
+    {
+      "vilcode11": "544201",
+      "name": "Mathura Tanda"
+    },
+    {
+      "vilcode11": "544244",
+      "name": "Kanakitanda"
+    },
+    {
+      "vilcode11": "544246",
+      "name": "Pimpalgaon (Sindkhed)"
+    },
+    {
+      "vilcode11": "544259",
+      "name": "Navakheda"
+    },
+    {
+      "vilcode11": "544267",
+      "name": "Bellori (kinwat)"
+    },
+    {
+      "vilcode11": "544301",
+      "name": "Hudi (D)"
+    },
+    {
+      "vilcode11": "544335",
+      "name": "Nakhatewadi"
+    },
+    {
+      "vilcode11": "544339",
+      "name": "Jaldhara Tanda"
+    },
+    {
+      "vilcode11": "544359",
+      "name": "Lokhandwadi"
+    },
+    {
+      "vilcode11": "544362",
+      "name": "Tallari Tanda"
+    },
+    {
+      "vilcode11": "544363",
+      "name": "Sonpeth"
+    },
+    {
+      "vilcode11": "544366",
+      "name": "D. Dhanora Tanda"
+    },
+    {
+      "vilcode11": "544369",
+      "name": "Malkajam Tanda"
+    },
+    {
+      "vilcode11": "544374",
+      "name": "Vyankatramnaik Tanda"
+    },
+    {
+      "vilcode11": "544400",
+      "name": "Himayatnagar"
+    },
+    {
+      "vilcode11": "544406",
+      "name": "Pinchodi"
+    },
+    {
+      "vilcode11": "544492",
+      "name": "Hadgaon (Rural)"
+    },
+    {
+      "vilcode11": "544553",
+      "name": "Nilkanthwadi (D)"
+    },
+    {
+      "vilcode11": "544582",
+      "name": "Dhakyachiwadi"
+    },
+    {
+      "vilcode11": "544586",
+      "name": "Mandwa (D)"
+    },
+    {
+      "vilcode11": "544651",
+      "name": "Amarabad Tanda"
+    },
+    {
+      "vilcode11": "544655",
+      "name": "Mugatwadi (D)"
+    },
+    {
+      "vilcode11": "544786",
+      "name": "Mugat"
+    },
+    {
+      "vilcode11": "545136",
+      "name": "Rajgadnagar (N.V.)"
+    },
+    {
+      "vilcode11": "545331",
+      "name": "Talyachiwadi"
+    },
+    {
+      "vilcode11": "545414",
+      "name": "Nagalgaon"
+    },
+    {
+      "vilcode11": "545450",
+      "name": "Vasantnagar"
+    },
+    {
+      "vilcode11": "545459",
+      "name": "Bavanwadi"
+    },
+    {
+      "vilcode11": "545590",
+      "name": "Sawali"
+    },
+    {
+      "vilcode11": "545662",
+      "name": "Wadikarkhed"
+    },
+    {
+      "vilcode11": "545679",
+      "name": "Kinitanda"
+    }
+  ]
+}

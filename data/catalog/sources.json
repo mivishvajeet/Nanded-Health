@@ -158,6 +158,43 @@
       "verification_status": "geometry_and_codes_checked_not_cadastral",
       "verified_locators": ["LGD_Subdistricts.parquet filtered by dtcode11='511' (16 rows: sdtcode11 04095-04110)"],
       "notes": "All 16 Nanded talukas present in WGS84 (OGC:CRS84), all ST_IsValid=true, sum of unsimplified spheroidal areas = 10,532.35 sq km. MultiPolygons preserved for Hadgaon, Nanded and Mudkhed. Simplified with ST_SimplifyPreserveTopology(0.0005 deg) for responsive web rendering; not a cadastral survey."
+    },
+    {
+      "source_id": "RAMSERAPH-LGD-VILLAGES",
+      "publisher": "ramSeraph / indian_admin_boundaries (compiled mirror of LGD / Bharatmaps village boundaries)",
+      "title": "LGD_Villages GeoParquet (Nanded extract: 1,588 distinct villages)",
+      "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/villages",
+      "source_type": "official_derived_gis_mirror",
+      "geography_level": ["revenue_village"],
+      "reuse_status": "review_required",
+      "verification_status": "reconciled_with_census_and_datameet_exceptions_logged",
+      "verified_locators": ["LGD_Villages.parquet filtered by dtcode11='511' OR dist_lgd=485 (1,660 raw rows -> 1,588 dissolved distinct non-zero vil_lgd + 21 unassigned parcels logged)"],
+      "notes": "Split MultiPolygon fragments (51 rows) dissolved by vil_lgd via ST_Union_Agg; 1 invalid geometry (544256 Ambadi Tanda, Kinwat) repaired with ST_Buffer(0) preserving 3.1072 sq km; 15 invalidated villages flagged explicitly; 21 null/zero vil_lgd parcels (including 10 NWCMC urban parcels) preserved in data/reports/village-reconciliation.json. Simplified at 0.0002 deg; not cadastral."
+    },
+    {
+      "source_id": "RAMSERAPH-CENSUS-2011-VILLAGES",
+      "publisher": "ramSeraph / indian_admin_boundaries (compiled Census 2011 village dataset)",
+      "title": "Census_Villages GeoParquet (Nanded 1,609 rows with t_pop2011)",
+      "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/census-2011",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2011",
+      "geography_level": ["revenue_village"],
+      "reuse_status": "review_required",
+      "verification_status": "joined_on_vilcode11_historical_2011",
+      "verified_locators": ["Census_Villages.parquet filtered by dtcode11='511' OR DT_LGD=485 (1,609 rows, all with t_pop2011)"],
+      "notes": "Provides historical Census 2011 total village population (t_pop2011). 1,560 of 1,588 LGD villages match on vilcode11; 49 Census-only entries (including urbanizing Himayatnagar and Mugat, plus uninhabited villages) are logged in data/reports/village-reconciliation.json. Historical 2011 data is not current population."
+    },
+    {
+      "source_id": "DATAMEET-MH-VILLAGES-CSV",
+      "publisher": "Data{Meet} Indian Village Boundaries",
+      "title": "Maharashtra village crosswalk CSV (mh.csv, Nanded district_code_2011=511)",
+      "landing_url": "https://github.com/datameet/indian_village_boundaries/tree/master/mh",
+      "source_type": "open_community_crosswalk",
+      "geography_level": ["revenue_village"],
+      "reuse_status": "review_required",
+      "verification_status": "cross_checked_against_lgd_and_census",
+      "verified_locators": ["mh/mh.csv filtered by district_code_2011='511' (1,723 rows across subdistricts 4095-4110)"],
+      "notes": "Used strictly as a cross-check table for reconciliation (1,560 codes match LGD; 42 codes absent from LGD logged). Source license documented by Data{Meet} as ODbL / CC BY where applicable."
     }
   ]
 }

@@ -11,7 +11,14 @@
     "subcentre_as_reported": "SC-Moghali",
     "taluka_as_reported": "Bhokar",
     "district_as_reported": "Nanded",
-    "geography_resolution": "reported_locality_not_yet_joined_to_boundary_id"
+    "geography_resolution": "joined_to_lgd_village_polygon_multi_field_match",
+    "matched_village_lgd_code": "544884",
+    "matched_village_census_2011_code": "544884",
+    "matched_village_name_lgd": "Ilegaon Patti Bhokar",
+    "matched_village_name_soi": "Elegaon",
+    "matched_gp_name": "ELEGAON (P.B.)",
+    "adjacent_moghali_lgd_code": "544885",
+    "join_basis": "SOI name equals 'Elegaon', Gram Panchayat equals 'ELEGAON (P.B.)', subdistrict is Bhokar (4102), adjacent to Moghali (544885). Homonyms in Ardhapur (544664) and Dharmabad (544967) excluded."
   },
   "reporting": {
     "programme": "IDSP",
@@ -63,7 +70,7 @@
       "This is a reported outbreak episode, not annual incidence or village prevalence.",
       "The six positive samples are laboratory samples and are not six additional cases.",
       "Facility names are preserved as reported; no facility coordinates or current service availability are asserted.",
-      "The event locality has not yet been joined to a verified village boundary identifier."
+      "The event locality polygon represents the Bhokar revenue village Ilegaon Patti Bhokar (SOI: Elegaon, LGD 544884), matched via SOI name, GP name and adjacency to Moghali (544885); it is not a facility point or household location."
     ]
   }
 }

@@ -84,6 +84,30 @@
       "status": "curated_reference_boundary",
       "contains_person_level_data": false,
       "aggregation_policy": "Contains all 16 subdistricts (LGD 4095-4110, Census 2011 04095-04110). Simplified for web rendering; not cadastral."
+    },
+    {
+      "dataset_id": "nanded-revenue-villages",
+      "title": "Nanded revenue-village register and per-taluka GeoJSON boundaries (1,588 distinct LGD villages)",
+      "source_ids": ["RAMSERAPH-LGD-VILLAGES", "RAMSERAPH-CENSUS-2011-VILLAGES", "DATAMEET-MH-VILLAGES-CSV"],
+      "storage_layer": "curated",
+      "format": "geojson_and_json",
+      "geography_grain": "revenue_village",
+      "measure_class": "administrative_boundary_and_census_population",
+      "status": "curated_reconciled_with_exceptions_logged",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Per-taluka lazy-loaded GeoJSONs (4095-4110). Census 2011 t_pop2011 is historical; null means missing, never zero. Unassigned parcels and invalidated rows retained in reconciliation report."
+    },
+    {
+      "dataset_id": "nanded-village-reconciliation-report",
+      "title": "Nanded 3-way village reconciliation report (LGD vs Census 2011 vs DataMeet)",
+      "source_ids": ["RAMSERAPH-LGD-VILLAGES", "RAMSERAPH-CENSUS-2011-VILLAGES", "DATAMEET-MH-VILLAGES-CSV"],
+      "storage_layer": "reports",
+      "format": "json",
+      "geography_grain": "revenue_village_and_subdistrict",
+      "measure_class": "data_quality_audit",
+      "status": "published_internal_report",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Retains all exceptions, invalidated rows, null-code urban parcels and excluded Elegaon homonyms for transparent auditability."
     }
   ]
 }
