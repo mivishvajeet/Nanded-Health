@@ -70,3 +70,12 @@ Model the affected village, sub-centre reference, treating PHC and testing hospi
 - A portal map symbol is not enough to verify a facility's current location or service.
 - IDSP weekly bulletins describe event episodes, not annual disease incidence.
 - NFHS estimates are survey estimates, not facility patient counts or village estimates.
+
+## Priority A/B — newly discovered open geospatial repositories (19 December 2026)
+
+| Source | Contents for Nanded | Status / caveats | Link |
+|---|---|---|---|
+| `ramSeraph/indian_admin_boundaries` (`districts`, `subdistricts`) | `LGD_Districts.parquet` (`dist_lgd=485`, `dtcode11=511`), `LGD_Subdistricts.parquet` (16 valid Nanded talukas, `4095–4110`) | Extracted and validated for Milestone 1 reference display; not cadastral | https://github.com/ramSeraph/indian_admin_boundaries/releases |
+| `ramSeraph/indian_admin_boundaries` (`villages`, `panchayats`, `census-2011`) | `LGD_Villages.parquet`, `SOI_villages.parquet`, `Census_Villages.parquet`, `LGD_Panchayats.parquet`, `PC11_TV_DIR.csv.7z` | Queued for Milestone 2 row-level reconciliation against 1,628 Common Village Master | https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/villages |
+| `datameet/indian_village_boundaries` (`mh/`) | `mh.csv` contains 1,723 Nanded rows (`district_code_2011='511'`) across subdistricts `4095–4110`; `mh1.geojson`/`mh2.geojson` | Queued for Milestone 2 cross-check; verify count vs 1,628 LGD and 1,620 supplied archive | https://github.com/datameet/indian_village_boundaries/tree/master/mh |
+| `ramSeraph/indian_facilities` (`health`) | `Datagov_NIN_Health_Facilties_2025.parquet`, `NHP_Hospital_Directory_2025.parquet`, `Bharatmaps_Health_Centers.parquet`, `NCOG_SOI_Hospitals.parquet`, `NCOG_SOI_Dispensaries.parquet`, `GatiShakti_ICDS_Anganvadis.parquet`, `Bhuvan_SISDP_Anganwadis.parquet`, `Datagov_NHP_Blood_Banks_2015.parquet`, `LivingAtlas_Health_Facilities.parquet` | Discovery leads for Milestone 3; reconcile against official branch registers and primary PDFs before mapping | https://github.com/ramSeraph/indian_facilities/releases/tag/health |

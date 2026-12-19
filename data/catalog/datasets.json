@@ -60,6 +60,30 @@
       "status": "district_factsheet_pending",
       "contains_person_level_data": false,
       "aggregation_policy": "Preserve denominators, confidence intervals and survey metadata; never downscale to villages."
+    },
+    {
+      "dataset_id": "nanded-district-boundary",
+      "title": "Nanded district boundary (LGD/Bharatmaps reference mirror)",
+      "source_ids": ["RAMSERAPH-LGD-DISTRICTS"],
+      "storage_layer": "curated",
+      "format": "geojson",
+      "geography_grain": "district",
+      "measure_class": "administrative_boundary",
+      "status": "curated_reference_boundary",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Reference display boundary only; not a cadastral survey. Keep district, taluka, NWCMC and village geographies distinct."
+    },
+    {
+      "dataset_id": "nanded-taluka-boundaries",
+      "title": "Nanded 16 taluka boundaries (LGD/Bharatmaps reference mirror)",
+      "source_ids": ["RAMSERAPH-LGD-SUBDISTRICTS"],
+      "storage_layer": "curated",
+      "format": "geojson",
+      "geography_grain": "subdistrict",
+      "measure_class": "administrative_boundary",
+      "status": "curated_reference_boundary",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Contains all 16 subdistricts (LGD 4095-4110, Census 2011 04095-04110). Simplified for web rendering; not cadastral."
     }
   ]
 }

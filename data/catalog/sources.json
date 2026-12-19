@@ -134,6 +134,30 @@
       "reuse_status": "review_required",
       "verification_status": "portal_discovered_specific_edition_review_pending",
       "notes": "Preserve edition and reporting period. Hospital workload is not district disease prevalence."
+    },
+    {
+      "source_id": "RAMSERAPH-LGD-DISTRICTS",
+      "publisher": "ramSeraph / indian_admin_boundaries (compiled mirror of LGD / Bharatmaps district boundaries)",
+      "title": "LGD_Districts GeoParquet (Nanded extract: dist_lgd 485, dtcode11 511)",
+      "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/districts",
+      "source_type": "official_derived_gis_mirror",
+      "geography_level": ["district"],
+      "reuse_status": "review_required",
+      "verification_status": "geometry_and_codes_checked_not_cadastral",
+      "verified_locators": ["LGD_Districts.parquet filtered by dtcode11='511' (dist_lgd=485, state_lgd=27)"],
+      "notes": "Extracted in WGS84 (OGC:CRS84), ST_IsValid=true, spheroidal area 10,532.4 sq km (Census 2011 reference 10,528 sq km). Simplified with ST_SimplifyPreserveTopology(0.0005 deg) for web display. Administrative reference mirror, not a cadastral survey; cross-check against Survey of India / revenue records in Milestone 2."
+    },
+    {
+      "source_id": "RAMSERAPH-LGD-SUBDISTRICTS",
+      "publisher": "ramSeraph / indian_admin_boundaries (compiled mirror of LGD / Bharatmaps subdistrict boundaries)",
+      "title": "LGD_Subdistricts GeoParquet (Nanded 16 talukas extract: subdt_lgd 4095-4110)",
+      "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/subdistricts",
+      "source_type": "official_derived_gis_mirror",
+      "geography_level": ["subdistrict"],
+      "reuse_status": "review_required",
+      "verification_status": "geometry_and_codes_checked_not_cadastral",
+      "verified_locators": ["LGD_Subdistricts.parquet filtered by dtcode11='511' (16 rows: sdtcode11 04095-04110)"],
+      "notes": "All 16 Nanded talukas present in WGS84 (OGC:CRS84), all ST_IsValid=true, sum of unsimplified spheroidal areas = 10,532.35 sq km. MultiPolygons preserved for Hadgaon, Nanded and Mudkhed. Simplified with ST_SimplifyPreserveTopology(0.0005 deg) for responsive web rendering; not a cadastral survey."
     }
   ]
 }

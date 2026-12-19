@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "data/catalog/sources.json"
 DATASETS = ROOT / "data/catalog/datasets.json"
 EVENTS = ROOT / "data/curated/disease-events"
+GEOGRAPHY = ROOT / "data/curated/geography"
+
+EXPECTED_TALUKA_LGD_CODES = {str(code) for code in range(4095, 4111)}
 
 
 def load_json(path: Path):
@@ -60,13 +63,74 @@ def main() -> int:
             if facility.get("coordinate_status") == "unverified":
                 require(facility.get("map_point_allowed") is False, f"{path.name}: unverified facility must not be mapped", errors)
 
+    def check_rings(coords, label: str) -> None:
+        for ring in coords:
+            require(len(ring) >= 4, f"{label}: polygon ring has fewer than 4 positions", errors)
+            require(ring[0] == ring[-1], f"{label}: polygon ring is not closed", errors)
+            for pos in ring:
+                require(
+                    len(pos) >= 2 and 76.8 <= pos[0] <= 78.5 and 18.2 <= pos[1] <= 20.0,
+                    f"{label}: coordinate out of Nanded WGS84 extent: {pos}",
+                    errors,
+                )
+
+    geo_count = 0
+    if GEOGRAPHY.exists():
+        district_path = GEOGRAPHY / "nanded-district.geojson"
+        if district_path.exists():
+            geo_count += 1
+            district_doc = load_json(district_path)
+            meta = district_doc.get("metadata", {})
+            require(meta.get("source_id") in source_id_set, "nanded-district.geojson: unknown metadata source_id", errors)
+            features = district_doc.get("features", [])
+            require(len(features) == 1, f"nanded-district.geojson: expected 1 feature, got {len(features)}", errors)
+            for feat in features:
+                props = feat.get("properties", {})
+                require(props.get("district_lgd_code") == "485", "nanded-district.geojson: district_lgd_code must be '485'", errors)
+                require(props.get("district_census_2011_code") == "511", "nanded-district.geojson: district_census_2011_code must be '511'", errors)
+                geom = feat.get("geometry", {})
+                if geom.get("type") == "Polygon":
+                    check_rings(geom.get("coordinates", []), "nanded-district.geojson")
+                elif geom.get("type") == "MultiPolygon":
+                    for poly in geom.get("coordinates", []):
+                        check_rings(poly, "nanded-district.geojson")
+                else:
+                    errors.append(f"nanded-district.geojson: unexpected geometry type {geom.get('type')}")
+
+        talukas_path = GEOGRAPHY / "nanded-talukas.geojson"
+        if talukas_path.exists():
+            geo_count += 1
+            talukas_doc = load_json(talukas_path)
+            meta = talukas_doc.get("metadata", {})
+            require(meta.get("source_id") in source_id_set, "nanded-talukas.geojson: unknown metadata source_id", errors)
+            features = talukas_doc.get("features", [])
+            require(len(features) == 16, f"nanded-talukas.geojson: expected 16 features, got {len(features)}", errors)
+            seen_codes: set[str] = set()
+            for feat in features:
+                props = feat.get("properties", {})
+                code = str(props.get("subdistrict_lgd_code", ""))
+                require(code in EXPECTED_TALUKA_LGD_CODES, f"nanded-talukas.geojson: unexpected LGD code {code}", errors)
+                seen_codes.add(code)
+                for req_field in ("name_en", "name_mr", "subdistrict_census_2011_code", "label_lon", "label_lat", "bbox", "source_id"):
+                    require(bool(props.get(req_field)), f"nanded-talukas.geojson ({code}): missing {req_field}", errors)
+                require(props.get("source_id") in source_id_set, f"nanded-talukas.geojson ({code}): unknown source_id", errors)
+                geom = feat.get("geometry", {})
+                if geom.get("type") == "Polygon":
+                    check_rings(geom.get("coordinates", []), f"taluka {code}")
+                elif geom.get("type") == "MultiPolygon":
+                    for poly in geom.get("coordinates", []):
+                        check_rings(poly, f"taluka {code}")
+                else:
+                    errors.append(f"taluka {code}: unexpected geometry type {geom.get('type')}")
+            require(seen_codes == EXPECTED_TALUKA_LGD_CODES, f"nanded-talukas.geojson: missing LGD codes {sorted(EXPECTED_TALUKA_LGD_CODES - seen_codes)}", errors)
+
     if errors:
         print("DATA CATALOG VALIDATION FAILED")
         for error in errors:
             print(f"- {error}")
         return 1
 
-    print(f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, {len(list(EVENTS.glob('*.json')))} curated event records")
+    print(f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, {len(list(EVENTS.glob('*.json')))} curated event records, {geo_count} geography layers")
     return 0
 
 
