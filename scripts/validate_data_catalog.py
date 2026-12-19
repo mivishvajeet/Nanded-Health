@@ -12,6 +12,7 @@ SOURCES = ROOT / "data/catalog/sources.json"
 DATASETS = ROOT / "data/catalog/datasets.json"
 EVENTS = ROOT / "data/curated/disease-events"
 GEOGRAPHY = ROOT / "data/curated/geography"
+FACILITIES = ROOT / "data/curated/facilities"
 
 EXPECTED_TALUKA_LGD_CODES = {str(code) for code in range(4095, 4111)}
 
@@ -167,13 +168,36 @@ def main() -> int:
                             else:
                                 errors.append(f"village {vl}: unexpected geometry type {geom.get('type')}")
 
+    fac_count = 0
+    fac_map_path = FACILITIES / "nanded-facilities-map.json"
+    if fac_map_path.exists():
+        f_doc = load_json(fac_map_path)
+        facs = f_doc.get("facilities", [])
+        require(len(facs) == f_doc.get("mapped_count"), "nanded-facilities-map.json: mapped_count mismatch", errors)
+        seen_fids: set[str] = set()
+        for f in facs:
+            fid = str(f.get("id", ""))
+            require(fid and fid not in seen_fids, f"nanded-facilities-map.json: duplicate or empty id {fid}", errors)
+            seen_fids.add(fid)
+            require(f.get("source_id") in source_id_set, f"facility {fid}: unknown source_id {f.get('source_id')}", errors)
+            require(f.get("map_allowed") is True, f"facility {fid}: non-mappable entry leaked into map dataset", errors)
+            require(f.get("coord_status") not in ("outside_district_flagged", "taluka_mismatch_flagged"), f"facility {fid}: flagged anomaly leaked into map dataset", errors)
+            lon, lat = f.get("lon"), f.get("lat")
+            require(
+                isinstance(lon, (int, float)) and isinstance(lat, (int, float)) and 76.8 <= lon <= 78.5 and 18.2 <= lat <= 20.0,
+                f"facility {fid}: coordinate outside Nanded extent ({lon}, {lat})",
+                errors,
+            )
+            require(f.get("beds_reported") != 0, f"facility {fid}: placeholder zero beds must be normalized to null", errors)
+        fac_count = len(facs)
+
     if errors:
         print("DATA CATALOG VALIDATION FAILED")
         for error in errors:
             print(f"- {error}")
         return 1
 
-    print(f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, {len(list(EVENTS.glob('*.json')))} curated event records, {geo_count} geography layers")
+    print(f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, {len(list(EVENTS.glob('*.json')))} curated event records, {geo_count} geography layers, {fac_count} mapped facilities")
     return 0
 
 

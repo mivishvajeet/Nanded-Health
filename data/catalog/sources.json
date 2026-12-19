@@ -195,6 +195,70 @@
       "verification_status": "cross_checked_against_lgd_and_census",
       "verified_locators": ["mh/mh.csv filtered by district_code_2011='511' (1,723 rows across subdistricts 4095-4110)"],
       "notes": "Used strictly as a cross-check table for reconciliation (1,560 codes match LGD; 42 codes absent from LGD logged). Source license documented by Data{Meet} as ODbL / CC BY where applicable."
+    },
+    {
+      "source_id": "DATAGOV-NIN-2025",
+      "publisher": "Ministry of Health and Family Welfare / data.gov.in (mirrored via ramSeraph/indian_facilities)",
+      "title": "National Identification Number (NIN) Health Facilities Directory 2025 (Nanded extract)",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2025",
+      "geography_level": ["facility"],
+      "reuse_status": "review_required",
+      "verification_status": "spatially_audited_with_exceptions_quarantined",
+      "verified_locators": ["Datagov_NIN_Health_Facilties_2025.parquet spatially audited against LGD district/talukas"],
+      "notes": "307 rows pass district & reported-taluka polygon containment (277 unique coords + 30 shared coords flagged). 124 taluka-mismatch rows (including RH Umari) and 75 outside-district rows (including PHC Moghali in Hingoli coords) are quarantined in data/reports/facility-reconciliation.json."
+    },
+    {
+      "source_id": "DATAGOV-NHP-HOSPITALS-2025",
+      "publisher": "National Health Portal / data.gov.in (mirrored via ramSeraph/indian_facilities)",
+      "title": "NHP Hospital Directory 2025 (Nanded extract, 25 entries)",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2025",
+      "geography_level": ["facility"],
+      "reuse_status": "review_required",
+      "verification_status": "directory_points_in_district_personal_fields_removed",
+      "verified_locators": ["NHP_Hospital_Directory_2025.parquet clipped inside Nanded polygon"],
+      "notes": "Mostly private/clinic hospitals. Personal nodal-person fields excluded. Source Total_Num_Beds='0' normalized to null (not reported) rather than zero beds. Several entries share street-level geocodes."
+    },
+    {
+      "source_id": "DATAGOV-NHP-BLOODBANKS-2015",
+      "publisher": "National Health Portal / data.gov.in (mirrored via ramSeraph/indian_facilities)",
+      "title": "NHP Blood Banks Directory 2015 (Nanded extract, 3 entries, historical)",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2015",
+      "geography_level": ["facility"],
+      "reuse_status": "review_required",
+      "verification_status": "historical_directory_2015",
+      "verified_locators": ["Datagov_NHP_Blood_Banks_2015.parquet clipped inside Nanded polygon"],
+      "notes": "Historical 2015 edition; current licensing, operating hours and blood availability require fresh verification."
+    },
+    {
+      "source_id": "RAMSERAPH-BHARATMAPS-HEALTH",
+      "publisher": "Bharatmaps / NIC (mirrored via ramSeraph/indian_facilities)",
+      "title": "Bharatmaps Health Centers (Nanded cross-check: 430 entries)",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "geography_level": ["facility"],
+      "reuse_status": "review_required",
+      "verification_status": "cross_check_summary_only",
+      "verified_locators": ["Bharatmaps_Health_Centers.parquet clipped inside Nanded polygon (356 SC, 67 PHC, 4 CHC, 2 SDH, 1 DH)"],
+      "notes": "Used as a cross-check count against MoHFW RHS 2022-23 and NIN 2025."
+    },
+    {
+      "source_id": "MOHFW-RHS-2022-23",
+      "publisher": "Ministry of Health and Family Welfare, Government of India",
+      "title": "Health Dynamics of India (Infrastructure & Human Resources) 2022-23",
+      "landing_url": "https://nhm.tn.gov.in/wp-content/uploads/2026/Key_Statistics/RHS/RHS%202022-23.pdf",
+      "source_type": "official_statistical_report",
+      "publication_date": "2023-03-31",
+      "geography_level": ["district"],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified_from_branch_audit",
+      "verified_locators": ["Printed page 104, Nanded district row as of 31 March 2023"],
+      "notes": "Aggregate counts only (377 SC, 68 rural + 16 urban PHC, 14 rural + 1 urban CHC, 4 SDH, 1 DH, 1 Medical College). Integrated from unmerged research branches."
     }
   ]
 }

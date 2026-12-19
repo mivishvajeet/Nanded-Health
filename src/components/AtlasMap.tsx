@@ -7,6 +7,15 @@ import maplibregl, {
 import { AlertTriangle, Layers, Loader2, Maximize2, RefreshCw, RotateCcw } from "lucide-react";
 import { nandedDistrictGeoJson, nandedTalukasGeoJson } from "../lib/curatedData";
 import {
+  buildFacilitiesGeoJson,
+  CATEGORY_LABELS,
+  COORD_STATUS_LABELS,
+  DEFAULT_ACTIVE_GROUPS,
+  FILTER_GROUP_META,
+  getFacilityById,
+  getGroupCounts,
+} from "../lib/facilities";
+import {
   computeBboxBounds,
   findTalukaByName,
   formatAreaSqKm,
@@ -21,6 +30,8 @@ import {
 import type {
   BasemapMode,
   BoundaryFeatureCollection,
+  FacilityFilterGroup,
+  FacilityRecord,
   Lang,
   LayerVisibility,
   MapStatus,
@@ -34,16 +45,20 @@ interface AtlasMapProps {
   view: View;
   selectedTaluka: string | null;
   selectedVillageLgd: string | null;
+  selectedFacilityId: string | null;
   onSelectTaluka: (talukaNameEn: string | null) => void;
   onSelectVillage: (vilLgd: string | null) => void;
+  onSelectFacility: (facilityId: string | null) => void;
   resetSignal: number;
 }
 
 const DISTRICT_SOURCE_ID = "nanded-district";
 const TALUKA_SOURCE_ID = "nanded-talukas";
 const VILLAGE_SOURCE_ID = "nanded-villages";
+const FACILITY_SOURCE_ID = "nanded-facilities";
 
 const EMPTY_FC: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
+const GROUP_COUNTS = getGroupCounts();
 
 const BASEMAP_TILES: Record<
   Exclude<BasemapMode, "none">,
@@ -82,8 +97,8 @@ function buildBaseStyle(basemapMode: BasemapMode, showBasemap: boolean): StyleSp
       type: "raster",
       source: "basemap",
       paint: {
-        "raster-opacity": basemapMode === "osm" ? 0.8 : 0.95,
-        "raster-saturation": basemapMode === "osm" ? -0.2 : 0,
+        "raster-opacity": basemapMode === "osm" ? 0.78 : 0.94,
+        "raster-saturation": basemapMode === "osm" ? -0.22 : 0,
       },
     });
   }
@@ -100,7 +115,9 @@ function addAtlasLayers(
   visibility: LayerVisibility,
   selectedTalukaCode: string | null,
   selectedVillageLgd: string | null,
+  selectedFacilityId: string | null,
   villageData: BoundaryFeatureCollection<VillageFeatureProperties> | null,
+  activeGroups: Record<FacilityFilterGroup, boolean>,
   highlightDiseaseEvents: boolean
 ) {
   if (!map.getSource(TALUKA_SOURCE_ID)) {
@@ -124,21 +141,26 @@ function addAtlasLayers(
     });
   }
 
+  if (!map.getSource(FACILITY_SOURCE_ID)) {
+    map.addSource(FACILITY_SOURCE_ID, {
+      type: "geojson",
+      data: buildFacilitiesGeoJson(activeGroups),
+    });
+  }
+
   const talukaVis = visibility.talukaBoundaries ? "visible" : "none";
   const villageVis = visibility.villages ? "visible" : "none";
   const districtVis = visibility.districtOutline ? "visible" : "none";
+  const facVis = visibility.facilities ? "visible" : "none";
 
-  // Taluka base layers
+  // Taluka fills
   if (!map.getLayer("talukas-fill")) {
     map.addLayer({
       id: "talukas-fill",
       type: "fill",
       source: TALUKA_SOURCE_ID,
       layout: { visibility: talukaVis },
-      paint: {
-        "fill-color": "#315b48",
-        "fill-opacity": 0.08,
-      },
+      paint: { "fill-color": "#315b48", "fill-opacity": 0.07 },
     });
   }
 
@@ -149,14 +171,11 @@ function addAtlasLayers(
       source: TALUKA_SOURCE_ID,
       layout: { visibility: talukaVis },
       filter: ["==", ["get", "subdistrict_lgd_code"], ""],
-      paint: {
-        "fill-color": "#315b48",
-        "fill-opacity": 0.16,
-      },
+      paint: { "fill-color": "#315b48", "fill-opacity": 0.14 },
     });
   }
 
-  // Progressive revenue-village layers (populated for selected taluka)
+  // Revenue villages (lazy-loaded per selected taluka)
   if (!map.getLayer("villages-fill")) {
     map.addLayer({
       id: "villages-fill",
@@ -175,7 +194,7 @@ function addAtlasLayers(
         "fill-opacity": [
           "case",
           ["==", ["get", "has_event"], true],
-          highlightDiseaseEvents ? 0.42 : 0.22,
+          highlightDiseaseEvents ? 0.44 : 0.24,
           ["==", ["get", "invalidated"], true],
           0.14,
           0.07,
@@ -191,10 +210,7 @@ function addAtlasLayers(
       source: VILLAGE_SOURCE_ID,
       layout: { visibility: villageVis },
       filter: ["==", ["get", "vil_lgd"], ""],
-      paint: {
-        "fill-color": "#315b48",
-        "fill-opacity": 0.26,
-      },
+      paint: { "fill-color": "#315b48", "fill-opacity": 0.24 },
     });
   }
 
@@ -205,18 +221,8 @@ function addAtlasLayers(
       source: VILLAGE_SOURCE_ID,
       layout: { visibility: villageVis, "line-join": "round", "line-cap": "round" },
       paint: {
-        "line-color": [
-          "case",
-          ["==", ["get", "has_event"], true],
-          "#8e3e24",
-          "#4b6d5b",
-        ],
-        "line-width": [
-          "case",
-          ["==", ["get", "has_event"], true],
-          1.8,
-          0.75,
-        ],
+        "line-color": ["case", ["==", ["get", "has_event"], true], "#8e3e24", "#4b6d5b"],
+        "line-width": ["case", ["==", ["get", "has_event"], true], 1.8, 0.75],
         "line-opacity": 0.72,
       },
     });
@@ -229,10 +235,7 @@ function addAtlasLayers(
       source: VILLAGE_SOURCE_ID,
       layout: { visibility: villageVis },
       filter: ["==", ["get", "vil_lgd"], selectedVillageLgd ?? ""],
-      paint: {
-        "fill-color": "#b65b3d",
-        "fill-opacity": 0.34,
-      },
+      paint: { "fill-color": "#b65b3d", "fill-opacity": 0.32 },
     });
   }
 
@@ -243,25 +246,18 @@ function addAtlasLayers(
       source: VILLAGE_SOURCE_ID,
       layout: { visibility: villageVis, "line-join": "round", "line-cap": "round" },
       filter: ["==", ["get", "vil_lgd"], selectedVillageLgd ?? ""],
-      paint: {
-        "line-color": "#7b2f16",
-        "line-width": 2.4,
-      },
+      paint: { "line-color": "#7b2f16", "line-width": 2.3 },
     });
   }
 
-  // Taluka outlines sit above village edges for crisp administrative hierarchy
+  // Taluka outlines
   if (!map.getLayer("talukas-line")) {
     map.addLayer({
       id: "talukas-line",
       type: "line",
       source: TALUKA_SOURCE_ID,
       layout: { visibility: talukaVis, "line-join": "round", "line-cap": "round" },
-      paint: {
-        "line-color": "#315b48",
-        "line-width": 1.35,
-        "line-opacity": 0.82,
-      },
+      paint: { "line-color": "#315b48", "line-width": 1.3, "line-opacity": 0.78 },
     });
   }
 
@@ -272,25 +268,18 @@ function addAtlasLayers(
       source: TALUKA_SOURCE_ID,
       layout: { visibility: talukaVis, "line-join": "round", "line-cap": "round" },
       filter: ["==", ["get", "subdistrict_lgd_code"], selectedTalukaCode ?? ""],
-      paint: {
-        "line-color": "#204032",
-        "line-width": 2.6,
-      },
+      paint: { "line-color": "#1a3529", "line-width": 2.6 },
     });
   }
 
-  // District outline sits on top
+  // District outline
   if (!map.getLayer("district-outline-casing")) {
     map.addLayer({
       id: "district-outline-casing",
       type: "line",
       source: DISTRICT_SOURCE_ID,
       layout: { visibility: districtVis, "line-join": "round", "line-cap": "round" },
-      paint: {
-        "line-color": "#f8f6ef",
-        "line-width": 4.2,
-        "line-opacity": 0.85,
-      },
+      paint: { "line-color": "#f8f6ef", "line-width": 4.2, "line-opacity": 0.85 },
     });
   }
 
@@ -300,9 +289,69 @@ function addAtlasLayers(
       type: "line",
       source: DISTRICT_SOURCE_ID,
       layout: { visibility: districtVis, "line-join": "round", "line-cap": "round" },
+      paint: { "line-color": "#1a3529", "line-width": 2.2 },
+    });
+  }
+
+  // Sub-Centre dots (subtle small dots so district view stays readable; grow on zoom)
+  if (!map.getLayer("facilities-subcentres")) {
+    map.addLayer({
+      id: "facilities-subcentres",
+      type: "circle",
+      source: FACILITY_SOURCE_ID,
+      layout: { visibility: facVis },
+      filter: ["==", ["get", "group"], "subcentres"],
       paint: {
-        "line-color": "#1a3529",
-        "line-width": 2.3,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 2.2, 10, 3.6, 13, 6],
+        "circle-color": "#6d9973",
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 11, 1.1],
+        "circle-opacity": ["interpolate", ["linear"], ["zoom"], 7.5, 0.52, 9.5, 0.82],
+      },
+    });
+  }
+
+  // Major facilities (Hospitals, PHCs, Urban Centres, Blood Banks, NHP Directory)
+  if (!map.getLayer("facilities-major")) {
+    map.addLayer({
+      id: "facilities-major",
+      type: "circle",
+      source: FACILITY_SOURCE_ID,
+      layout: { visibility: facVis },
+      filter: ["!=", ["get", "group"], "subcentres"],
+      paint: {
+        "circle-radius": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          7.5,
+          ["case", ["<=", ["get", "tier"], 4], 6.5, ["<=", ["get", "tier"], 6], 5.2, 3.8],
+          11,
+          ["case", ["<=", ["get", "tier"], 4], 8.5, ["<=", ["get", "tier"], 6], 7, 5.5],
+          14,
+          ["case", ["<=", ["get", "tier"], 4], 10.5, ["<=", ["get", "tier"], 6], 9, 7.5],
+        ],
+        "circle-color": ["get", "color"],
+        "circle-stroke-color": "#fdfbf5",
+        "circle-stroke-width": ["case", ["<=", ["get", "tier"], 4], 2, 1.3],
+        "circle-opacity": 0.94,
+      },
+    });
+  }
+
+  // Selected facility highlight ring
+  if (!map.getLayer("facilities-selected-ring")) {
+    map.addLayer({
+      id: "facilities-selected-ring",
+      type: "circle",
+      source: FACILITY_SOURCE_ID,
+      layout: { visibility: facVis },
+      filter: ["==", ["get", "id"], selectedFacilityId ?? ""],
+      paint: {
+        "circle-radius": 13,
+        "circle-color": "rgba(182,91,61,0.18)",
+        "circle-stroke-color": "#8e3e24",
+        "circle-stroke-width": 2.6,
       },
     });
   }
@@ -311,7 +360,7 @@ function addAtlasLayers(
 const mapText = {
   en: {
     badge: "MAP",
-    subBadge: "LGD reference boundaries · not cadastral",
+    subBadge: "LGD boundaries · 335 audited facility points",
     loadingVillages: "Loading villages…",
     reset: "Reset to district view",
     layers: "Layers",
@@ -321,21 +370,16 @@ const mapText = {
     none: "Boundaries only",
     districtLayer: "District outline",
     talukaLayer: "16 taluka boundaries",
-    villageLayer: "Revenue villages (on taluka zoom)",
+    villageLayer: "Revenue villages (taluka zoom)",
+    facilityLayer: "Healthcare facilities (335)",
     labelLayer: "Taluka labels",
-    legendTitle: "MAP KEY",
-    legendDistrict: "District (LGD 485)",
-    legendTaluka: "Taluka (16)",
-    legendVillage: "Village polygon",
-    legendSelected: "Selected / event locality",
-    legendFacility: "Facilities pending M3",
-    tileWarning: "Some map tiles could not be loaded. Boundary overlays remain usable offline.",
+    tileWarning: "Some map tiles could not be loaded. Boundary and facility layers remain usable offline.",
     useLight: "Try Light tiles",
     useOffline: "Boundaries only",
     retry: "Retry",
     webglErrorTitle: "Interactive map canvas could not start",
     webglErrorBody:
-      "Your browser or device blocked WebGL rendering. Use the search and taluka index to inspect every verified record.",
+      "Your browser or device blocked WebGL rendering. Use search and the lists to inspect every facility, village, and record.",
     clickHint: "Click to inspect",
     lgdLabel: "LGD",
     censusLabel: "Census 2011",
@@ -346,10 +390,11 @@ const mapText = {
     eventBadge: "IDSP event locality",
     invalidatedBadge: "Invalidated in LGD",
     fullscreen: "Toggle fullscreen",
+    sharedCoordNote: "shared/approx. coords",
   },
   mr: {
     badge: "नकाशा",
-    subBadge: "LGD संदर्भ सीमा · भूमापन नाही",
+    subBadge: "LGD सीमा · ३३५ पडताळलेली आरोग्य केंद्रे",
     loadingVillages: "गावे लोड होत आहेत…",
     reset: "जिल्हा दृश्य पूर्ववत करा",
     layers: "थर",
@@ -360,14 +405,9 @@ const mapText = {
     districtLayer: "जिल्हा सीमा",
     talukaLayer: "१६ तालुका सीमा",
     villageLayer: "महसूल गावे (तालुका निवडल्यावर)",
+    facilityLayer: "आरोग्य केंद्रे (३३५)",
     labelLayer: "तालुका नावे",
-    legendTitle: "नकाशा सूची",
-    legendDistrict: "जिल्हा (LGD 485)",
-    legendTaluka: "तालुका (१६)",
-    legendVillage: "गाव सीमा",
-    legendSelected: "निवडलेले / घटना ठिकाण",
-    legendFacility: "आरोग्य केंद्रे टप्पा ३ मध्ये",
-    tileWarning: "काही नकाशा टाइल्स लोड झाल्या नाहीत. सीमा थर ऑफलाइनही वापरता येतात.",
+    tileWarning: "काही नकाशा टाइल्स लोड झाल्या नाहीत. सीमा व आरोग्य केंद्रे ऑफलाइनही वापरता येतात.",
     useLight: "हलका नकाशा वापरा",
     useOffline: "फक्त सीमा",
     retry: "पुन्हा प्रयत्न",
@@ -383,20 +423,24 @@ const mapText = {
     eventBadge: "IDSP घटना ठिकाण",
     invalidatedBadge: "LGD मध्ये रद्द नोंद",
     fullscreen: "पूर्ण स्क्रीन",
+    sharedCoordNote: "सामायिक/अंदाजे स्थान",
   },
 } as const;
 
 type HoverState =
   | { kind: "taluka"; props: TalukaProperties; x: number; y: number }
-  | { kind: "village"; props: VillageFeatureProperties; x: number; y: number };
+  | { kind: "village"; props: VillageFeatureProperties; x: number; y: number }
+  | { kind: "facility"; record: FacilityRecord; x: number; y: number };
 
 export function AtlasMap({
   lang,
   view,
   selectedTaluka,
   selectedVillageLgd,
+  selectedFacilityId,
   onSelectTaluka,
   onSelectVillage,
+  onSelectFacility,
   resetSignal,
 }: AtlasMapProps) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -406,22 +450,28 @@ export function AtlasMap({
   const tileErrorCountRef = useRef(0);
   const onSelectTalukaRef = useRef(onSelectTaluka);
   const onSelectVillageRef = useRef(onSelectVillage);
+  const onSelectFacilityRef = useRef(onSelectFacility);
   const selectedCodeRef = useRef<string | null>(null);
   const selectedVillageRef = useRef<string | null>(null);
+  const selectedFacilityRef = useRef<string | null>(null);
   const villageDataRef = useRef<BoundaryFeatureCollection<VillageFeatureProperties> | null>(null);
   const viewRef = useRef<View>(view);
+  const activeGroupsRef = useRef<Record<FacilityFilterGroup, boolean>>(DEFAULT_ACTIVE_GROUPS);
   const layersRef = useRef<LayerVisibility>({
     basemap: true,
     districtOutline: true,
     talukaBoundaries: true,
     talukaLabels: true,
     villages: true,
+    facilities: true,
   });
 
   const [status, setStatus] = useState<MapStatus>("loading");
   const [basemapMode, setBasemapMode] = useState<BasemapMode>("osm");
   const [layersOpen, setLayersOpen] = useState(false);
   const [layers, setLayers] = useState<LayerVisibility>(layersRef.current);
+  const [activeGroups, setActiveGroups] =
+    useState<Record<FacilityFilterGroup, boolean>>(DEFAULT_ACTIVE_GROUPS);
   const [loadingVillages, setLoadingVillages] = useState(false);
   const [hovered, setHovered] = useState<HoverState | null>(null);
   const [styleRevision, setStyleRevision] = useState(0);
@@ -430,15 +480,29 @@ export function AtlasMap({
   const selectedFeature = findTalukaByName(selectedTaluka);
   const selectedCode = selectedFeature?.properties.subdistrict_lgd_code ?? null;
   const selectedVillageEntry = getVillageByLgd(selectedVillageLgd);
+  const selectedFacilityEntry = getFacilityById(selectedFacilityId);
 
   useEffect(() => {
     onSelectTalukaRef.current = onSelectTaluka;
     onSelectVillageRef.current = onSelectVillage;
+    onSelectFacilityRef.current = onSelectFacility;
     selectedCodeRef.current = selectedCode;
     selectedVillageRef.current = selectedVillageLgd;
+    selectedFacilityRef.current = selectedFacilityId;
     viewRef.current = view;
+    activeGroupsRef.current = activeGroups;
     layersRef.current = layers;
-  }, [onSelectTaluka, onSelectVillage, selectedCode, selectedVillageLgd, view, layers]);
+  }, [
+    onSelectTaluka,
+    onSelectVillage,
+    onSelectFacility,
+    selectedCode,
+    selectedVillageLgd,
+    selectedFacilityId,
+    view,
+    activeGroups,
+    layers,
+  ]);
 
   // Initialize MapLibre once
   useEffect(() => {
@@ -451,9 +515,9 @@ export function AtlasMap({
         container,
         style: buildBaseStyle("osm", true),
         bounds: computeBboxBounds(NANDED_DISTRICT_FEATURE.properties.bbox),
-        fitBoundsOptions: { padding: { top: 64, bottom: 72, left: 32, right: 56 } },
+        fitBoundsOptions: { padding: { top: 64, bottom: 78, left: 32, right: 56 } },
         minZoom: 6.5,
-        maxZoom: 16,
+        maxZoom: 17,
         attributionControl: { compact: false },
       });
     } catch {
@@ -466,8 +530,37 @@ export function AtlasMap({
     map.addControl(new maplibregl.ScaleControl({ maxWidth: 100, unit: "metric" }), "bottom-left");
 
     const bindInteractions = () => {
-      // Village interactions (priority over taluka when village polygon visible)
+      const handleFacMove = (e: MapLayerMouseEvent) => {
+        const feature = e.features?.[0];
+        if (!feature?.properties) return;
+        const rec = getFacilityById(String(feature.properties.id));
+        if (!rec) return;
+        map.getCanvas().style.cursor = "pointer";
+        setHovered({ kind: "facility", record: rec, x: e.point.x, y: e.point.y });
+      };
+      const handleFacClick = (e: MapLayerMouseEvent) => {
+        const feature = e.features?.[0];
+        if (!feature?.properties) return;
+        onSelectFacilityRef.current(String(feature.properties.id));
+      };
+      for (const layerId of ["facilities-major", "facilities-subcentres"]) {
+        map.on("mousemove", layerId, handleFacMove);
+        map.on("mouseleave", layerId, () => {
+          map.getCanvas().style.cursor = "";
+          setHovered(null);
+        });
+        map.on("click", layerId, handleFacClick);
+      }
+
       map.on("mousemove", "villages-fill", (e: MapLayerMouseEvent) => {
+        if (
+          map.getLayer("facilities-major") &&
+          map.queryRenderedFeatures(e.point, {
+            layers: ["facilities-major", "facilities-subcentres"],
+          }).length > 0
+        ) {
+          return;
+        }
         const feature = e.features?.[0];
         if (!feature?.properties) return;
         const p = feature.properties as unknown as VillageFeatureProperties;
@@ -499,18 +592,25 @@ export function AtlasMap({
       });
 
       map.on("click", "villages-fill", (e: MapLayerMouseEvent) => {
+        if (
+          map.getLayer("facilities-major") &&
+          map.queryRenderedFeatures(e.point, {
+            layers: ["facilities-major", "facilities-subcentres"],
+          }).length > 0
+        ) {
+          return;
+        }
         const feature = e.features?.[0];
         if (!feature?.properties) return;
-        const vilLgd = String(feature.properties.vil_lgd);
-        onSelectVillageRef.current(vilLgd);
+        onSelectVillageRef.current(String(feature.properties.vil_lgd));
       });
 
-      // Taluka interactions
       map.on("mousemove", "talukas-fill", (e: MapLayerMouseEvent) => {
-        // Skip if cursor is over a village polygon in the currently loaded taluka
-        if (map.getLayer("villages-fill")) {
-          const vHits = map.queryRenderedFeatures(e.point, { layers: ["villages-fill"] });
-          if (vHits.length > 0) return;
+        const hitLayers = ["facilities-major", "facilities-subcentres", "villages-fill"].filter(
+          (id) => Boolean(map.getLayer(id))
+        );
+        if (hitLayers.length > 0 && map.queryRenderedFeatures(e.point, { layers: hitLayers }).length > 0) {
+          return;
         }
         const feature = e.features?.[0];
         if (!feature?.properties) return;
@@ -536,9 +636,11 @@ export function AtlasMap({
       });
 
       map.on("click", "talukas-fill", (e: MapLayerMouseEvent) => {
-        if (map.getLayer("villages-fill")) {
-          const vHits = map.queryRenderedFeatures(e.point, { layers: ["villages-fill"] });
-          if (vHits.length > 0) return;
+        const hitLayers = ["facilities-major", "facilities-subcentres", "villages-fill"].filter(
+          (id) => Boolean(map.getLayer(id))
+        );
+        if (hitLayers.length > 0 && map.queryRenderedFeatures(e.point, { layers: hitLayers }).length > 0) {
+          return;
         }
         const feature = e.features?.[0];
         if (!feature?.properties) return;
@@ -558,7 +660,9 @@ export function AtlasMap({
         layersRef.current,
         selectedCodeRef.current,
         selectedVillageRef.current,
+        selectedFacilityRef.current,
         villageDataRef.current,
+        activeGroupsRef.current,
         viewRef.current === "disease"
       );
     });
@@ -588,13 +692,9 @@ export function AtlasMap({
 
     const observer =
       typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => {
-            map.resize();
-          })
+        ? new ResizeObserver(() => map.resize())
         : null;
-    if (observer && stageRef.current) {
-      observer.observe(stageRef.current);
-    }
+    if (observer && stageRef.current) observer.observe(stageRef.current);
 
     return () => {
       observer?.disconnect();
@@ -605,7 +705,7 @@ export function AtlasMap({
     };
   }, []);
 
-  // Swap basemap style safely while keeping boundaries & loaded villages
+  // Swap basemap style cleanly
   const firstStyleEffect = useRef(true);
   useEffect(() => {
     const map = mapRef.current;
@@ -617,16 +717,14 @@ export function AtlasMap({
     tileErrorCountRef.current = 0;
     setStatus("loading");
     map.setStyle(buildBaseStyle(basemapMode, layers.basemap));
-    const onIdle = () => {
-      setStatus((prev) => (prev === "tile_warning" ? prev : "ready"));
-    };
+    const onIdle = () => setStatus((prev) => (prev === "tile_warning" ? prev : "ready"));
     map.once("idle", onIdle);
     return () => {
       map.off("idle", onIdle);
     };
   }, [basemapMode, layers.basemap, styleRevision]);
 
-  // Synchronize layer visibility & disease-event village emphasis
+  // Synchronize layer visibility & disease emphasis
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !map.isStyleLoaded()) return;
@@ -651,7 +749,7 @@ export function AtlasMap({
       map.setPaintProperty("villages-fill", "fill-opacity", [
         "case",
         ["==", ["get", "has_event"], true],
-        view === "disease" ? 0.44 : 0.22,
+        view === "disease" ? 0.44 : 0.24,
         ["==", ["get", "invalidated"], true],
         0.14,
         0.07,
@@ -662,13 +760,31 @@ export function AtlasMap({
     for (const id of ["district-outline-casing", "district-outline"]) {
       if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", districtVis);
     }
-  }, [layers.districtOutline, layers.talukaBoundaries, layers.villages, view, styleRevision]);
 
-  // Progressively load village GeoJSON ONLY for the selected taluka
+    const facVis = layers.facilities ? "visible" : "none";
+    for (const id of ["facilities-major", "facilities-subcentres", "facilities-selected-ring"]) {
+      if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", facVis);
+    }
+  }, [
+    layers.districtOutline,
+    layers.talukaBoundaries,
+    layers.villages,
+    layers.facilities,
+    view,
+    styleRevision,
+  ]);
+
+  // Update facilities source when category filter chips change
+  useEffect(() => {
+    const map = mapRef.current;
+    const src = map?.getSource(FACILITY_SOURCE_ID) as maplibregl.GeoJSONSource | undefined;
+    src?.setData(buildFacilitiesGeoJson(activeGroups));
+  }, [activeGroups]);
+
+  // Progressively load village GeoJSON ONLY for selected taluka
   useEffect(() => {
     const map = mapRef.current;
     let cancelled = false;
-
     if (!selectedCode) {
       villageDataRef.current = null;
       const src = map?.getSource(VILLAGE_SOURCE_ID) as maplibregl.GeoJSONSource | undefined;
@@ -685,21 +801,18 @@ export function AtlasMap({
         const src = mapRef.current?.getSource(VILLAGE_SOURCE_ID) as
           | maplibregl.GeoJSONSource
           | undefined;
-        if (src && fc) {
-          src.setData(fc as unknown as GeoJSON.FeatureCollection);
-        }
+        if (src && fc) src.setData(fc as unknown as GeoJSON.FeatureCollection);
         setLoadingVillages(false);
       })
       .catch(() => {
         if (!cancelled) setLoadingVillages(false);
       });
-
     return () => {
       cancelled = true;
     };
   }, [selectedCode]);
 
-  // Highlight selected taluka and zoom smoothly (unless a specific village is active)
+  // Selected taluka highlight + zoom
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -710,51 +823,64 @@ export function AtlasMap({
         selectedCode ?? "",
       ]);
     }
-    if (selectedFeature && !selectedVillageLgd) {
+    if (selectedFeature && !selectedVillageLgd && !selectedFacilityId) {
       map.fitBounds(computeBboxBounds(selectedFeature.properties.bbox), {
-        padding: { top: 68, bottom: 82, left: 40, right: 64 },
+        padding: { top: 68, bottom: 84, left: 40, right: 64 },
         maxZoom: 11.4,
         duration: 550,
       });
     }
-  }, [selectedCode, selectedFeature, selectedVillageLgd]);
+  }, [selectedCode, selectedFeature, selectedVillageLgd, selectedFacilityId]);
 
-  // Highlight & zoom smoothly to selected revenue village
+  // Selected village highlight + zoom
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const code = selectedVillageLgd ?? "";
     if (map.getLayer("villages-selected-fill")) {
-      map.setFilter("villages-selected-fill", ["==", ["get", "vil_lgd"], code]);
+      map.setFilter("villages-selected-fill", ["==", ["get", "vil_lgd"], selectedVillageLgd ?? ""]);
     }
     if (map.getLayer("villages-selected-line")) {
-      map.setFilter("villages-selected-line", ["==", ["get", "vil_lgd"], code]);
+      map.setFilter("villages-selected-line", ["==", ["get", "vil_lgd"], selectedVillageLgd ?? ""]);
     }
-    if (selectedVillageEntry) {
+    if (selectedVillageEntry && !selectedFacilityId) {
       map.fitBounds(computeBboxBounds(selectedVillageEntry.bbox), {
         padding: { top: 88, bottom: 96, left: 64, right: 76 },
         maxZoom: 13.6,
         duration: 600,
       });
     }
-  }, [selectedVillageLgd, selectedVillageEntry]);
+  }, [selectedVillageLgd, selectedVillageEntry, selectedFacilityId]);
 
-  // Reset view back to full Nanded district
+  // Selected facility highlight + smooth flyTo
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (map.getLayer("facilities-selected-ring")) {
+      map.setFilter("facilities-selected-ring", ["==", ["get", "id"], selectedFacilityId ?? ""]);
+    }
+    if (selectedFacilityEntry) {
+      map.flyTo({
+        center: [selectedFacilityEntry.lon, selectedFacilityEntry.lat],
+        zoom: Math.max(map.getZoom(), 13.2),
+        duration: 600,
+      });
+    }
+  }, [selectedFacilityId, selectedFacilityEntry]);
+
+  // Reset view back to district
   const firstResetRef = useRef(true);
   useEffect(() => {
     if (firstResetRef.current) {
       firstResetRef.current = false;
       return;
     }
-    const map = mapRef.current;
-    if (!map) return;
-    map.fitBounds(computeBboxBounds(NANDED_DISTRICT_FEATURE.properties.bbox), {
-      padding: { top: 64, bottom: 72, left: 32, right: 56 },
+    mapRef.current?.fitBounds(computeBboxBounds(NANDED_DISTRICT_FEATURE.properties.bbox), {
+      padding: { top: 64, bottom: 78, left: 32, right: 56 },
       duration: 550,
     });
   }, [resetSignal]);
 
-  // Render crisp HTML Devanagari-capable taluka labels
+  // Devanagari-capable HTML taluka labels
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -786,7 +912,6 @@ export function AtlasMap({
         .addTo(map);
     });
     markersRef.current = nextMarkers;
-
     return () => {
       nextMarkers.forEach((m) => m.remove());
     };
@@ -795,7 +920,7 @@ export function AtlasMap({
   const handleResetView = () => {
     onSelectTaluka(null);
     mapRef.current?.fitBounds(computeBboxBounds(NANDED_DISTRICT_FEATURE.properties.bbox), {
-      padding: { top: 64, bottom: 72, left: 32, right: 56 },
+      padding: { top: 64, bottom: 78, left: 32, right: 56 },
       duration: 550,
     });
   };
@@ -814,14 +939,18 @@ export function AtlasMap({
     setLayers((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
+  const toggleGroup = (id: FacilityFilterGroup) => {
+    setActiveGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <section
       ref={stageRef}
       className="map-stage"
       aria-label={
         lang === "en"
-          ? "Interactive map of Nanded district"
-          : "नांदेड जिल्ह्याचा परस्परसंवादी नकाशा"
+          ? "Interactive map of Nanded district healthcare facilities"
+          : "नांदेड जिल्ह्याचा आरोग्य सुविधा नकाशा"
       }
     >
       <div ref={mapElRef} className="map" />
@@ -846,13 +975,7 @@ export function AtlasMap({
           )}
         </div>
         <div className="map-toolbar">
-          <button
-            type="button"
-            className="map-tool-btn"
-            onClick={handleResetView}
-            title={t.reset}
-            aria-label={t.reset}
-          >
+          <button type="button" className="map-tool-btn" onClick={handleResetView} title={t.reset} aria-label={t.reset}>
             <RotateCcw size={14} />
           </button>
           <button
@@ -865,13 +988,7 @@ export function AtlasMap({
           >
             <Layers size={14} />
           </button>
-          <button
-            type="button"
-            className="map-tool-btn"
-            onClick={handleFullscreen}
-            title={t.fullscreen}
-            aria-label={t.fullscreen}
-          >
+          <button type="button" className="map-tool-btn" onClick={handleFullscreen} title={t.fullscreen} aria-label={t.fullscreen}>
             <Maximize2 size={14} />
           </button>
         </div>
@@ -897,35 +1014,23 @@ export function AtlasMap({
           </div>
           <div className="layer-section-title">{t.layers}</div>
           <label className="layer-check">
-            <input
-              type="checkbox"
-              checked={layers.districtOutline}
-              onChange={() => toggleLayer("districtOutline")}
-            />
+            <input type="checkbox" checked={layers.facilities} onChange={() => toggleLayer("facilities")} />
+            {t.facilityLayer}
+          </label>
+          <label className="layer-check">
+            <input type="checkbox" checked={layers.districtOutline} onChange={() => toggleLayer("districtOutline")} />
             {t.districtLayer}
           </label>
           <label className="layer-check">
-            <input
-              type="checkbox"
-              checked={layers.talukaBoundaries}
-              onChange={() => toggleLayer("talukaBoundaries")}
-            />
+            <input type="checkbox" checked={layers.talukaBoundaries} onChange={() => toggleLayer("talukaBoundaries")} />
             {t.talukaLayer}
           </label>
           <label className="layer-check">
-            <input
-              type="checkbox"
-              checked={layers.villages}
-              onChange={() => toggleLayer("villages")}
-            />
+            <input type="checkbox" checked={layers.villages} onChange={() => toggleLayer("villages")} />
             {t.villageLayer}
           </label>
           <label className="layer-check">
-            <input
-              type="checkbox"
-              checked={layers.talukaLabels}
-              onChange={() => toggleLayer("talukaLabels")}
-            />
+            <input type="checkbox" checked={layers.talukaLabels} onChange={() => toggleLayer("talukaLabels")} />
             {t.labelLayer}
           </label>
         </div>
@@ -968,11 +1073,25 @@ export function AtlasMap({
         <div
           className="map-tooltip"
           style={{
-            left: Math.min(hovered.x + 14, (stageRef.current?.clientWidth ?? 400) - 220),
+            left: Math.min(hovered.x + 14, (stageRef.current?.clientWidth ?? 400) - 240),
             top: Math.max(hovered.y - 12, 54),
           }}
         >
-          {hovered.kind === "taluka" ? (
+          {hovered.kind === "facility" ? (
+            <>
+              <strong>{hovered.record.name}</strong>
+              <span>{CATEGORY_LABELS[hovered.record.category][lang]}</span>
+              <small>
+                {hovered.record.spatial_taluka ?? hovered.record.reported_taluka ?? "Nanded"}
+                {hovered.record.village_name ? ` · ${hovered.record.village_name}` : ""}
+              </small>
+              <small>{hovered.record.source_label}</small>
+              <small className={hovered.record.shared_coord_count > 1 ? "tooltip-warn" : ""}>
+                {COORD_STATUS_LABELS[hovered.record.coord_status]?.[lang] ?? hovered.record.coord_status}
+                {hovered.record.shared_coord_count > 1 ? ` (${hovered.record.shared_coord_count}× ${t.sharedCoordNote})` : ""}
+              </small>
+            </>
+          ) : hovered.kind === "taluka" ? (
             <>
               <strong>{lang === "en" ? hovered.props.name_en : hovered.props.name_mr}</strong>
               <span>{lang === "en" ? hovered.props.name_mr : hovered.props.name_en}</span>
@@ -1011,28 +1130,20 @@ export function AtlasMap({
         </div>
       )}
 
-      <div className="legend">
-        <b>{t.legendTitle}</b>
-        <span>
-          <i className="line-district" />
-          {t.legendDistrict}
-        </span>
-        <span>
-          <i className="line" />
-          {t.legendTaluka}
-        </span>
-        <span>
-          <i className="line-village" />
-          {t.legendVillage}
-        </span>
-        <span>
-          <i className="swatch-selected" />
-          {t.legendSelected}
-        </span>
-        <span>
-          <i className="dot pending-dot" />
-          {t.legendFacility}
-        </span>
+      {/* Interactive facility category filter strip (always visible on the map front) */}
+      <div className="facility-filter-bar" role="group" aria-label="Filter healthcare facility layers">
+        {FILTER_GROUP_META.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            className={activeGroups[g.id] && layers.facilities ? "chip active" : "chip"}
+            onClick={() => toggleGroup(g.id)}
+          >
+            <i className="chip-dot" style={{ background: g.color }} />
+            <span>{lang === "en" ? g.en : g.mr}</span>
+            <b>{GROUP_COUNTS[g.id]}</b>
+          </button>
+        ))}
       </div>
     </section>
   );

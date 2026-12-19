@@ -108,6 +108,30 @@
       "status": "published_internal_report",
       "contains_person_level_data": false,
       "aggregation_policy": "Retains all exceptions, invalidated rows, null-code urban parcels and excluded Elegaon homonyms for transparent auditability."
+    },
+    {
+      "dataset_id": "nanded-facilities-map",
+      "title": "Nanded spatially audited healthcare facilities map dataset (335 mapped entries)",
+      "source_ids": ["DATAGOV-NIN-2025", "DATAGOV-NHP-HOSPITALS-2025", "DATAGOV-NHP-BLOODBANKS-2015", "RAMSERAPH-BHARATMAPS-HEALTH", "MOHFW-RHS-2022-23"],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility",
+      "measure_class": "facility_directory_and_location_evidence",
+      "status": "curated_with_exceptions_quarantined",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Only facilities passing district + taluka polygon containment are mapped (335). 199 NIN coordinate anomalies are quarantined in facility-reconciliation.json. Historical blood bank & directory entries do not confirm current operating hours or bed availability."
+    },
+    {
+      "dataset_id": "nanded-branch-facility-registers",
+      "title": "Integrated historical/administrative named facility registers (65 PHCs, 67 SCs + 2025 CHO attributes, 10 RH/CHC/SDH, 4 NWCMC urban)",
+      "source_ids": ["MOHFW-RHS-2022-23"],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility",
+      "measure_class": "historical_facility_register",
+      "status": "integrated_from_unmerged_research_branches",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Preserved verbatim from unmerged research branches with original caveats; unmapped until identity-crosswalked to verified coordinates."
     }
   ]
 }

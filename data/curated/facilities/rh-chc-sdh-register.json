@@ -1,0 +1,197 @@
+{
+  "register_id": "nanded-rh-chc-sdh-baseline",
+  "title": "Nanded Rural Hospital, CHC and Sub-District Hospital register baseline",
+  "as_of": "2026-12-18",
+  "records": [
+    {
+      "facility_id": "SDH-MUKHED",
+      "facility_type": "Sub-District Hospital",
+      "name": "Mukhed",
+      "taluka": "Mukhed",
+      "ownership": "Government",
+      "historical_bed_capacity": 100,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "GIPE 2018-19 facility table and narrative; 2023-24 RHS district count confirms four SDHs but does not name them",
+      "verification_status": "historical_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    },
+    {
+      "facility_id": "SDH-DEGLUR",
+      "facility_type": "Sub-District Hospital",
+      "name": "Deglur",
+      "taluka": "Deglur",
+      "ownership": "Government",
+      "historical_bed_capacity": 50,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "GIPE 2018-19 facility table and narrative; CMSS NTEP directory lists SDH Degloor",
+      "verification_status": "historical_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    },
+    {
+      "facility_id": "SDH-HADGAON",
+      "facility_type": "Sub-District Hospital",
+      "name": "Hadgaon",
+      "taluka": "Hadgaon",
+      "ownership": "Government",
+      "historical_bed_capacity": 50,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "GIPE 2018-19 facility table and narrative; CMSS NTEP directory lists SDH Hadgaon",
+      "verification_status": "historical_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    },
+    {
+      "facility_id": "SDH-GOKUNDA",
+      "facility_type": "Sub-District Hospital",
+      "name": "Gokunda",
+      "taluka": "Kinwat",
+      "ownership": "Government",
+      "historical_bed_capacity": 50,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "GIPE 2018-19 facility table and narrative; CMSS NTEP directory lists SDH Gokunda",
+      "verification_status": "historical_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    },
+    {
+      "facility_id": "RH-BHOKAR",
+      "facility_type": "Rural Hospital",
+      "name": "Bhokar",
+      "taluka": "Bhokar",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "CAG Maharashtra Public Health audit appendix; CMSS NTEP directory identifies Rural Hospital Bhokar",
+      "verification_status": "audit_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    },
+    {
+      "facility_id": "RH-NAIGAON",
+      "facility_type": "Rural Hospital",
+      "name": "Naigaon",
+      "taluka": "Naigaon",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "CAG Maharashtra Public Health audit appendix; CMSS NTEP directory identifies Rural Hospital Naigaon",
+      "verification_status": "audit_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    },
+    {
+      "facility_id": "RH-MAHUR",
+      "facility_type": "Rural Hospital",
+      "name": "Mahur",
+      "taluka": "Mahur",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023; CMSS NTEP directory",
+      "verification_status": "staffing_directory_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    },
+    {
+      "facility_id": "RH-BARAD",
+      "facility_type": "Rural Hospital",
+      "name": "Barad",
+      "taluka": "Mudkhed",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023; 2023 health directory mirror (secondary)",
+      "verification_status": "staffing_directory_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    },
+    {
+      "facility_id": "RH-MUDKHED",
+      "facility_type": "Rural Hospital",
+      "name": "Mudkhed",
+      "taluka": "Mudkhed",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023",
+      "verification_status": "staffing_directory_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    },
+    {
+      "facility_id": "RH-UMRI",
+      "facility_type": "Rural Hospital",
+      "name": "Umri",
+      "taluka": "Umri",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": "2018-19",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023",
+      "verification_status": "staffing_directory_named_facility",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+    }
+  ],
+  "unresolved_items": [
+    {
+      "item": "Loha hospital classification",
+      "issue": "A 2023 sanctioned-post list identifies Sub District Hospital Loha, while another 2023 administrative directory and earlier records identify Rural Hospital Loha. Keep one unresolved facility identity until an official current establishment order resolves the tier."
+    },
+    {
+      "item": "CHC facility names",
+      "issue": "MoHFW Health Dynamics 2022-23 reports 14 rural CHCs and 1 urban CHC for Nanded as of 31 March 2023, but the district row does not name facilities. Do not manufacture 15 named records from taluka assumptions."
+    },
+    {
+      "item": "Rural Hospital count",
+      "issue": "GIPE 2018-19 report narrative states both 12 and 13 Rural Hospitals in different passages. The named list here is a verified-source subset, not a complete count."
+    },
+    {
+      "item": "Beds",
+      "issue": "Only the four SDH historical capacities are transcribed from the 2018-19 GIPE report. RH and CHC capacities are intentionally null pending facility-specific official evidence."
+    }
+  ],
+  "publication_policy": {
+    "map_eligibility": "No map marker until facility identity and coordinates are independently verified.",
+    "missing_values": "Null means not found/verified, not zero.",
+    "capacity_fields_required": [
+      "sanctioned_beds",
+      "functional_beds",
+      "staffed_beds",
+      "occupied_beds",
+      "available_beds"
+    ],
+    "source_provenance": "Every published value must retain publisher, document edition/date, page/table and extraction date."
+  }
+}

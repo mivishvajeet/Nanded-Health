@@ -1,0 +1,127 @@
+{
+  "register_id": "nanded-urban-health-facilities-baseline",
+  "title": "Nanded urban health facility register baseline",
+  "as_of": "2026-12-18",
+  "geography_scope": "Nanded Waghala City Municipal Corporation urban area; municipal facilities only in this initial extract",
+  "records": [
+    {
+      "facility_id": "UPHC-SANGAVI-NWCMC",
+      "facility_type": "Urban Primary Health Centre",
+      "name": "Sangavi",
+      "taluka": "Nanded",
+      "management_authority": "Nanded Waghala City Municipal Corporation",
+      "ownership": "Local body / municipal",
+      "source_ids": [
+        "CAG-MH-PH-AUDIT-2024"
+      ],
+      "source_evidence": "Named as UPHC Sangavi in CAG Maharashtra selected-facility appendix; also referenced as Sangavi municipal hospital in a public contact directory.",
+      "evidence_period": "CAG audit report 2024; contact directory date not established",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "services_status": "not_verified",
+      "verification_status": "audit_named_candidate",
+      "map_point_allowed": false,
+      "notes": "Source-backed candidate only. CAG appendix is a selected audit sample, not a current complete NWCMC list. Do not treat a similar municipal hospital name as a fully reconciled identity."
+    },
+    {
+      "facility_id": "UPHC-SHIVAJI-NAGAR-NWCMC",
+      "facility_type": "Urban Primary Health Centre",
+      "name": "Shivaji Nagar",
+      "taluka": "Nanded",
+      "management_authority": "Nanded Waghala City Municipal Corporation",
+      "ownership": "Local body / municipal",
+      "source_ids": [
+        "CAG-MH-PH-AUDIT-2024"
+      ],
+      "source_evidence": "Named as UPHC Shivaji Nagar in CAG Maharashtra selected-facility appendix.",
+      "evidence_period": "CAG audit report 2024",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "services_status": "not_verified",
+      "verification_status": "audit_named_candidate",
+      "map_point_allowed": false,
+      "notes": "Keep distinct from Dr S.C. Government Medical College's Urban Health Training Centre in Shivajinagar; those are different institutional roles and must not be merged without identity evidence."
+    },
+    {
+      "facility_id": "UPHC-CIDCO-NWCMC",
+      "facility_type": "Urban Primary Health Centre",
+      "name": "CIDCO",
+      "taluka": "Nanded",
+      "management_authority": "Nanded Waghala City Municipal Corporation",
+      "ownership": "Local body / municipal",
+      "source_ids": [
+        "CAG-MH-PH-AUDIT-2024"
+      ],
+      "source_evidence": "Named as UPHC CIDCO in CAG Maharashtra selected-facility appendix.",
+      "evidence_period": "CAG audit report 2024",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "services_status": "not_verified",
+      "verification_status": "audit_named_candidate",
+      "map_point_allowed": false,
+      "notes": "Candidate name only. Need current NWCMC facility master to confirm exact institutional name, address and operational status."
+    },
+    {
+      "facility_id": "UCHC-HYDERBAGH-NWCMC",
+      "facility_type": "Urban Community Health Centre",
+      "name": "Hyderbagh UCHC Hospital",
+      "taluka": "Nanded",
+      "management_authority": "Nanded Waghala City Municipal Corporation",
+      "ownership": "Local body / municipal",
+      "source_ids": [
+        "CAG-MH-PH-AUDIT-2024",
+        "NWCMC-HYDERBAGH-UCHC-2023"
+      ],
+      "source_evidence": "CAG selected-facility appendix names UCHC Hyderabagh; NWCMC institutional document identifies Hyderbagh UCHC Hospital, NWCMC Water Tank, Degloor Naka, Nanded 431604; contact 02462-234404.",
+      "evidence_period": "CAG audit report 2024; NWCMC document 2023",
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": "NWCMC Water Tank, Degloor Naka, Nanded, Maharashtra 431604",
+      "public_phone": "02462-234404",
+      "public_email": "hyderbaghuchc@gmail.com",
+      "services_status": "not_verified",
+      "verification_status": "municipal_identity_and_historical_address_verified_current_status_pending",
+      "map_point_allowed": false,
+      "notes": "The municipal document verifies institution identity and a published address/contact at its document date, not current opening status, hours, staffing or service availability. Confirm contact before public display."
+    }
+  ],
+  "aggregate_context": {
+    "source_id": "MOHFW-RHS-2022-23",
+    "reference_date": "2023-03-31",
+    "district_counts": {
+      "urban_primary_health_centres": 16,
+      "urban_community_health_centres": 1
+    },
+    "interpretation": "District functional counts only; they are not a named municipal facility list and may include administrative categories beyond this partial NWCMC extract."
+  },
+  "excluded_or_separate": [
+    {
+      "name": "Urban Health Training Centre, Shivajinagar",
+      "reason": "Dr S.C. Government Medical College describes this as a teaching/training field practice centre in collaboration with NWCMC. It is not automatically the same entity as the UPHC Shivaji Nagar; keep separate pending governance and facility identity reconciliation."
+    },
+    {
+      "name": "Jangamwadi, Taroda, Poornima Nagar, Vinayak Nagar, Shrawasti Nagar, Karbala, Itwara and Arbagalli municipal hospitals/dispensaries",
+      "reason": "Names appear in third-party contact/directory pages and/or administrative recruitment references, but a complete official NWCMC facility master or facility-specific primary record was not verified for each in this milestone. Retain as research leads, not curated confirmed records."
+    }
+  ],
+  "publication_policy": {
+    "no_inference": [
+      "current operation",
+      "current service availability",
+      "facility coordinates",
+      "catchment/ward assignment",
+      "bed capacity",
+      "staffing"
+    ],
+    "missing_values": "Null means not verified, not zero.",
+    "map_eligibility": "No map marker until facility identity, current address and coordinate evidence are independently verified.",
+    "ownership": "NWCMC is recorded as local-body management; do not relabel municipal facilities as state-run merely because NHM/National Urban Health Mission supports a programme.",
+    "source_provenance": "Preserve publisher, document date, page/locator, extraction date and verification status for every record."
+  }
+}

@@ -9,6 +9,90 @@ export interface LayerVisibility {
   talukaBoundaries: boolean;
   talukaLabels: boolean;
   villages: boolean;
+  facilities: boolean;
+}
+
+export type FacilityCategory =
+  | "medical_college"
+  | "district_hospital"
+  | "women_hospital"
+  | "sdh"
+  | "chc_rh"
+  | "phc"
+  | "urban_centre"
+  | "subcentre"
+  | "blood_bank"
+  | "directory_hospital"
+  | "other";
+
+export type FacilityFilterGroup =
+  | "hospitals"
+  | "phc_urban"
+  | "subcentres"
+  | "blood_banks"
+  | "directory";
+
+export interface FacilityRecord {
+  id: string;
+  name: string;
+  category: FacilityCategory;
+  source_type_label: string;
+  source_id: string;
+  source_label: string;
+  reported_taluka: string | null;
+  spatial_taluka: string | null;
+  subdt_lgd: string | null;
+  village_lgd: string | null;
+  village_name: string | null;
+  address: string | null;
+  pincode: string | null;
+  phone: string | null;
+  website?: string | null;
+  specialties?: string | null;
+  service_time?: string | null;
+  lon: number;
+  lat: number;
+  coord_status: string;
+  map_allowed: boolean;
+  shared_coord_count: number;
+  beds_reported: number | null;
+  edition: string;
+}
+
+export interface FacilitiesMapDocument {
+  schema_version: number;
+  generated_date: string;
+  mapped_count: number;
+  flagged_unmapped_count: number;
+  category_counts: Partial<Record<FacilityCategory, number>>;
+  official_baseline_rhs_2022_23: {
+    source_id: string;
+    reference_date: string;
+    note: string;
+    subcentres: number;
+    phcs_rural: number;
+    phcs_urban: number;
+    phcs_total: number;
+    chcs_rural: number;
+    chcs_urban: number;
+    chcs_total: number;
+    sdhs: number;
+    district_hospitals: number;
+    medical_colleges: number;
+  };
+  branch_register_counts: {
+    phcs_legacy_named: number;
+    rh_chc_sdh_named: number;
+    subcentres_cho_vacancy_named: number;
+    urban_nwcmc_named: number;
+    note: string;
+  };
+  bharatmaps_cross_check: {
+    source_id: string;
+    inside_district_total: number;
+    by_type: Record<string, number>;
+  };
+  facilities: FacilityRecord[];
 }
 
 export type GeoBbox = [number, number, number, number];
