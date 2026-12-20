@@ -259,6 +259,44 @@
       "verification_status": "record_page_verified_from_branch_audit",
       "verified_locators": ["Printed page 104, Nanded district row as of 31 March 2023"],
       "notes": "Aggregate counts only (377 SC, 68 rural + 16 urban PHC, 14 rural + 1 urban CHC, 4 SDH, 1 DH, 1 Medical College). Integrated from unmerged research branches."
+    },
+    {
+      "source_id": "RAMSERAPH-LIVINGATLAS-HEALTH",
+      "publisher": "LivingAtlas / Esri India (mirrored via ramSeraph/indian_facilities)",
+      "title": "LivingAtlas Health Facilities (Nanded extract: 733 points used for NDMC city coordinate repair)",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "geography_level": ["facility"],
+      "reuse_status": "review_required",
+      "verification_status": "used_selectively_for_city_coord_repair",
+      "verified_locators": ["LivingAtlas_Health_Facilities.parquet clipped inside Nanded polygon"],
+      "notes": "Used selectively to repair NIN 2025 broken Loha coordinates for NDMC Hyderbagh (77.33357, 19.15530) and NDMC Jangamwadi Municipal Hospital (77.30318, 19.17922)."
+    },
+    {
+      "source_id": "CENSUS-2011-TALUKA-PCA",
+      "publisher": "Office of the Registrar General & Census Commissioner, India (parsed from census2011.co.in; district totals verified vs nanded.gov.in)",
+      "title": "Census 2011 Nanded 16-taluka total, rural and urban population table",
+      "landing_url": "https://nanded.gov.in/demography/",
+      "source_type": "secondary_republished_census",
+      "publication_date": "2011",
+      "geography_level": ["district", "subdistrict", "town"],
+      "reuse_status": "review_required",
+      "verification_status": "exact_district_sum_verified_3361292",
+      "verified_locators": ["16 taluka subdistrict pages 4095-4110; sums equal 3,361,292 total (2,447,394 rural + 913,898 urban)"],
+      "notes": "Historical 2011 Census counts; post-2011 urban/Nagar Panchayat reclassifications are not reflected."
+    },
+    {
+      "source_id": "PRATAPVARDHAN-NFHS5-CSV",
+      "publisher": "IIPS / MoHFW (transcribed CSV mirror by pratapvardhan/NFHS-5)",
+      "title": "NFHS-5 (2019-21) vs NFHS-4 (2015-16) District & State Fact Sheets (Nanded + Maharashtra)",
+      "landing_url": "https://github.com/pratapvardhan/NFHS-5",
+      "source_type": "secondary_transcribed_survey_table",
+      "publication_date": "2021",
+      "geography_level": ["state", "district"],
+      "reuse_status": "review_required",
+      "verification_status": "secondary_csv_pending_primary_pdf_spotcheck",
+      "verified_locators": ["NFHS-5-Districts.csv District='Nanded' (104 rows) joined to NFHS-5-States.csv state='Maharashtra' (100 matched)"],
+      "notes": "Household survey estimates apply to Nanded district as a whole; NEVER downscale to talukas or villages. Suppressed (<25 unweighted cases) rows stored as null; 25-49 unweighted case notes preserved. NFHS-6 district PDF retrieval still pending."
     }
   ]
 }

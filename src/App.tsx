@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   ArrowUpRight,
@@ -9,11 +9,16 @@ import {
   Languages,
   MapPin,
   Menu,
+  Moon,
   Phone,
   Search,
   ShieldCheck,
+  Sun,
 } from "lucide-react";
 import { AtlasMap } from "./components/AtlasMap";
+import { DataCharts } from "./components/DataCharts";
+import { NfhsExplorer } from "./components/NfhsExplorer";
+import { CENSUS_2011_DOC, getTalukaCensus2011 } from "./lib/analytics";
 import { curatedDiseaseEvents } from "./lib/curatedData";
 import {
   CATEGORY_COLORS,
@@ -37,29 +42,49 @@ import {
 import {
   formatInteger,
   getEventsForVillage,
-  getTalukaCensus2011VillagePopSum,
   getVillageByLgd,
   getVillagesForTaluka,
   NANDED_VILLAGES,
   searchVillages,
 } from "./lib/villages";
-import type { Lang, View } from "./types/atlas";
+import type { FacilityCategory, Lang, View } from "./types/atlas";
 
 const MAJOR_HOSPITALS = getMajorHospitals();
 const RHS_BASELINE = FACILITIES_DOC.official_baseline_rhs_2022_23;
 const BRANCH_COUNTS = FACILITIES_DOC.branch_register_counts;
+const MAPPED_COUNT = FACILITIES_DOC.mapped_count;
+const REPAIRED_COUNT = FACILITIES_DOC.cross_repaired_count ?? 0;
+const VERIFIED_COUNT = FACILITIES_DOC.cross_verified_count ?? 0;
+const QUARANTINED_COUNT = FACILITIES_DOC.flagged_unmapped_count;
+const DUPS_REMOVED =
+  (FACILITIES_DOC.bharatmaps_duplicates_removed ?? 0) +
+  (FACILITIES_DOC.nin_duplicates_removed ?? 0);
+
+const SHORT_CATEGORY: Record<FacilityCategory, string> = {
+  medical_college: "GMC",
+  district_hospital: "DH",
+  women_hospital: "WH",
+  sdh: "SDH",
+  chc_rh: "CHC/RH",
+  phc: "PHC",
+  urban_centre: "UHC",
+  subcentre: "SC",
+  blood_bank: "BB",
+  directory_hospital: "NHP",
+  other: "ADM",
+};
 
 const text = {
   en: {
     title: "Nanded Healthcare Atlas",
-    sub: "335 spatially audited healthcare facilities, 1,588 LGD revenue villages, and verified outbreak citations across all 16 talukas.",
+    sub: `${MAPPED_COUNT} cross-repaired healthcare facilities, 1,588 LGD revenue villages, verified Census 2011 totals (3.36M), 104 NFHS-5 indicators, and IDSP outbreak citations across all 16 talukas.`,
     search: "Search hospital, PHC, village, taluka or code",
     care: "Find care",
     disease: "Disease records",
     hospital: "Infrastructure & baseline",
     district: "Nanded district",
     eyebrow: "DISTRICT FIELD ATLAS · MAHARASHTRA",
-    aside: "335 mapped facilities · 1,588 villages · 16 talukas",
+    aside: `${MAPPED_COUNT} mapped · ${REPAIRED_COUNT} repaired · 1,588 villages · 16 talukas`,
     railTitle: "TALUKA INDEX",
     facResults: "HEALTH FACILITIES",
     villageResults: "REVENUE VILLAGES",
@@ -88,7 +113,7 @@ const text = {
     testingPrefix: "Testing facility named:",
     sourcePrefix: "IDSP Week",
     eventLocalityNote:
-      "Matched to revenue village Ilegaon Patti Bhokar (SOI: Elegaon, LGD 544884, GP ELEGAON (P.B.)). PHC Moghali (bad NIN coord in Hingoli) stays unmapped.",
+      "Matched to revenue village Ilegaon Patti Bhokar (SOI: Elegaon, LGD 544884, GP ELEGAON (P.B.)). PHC Moghali (NIN-41860) is now cross-repaired via Bharatmaps into this same village; its broken Hingoli NIN coordinate is preserved in the audit log.",
     coverageDisease:
       "No curated IDSP bulletin event is linked to this geography yet. Absence of a record does not mean zero disease.",
     resetToDistrict: "Back to Nanded district overview",
@@ -96,7 +121,7 @@ const text = {
     language: "मराठी",
     privacy: "Public sources only · no individual patient records",
     notice:
-      "199 NIN coordinate anomalies (incl. PHC Moghali & RH Umari) are quarantined in data/reports/facility-reconciliation.json — never plotted blindly.",
+      `${QUARANTINED_COUNT} unresolved coordinate anomalies (incl. RH Umari) stay quarantined in data/reports/facility-reconciliation.json — never plotted blindly.`,
     noMatches: "No matching facility, village, taluka, GP or event ID.",
     eventMatchTag: "event locality",
     districtFactTalukas: "Talukas",
@@ -106,15 +131,19 @@ const text = {
     talukaVillagesTitle: "REVENUE VILLAGES",
     villageFacilitiesTitle: "FACILITIES IN THIS VILLAGE",
     majorHospitalsTitle: "MAJOR GOVERNMENT HOSPITALS & BLOOD BANKS",
-    baselineTitle: "OFFICIAL BASELINE vs MAPPED DATA",
+    baselineTitle: "OFFICIAL BASELINE vs v2 MAPPED DATA",
     baselineNote:
-      "MoHFW Health Dynamics 2022–23 (p. 104, as of 31 Mar 2023) vs NIN 2025 spatially verified pins vs historical branch registers. Different editions are never merged silently.",
-    quarantinedTitle: "COORDINATE QUALITY SAFEGUARD",
+      "MoHFW Health Dynamics 2022–23 (p. 104, as of 31 Mar 2023) vs cross-repaired v2 pins (NIN 2025 + Bharatmaps + LivingAtlas) vs historical branch registers. Different editions are never merged silently.",
+    quarantinedTitle: "COORDINATE QUALITY & REPAIR AUDIT",
     quarantinedBody:
-      "199 NIN 2025 rows were excluded from map pins after spatial checks (75 outside Nanded polygon incl. PHC Moghali; 124 taluka mismatches incl. RH Umari).",
+      `${REPAIRED_COUNT} broken NIN coordinates were cross-repaired (${VERIFIED_COUNT} multi-source verified) and ${DUPS_REMOVED} duplicates removed. ${QUARANTINED_COUNT} rows stay quarantined (28 non-Nanded taluka in bbox, 38 taluka mismatches incl. RH Umari, 24 outside district).`,
     jumpElegaon: "Zoom to Elegaon (Bhokar)",
-    talukaPopLabel: "Census 2011 village sum",
-    talukaPopNote: "Matched rural Census 2011 polygons only (excludes urban towns/wards).",
+    talukaPopLabel: "2011 Total",
+    talukaPopBreakdownTitle: "CENSUS 2011 POPULATION (VERIFIED PCA)",
+    ruralLabel: "Rural",
+    urbanLabel: "Urban",
+    townsLabel: "Census 2011 towns / ULBs",
+    talukaPopNote: "Historical 2011 totals summing exactly to 3,361,292 (2,447,394 rural + 913,898 urban).",
     filterTalukaVillages: "Filter villages…",
     addressLabel: "Address",
     phoneLabel: "Institutional phone",
@@ -123,24 +152,29 @@ const text = {
     bedsNotReported: "Not reported (source 0/null ≠ zero beds)",
     coordLabel: "Coordinate evidence",
     sourceLabel: "Source",
-    sharedWarning: "Multiple entries share this exact coordinate (likely street/area geocode).",
+    rawSourceNameLabel: "Original source spelling",
+    repairedBadge: "Cross-repaired coordinate",
+    repairedNote: "Broken NIN 2025 coordinate replaced using verified secondary source. Original NIN point:",
+    crossVerifiedBadge: "Cross-verified",
+    coLocatedNote: "Co-located campus: a PHC and Sub-Centre legitimately share this coordinate.",
+    sharedWarning: "Multiple unrelated entries share this exact coordinate (likely street/area geocode).",
     hoursLabel: "Reported hours",
     specialtiesLabel: "Specialties",
-    noFacInVillage: "No mapped NIN/NHP facility point falls inside this revenue-village polygon.",
+    noFacInVillage: "No mapped NIN/NHP/Bharatmaps facility point falls inside this revenue-village polygon.",
     noFacInTaluka: "No mapped facility passed taluka-containment checks here yet.",
     footerTagline: "Evidence before inference · नोंदींवर आधारित माहिती",
-    footerCutoff: "Research cutoff: 19 Dec 2026",
+    footerCutoff: "Research cutoff: 20 Dec 2026",
   },
   mr: {
     title: "नांदेड आरोग्य नकाशा",
-    sub: "१६ तालुक्यांमधील ३३५ पडताळलेली आरोग्य केंद्रे, १,५८८ LGD महसूल गावे आणि प्रमाणित रोग घटना नोंदी.",
+    sub: `१६ तालुक्यांमधील ${MAPPED_COUNT} दुरुस्त व पडताळलेली आरोग्य केंद्रे, १,५८८ LGD महसूल गावे, अधिकृत जनगणना २०११ (३३.६१ लाख), १०४ NFHS-5 निर्देशक आणि रोग घटना नोंदी.`,
     search: "रुग्णालय, PHC, गाव, तालुका किंवा कोड शोधा",
     care: "आरोग्य सेवा",
     disease: "रोग नोंदी",
     hospital: "पायाभूत सुविधा व तुलना",
     district: "नांदेड जिल्हा",
     eyebrow: "जिल्हा आरोग्य नकाशा · महाराष्ट्र",
-    aside: "३३५ आरोग्य केंद्रे · १,५८८ गावे · १६ तालुके",
+    aside: `${MAPPED_COUNT} केंद्रे · ${REPAIRED_COUNT} दुरुस्त · १,५८८ गावे · १६ तालुके`,
     railTitle: "तालुका सूची",
     facResults: "आरोग्य केंद्रे",
     villageResults: "महसूल गावे",
@@ -169,7 +203,7 @@ const text = {
     testingPrefix: "तपासणी प्रयोगशाळा:",
     sourcePrefix: "IDSP आठवडा",
     eventLocalityNote:
-      "इलेगाव पट्टी भोकर (SOI: Elegaon, LGD 544884) या सीमेशी जोडले. चुकीचे स्थान असलेल्या PHC मोगळीचा बिंदू वगळला आहे.",
+      "इलेगाव पट्टी भोकर (SOI: Elegaon, LGD 544884) या सीमेशी जोडले. PHC मोगळी (NIN-41860) चे चुकीचे हिंगोलीतील स्थान Bharatmaps द्वारे याच गावात दुरुस्त केले आहे.",
     coverageDisease:
       "या भागासाठी अद्याप कोणतीही IDSP घटना जोडलेली नाही. नोंद नसणे म्हणजे रोग नाही असे नाही.",
     resetToDistrict: "नांदेड जिल्हा आढाव्याकडे परत जा",
@@ -177,7 +211,7 @@ const text = {
     language: "English",
     privacy: "केवळ सार्वजनिक स्रोत · वैयक्तिक रुग्ण नोंदी नाहीत",
     notice:
-      "१९९ NIN समन्वय त्रुटी (PHC मोगळी व RH उमरीसह) data/reports/facility-reconciliation.json मध्ये वेगळ्या ठेवल्या आहेत.",
+      `${QUARANTINED_COUNT} अनिश्चित समन्वय त्रुटी (RH उमरीसह) data/reports/facility-reconciliation.json मध्ये वेगळ्या ठेवल्या आहेत.`,
     noMatches: "जुळणारे केंद्र, गाव, तालुका किंवा घटना आढळली नाही.",
     eventMatchTag: "घटना ठिकाण",
     districtFactTalukas: "तालुके",
@@ -187,15 +221,19 @@ const text = {
     talukaVillagesTitle: "महसूल गावे",
     villageFacilitiesTitle: "या गावातील आरोग्य केंद्रे",
     majorHospitalsTitle: "प्रमुख शासकीय रुग्णालये व रक्तपेढ्या",
-    baselineTitle: "अधिकृत आकडेवारी विरुद्ध नकाशावरील नोंदी",
+    baselineTitle: "अधिकृत आकडेवारी विरुद्ध v2 नकाशा",
     baselineNote:
-      "MoHFW Health Dynamics 2022–23 (पृष्ठ १०४) विरुद्ध NIN 2025 नकाशावरील केंद्रे व ऐतिहासिक नोंदी.",
-    quarantinedTitle: "समन्वय गुणवत्ता तपासणी",
+      "MoHFW Health Dynamics 2022–23 (पृष्ठ १०४) विरुद्ध v2 दुरुस्त नकाशावरील केंद्रे व ऐतिहासिक नोंदी.",
+    quarantinedTitle: "समन्वय गुणवत्ता व दुरुस्ती अहवाल",
     quarantinedBody:
-      "अवकाशीय तपासणीनंतर १९९ चुकीच्या NIN नोंदी नकाशावरून वगळल्या (७५ जिल्ह्याबाहेर, १२४ तालुका विसंगती).",
+      `${REPAIRED_COUNT} त्रुटीपूर्ण NIN स्थाने दुरुस्त केली (${VERIFIED_COUNT} दुहेरी पडताळलेली) व ${DUPS_REMOVED} डुप्लिकेट वगळले. ${QUARANTINED_COUNT} नोंदी अजूनही वेगळ्या ठेवल्या आहेत (२८ बाहेरील तालुके, ३८ तालुका विसंगती, २४ जिल्ह्याबाहेर).`,
     jumpElegaon: "एलगाव (भोकर) पहा",
-    talukaPopLabel: "जनगणना २०११ गाव बेरीज",
-    talukaPopNote: "केवळ जोडलेल्या ग्रामीण गावांची बेरीज.",
+    talukaPopLabel: "२०११ एकूण",
+    talukaPopBreakdownTitle: "जनगणना २०११ लोकसंख्या (पडताळलेले PCA)",
+    ruralLabel: "ग्रामीण",
+    urbanLabel: "शहरी",
+    townsLabel: "जनगणना २०११ शहरे / नागरी संस्था",
+    talukaPopNote: "जिल्हा बेरीज ३३,६१,२९२ (२४,४७,३९४ ग्रामीण + ९,१३,८९८ शहरी).",
     filterTalukaVillages: "गावे शोधा…",
     addressLabel: "पत्ता",
     phoneLabel: "संस्थात्मक दूरध्वनी",
@@ -204,18 +242,24 @@ const text = {
     bedsNotReported: "नोंद उपलब्ध नाही (शून्य खाटा नाहीत)",
     coordLabel: "स्थान पडताळणी",
     sourceLabel: "स्रोत",
-    sharedWarning: "अनेक नोंदींचे स्थान एकच आहे (अंदाजे परिसर स्थान).",
+    rawSourceNameLabel: "मूळ स्रोतातील नाव",
+    repairedBadge: "दुरुस्त केलेले स्थान",
+    repairedNote: "त्रुटीपूर्ण NIN 2025 स्थान इतर प्रमाणित स्रोतावरून दुरुस्त केले. मूळ NIN स्थान:",
+    crossVerifiedBadge: "दुहेरी पडताळलेले",
+    coLocatedNote: "एकत्रित परिसर: PHC आणि उपकेंद्र अधिकृतरीत्या एकाच ठिकाणी आहेत.",
+    sharedWarning: "अनेक स्वतंत्र नोंदींचे स्थान एकच आहे (अंदाजे परिसर स्थान).",
     hoursLabel: "वेळ",
     specialtiesLabel: "विशेष सेवा",
-    noFacInVillage: "या गाव सीमेत कोणताही पडताळलेला NIN/NHP बिंदू आढळला नाही.",
+    noFacInVillage: "या गाव सीमेत कोणताही पडताळलेला बिंदू आढळला नाही.",
     noFacInTaluka: "या तालुक्यात अद्याप पडताळलेला बिंदू उपलब्ध नाही.",
     footerTagline: "नोंदींवर आधारित माहिती · Evidence before inference",
-    footerCutoff: "संशोधन दिनांक: १९ डिसेंबर २०२६",
+    footerCutoff: "संशोधन दिनांक: २० डिसेंबर २०२६",
   },
 } as const;
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("en");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [view, setView] = useState<View>("care");
   const [query, setQuery] = useState("");
   const [talukaVillageFilter, setTalukaVillageFilter] = useState("");
@@ -224,6 +268,15 @@ export default function App() {
   const [selectedFacilityId, setSelectedFacilityId] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
+  const workspaceRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  const scrollToMap = () => {
+    workspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const t = text[lang];
   const foundTalukas = useMemo(() => searchTalukas(query), [query]);
@@ -320,6 +373,13 @@ export default function App() {
 
   const districtProps = NANDED_DISTRICT_FEATURE.properties;
   const catCounts = FACILITIES_DOC.category_counts;
+  const talukaCensus = useMemo(
+    () =>
+      talukaFeature
+        ? getTalukaCensus2011(talukaFeature.properties.subdistrict_lgd_code)
+        : null,
+    [talukaFeature]
+  );
 
   const renderEventCard = (ev: (typeof curatedDiseaseEvents)[number]) => {
     const treatment = ev.facility_roles.find((f) => f.role === "treatment");
@@ -398,6 +458,15 @@ export default function App() {
           <button
             type="button"
             className="lang"
+            aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+            title={theme === "light" ? "Dark theme" : "Light theme"}
+            onClick={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
+          >
+            {theme === "light" ? <Moon size={15} /> : <Sun size={15} />}
+          </button>
+          <button
+            type="button"
+            className="lang"
             onClick={() => setLang(lang === "en" ? "mr" : "en")}
           >
             <Languages size={16} />
@@ -468,7 +537,7 @@ export default function App() {
         )}
       </nav>
 
-      <section className="workspace">
+      <section ref={workspaceRef} className="workspace">
         <nav className={menuOpen ? "rail show" : "rail"} aria-label={t.railTitle}>
           <div className="tabs">
             {tabs.map(([id, label, Icon]) => (
@@ -612,6 +681,7 @@ export default function App() {
 
         <AtlasMap
           lang={lang}
+          theme={theme}
           view={view}
           selectedTaluka={talukaFeature?.properties.name_en ?? null}
           selectedVillageLgd={villageEntry?.vil_lgd ?? null}
@@ -636,11 +706,43 @@ export default function App() {
                 </small>
               </div>
 
-              {facilityEntry.shared_coord_count > 1 && (
-                <div className="warn-banner">{t.sharedWarning}</div>
+              {(facilityEntry.repaired || facilityEntry.cross_verified) && (
+                <div className="badge-row">
+                  {facilityEntry.repaired && (
+                    <span className="pill repaired">★ {t.repairedBadge}</span>
+                  )}
+                  {facilityEntry.cross_verified && (
+                    <span className="pill ok">{t.crossVerifiedBadge}</span>
+                  )}
+                </div>
+              )}
+
+              {facilityEntry.repaired && facilityEntry.nin_orig_coord_flagged && (
+                <div className="info-banner">
+                  {t.repairedNote}{" "}
+                  <code>
+                    {facilityEntry.nin_orig_coord_flagged[1].toFixed(5)},{" "}
+                    {facilityEntry.nin_orig_coord_flagged[0].toFixed(5)}
+                  </code>
+                </div>
+              )}
+
+              {facilityEntry.coord_status === "co_located_phc_sc" ? (
+                <div className="info-banner">{t.coLocatedNote}</div>
+              ) : (
+                facilityEntry.shared_coord_count > 1 && (
+                  <div className="warn-banner">{t.sharedWarning}</div>
+                )
               )}
 
               <div className="village-detail-grid">
+                {facilityEntry.source_name_raw &&
+                  facilityEntry.source_name_raw !== facilityEntry.name && (
+                    <div>
+                      <span>{t.rawSourceNameLabel}</span>
+                      <strong>{facilityEntry.source_name_raw}</strong>
+                    </div>
+                  )}
                 <div>
                   <span>{t.coordLabel}</span>
                   <strong>
@@ -844,19 +946,49 @@ export default function App() {
                 </div>
                 <div>
                   <strong>
-                    {formatInteger(
-                      Math.round(
-                        getTalukaCensus2011VillagePopSum(
-                          talukaFeature.properties.subdistrict_lgd_code
-                        ) / 1000
-                      ),
-                      lang
-                    )}
-                    k
+                    {talukaCensus
+                      ? `${formatInteger(Math.round(talukaCensus.total_pop_2011 / 1000), lang)}k`
+                      : "—"}
                   </strong>
                   <span>{t.talukaPopLabel}</span>
                 </div>
               </div>
+
+              {talukaCensus && (
+                <div className="census-card">
+                  <div className="rail-title">{t.talukaPopBreakdownTitle}</div>
+                  <div className="census-split">
+                    <span>
+                      {t.ruralLabel}:{" "}
+                      <b>{formatInteger(talukaCensus.rural_pop_2011, lang)}</b>
+                    </span>
+                    <span>
+                      {t.urbanLabel}:{" "}
+                      <b>{formatInteger(talukaCensus.urban_pop_2011, lang)}</b> (
+                      {talukaCensus.urban_pct_2011.toFixed(1)}%)
+                    </span>
+                  </div>
+                  <div className="census-bar" aria-hidden="true">
+                    <span
+                      className="census-rural"
+                      style={{ width: `${100 - talukaCensus.urban_pct_2011}%` }}
+                    />
+                    <span
+                      className="census-urban"
+                      style={{ width: `${talukaCensus.urban_pct_2011}%` }}
+                    />
+                  </div>
+                  {talukaCensus.towns_2011.length > 0 && (
+                    <small className="micro-note">
+                      {t.townsLabel}:{" "}
+                      {talukaCensus.towns_2011
+                        .map((tw) => `${tw.name} (${formatInteger(tw.pop_2011, lang)})`)
+                        .join(" · ")}
+                    </small>
+                  )}
+                  <small className="micro-note">{t.talukaPopNote}</small>
+                </div>
+              )}
 
               <div className="taluka-village-browser">
                 <div className="rail-title">
@@ -880,7 +1012,7 @@ export default function App() {
                           />
                           {f.name}
                         </span>
-                        <small>{f.category === "subcentre" ? "SC" : f.category.toUpperCase().slice(0, 6)}</small>
+                        <small>{SHORT_CATEGORY[f.category]}</small>
                       </button>
                     ))}
                   </div>
@@ -935,8 +1067,10 @@ export default function App() {
                   <span>{t.districtFactVillages}</span>
                 </div>
                 <div>
-                  <strong>{NANDED_TALUKA_FEATURES.length}</strong>
-                  <span>{t.districtFactTalukas}</span>
+                  <strong>
+                    {formatInteger(Math.round(CENSUS_2011_DOC.district_total / 1000), lang)}k
+                  </strong>
+                  <span>{t.talukaPopLabel}</span>
                 </div>
               </div>
 
@@ -1112,6 +1246,22 @@ export default function App() {
           </p>
         </aside>
       </section>
+
+      <DataCharts
+        lang={lang}
+        selectedTaluka={talukaFeature?.properties.name_en ?? null}
+        onSelectTaluka={(name) => {
+          handleSelectTaluka(name);
+          scrollToMap();
+        }}
+        onJumpElegaon={() => {
+          setView("disease");
+          handleSelectVillage("544884");
+          scrollToMap();
+        }}
+      />
+
+      <NfhsExplorer lang={lang} />
 
       <footer>
         <span>NANDED HEALTHCARE ATLAS</span>

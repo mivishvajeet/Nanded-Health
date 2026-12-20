@@ -219,13 +219,33 @@ export function buildFacilitiesGeoJson(
 }
 
 export const COORD_STATUS_LABELS: Record<string, { en: string; mr: string }> = {
+  nin_verified_in_taluka: {
+    en: "Verified inside reported taluka (NIN 2025)",
+    mr: "नोंदवलेल्या तालुक्यात पडताळलेले स्थान (NIN 2025)",
+  },
+  cross_repaired_bharatmaps: {
+    en: "Cross-repaired via Bharatmaps (NIN coord broken)",
+    mr: "Bharatmaps द्वारे दुरुस्त स्थान (मूळ NIN त्रुटीपूर्ण)",
+  },
+  cross_repaired_livingatlas: {
+    en: "Cross-repaired via LivingAtlas (NIN coord broken)",
+    mr: "LivingAtlas द्वारे दुरुस्त स्थान (मूळ NIN त्रुटीपूर्ण)",
+  },
+  bharatmaps_verified_in_taluka: {
+    en: "Verified in taluka (Bharatmaps / NIC)",
+    mr: "तालुक्यात पडताळलेले स्थान (Bharatmaps / NIC)",
+  },
+  co_located_phc_sc: {
+    en: "Co-located PHC + Sub-Centre campus",
+    mr: "PHC आणि उपकेंद्र एकत्रित परिसर",
+  },
   verified_in_reported_taluka: {
     en: "Verified inside reported taluka",
     mr: "नोंदवलेल्या तालुक्यात पडताळलेले स्थान",
   },
   shared_coordinate_in_taluka: {
-    en: "Shared / approximate coordinate in taluka",
-    mr: "तालुक्यातील सामायिक / अंदाजे स्थान",
+    en: "Shared / area-centroid coordinate",
+    mr: "सामायिक / परिसर-केंद्रित अंदाजे स्थान",
   },
   historical_directory_2015: {
     en: "Historical 2015 directory point",

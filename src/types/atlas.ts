@@ -35,6 +35,7 @@ export type FacilityFilterGroup =
 export interface FacilityRecord {
   id: string;
   name: string;
+  source_name_raw?: string | null;
   category: FacilityCategory;
   source_type_label: string;
   source_id: string;
@@ -53,6 +54,9 @@ export interface FacilityRecord {
   lon: number;
   lat: number;
   coord_status: string;
+  cross_verified?: boolean;
+  repaired?: boolean;
+  nin_orig_coord_flagged?: [number, number] | null;
   map_allowed: boolean;
   shared_coord_count: number;
   beds_reported: number | null;
@@ -63,8 +67,15 @@ export interface FacilitiesMapDocument {
   schema_version: number;
   generated_date: string;
   mapped_count: number;
+  cross_repaired_count?: number;
+  cross_verified_count?: number;
   flagged_unmapped_count: number;
+  bharatmaps_duplicates_removed?: number;
+  nin_duplicates_removed?: number;
+  co_located_phc_sc_pairs?: number;
   category_counts: Partial<Record<FacilityCategory, number>>;
+  source_counts?: Record<string, number>;
+  coord_status_counts?: Record<string, number>;
   official_baseline_rhs_2022_23: {
     source_id: string;
     reference_date: string;
@@ -90,9 +101,64 @@ export interface FacilitiesMapDocument {
   bharatmaps_cross_check: {
     source_id: string;
     inside_district_total: number;
+    deduplicated_total?: number;
     by_type: Record<string, number>;
   };
   facilities: FacilityRecord[];
+}
+
+export interface TalukaCensus2011 {
+  subdt_lgd: string;
+  name_en: string;
+  total_pop_2011: number;
+  rural_pop_2011: number;
+  urban_pop_2011: number;
+  urban_pct_2011: number;
+  towns_2011: { code: string; name: string; pop_2011: number }[];
+}
+
+export type NfhsGroup =
+  | "all"
+  | "maternal_care"
+  | "nutrition_anaemia"
+  | "immunisation_child_health"
+  | "ncd_screening_risk"
+  | "household_insurance"
+  | "family_planning"
+  | "demographics_vital"
+  | "education_equity";
+
+export interface NfhsIndicator {
+  num: number;
+  group: Exclude<NfhsGroup, "all">;
+  label: string;
+  raw_indicator: string;
+  unit: "%" | "per 1,000";
+  polarity: "higher_better" | "lower_better" | "neutral";
+  nanded_nfhs5: number | null;
+  nanded_nfhs4: number | null;
+  delta: number | null;
+  mh_nfhs5_total: number | null;
+  mh_nfhs5_rural: number | null;
+  mh_nfhs5_urban: number | null;
+  mh_nfhs4_total: number | null;
+  note_nfhs5: string | null;
+  note_nfhs4: string | null;
+  suppressed: boolean;
+}
+
+export interface NfhsDocument {
+  schema_version: number;
+  source_id: string;
+  primary_publisher: string;
+  edition: string;
+  geography_grain: string;
+  indicator_count: number;
+  with_nfhs5_value: number;
+  with_mh_benchmark: number;
+  suppressed_count: number;
+  note: string;
+  indicators: NfhsIndicator[];
 }
 
 export type GeoBbox = [number, number, number, number];

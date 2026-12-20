@@ -111,15 +111,39 @@
     },
     {
       "dataset_id": "nanded-facilities-map",
-      "title": "Nanded spatially audited healthcare facilities map dataset (335 mapped entries)",
-      "source_ids": ["DATAGOV-NIN-2025", "DATAGOV-NHP-HOSPITALS-2025", "DATAGOV-NHP-BLOODBANKS-2015", "RAMSERAPH-BHARATMAPS-HEALTH", "MOHFW-RHS-2022-23"],
+      "title": "Nanded cross-source fused healthcare facilities map dataset (503 mapped entries)",
+      "source_ids": ["DATAGOV-NIN-2025", "RAMSERAPH-BHARATMAPS-HEALTH", "RAMSERAPH-LIVINGATLAS-HEALTH", "DATAGOV-NHP-HOSPITALS-2025", "DATAGOV-NHP-BLOODBANKS-2015", "MOHFW-RHS-2022-23"],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "facility",
       "measure_class": "facility_directory_and_location_evidence",
-      "status": "curated_with_exceptions_quarantined",
+      "status": "curated_v2_cross_repaired_with_exceptions_quarantined",
       "contains_person_level_data": false,
-      "aggregation_policy": "Only facilities passing district + taluka polygon containment are mapped (335). 199 NIN coordinate anomalies are quarantined in facility-reconciliation.json. Historical blood bank & directory entries do not confirm current operating hours or bed availability."
+      "aggregation_policy": "503 facilities passing district + taluka polygon containment (110 cross-repaired from Bharatmaps/LivingAtlas, 60 unmatched Bharatmaps added, 17 BM + 1 NIN duplicate removed). 90 remaining exceptions quarantined in facility-reconciliation.json."
+    },
+    {
+      "dataset_id": "nanded-talukas-census2011",
+      "title": "Nanded 16-taluka Census 2011 total, rural and urban populations",
+      "source_ids": ["CENSUS-2011-TALUKA-PCA"],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "subdistrict",
+      "measure_class": "census_population",
+      "status": "curated_exact_sum_verified",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Sums verified against nanded.gov.in total 3,361,292 (2,447,394 rural + 913,898 urban). Historical 2011 denominator only."
+    },
+    {
+      "dataset_id": "nanded-nfhs5-indicators",
+      "title": "Nanded NFHS-5 (2019-21) vs NFHS-4 (2015-16) district indicators with Maharashtra benchmark",
+      "source_ids": ["PRATAPVARDHAN-NFHS5-CSV"],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "district",
+      "measure_class": "survey_estimate",
+      "status": "curated_secondary_csv_pending_pdf_spotcheck",
+      "contains_person_level_data": false,
+      "aggregation_policy": "104 indicators (100 matched to Maharashtra benchmark, 4 suppressed <25 cases stored as null). Never downscale district survey estimates to talukas or villages."
     },
     {
       "dataset_id": "nanded-branch-facility-registers",
