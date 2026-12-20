@@ -1,0 +1,63 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2023/17/338",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Dengue",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Walki Bk",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Hadgaon",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "join_basis": "Exact match inside Hadgaon (4098): Walki Bk (544599, GP WALKI (BK)); distinct from Valki Kh (544595).",
+    "matched_village_lgd_code": "544599",
+    "matched_village_census_2011_code": "544599",
+    "matched_village_name_lgd": "Walki Bk",
+    "matched_gp_name": "WALKI (BK)"
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 17,
+    "year": 2023,
+    "bulletin_period": "24 April 2023 to 30 April 2023",
+    "event_id": "MH/NAN/2023/17/338",
+    "reported_start_date": "2023-04-28",
+    "reported_end_date": "2023-04-30",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 13,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 13,
+    "laboratory_samples_positive": 4,
+    "laboratory_note": "13 blood samples tested; 4 positive for Dengue IgM ELISA.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "narrative_summary": "13 Dengue cases in Walki Bk, Hadgaon. 4 of 13 blood samples positive for Dengue IgM ELISA. House-to-house survey and vector control awareness completed.",
+  "facility_roles": [],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "vector_control_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W17-2023",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/48854385361688450498.pdf",
+      "locator": "PDF page 6",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Historical April 2023 episode, not annual incidence.",
+      "4 positive samples are not extra cases."
+    ]
+  },
+  "age_group_as_reported": "0–10, 21–30, and 71–80 years (most affected)"
+}

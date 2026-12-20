@@ -3,32 +3,45 @@
   "datasets": [
     {
       "dataset_id": "nanded-idsp-outbreak-events",
-      "title": "Nanded district IDSP outbreak events (2025–2026, 10 bulletin records)",
+      "title": "Nanded district IDSP outbreak events (2021–2026, 29 verified bulletin records)",
       "source_ids": [
         "IDSP-WEEKLY-OUTBREAKS",
+        "IDSP-W02-2023",
+        "IDSP-W17-2023",
+        "IDSP-W35-2023",
+        "IDSP-W42-2023",
+        "IDSP-W45-2023",
         "IDSP-W16-2025",
         "IDSP-W22-2025",
         "IDSP-W33-2025",
+        "IDSP-W42-2025",
+        "IDSP-W48-2025",
         "IDSP-W03-2026",
         "IDSP-W06-2026",
         "IDSP-W15-2026",
         "IDSP-W32-2026",
         "IDSP-W33-2026",
         "IDSP-W36-2026",
-        "IDSP-W37-2026"
+        "IDSP-W37-2026",
+        "IDSP-W47-2021",
+        "IDSP-W38-2022",
+        "IDSP-W50-2022"
       ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "event_locality_as_reported",
       "measure_class": "programme_notification",
-      "status": "ten_records_curated_from_52_pdfs",
+      "status": "twenty_nine_records_curated_from_220_pdfs",
       "contains_person_level_data": false,
-      "aggregation_policy": "Do not convert event counts into annual incidence or village prevalence. Positive laboratory sample counts must never be added to reported case counts."
+      "aggregation_policy": "Do not convert event counts into annual incidence or village prevalence. Positive laboratory sample counts must never be added to reported case counts. Excludes IDSP typo MH/NAN/2025/27/1208 (Shahdol, MP)."
     },
     {
       "dataset_id": "nanded-hmis-annual-subdistrict",
       "title": "Nanded HMIS annual/subdistrict observations",
-      "source_ids": ["SHSRC-HMIS-ANALYZER", "DATAFUL-HMIS-ANNUAL-13816"],
+      "source_ids": [
+        "SHSRC-HMIS-ANALYZER",
+        "DATAFUL-HMIS-ANNUAL-13816"
+      ],
       "storage_layer": "incoming",
       "format": "csv_or_portal_export",
       "geography_grain": "subdistrict_or_district_as_source",
@@ -40,7 +53,10 @@
     {
       "dataset_id": "nanded-hmis-monthly-historical",
       "title": "Nanded HMIS monthly historical observations",
-      "source_ids": ["DATAFUL-HMIS-MONTHLY-16308", "DATAFUL-HMIS-MONTHLY-2021-22-10157"],
+      "source_ids": [
+        "DATAFUL-HMIS-MONTHLY-16308",
+        "DATAFUL-HMIS-MONTHLY-2021-22-10157"
+      ],
       "storage_layer": "incoming",
       "format": "csv",
       "geography_grain": "source_defined",
@@ -52,7 +68,10 @@
     {
       "dataset_id": "nanded-health-facility-directory",
       "title": "Nanded health facility directory candidates",
-      "source_ids": ["MRSAC-HEALTH-GIS", "NANDED-COLLECTOR-HOSPITAL-DIRECTORY"],
+      "source_ids": [
+        "MRSAC-HEALTH-GIS",
+        "NANDED-COLLECTOR-HOSPITAL-DIRECTORY"
+      ],
       "storage_layer": "incoming",
       "format": "portal_or_csv",
       "geography_grain": "facility",
@@ -64,7 +83,9 @@
     {
       "dataset_id": "nanded-nfhs6-district-indicators",
       "title": "Nanded NFHS-6 district survey indicators",
-      "source_ids": ["NFHS6-IIPS-RELEASES"],
+      "source_ids": [
+        "NFHS6-IIPS-RELEASES"
+      ],
       "storage_layer": "incoming",
       "format": "pdf_or_xlsx",
       "geography_grain": "district",
@@ -76,7 +97,9 @@
     {
       "dataset_id": "nanded-district-boundary",
       "title": "Nanded district boundary (LGD/Bharatmaps reference mirror)",
-      "source_ids": ["RAMSERAPH-LGD-DISTRICTS"],
+      "source_ids": [
+        "RAMSERAPH-LGD-DISTRICTS"
+      ],
       "storage_layer": "curated",
       "format": "geojson",
       "geography_grain": "district",
@@ -88,7 +111,9 @@
     {
       "dataset_id": "nanded-taluka-boundaries",
       "title": "Nanded 16 taluka boundaries (LGD/Bharatmaps reference mirror)",
-      "source_ids": ["RAMSERAPH-LGD-SUBDISTRICTS"],
+      "source_ids": [
+        "RAMSERAPH-LGD-SUBDISTRICTS"
+      ],
       "storage_layer": "curated",
       "format": "geojson",
       "geography_grain": "subdistrict",
@@ -100,7 +125,11 @@
     {
       "dataset_id": "nanded-revenue-villages",
       "title": "Nanded revenue-village register and per-taluka GeoJSON boundaries (1,588 distinct LGD villages)",
-      "source_ids": ["RAMSERAPH-LGD-VILLAGES", "RAMSERAPH-CENSUS-2011-VILLAGES", "DATAMEET-MH-VILLAGES-CSV"],
+      "source_ids": [
+        "RAMSERAPH-LGD-VILLAGES",
+        "RAMSERAPH-CENSUS-2011-VILLAGES",
+        "DATAMEET-MH-VILLAGES-CSV"
+      ],
       "storage_layer": "curated",
       "format": "geojson_and_json",
       "geography_grain": "revenue_village",
@@ -112,7 +141,11 @@
     {
       "dataset_id": "nanded-village-reconciliation-report",
       "title": "Nanded 3-way village reconciliation report (LGD vs Census 2011 vs DataMeet)",
-      "source_ids": ["RAMSERAPH-LGD-VILLAGES", "RAMSERAPH-CENSUS-2011-VILLAGES", "DATAMEET-MH-VILLAGES-CSV"],
+      "source_ids": [
+        "RAMSERAPH-LGD-VILLAGES",
+        "RAMSERAPH-CENSUS-2011-VILLAGES",
+        "DATAMEET-MH-VILLAGES-CSV"
+      ],
       "storage_layer": "reports",
       "format": "json",
       "geography_grain": "revenue_village_and_subdistrict",
@@ -123,20 +156,30 @@
     },
     {
       "dataset_id": "nanded-facilities-map",
-      "title": "Nanded cross-source fused healthcare facilities map dataset (505 mapped entries)",
-      "source_ids": ["DATAGOV-NIN-2025", "RAMSERAPH-BHARATMAPS-HEALTH", "RAMSERAPH-LIVINGATLAS-HEALTH", "OSM-NOMINATIM-RH-UMRI", "DATAGOV-NHP-HOSPITALS-2025", "DATAGOV-NHP-BLOODBANKS-2015", "MOHFW-RHS-2022-23"],
+      "title": "Nanded cross-source fused healthcare facilities map dataset (507 mapped entries)",
+      "source_ids": [
+        "DATAGOV-NIN-2025",
+        "RAMSERAPH-BHARATMAPS-HEALTH",
+        "RAMSERAPH-LIVINGATLAS-HEALTH",
+        "OSM-NOMINATIM-RH-UMRI",
+        "DATAGOV-NHP-HOSPITALS-2025",
+        "DATAGOV-NHP-BLOODBANKS-2015",
+        "MOHFW-RHS-2022-23"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "facility",
       "measure_class": "facility_directory_and_location_evidence",
       "status": "curated_v2_cross_repaired_with_exceptions_quarantined",
       "contains_person_level_data": false,
-      "aggregation_policy": "505 facilities passing district + taluka polygon containment (112 cross-repaired from Bharatmaps/LivingAtlas/OSM, 60 unmatched Bharatmaps added, 17 BM + 1 NIN duplicate removed). 88 remaining exceptions quarantined in facility-reconciliation.json."
+      "aggregation_policy": "507 facilities passing district + taluka polygon containment (114 cross-repaired from Bharatmaps/LivingAtlas/OSM, 60 unmatched Bharatmaps added, 17 BM + 1 NIN duplicate removed). 86 remaining exceptions (incl. 28 non-Nanded border points) quarantined in facility-reconciliation.json."
     },
     {
       "dataset_id": "nanded-talukas-census2011",
       "title": "Nanded 16-taluka Census 2011 total, rural and urban populations",
-      "source_ids": ["CENSUS-2011-TALUKA-PCA"],
+      "source_ids": [
+        "CENSUS-2011-TALUKA-PCA"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "subdistrict",
@@ -148,7 +191,9 @@
     {
       "dataset_id": "nanded-nfhs5-indicators",
       "title": "Nanded NFHS-5 (2019-21) vs NFHS-4 (2015-16) district indicators with Maharashtra benchmark",
-      "source_ids": ["PRATAPVARDHAN-NFHS5-CSV"],
+      "source_ids": [
+        "PRATAPVARDHAN-NFHS5-CSV"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "district",
@@ -160,7 +205,9 @@
     {
       "dataset_id": "nanded-branch-facility-registers",
       "title": "Integrated historical/administrative named facility registers (65 PHCs, 67 SCs + 2025 CHO attributes, 10 RH/CHC/SDH, 4 NWCMC urban)",
-      "source_ids": ["MOHFW-RHS-2022-23"],
+      "source_ids": [
+        "MOHFW-RHS-2022-23"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "facility",
@@ -172,7 +219,9 @@
     {
       "dataset_id": "nanded-anganwadis-summary",
       "title": "Nanded ICDS Anganwadi centres summary by 16 talukas and 1,066 LGD villages (4,121 verified)",
-      "source_ids": ["GATISHAKTI-ICDS-ANGANWADIS"],
+      "source_ids": [
+        "GATISHAKTI-ICDS-ANGANWADIS"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "subdistrict_and_village_count",
@@ -184,7 +233,9 @@
     {
       "dataset_id": "nanded-health-colleges",
       "title": "Nanded medical, dental, pharmacy and physiotherapy colleges (AISHE 2020 initial extract)",
-      "source_ids": ["NCOG-AISHE-COLLEGES"],
+      "source_ids": [
+        "NCOG-AISHE-COLLEGES"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "institution",

@@ -1,0 +1,75 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/KAJ/2022/50/995",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Shimpala",
+    "subcentre_as_reported": "SC Sagroli",
+    "taluka_as_reported": "Biloli",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "545070",
+    "matched_village_census_2011_code": "545070",
+    "matched_village_name_lgd": "Shimpala",
+    "matched_gp_name": "SHIMPALA",
+    "join_basis": "Exact match inside Biloli (4105): Shimpala (545070, GP SHIMPALA), adjacent to Sagroli (545064)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 50,
+    "year": 2022,
+    "bulletin_period": "12 December 2022 to 18 December 2022",
+    "event_id": "MH/KAJ/2022/50/995",
+    "reported_start_date": "2022-12-15",
+    "reported_end_date": "2022-12-15",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 121,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 5,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "5 stool & vomiting samples sent to DPHL Nanded; Salmonella spp isolated (positive sample count out of 5 not specified).",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "narrative_summary": "121 cases of vomiting, diarrhoea, and stomach pain in Shimpala, Biloli (PHC Sagroli, SC Sagroli). Salmonella spp isolated at DPHL Nanded; chlorinated/purified water supply advised.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "PHC Sagroli",
+      "role": "reporting_phc",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    },
+    {
+      "facility_name_as_reported": "DPHL Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "water_chlorination",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W50-2022",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/2882454301676010303.pdf",
+      "locator": "PDF page 5",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Official PDF event ID carries typo prefix MH/KAJ (copied from Kannauj rows above) while State=Maharashtra, District=Nanded, Taluka=Biloli; preserved verbatim.",
+      "Positive count out of 5 samples is unspecified and stored as null."
+    ]
+  }
+}

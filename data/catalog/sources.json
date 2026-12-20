@@ -8,7 +8,12 @@
       "title": "Weekly outbreak reports archive",
       "landing_url": "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&lid=3689&linkid=406",
       "source_type": "official_bulletin_archive",
-      "geography_level": ["state", "district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "state",
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "coverage_start": "2025",
       "coverage_end": "2026",
       "reuse_status": "review_required",
@@ -22,10 +27,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/59012980081759128805.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2025-08",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF page 25"],
+      "verified_locators": [
+        "PDF page 25"
+      ],
       "notes": "Contains Nanded Elegaon chikungunya event MH/NAN/2025/33/1525. Preserve the PDF and page locator in any later archival release."
     },
     {
@@ -34,7 +45,11 @@
       "title": "HMIS Data Analytics / Analyzer",
       "landing_url": "https://www.shsrcmaharashtra.in/data-analytics.php",
       "source_type": "official_analytics_portal",
-      "geography_level": ["state", "district", "subdistrict_if_available"],
+      "geography_level": [
+        "state",
+        "district",
+        "subdistrict_if_available"
+      ],
       "reuse_status": "review_required",
       "verification_status": "portal_discovered",
       "notes": "Inspect public export, data dictionary, indicator definitions and reporting coverage before ingestion."
@@ -47,7 +62,10 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2013-14",
       "coverage_end": "2021-22",
-      "geography_level": ["district", "subdistrict"],
+      "geography_level": [
+        "district",
+        "subdistrict"
+      ],
       "reuse_status": "review_required",
       "verification_status": "discovered_not_reconciled",
       "notes": "Use as a discovery and QA mirror only until reconciled against the original MoHFW HMIS export."
@@ -60,7 +78,10 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2008-09",
       "coverage_end": "2021-22",
-      "geography_level": ["district", "subdistrict_if_present"],
+      "geography_level": [
+        "district",
+        "subdistrict_if_present"
+      ],
       "reuse_status": "review_required",
       "verification_status": "discovered_not_reconciled",
       "notes": "Monthly rows are not automatically additive. Validate indicator flow/stock semantics and missing/provisional flags."
@@ -73,7 +94,10 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2021-22",
       "coverage_end": "2021-22",
-      "geography_level": ["district", "subdistrict"],
+      "geography_level": [
+        "district",
+        "subdistrict"
+      ],
       "reuse_status": "review_required",
       "verification_status": "discovered_not_reconciled",
       "notes": "Keep as a separate extract/edition until compared with the broad monthly series."
@@ -86,7 +110,9 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2014-15",
       "coverage_end": "2019-20",
-      "geography_level": ["subdistrict"],
+      "geography_level": [
+        "subdistrict"
+      ],
       "reuse_status": "review_required",
       "verification_status": "discovered_not_reconciled",
       "notes": "Older schema and indicator set; do not merge into newer extracts without a documented crosswalk."
@@ -97,7 +123,10 @@
       "title": "Health GIS project",
       "landing_url": "https://mrsac.gov.in/MRSAC/flipbook/project/health-gis",
       "source_type": "official_gis_project",
-      "geography_level": ["district", "facility"],
+      "geography_level": [
+        "district",
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "project_confirmed_bulk_layers_unverified",
       "notes": "Project description confirms health-facility GIS objectives, not a downloadable dataset. Verify layer metadata, CRS, update date and reuse terms."
@@ -108,7 +137,9 @@
       "title": "Hospital directory",
       "landing_url": "https://nanded.gov.in/en/public-utility-category/hospitals/",
       "source_type": "official_directory",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "directory_discovered",
       "notes": "Directory presence does not prove current operation, service availability or coordinate accuracy. Exclude veterinary facilities from human healthcare listings."
@@ -119,10 +150,17 @@
       "title": "NFHS-6 factsheet release portal",
       "landing_url": "https://www.nfhsiips.in/nfhsuser/release-details.php",
       "source_type": "official_survey_portal",
-      "geography_level": ["state", "district"],
+      "geography_level": [
+        "state",
+        "district"
+      ],
       "reuse_status": "review_required",
-      "verification_status": "portal_discovered_district_sheet_pending",
-      "notes": "Import Nanded district factsheet only; preserve survey design, denominators and uncertainty. State estimates are not district estimates."
+      "verification_status": "released_guest_login_required",
+      "notes": "Official IIPS PDF confirms NFHS-6 (2023-24) fieldwork May 2023–Dec 2024 (715 districts); India/State compendium released 29 May 2026; Maharashtra District Fact Sheet Compendium released 21 August 2026 behind guest login on publication.php (no login bypass performed).",
+      "publication_date": "2026-08-21",
+      "verified_locators": [
+        "assets/pdf/nfhs6 fact sheet compendiums release writeup for website FINAL 21aug26.pdf"
+      ]
     },
     {
       "source_id": "GMC-NANDED-CLINICAL-MATERIAL",
@@ -130,7 +168,9 @@
       "title": "Clinical material disclosures",
       "landing_url": "https://www.drscgmcnanded.in/public/index.php/nmcclinicalmaterial%28l%29",
       "source_type": "official_facility_disclosure",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "portal_discovered_specific_edition_review_pending",
       "notes": "Preserve edition and reporting period. Hospital workload is not district disease prevalence."
@@ -141,10 +181,14 @@
       "title": "LGD_Districts GeoParquet (Nanded extract: dist_lgd 485, dtcode11 511)",
       "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/districts",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["district"],
+      "geography_level": [
+        "district"
+      ],
       "reuse_status": "review_required",
       "verification_status": "geometry_and_codes_checked_not_cadastral",
-      "verified_locators": ["LGD_Districts.parquet filtered by dtcode11='511' (dist_lgd=485, state_lgd=27)"],
+      "verified_locators": [
+        "LGD_Districts.parquet filtered by dtcode11='511' (dist_lgd=485, state_lgd=27)"
+      ],
       "notes": "Extracted in WGS84 (OGC:CRS84), ST_IsValid=true, spheroidal area 10,532.4 sq km (Census 2011 reference 10,528 sq km). Simplified with ST_SimplifyPreserveTopology(0.0005 deg) for web display. Administrative reference mirror, not a cadastral survey; cross-check against Survey of India / revenue records in Milestone 2."
     },
     {
@@ -153,10 +197,14 @@
       "title": "LGD_Subdistricts GeoParquet (Nanded 16 talukas extract: subdt_lgd 4095-4110)",
       "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/subdistricts",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["subdistrict"],
+      "geography_level": [
+        "subdistrict"
+      ],
       "reuse_status": "review_required",
       "verification_status": "geometry_and_codes_checked_not_cadastral",
-      "verified_locators": ["LGD_Subdistricts.parquet filtered by dtcode11='511' (16 rows: sdtcode11 04095-04110)"],
+      "verified_locators": [
+        "LGD_Subdistricts.parquet filtered by dtcode11='511' (16 rows: sdtcode11 04095-04110)"
+      ],
       "notes": "All 16 Nanded talukas present in WGS84 (OGC:CRS84), all ST_IsValid=true, sum of unsimplified spheroidal areas = 10,532.35 sq km. MultiPolygons preserved for Hadgaon, Nanded and Mudkhed. Simplified with ST_SimplifyPreserveTopology(0.0005 deg) for responsive web rendering; not a cadastral survey."
     },
     {
@@ -165,10 +213,14 @@
       "title": "LGD_Villages GeoParquet (Nanded extract: 1,588 distinct villages)",
       "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/villages",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["revenue_village"],
+      "geography_level": [
+        "revenue_village"
+      ],
       "reuse_status": "review_required",
       "verification_status": "reconciled_with_census_and_datameet_exceptions_logged",
-      "verified_locators": ["LGD_Villages.parquet filtered by dtcode11='511' OR dist_lgd=485 (1,660 raw rows -> 1,588 dissolved distinct non-zero vil_lgd + 21 unassigned parcels logged)"],
+      "verified_locators": [
+        "LGD_Villages.parquet filtered by dtcode11='511' OR dist_lgd=485 (1,660 raw rows -> 1,588 dissolved distinct non-zero vil_lgd + 21 unassigned parcels logged)"
+      ],
       "notes": "Split MultiPolygon fragments (51 rows) dissolved by vil_lgd via ST_Union_Agg; 1 invalid geometry (544256 Ambadi Tanda, Kinwat) repaired with ST_Buffer(0) preserving 3.1072 sq km; 15 invalidated villages flagged explicitly; 21 null/zero vil_lgd parcels (including 10 NWCMC urban parcels) preserved in data/reports/village-reconciliation.json. Simplified at 0.0002 deg; not cadastral."
     },
     {
@@ -178,10 +230,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/census-2011",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2011",
-      "geography_level": ["revenue_village"],
+      "geography_level": [
+        "revenue_village"
+      ],
       "reuse_status": "review_required",
       "verification_status": "joined_on_vilcode11_historical_2011",
-      "verified_locators": ["Census_Villages.parquet filtered by dtcode11='511' OR DT_LGD=485 (1,609 rows, all with t_pop2011)"],
+      "verified_locators": [
+        "Census_Villages.parquet filtered by dtcode11='511' OR DT_LGD=485 (1,609 rows, all with t_pop2011)"
+      ],
       "notes": "Provides historical Census 2011 total village population (t_pop2011). 1,560 of 1,588 LGD villages match on vilcode11; 49 Census-only entries (including urbanizing Himayatnagar and Mugat, plus uninhabited villages) are logged in data/reports/village-reconciliation.json. Historical 2011 data is not current population."
     },
     {
@@ -190,10 +246,14 @@
       "title": "Maharashtra village crosswalk CSV (mh.csv, Nanded district_code_2011=511)",
       "landing_url": "https://github.com/datameet/indian_village_boundaries/tree/master/mh",
       "source_type": "open_community_crosswalk",
-      "geography_level": ["revenue_village"],
+      "geography_level": [
+        "revenue_village"
+      ],
       "reuse_status": "review_required",
       "verification_status": "cross_checked_against_lgd_and_census",
-      "verified_locators": ["mh/mh.csv filtered by district_code_2011='511' (1,723 rows across subdistricts 4095-4110)"],
+      "verified_locators": [
+        "mh/mh.csv filtered by district_code_2011='511' (1,723 rows across subdistricts 4095-4110)"
+      ],
       "notes": "Used strictly as a cross-check table for reconciliation (1,560 codes match LGD; 42 codes absent from LGD logged). Source license documented by Data{Meet} as ODbL / CC BY where applicable."
     },
     {
@@ -203,10 +263,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2025",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "spatially_audited_with_exceptions_quarantined",
-      "verified_locators": ["Datagov_NIN_Health_Facilties_2025.parquet spatially audited against LGD district/talukas"],
+      "verified_locators": [
+        "Datagov_NIN_Health_Facilties_2025.parquet spatially audited against LGD district/talukas"
+      ],
       "notes": "307 rows pass district & reported-taluka polygon containment (277 unique coords + 30 shared coords flagged). 124 taluka-mismatch rows (including RH Umari) and 75 outside-district rows (including PHC Moghali in Hingoli coords) are quarantined in data/reports/facility-reconciliation.json."
     },
     {
@@ -216,10 +280,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2025",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "directory_points_in_district_personal_fields_removed",
-      "verified_locators": ["NHP_Hospital_Directory_2025.parquet clipped inside Nanded polygon"],
+      "verified_locators": [
+        "NHP_Hospital_Directory_2025.parquet clipped inside Nanded polygon"
+      ],
       "notes": "Mostly private/clinic hospitals. Personal nodal-person fields excluded. Source Total_Num_Beds='0' normalized to null (not reported) rather than zero beds. Several entries share street-level geocodes."
     },
     {
@@ -229,10 +297,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2015",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "historical_directory_2015",
-      "verified_locators": ["Datagov_NHP_Blood_Banks_2015.parquet clipped inside Nanded polygon"],
+      "verified_locators": [
+        "Datagov_NHP_Blood_Banks_2015.parquet clipped inside Nanded polygon"
+      ],
       "notes": "Historical 2015 edition; current licensing, operating hours and blood availability require fresh verification."
     },
     {
@@ -241,10 +313,14 @@
       "title": "Bharatmaps Health Centers (Nanded cross-check: 430 entries)",
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "cross_check_summary_only",
-      "verified_locators": ["Bharatmaps_Health_Centers.parquet clipped inside Nanded polygon (356 SC, 67 PHC, 4 CHC, 2 SDH, 1 DH)"],
+      "verified_locators": [
+        "Bharatmaps_Health_Centers.parquet clipped inside Nanded polygon (356 SC, 67 PHC, 4 CHC, 2 SDH, 1 DH)"
+      ],
       "notes": "Used as a cross-check count against MoHFW RHS 2022-23 and NIN 2025."
     },
     {
@@ -254,10 +330,14 @@
       "landing_url": "https://nhm.tn.gov.in/wp-content/uploads/2026/Key_Statistics/RHS/RHS%202022-23.pdf",
       "source_type": "official_statistical_report",
       "publication_date": "2023-03-31",
-      "geography_level": ["district"],
+      "geography_level": [
+        "district"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified_from_branch_audit",
-      "verified_locators": ["Printed page 104, Nanded district row as of 31 March 2023"],
+      "verified_locators": [
+        "Printed page 104, Nanded district row as of 31 March 2023"
+      ],
       "notes": "Aggregate counts only (377 SC, 68 rural + 16 urban PHC, 14 rural + 1 urban CHC, 4 SDH, 1 DH, 1 Medical College). Integrated from unmerged research branches."
     },
     {
@@ -266,10 +346,14 @@
       "title": "LivingAtlas Health Facilities (Nanded extract: 733 points used for NDMC city coordinate repair)",
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "used_selectively_for_city_coord_repair",
-      "verified_locators": ["LivingAtlas_Health_Facilities.parquet clipped inside Nanded polygon"],
+      "verified_locators": [
+        "LivingAtlas_Health_Facilities.parquet clipped inside Nanded polygon"
+      ],
       "notes": "Used selectively to repair NIN 2025 broken Loha coordinates for NDMC Hyderbagh (77.33357, 19.15530) and NDMC Jangamwadi Municipal Hospital (77.30318, 19.17922)."
     },
     {
@@ -279,10 +363,16 @@
       "landing_url": "https://nanded.gov.in/demography/",
       "source_type": "secondary_republished_census",
       "publication_date": "2011",
-      "geography_level": ["district", "subdistrict", "town"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "town"
+      ],
       "reuse_status": "review_required",
       "verification_status": "exact_district_sum_verified_3361292",
-      "verified_locators": ["16 taluka subdistrict pages 4095-4110; sums equal 3,361,292 total (2,447,394 rural + 913,898 urban)"],
+      "verified_locators": [
+        "16 taluka subdistrict pages 4095-4110; sums equal 3,361,292 total (2,447,394 rural + 913,898 urban)"
+      ],
       "notes": "Historical 2011 Census counts; post-2011 urban/Nagar Panchayat reclassifications are not reflected."
     },
     {
@@ -292,10 +382,15 @@
       "landing_url": "https://github.com/pratapvardhan/NFHS-5",
       "source_type": "secondary_transcribed_survey_table",
       "publication_date": "2021",
-      "geography_level": ["state", "district"],
+      "geography_level": [
+        "state",
+        "district"
+      ],
       "reuse_status": "review_required",
       "verification_status": "secondary_csv_pending_primary_pdf_spotcheck",
-      "verified_locators": ["NFHS-5-Districts.csv District='Nanded' (104 rows) joined to NFHS-5-States.csv state='Maharashtra' (100 matched)"],
+      "verified_locators": [
+        "NFHS-5-Districts.csv District='Nanded' (104 rows) joined to NFHS-5-States.csv state='Maharashtra' (100 matched)"
+      ],
       "notes": "Household survey estimates apply to Nanded district as a whole; NEVER downscale to talukas or villages. Suppressed (<25 unweighted cases) rows stored as null; 25-49 unweighted case notes preserved. NFHS-6 district PDF retrieval still pending."
     },
     {
@@ -305,10 +400,15 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2024",
-      "geography_level": ["subdistrict", "village"],
+      "geography_level": [
+        "subdistrict",
+        "village"
+      ],
       "reuse_status": "review_required",
       "verification_status": "filtered_to_lgd_talukas_with_bad_geocodes_excluded",
-      "verified_locators": ["GatiShakti_ICDS_Anganvadis.parquet filtered to sdtcode_lg 4095-4110 (3,995 AWCs joined to 1,066 LGD villages)"],
+      "verified_locators": [
+        "GatiShakti_ICDS_Anganvadis.parquet filtered to sdtcode_lg 4095-4110 (3,995 AWCs joined to 1,066 LGD villages)"
+      ],
       "notes": "Aggregated cleanly to taluka and LGD village counts to keep the atlas responsive and uncluttered; 48 rows with other-district LGD codes (bad geocodes) are excluded."
     },
     {
@@ -318,10 +418,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/education",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2020",
-      "geography_level": ["institution"],
+      "geography_level": [
+        "institution"
+      ],
       "reuse_status": "review_required",
       "verification_status": "clipped_to_nanded_with_ownership_separated",
-      "verified_locators": ["NCOG_Colleges.parquet clipped to Nanded LGD talukas (5 inside + 1 bad-coord flagged)"],
+      "verified_locators": [
+        "NCOG_Colleges.parquet clipped to Nanded LGD talukas (5 inside + 1 bad-coord flagged)"
+      ],
       "notes": "Ownership kept separate from MUHS/SRTMU affiliation. Incomplete relative to live MUHS/NCISM/DMER lists (e.g., Govt Ayurved College Nanded pending primary citation)."
     },
     {
@@ -330,10 +434,16 @@
       "title": "OpenFreeMap keyless vector basemap styles (Positron / Fiord / Liberty)",
       "landing_url": "https://openfreemap.org/",
       "source_type": "open_basemap_tiles",
-      "geography_level": ["world"],
+      "geography_level": [
+        "world"
+      ],
       "reuse_status": "approved_open_attribution",
       "verification_status": "live_http_200_keyless_verified",
-      "verified_locators": ["https://tiles.openfreemap.org/styles/positron", "https://tiles.openfreemap.org/styles/fiord", "https://tiles.openfreemap.org/styles/liberty"],
+      "verified_locators": [
+        "https://tiles.openfreemap.org/styles/positron",
+        "https://tiles.openfreemap.org/styles/fiord",
+        "https://tiles.openfreemap.org/styles/liberty"
+      ],
       "notes": "Replaced CARTO raster tiles after CARTO began injecting 'API KEY REQUIRED' watermarks on unauthenticated requests."
     },
     {
@@ -342,10 +452,15 @@
       "title": "Official District Hospitals & Major Health Facilities Directory",
       "landing_url": "https://nanded.gov.in/public-utility-category/hospitals/",
       "source_type": "official_directory",
-      "geography_level": ["district", "facility"],
+      "geography_level": [
+        "district",
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "verified_public_directory",
-      "verified_locators": ["Dr. Shankarrao Chavan Govt Hospital (Vishnupuri), Government Women's Hospital (Shyam Nagar), S.G.G.S. Memorial Govt Hospital (Vazirabad)"],
+      "verified_locators": [
+        "Dr. Shankarrao Chavan Govt Hospital (Vishnupuri), Government Women's Hospital (Shyam Nagar), S.G.G.S. Memorial Govt Hospital (Vazirabad)"
+      ],
       "notes": "Provides addresses and institutional contacts for major government hospitals."
     },
     {
@@ -354,10 +469,14 @@
       "title": "SCGMC Nanded Official Institutional Disclosures (MBBS Intake & Departments)",
       "landing_url": "https://drscgmcnanded.in/",
       "source_type": "official_facility_disclosure",
-      "geography_level": ["institution"],
+      "geography_level": [
+        "institution"
+      ],
       "reuse_status": "review_required",
       "verification_status": "web_checked_bed_conflict_flagged",
-      "verified_locators": ["150 MBBS seats/year (15% AIQ, 84% State Merit, 1 Central seat); 21 departments"],
+      "verified_locators": [
+        "150 MBBS seats/year (15% AIQ, 84% State Merit, 1 Central seat); 21 departments"
+      ],
       "notes": "Hospital bed disclosures vary (~750 vs ~1,080 across sources); conflict preserved transparently pending primary inspection."
     },
     {
@@ -366,10 +485,14 @@
       "title": "Government Ayurved College & Hospital Official Website (est. 1956)",
       "landing_url": "https://gacnanded.com/",
       "source_type": "official_facility_disclosure",
-      "geography_level": ["institution"],
+      "geography_level": [
+        "institution"
+      ],
       "reuse_status": "review_required",
       "verification_status": "web_checked_pending_coord",
-      "verified_locators": ["100 BAMS seats (up to 125 incl. EWS); 230 IPD beds at attached hospital; Vazirabad, Nanded 431601; MUHS affiliated"],
+      "verified_locators": [
+        "100 BAMS seats (up to 125 incl. EWS); 230 IPD beds at attached hospital; Vazirabad, Nanded 431601; MUHS affiliated"
+      ],
       "notes": "Absent from AISHE 2020 mirror; coordinate kept null (unmapped) until verified."
     },
     {
@@ -379,10 +502,14 @@
       "landing_url": "https://hdl.handle.net/10568/119934",
       "source_type": "official_statistical_report",
       "publication_date": "2022",
-      "geography_level": ["district"],
+      "geography_level": [
+        "district"
+      ],
       "reuse_status": "review_required",
       "verification_status": "discovered_pending_pdf_extraction",
-      "verified_locators": ["CGSpace handle 10568/119934"],
+      "verified_locators": [
+        "CGSpace handle 10568/119934"
+      ],
       "notes": "Secondary analytical synthesis of NFHS-5 nutrition and intervention indicators for Nanded."
     },
     {
@@ -391,10 +518,15 @@
       "title": "National Family Health Survey (NFHS) Official Portal & DHS Maharashtra Report",
       "landing_url": "https://www.nfhsiips.in",
       "source_type": "official_survey_portal",
-      "geography_level": ["state", "district"],
+      "geography_level": [
+        "state",
+        "district"
+      ],
       "reuse_status": "review_required",
       "verification_status": "primary_portal_reference",
-      "verified_locators": ["DHS Program Maharashtra NFHS-5 Final Report (FA35) & NFHS official portal; 53.5% 4+ ANC and 76.1% child anaemia independently corroborated by nhsrcindia.org"],
+      "verified_locators": [
+        "DHS Program Maharashtra NFHS-5 Final Report (FA35) & NFHS official portal; 53.5% 4+ ANC and 76.1% child anaemia independently corroborated by nhsrcindia.org"
+      ],
       "notes": "Primary reference for spot-checking the transcribed NFHS-5 CSV values."
     },
     {
@@ -403,10 +535,14 @@
       "title": "OpenStreetMap node 7225067235 — Rural Hospital, Umri (SH44, 431807)",
       "landing_url": "https://www.openstreetmap.org/node/7225067235",
       "source_type": "open_community_crosswalk",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "approved_open_attribution",
       "verification_status": "verified_inside_reported_taluka_polygon",
-      "verified_locators": ["19.0364910, 77.6413900 verified inside LGD Umri (4103) / Peth Umri (M Cl) 802740"],
+      "verified_locators": [
+        "19.0364910, 77.6413900 verified inside LGD Umri (4103) / Peth Umri (M Cl) 802740"
+      ],
       "notes": "Used to cross-repair NIN-20673 RH Umari from its faulty Hadgaon coordinate (19.36552, 77.64729)."
     },
     {
@@ -416,10 +552,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/16111524191749201952.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2025-04",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF page 14"],
+      "verified_locators": [
+        "PDF page 14"
+      ],
       "notes": "Contains Nanded Vishnupuri food poisoning event MH/NAN/2025/16/692 (52 cases, 0 deaths)."
     },
     {
@@ -429,10 +571,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/63053630001754370208.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2025-06",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF page 12"],
+      "verified_locators": [
+        "PDF page 12"
+      ],
       "notes": "Contains Nanded Amarabad Tanda (N.V.), Ardhapur suspected food poisoning event MH/NAN/2025/22/941 (9 cases, 0 deaths)."
     },
     {
@@ -442,10 +590,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/24052485791772688905.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2026-01",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF page 11"],
+      "verified_locators": [
+        "PDF page 11"
+      ],
       "notes": "Contains Nanded Wadgaon (Nanded taluka) ADD event MH/NAN/2026/3/71 (17 cases, 0 deaths)."
     },
     {
@@ -455,10 +609,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/8630356681773634091.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2026-02",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF pages 15–16"],
+      "verified_locators": [
+        "PDF pages 15–16"
+      ],
       "notes": "Contains Nanded Islapur (Kinwat) Hepatitis A event MH/NAN/2026/6/191 (12 reported cases, 0 deaths; 20 serum samples tested, 13 positive IgM ELISA — sample counts kept separate from cases)."
     },
     {
@@ -468,10 +628,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/97194154481779188517.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2026-04",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF page 20"],
+      "verified_locators": [
+        "PDF page 20"
+      ],
       "notes": "Contains Nanded Kawalguda (Bk.), Umri suspected food poisoning event MH/NAN/2026/15/603 (65 cases, 0 deaths; treated at PHC Umri, RH Umri & GMC Nanded)."
     },
     {
@@ -481,10 +647,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/8178881601796639955.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2026-08",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF pages 17–18"],
+      "verified_locators": [
+        "PDF pages 17–18"
+      ],
       "notes": "Contains Nanded Kopra (Kinwat) Dengue event MH/NAN/2026/32/1326 (20 cases, 0 deaths, 6 positive IgM ELISA)."
     },
     {
@@ -494,10 +666,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/90042901721796639986.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2026-08",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF page 12"],
+      "verified_locators": [
+        "PDF page 12"
+      ],
       "notes": "Contains Nanded Amraabad (Deglur) suspected food poisoning event MH/NAN/2026/33/1355 (32 cases, 0 deaths; treated at SDH Degloor)."
     },
     {
@@ -507,10 +685,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/72062735331796640075.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2026-09",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF pages 15–16"],
+      "verified_locators": [
+        "PDF pages 15–16"
+      ],
       "notes": "Contains Nanded Wadgaon (Hadgaon) ashram shala fever event MH/NAN/2026/36/1473 (18 cases, 0 deaths; 13 Dengue IgM ELISA negative)."
     },
     {
@@ -520,11 +704,207 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/35485102151796640105.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2026-09",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF page 15"],
+      "verified_locators": [
+        "PDF page 15"
+      ],
       "notes": "Contains Nanded Harbal (Kandhar) fever event MH/NAN/2026/37/1519 (15 cases, 0 deaths; 7 Dengue IgM ELISA negative). Resolves earlier discovery lead."
+    },
+    {
+      "source_id": "IDSP-W42-2025",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 42 of 2025 (13–19 Oct 2025)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/72841139511764924759.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2025-10",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 30"
+      ],
+      "notes": "Contains Nanded Chainapur Tanda (Ardhapur) ADD event MH/NAN/2025/42/1905 (97 cases, 0 deaths)."
+    },
+    {
+      "source_id": "IDSP-W48-2025",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 48 of 2025 (24–30 Nov 2025)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/89531768051768972281.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2025-11",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 16"
+      ],
+      "notes": "Contains Nanded Hyderbagh Cholera event MH/NAN/2025/48/2149 (10 cases, 0 deaths, 2/4 stool culture positive)."
+    },
+    {
+      "source_id": "IDSP-W02-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 2 of 2023 (9–15 Jan 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/5598982481677737839.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-01",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF pages 7–8"
+      ],
+      "notes": "Contains 3 Nanded Measles events: Hyderbagh, Kinwat Islampura, and PO-Rahati."
+    },
+    {
+      "source_id": "IDSP-W17-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 17 of 2023 (24–30 Apr 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/48854385361688450498.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-04",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 6"
+      ],
+      "notes": "Contains Walki Bk (Hadgaon) Dengue event MH/NAN/2023/17/338 (13 cases, 4/13 positive)."
+    },
+    {
+      "source_id": "IDSP-W35-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 35 of 2023 (28 Aug–3 Sep 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/6334518031698667764.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-09",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 19"
+      ],
+      "notes": "Contains Himayatnagar AES event MH/NAN/2023/35/1115 (21 cases, 1 death, 0/21 JE negative)."
+    },
+    {
+      "source_id": "IDSP-W42-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 42 of 2023 (16–22 Oct 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/17113853891702917780.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-10",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF pages 19, 27"
+      ],
+      "notes": "Contains 5 Nanded events: Yelegaon, Osmannagar, Umribazar, Chandola (Dengue) & Bhumpur/Dundra (Scrub Typhus, 1 death)."
+    },
+    {
+      "source_id": "IDSP-W45-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 45 of 2023 (6–12 Nov 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/58496833651705032329.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-11",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF pages 12, 17"
+      ],
+      "notes": "Contains 3 Nanded Dengue events: Dhamangaon, Manatha (1 death; internal lab-note conflict preserved), and Dhamandari."
+    },
+    {
+      "source_id": "IDSP-W38-2022",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 38 of 2022 (19–25 Sep 2022)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/78391596911671087086.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2022-09",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Contains Jaldhara (Kinwat) ashram school ADD event MH/NAN/2022/38/769 (56 cases; 11/56 food samples positive)."
+    },
+    {
+      "source_id": "IDSP-W50-2022",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 50 of 2022 (12–18 Dec 2022)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/2882454301676010303.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2022-12",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 5"
+      ],
+      "notes": "Contains Shimpala (Biloli) Salmonella ADD event MH/KAJ/2022/50/995 (121 cases; official PDF typo prefix KAJ)."
+    },
+    {
+      "source_id": "IDSP-W47-2021",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 47 of 2021 (22–28 Nov 2021)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/99070210871642594974.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2021-11",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 4"
+      ],
+      "notes": "Contains Digras(K) (Kandhar) 250-case Food Poisoning and Nagral (Deglur) 9-case Chikungunya events."
     }
   ]
 }

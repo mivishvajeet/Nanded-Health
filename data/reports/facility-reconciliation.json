@@ -38,7 +38,7 @@
     "directory_point_in_district": 5,
     "cross_repaired_osm": 1
   },
-  "quarantined_count": 88,
+  "quarantined_count": 86,
   "quarantined_by_reason": {
     "non_nanded_taluka_in_bbox": 28,
     "taluka_mismatch_flagged": 36,
@@ -506,16 +506,6 @@
       "lat": 18.60196
     },
     {
-      "id": "NIN-120343",
-      "name": "Shahapur",
-      "category": "subcentre",
-      "reported_taluka": "Deglur",
-      "spatial_taluka": null,
-      "reason": "outside_district_flagged",
-      "lon": 77.37559,
-      "lat": 18.36167
-    },
-    {
       "id": "NIN-188710",
       "name": "Shilvani",
       "category": "subcentre",
@@ -914,16 +904,6 @@
       "reason": "taluka_mismatch_flagged",
       "lon": 77.52921,
       "lat": 18.84784
-    },
-    {
-      "id": "NIN-56917",
-      "name": "NDMC Arabgalli",
-      "category": "urban_centre",
-      "reported_taluka": "Nanded",
-      "spatial_taluka": "Loha",
-      "reason": "taluka_mismatch_flagged",
-      "lon": 77.18133,
-      "lat": 19.10464
     }
   ],
   "key_fixes_applied": [

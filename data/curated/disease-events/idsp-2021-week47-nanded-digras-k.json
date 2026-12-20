@@ -1,0 +1,80 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2021/47/0665",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Food Poisoning",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Digras (K)",
+    "subcentre_as_reported": "SC Digras(K)",
+    "taluka_as_reported": "Kandhar",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "545439",
+    "matched_village_census_2011_code": "545439",
+    "matched_village_name_lgd": "Digras Kh.",
+    "matched_gp_name": "DIGRAS (KH)",
+    "join_basis": "Exact match inside Kandhar (4108): Digras Kh. (545439, GP DIGRAS (KH)) matches Digras(K), under PHC Kurula (Kurla 545423). Distinct from Digras Bk. (545438)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 47,
+    "year": 2021,
+    "bulletin_period": "22 November 2021 to 28 November 2021",
+    "event_id": "MH/NAN/2021/47/0665",
+    "reported_start_date": "2021-11-23",
+    "reported_end_date": "2021-11-24",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 250,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 4,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "4 vomitus and stool samples sent to Dr. SCGMC Nanded; result awaited at time of Week 47 bulletin.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "narrative_summary": "250 cases of loose motion, vomiting, and abdominal pain at SC Digras(K), PHC Kurula, Kandhar — largest single Nanded outbreak extracted across 2021–2026 bulletins. 4 samples sent to Dr. SCGMC Nanded (result awaited).",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "PHC Kurula",
+      "role": "reporting_phc",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    },
+    {
+      "facility_name_as_reported": "Dr. SCGMC Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W47-2021",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/99070210871642594974.pdf",
+      "locator": "PDF page 4",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Historical November 2021 episode; final lab result not published in Week 47 bulletin (stored as null)."
+    ]
+  },
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "laboratory_testing"
+    }
+  ]
+}

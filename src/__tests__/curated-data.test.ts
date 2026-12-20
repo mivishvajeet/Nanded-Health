@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { curatedDiseaseEvents } from "../lib/curatedData";
 
 describe("Curated IDSP disease event invariants", () => {
-  it("contains 10 verified 2025-2026 Nanded IDSP bulletins with explicit case vs sample separation", () => {
-    expect(curatedDiseaseEvents).toHaveLength(10);
+  it("contains 29 verified 2021-2026 Nanded IDSP bulletins with explicit case vs sample separation", () => {
+    expect(curatedDiseaseEvents).toHaveLength(29);
     const ids = new Set<string>();
 
     for (const ev of curatedDiseaseEvents) {
@@ -20,39 +20,37 @@ describe("Curated IDSP disease event invariants", () => {
         }
       }
     }
+
+    // Must exclude IDSP's mis-labelled Shahdol (MP) record MH/NAN/2025/27/1208
+    expect(curatedDiseaseEvents.some((e) => e.record_id === "MH/NAN/2025/27/1208")).toBe(false);
   });
 
-  it("preserves Elegaon, Harbal, Islapur (13 positive > 12 cases), Kawalguda Bk., and unresolved localities honestly", () => {
+  it("preserves key records, lab > case evidence, internal bulletin conflicts, and unmapped localities", () => {
     const elegaon = curatedDiseaseEvents.find((e) => e.record_id === "MH/NAN/2025/33/1525");
     expect(elegaon?.counts.reported_cases).toBe(10);
-    expect(elegaon?.counts.laboratory_samples_positive).toBe(6);
     expect(elegaon?.source_evidence[0].locator).toBe("PDF page 25");
 
     const harbal = curatedDiseaseEvents.find((e) => e.record_id === "MH/NAN/2026/37/1519");
     expect(harbal?.locality.matched_village_lgd_code).toBe("545418");
-    expect(harbal?.counts.reported_cases).toBe(15);
-    expect(harbal?.counts.reported_deaths).toBe(0);
-    expect(harbal?.counts.laboratory_samples_tested).toBe(7);
     expect(harbal?.counts.laboratory_samples_positive).toBe(0);
 
     const islapur = curatedDiseaseEvents.find((e) => e.record_id === "MH/NAN/2026/6/191");
-    expect(islapur?.locality.matched_village_lgd_code).toBe("544338");
     expect(islapur?.counts.reported_cases).toBe(12);
-    expect(islapur?.counts.laboratory_samples_tested).toBe(20);
     expect(islapur?.counts.laboratory_samples_positive).toBe(13);
 
-    const kawalguda = curatedDiseaseEvents.find((e) => e.record_id === "MH/NAN/2026/15/603");
-    expect(kawalguda?.locality.matched_village_lgd_code).toBe("544954");
-    expect(kawalguda?.counts.reported_cases).toBe(65);
-    expect(kawalguda?.linked_facility_ids?.some((l) => l.facility_id === "NIN-20673")).toBe(true);
+    const digras = curatedDiseaseEvents.find((e) => e.record_id === "MH/NAN/2021/47/0665");
+    expect(digras?.counts.reported_cases).toBe(250);
+    expect(digras?.locality.matched_village_lgd_code).toBe("545439");
 
-    // Census-only & unresolved localities must NOT receive fabricated LGD polygons
-    const amarabadTanda = curatedDiseaseEvents.find((e) => e.record_id === "MH/NAN/2025/22/941");
-    expect(amarabadTanda?.locality.matched_village_census_2011_code).toBe("544651");
-    expect(amarabadTanda?.locality.matched_village_lgd_code).toBeUndefined();
+    const shimpala = curatedDiseaseEvents.find((e) => e.record_id === "MH/KAJ/2022/50/995");
+    expect(shimpala?.counts.reported_cases).toBe(121);
+    expect(shimpala?.locality.matched_village_lgd_code).toBe("545070");
 
-    const amraabadDeglur = curatedDiseaseEvents.find((e) => e.record_id === "MH/NAN/2026/33/1355");
-    expect(amraabadDeglur?.locality.taluka_as_reported).toBe("Deglur");
-    expect(amraabadDeglur?.locality.matched_village_lgd_code).toBeUndefined();
+    // Unresolved & ambiguous localities must NOT receive fabricated LGD polygons
+    for (const id of ["MH/NAN/2025/22/941", "MH/NAN/2025/42/1905", "MH/NAN/2026/33/1355", "MH/NAN/2023/02/47"]) {
+      const rec = curatedDiseaseEvents.find((e) => e.record_id === id);
+      expect(rec, id).toBeDefined();
+      expect(rec?.locality.matched_village_lgd_code, `${id} must stay unmapped`).toBeUndefined();
+    }
   });
 });

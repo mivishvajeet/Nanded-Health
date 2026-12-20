@@ -45,5 +45,11 @@ describe("NFHS-5 Nanded district indicators", () => {
     expect(getDeltaTone(suppressed)).toBe("neutral");
 
     expect(getHighlightIndicators().length).toBeGreaterThanOrEqual(10);
+
+    // Protective & care-seeking indicators must always be higher_better
+    for (const num of [34, 62, 63, 64, 66]) {
+      const row = NFHS_INDICATORS.find((i) => i.num === num);
+      expect(row?.polarity, `indicator #${num}`).toBe("higher_better");
+    }
   });
 });

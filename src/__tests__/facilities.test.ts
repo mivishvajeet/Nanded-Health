@@ -11,12 +11,12 @@ import {
 import { isValidNandedCoordinate } from "../lib/geography";
 
 describe("Nanded v2 cross-repaired healthcare facilities", () => {
-  it("contains 505 unique mappable facilities with exact v2 category breakdown", () => {
+  it("contains 507 unique mappable facilities with exact v2 category breakdown", () => {
     expect(FACILITIES_DOC.schema_version).toBe(2);
-    expect(FACILITIES_DOC.mapped_count).toBe(505);
-    expect(NANDED_FACILITIES).toHaveLength(505);
-    expect(FACILITIES_DOC.cross_repaired_count).toBe(112);
-    expect(FACILITIES_DOC.cross_verified_count).toBe(342);
+    expect(FACILITIES_DOC.mapped_count).toBe(507);
+    expect(NANDED_FACILITIES).toHaveLength(507);
+    expect(FACILITIES_DOC.cross_repaired_count).toBe(114);
+    expect(FACILITIES_DOC.cross_verified_count).toBe(344);
     expect(FACILITIES_DOC.category_counts).toMatchObject({
       medical_college: 1,
       district_hospital: 1,
@@ -24,8 +24,8 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
       sdh: 4,
       chc_rh: 12,
       phc: 70,
-      urban_centre: 12,
-      subcentre: 375,
+      urban_centre: 13,
+      subcentre: 376,
       blood_bank: 3,
       directory_hospital: 25,
       other: 1,
@@ -72,7 +72,17 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
     expect(umari?.subdt_lgd).toBe("4103");
     expect(umari?.village_lgd).toBe("802740");
     expect(umari?.coord_status).toBe("cross_repaired_osm");
-    expect(FACILITIES_DOC.flagged_unmapped_count).toBe(88);
+
+    const arabgalli = NANDED_FACILITIES.find((f) => f.id === "NIN-56917");
+    expect(arabgalli?.subdt_lgd).toBe("4100");
+    expect(arabgalli?.village_lgd).toBe("802737");
+    expect(arabgalli?.coord_status).toBe("cross_repaired_livingatlas");
+
+    const shahapur = NANDED_FACILITIES.find((f) => f.id === "NIN-120343");
+    expect(shahapur?.subdt_lgd).toBe("4110");
+    expect(shahapur?.village_lgd).toBe("545626");
+    expect(shahapur?.coord_status).toBe("cross_repaired_livingatlas");
+    expect(FACILITIES_DOC.flagged_unmapped_count).toBe(86);
   });
 
   it("keeps the two distinct Kinwat Andhbori village sub-centres separated (>20 km apart)", () => {
@@ -95,7 +105,7 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
 
     const counts = getGroupCounts();
     const all = buildFacilitiesGeoJson(DEFAULT_ACTIVE_GROUPS);
-    expect(all.features).toHaveLength(505);
+    expect(all.features).toHaveLength(507);
 
     const onlyHospitals = buildFacilitiesGeoJson({
       ...DEFAULT_ACTIVE_GROUPS,

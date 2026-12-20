@@ -283,6 +283,10 @@ export function HomePage({ lang, theme }: HomePageProps) {
   }, [sortKey, sortDir]);
 
   const maxFac = useMemo(() => Math.max(...talukaRows.map((r) => r.facilities)), [talukaRows]);
+  const joinedEventCount = useMemo(
+    () => curatedDiseaseEvents.filter((e) => Boolean(e.locality.matched_village_lgd_code)).length,
+    []
+  );
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) setSortDir((d) => (d === "desc" ? "asc" : "desc"));
@@ -296,7 +300,7 @@ export function HomePage({ lang, theme }: HomePageProps) {
     { route: "map", en: "Interactive Map", mr: "नकाशा", meta: "16 talukas · 1,588 villages" },
     { route: "indicators", en: "Health Indicators", mr: "आरोग्य निर्देशक", meta: "104 NFHS-5 vs MH & India" },
     { route: "facilities", en: "Infrastructure", mr: "आरोग्य सुविधा", meta: `${FACILITIES_DOC.mapped_count} verified sites` },
-    { route: "diseases", en: "Disease & IDSP", mr: "रोग व निगराणी", meta: `${curatedDiseaseEvents.length} bulletins (2025–26)` },
+    { route: "diseases", en: "Disease & IDSP", mr: "रोग व निगराणी", meta: `${curatedDiseaseEvents.length} bulletins (2021–26)` },
     { route: "nutrition", en: "Anganwadi & Nutrition", mr: "अंगणवाडी व पोषण", meta: `${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} centres` },
     { route: "education", en: "Medical Education", mr: "वैद्यकीय शिक्षण", meta: "GMC, Ayurved, Dental & more" },
     { route: "case-studies", en: "Flagship Case Study", mr: "केस स्टडी", meta: "7 interactive chapters" },
@@ -456,7 +460,7 @@ export function HomePage({ lang, theme }: HomePageProps) {
           <p className="nh-dateline">
             <span>{FACILITIES_DOC.cross_repaired_count} broken pins repaired</span>
             <span>·</span>
-            <span>{curatedDiseaseEvents.length} IDSP PDFs read (2025–26)</span>
+            <span>{curatedDiseaseEvents.length} IDSP PDFs read (2021–26)</span>
             <span>·</span>
             <span>{awcGeo ? "4,121 Anganwadi points live" : "streaming 4,121 Anganwadis…"}</span>
           </p>
@@ -639,10 +643,10 @@ export function HomePage({ lang, theme }: HomePageProps) {
             },
             {
               k: "STEP 04 · DISEASE SURVEILLANCE",
-              h: "8 village-joined IDSP bulletins (2025–26)",
-              p: "Proportional rings mark reported episode counts across 6 talukas — from Vishnupuri (52) and Kawalguda Bk. (65) to Harbal P.K. (15). Two non-polygon records stay explicitly unmapped.",
-              fig: "250 total cases · 0 reported deaths · episodes ≠ prevalence",
-              link: { label: "Inspect all 10 IDSP records →", route: "diseases" as AppRoute },
+              h: `${joinedEventCount} village-joined IDSP bulletins (2021–26)`,
+              p: "Proportional rings mark reported episode counts across 12 talukas — from Digras Kh. (250) and Shimpala (121) to Harbal P.K. (15) and Elegaon (10). Unresolved records stay unmapped.",
+              fig: "Episodes ≠ annual incidence · lab positives kept separate",
+              link: { label: `Inspect all ${curatedDiseaseEvents.length} IDSP records →`, route: "diseases" as AppRoute },
             },
           ].map((s, idx) => (
             <div
@@ -690,7 +694,7 @@ export function HomePage({ lang, theme }: HomePageProps) {
             {storyStep === 0 && "01 / 04 · 16 talukas · 1,588 villages"}
             {storyStep === 1 && "02 / 04 · 4,626 mapped care points"}
             {storyStep === 2 && `03 / 04 · ${FACILITIES_DOC.cross_repaired_count} repair vectors`}
-            {storyStep === 3 && "04 / 04 · 8 village-joined IDSP bulletins"}
+            {storyStep === 3 && `04 / 04 · ${joinedEventCount} village-joined IDSP bulletins`}
           </div>
           <div className="nh-stage-key" aria-hidden="true">
             {storyStep === 0 && (
@@ -976,13 +980,13 @@ export function HomePage({ lang, theme }: HomePageProps) {
                 <td className="num"><b>{ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")}</b></td>
                 <td className="num hide-sm"><b>{NANDED_VILLAGES.length.toLocaleString("en-IN")}</b></td>
                 <td className="num hide-sm"><b>{CENSUS_2011_DOC.district_total.toLocaleString("en-IN")}</b></td>
-                <td className="num"><b>8 joined*</b></td>
+                <td className="num"><b>{joinedEventCount} joined*</b></td>
               </tr>
             </tfoot>
           </table>
         </div>
         <p className="nh-fine">
-          * 2 of the {curatedDiseaseEvents.length} verified IDSP bulletins have no LGD village polygon (Amarabad Tanda, Census-only <code>544651</code>; Amraabad, Deglur unresolved). Census 2011 totals are historical denominators.
+          * {curatedDiseaseEvents.length - joinedEventCount} of the {curatedDiseaseEvents.length} verified IDSP bulletins have no LGD village polygon (Amarabad Tanda <code>544651</code>, Chainapur Tanda, Amraabad Deglur, and Rahati homonym). Census 2011 totals are historical denominators.
         </p>
       </section>
 

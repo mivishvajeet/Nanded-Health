@@ -1,0 +1,85 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2021/47/0666",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Chikungunya",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Nagral",
+    "subcentre_as_reported": "SC Tadkhel",
+    "taluka_as_reported": "Deglur",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "545653",
+    "matched_village_census_2011_code": "545653",
+    "matched_village_name_lgd": "Nagral",
+    "matched_gp_name": "NAGRAL",
+    "join_basis": "Exact match inside Deglur (4110): Nagral (545653, GP NAGRAL), served by SC Tadkhel (545609) and PHC Markhel (545674)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 47,
+    "year": 2021,
+    "bulletin_period": "22 November 2021 to 28 November 2021",
+    "event_id": "MH/NAN/2021/47/0666",
+    "reported_start_date": "2021-11-23",
+    "reported_end_date": "2021-11-28",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 9,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 5,
+    "laboratory_samples_positive": 5,
+    "laboratory_note": "5 blood samples sent to Dr. SCGMC Nanded; all 5 positive for Chikungunya.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "narrative_summary": "9 Chikungunya cases in Nagral (SC Tadkhel, PHC Markhel), Deglur. 5/5 blood samples positive at Dr. SCGMC Nanded. District RRT investigated.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "PHC Markhel",
+      "role": "reporting_phc",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    },
+    {
+      "facility_name_as_reported": "Dr. SCGMC Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W47-2021",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/99070210871642594974.pdf",
+      "locator": "PDF page 4",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Historical November 2021 episode; 5 positive blood samples are not extra cases."
+    ]
+  },
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-94402",
+      "label": "PHC Markhel (repaired)",
+      "role": "reporting_phc"
+    },
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "laboratory_testing"
+    }
+  ]
+}

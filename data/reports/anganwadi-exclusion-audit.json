@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "source_id": "GATISHAKTI-ICDS-ANGANWADIS",
+  "raw_rows_matched_nanded_label": 4169,
+  "verified_in_nanded_lgd_talukas": 4121,
+  "excluded_outside_nanded_lgd_talukas": 48,
+  "by_foreign_sdtcode_lgd": [
+    {
+      "sdtcode_lg": "4086",
+      "count": 8
+    },
+    {
+      "sdtcode_lg": "4087",
+      "count": 6
+    },
+    {
+      "sdtcode_lg": "4115",
+      "count": 5
+    },
+    {
+      "sdtcode_lg": "4114",
+      "count": 3
+    },
+    {
+      "sdtcode_lg": "4089",
+      "count": 2
+    },
+    {
+      "sdtcode_lg": "4088",
+      "count": 2
+    },
+    {
+      "sdtcode_lg": "4229",
+      "count": 2
+    },
+    {
+      "sdtcode_lg": "4527",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "5043",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4085",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4338",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4090",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4370",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4341",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4123",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4228",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "5456",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4233",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "3994",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "1481",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4164",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4166",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4168",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4190",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4191",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4194",
+      "count": 1
+    },
+    {
+      "sdtcode_lg": "4193",
+      "count": 1
+    }
+  ],
+  "records": [
+    {
+      "awc_code": "27511060719.0",
+      "awc_name": "Rampur (Mini)",
+      "project": "Degloor",
+      "reported_taluka": "Rajendranagar",
+      "sdtcode_lg": "4527",
+      "dtcode_lg": "518",
+      "lat": 17.35175,
+      "lon": 78.42908
+    },
+    {
+      "awc_code": "27511160208.0",
+      "awc_name": "Ghungrala No 2 Awc",
+      "project": "Naigaon Khai.",
+      "reported_taluka": "Rentachintala",
+      "sdtcode_lg": "5043",
+      "dtcode_lg": "506",
+      "lat": 16.55163,
+      "lon": 79.54838
+    },
+    {
+      "awc_code": "27511190717.0",
+      "awc_name": "Navargaon",
+      "project": "Kinwat (North)",
+      "reported_taluka": "Ghatanji",
+      "sdtcode_lg": "4089",
+      "dtcode_lg": "500",
+      "lat": 19.96702,
+      "lon": 78.23177
+    },
+    {
+      "awc_code": "27511190715.0",
+      "awc_name": "Mohada",
+      "project": "Kinwat (North)",
+      "reported_taluka": "Ghatanji",
+      "sdtcode_lg": "4089",
+      "dtcode_lg": "500",
+      "lat": 19.93543,
+      "lon": 78.28552
+    },
+    {
+      "awc_code": "27511130222.0",
+      "awc_name": "Rui M",
+      "project": "Mahur",
+      "reported_taluka": "Mahagaon",
+      "sdtcode_lg": "4087",
+      "dtcode_lg": "500",
+      "lat": 19.87157,
+      "lon": 77.88764
+    },
+    {
+      "awc_code": "27511130207.0",
+      "awc_name": "Gundawad Tanda",
+      "project": "Mahur",
+      "reported_taluka": "Mahagaon",
+      "sdtcode_lg": "4087",
+      "dtcode_lg": "500",
+      "lat": 19.86293,
+      "lon": 77.88442
+    },
+    {
+      "awc_code": "27511130219.0",
+      "awc_name": "Pavnala Khalcha",
+      "project": "Mahur",
+      "reported_taluka": "Mahagaon",
+      "sdtcode_lg": "4087",
+      "dtcode_lg": "500",
+      "lat": 19.89917,
+      "lon": 77.9005
+    },
+    {
+      "awc_code": "27511130139.0",
+      "awc_name": "Umara Tanda",
+      "project": "Mahur",
+      "reported_taluka": "Arni",
+      "sdtcode_lg": "4088",
+      "dtcode_lg": "500",
+      "lat": 19.93561,
+      "lon": 77.91942
+    },
+    {
+      "awc_code": "27511130124.0",
+      "awc_name": "Lakhmapur",
+      "project": "Mahur",
+      "reported_taluka": "Arni",
+      "sdtcode_lg": "4088",
+      "dtcode_lg": "500",
+      "lat": 19.92077,
+      "lon": 77.91657
+    },
+    {
+      "awc_code": "27511080802.0",
+      "awc_name": "Amgavhan 2",
+      "project": "Hadgaon",
+      "reported_taluka": "Pusad",
+      "sdtcode_lg": "4085",
+      "dtcode_lg": "500",
+      "lat": 19.70062,
+      "lon": 77.49081
+    },
+    {
+      "awc_code": "27511080414.0",
+      "awc_name": "Manula (Mini)",
+      "project": "Hadgaon",
+      "reported_taluka": "Umarkhed",
+      "sdtcode_lg": "4086",
+      "dtcode_lg": "500",
+      "lat": 19.66932,
+      "lon": 77.54994
+    },
+    {
+      "awc_code": "27511080709.0",
+      "awc_name": "Matala",
+      "project": "Hadgaon",
+      "reported_taluka": "Umarkhed",
+      "sdtcode_lg": "4086",
+      "dtcode_lg": "500",
+      "lat": 19.65113,
+      "lon": 77.60868
+    },
+    {
+      "awc_code": "27511130201.0",
+      "awc_name": "Anaml M",
+      "project": "Mahur",
+      "reported_taluka": "Mahagaon",
+      "sdtcode_lg": "4087",
+      "dtcode_lg": "500",
+      "lat": 19.83847,
+      "lon": 77.8319
+    },
+    {
+      "awc_code": "27511130212.0",
+      "awc_name": "Hadsani 4",
+      "project": "Mahur",
+      "reported_taluka": "Mahagaon",
+      "sdtcode_lg": "4087",
+      "dtcode_lg": "500",
+      "lat": 19.8092,
+      "lon": 77.85334
+    },
+    {
+      "awc_code": "27511130209.0",
+      "awc_name": "Hadsani 1",
+      "project": "Mahur",
+      "reported_taluka": "Mahagaon",
+      "sdtcode_lg": "4087",
+      "dtcode_lg": "500",
+      "lat": 19.8092,
+      "lon": 77.85334
+    },
+    {
+      "awc_code": "27511090133.0",
+      "awc_name": "Siranjani Mini",
+      "project": "Himayatnagar",
+      "reported_taluka": "Umarkhed",
+      "sdtcode_lg": "4086",
+      "dtcode_lg": "500",
+      "lat": 19.46826,
+      "lon": 77.82047
+    },
+    {
+      "awc_code": "27511090202.0",
+      "awc_name": "Dighi",
+      "project": "Himayatnagar",
+      "reported_taluka": "Umarkhed",
+      "sdtcode_lg": "4086",
+      "dtcode_lg": "500",
+      "lat": 19.45955,
+      "lon": 77.82154
+    },
+    {
+      "awc_code": "27511080214.0",
+      "awc_name": "Dhotra",
+      "project": "Hadgaon",
+      "reported_taluka": "Umarkhed",
+      "sdtcode_lg": "4086",
+      "dtcode_lg": "500",
+      "lat": 19.43939,
+      "lon": 77.72393
+    },
+    {
+      "awc_code": "27511080108.0",
+      "awc_name": "Belmandal",
+      "project": "Hadgaon",
+      "reported_taluka": "Umarkhed",
+      "sdtcode_lg": "4086",
+      "dtcode_lg": "500",
+      "lat": 19.53596,
+      "lon": 77.7089
+    },
+    {
+      "awc_code": "27511080608.0",
+      "awc_name": "Chinchgavhan 3",
+      "project": "Hadgaon",
+      "reported_taluka": "Kalamnuri",
+      "sdtcode_lg": "4114",
+      "dtcode_lg": "477",
+      "lat": 19.45227,
+      "lon": 77.4503
+    },
+    {
+      "awc_code": "27511080614.0",
+      "awc_name": "Jambhalsawali",
+      "project": "Hadgaon",
+      "reported_taluka": "Kalamnuri",
+      "sdtcode_lg": "4114",
+      "dtcode_lg": "477",
+      "lat": 19.43533,
+      "lon": 77.44313
+    },
+    {
+      "awc_code": "27511110118.0",
+      "awc_name": "Marlagonda 1",
+      "project": "Kinwat (South)",
+      "reported_taluka": "Kubeer",
+      "sdtcode_lg": "4338",
+      "dtcode_lg": "680",
+      "lat": 19.26885,
+      "lon": 78.02614
+    },
+    {
+      "awc_code": "27511090122.0",
+      "awc_name": "Kothawadi Mini",
+      "project": "Himayatnagar",
+      "reported_taluka": "Umarkhed",
+      "sdtcode_lg": "4086",
+      "dtcode_lg": "500",
+      "lat": 19.54368,
+      "lon": 77.92442
+    },
+    {
+      "awc_code": "27511110401.0",
+      "awc_name": "Bhujangnagar (Mini)",
+      "project": "Kinwat (South)",
+      "reported_taluka": "Umarkhed",
+      "sdtcode_lg": "4086",
+      "dtcode_lg": "500",
+      "lat": 19.53277,
+      "lon": 77.93085
+    },
+    {
+      "awc_code": "27511020511.0",
+      "awc_name": "NAI AABADI MAHUR",
+      "project": "NANDED URBAN",
+      "reported_taluka": "Kelapur",
+      "sdtcode_lg": "4090",
+      "dtcode_lg": "500",
+      "lat": 20.00137,
+      "lon": 78.45446
+    },
+    {
+      "awc_code": "27511050722.0",
+      "awc_name": "Sagroli8",
+      "project": "Biloli",
+      "reported_taluka": "Bodhan",
+      "sdtcode_lg": "4370",
+      "dtcode_lg": "516",
+      "lat": 18.70282,
+      "lon": 77.79616
+    },
+    {
+      "awc_code": "27511070327.0",
+      "awc_name": "Sirajkhod.2",
+      "project": "Dharmabad",
+      "reported_taluka": "Mudhole",
+      "sdtcode_lg": "4341",
+      "dtcode_lg": "680",
+      "lat": 18.90458,
+      "lon": 77.91393
+    },
+    {
+      "awc_code": "27511120605.0",
+      "awc_name": "Anteshwar Awc",
+      "project": "Loha",
+      "reported_taluka": "Basmath",
+      "sdtcode_lg": "4115",
+      "dtcode_lg": "477",
+      "lat": 19.09793,
+      "lon": 77.1077
+    },
+    {
+      "awc_code": "27511120902.0",
+      "awc_name": "Betsangvi 2 Awc",
+      "project": "Loha",
+      "reported_taluka": "Basmath",
+      "sdtcode_lg": "4115",
+      "dtcode_lg": "477",
+      "lat": 19.09568,
+      "lon": 77.1584
+    },
+    {
+      "awc_code": "27511170321.0",
+      "awc_name": "Someshwar",
+      "project": "Nanded",
+      "reported_taluka": "Basmath",
+      "sdtcode_lg": "4115",
+      "dtcode_lg": "477",
+      "lat": 19.17034,
+      "lon": 77.13647
+    },
+    {
+      "awc_code": "27511170308.0",
+      "awc_name": "Jaitapur",
+      "project": "Nanded",
+      "reported_taluka": "Basmath",
+      "sdtcode_lg": "4115",
+      "dtcode_lg": "477",
+      "lat": 19.17034,
+      "lon": 77.13647
+    },
+    {
+      "awc_code": "27511120709.0",
+      "awc_name": "Lavhral Awc",
+      "project": "Loha",
+      "reported_taluka": "Palam",
+      "sdtcode_lg": "4123",
+      "dtcode_lg": "489",
+      "lat": 18.88096,
+      "lon": 76.95116
+    },
+    {
+      "awc_code": "27511100426.0",
+      "awc_name": "Rekha Tanda (Mini)",
+      "project": "Kandhar",
+      "reported_taluka": "Ahmadpur",
+      "sdtcode_lg": "4228",
+      "dtcode_lg": "481",
+      "lat": 18.66055,
+      "lon": 77.13719
+    },
+    {
+      "awc_code": "27511150619.0",
+      "awc_name": "Jamb Bk 7",
+      "project": "Mukhed",
+      "reported_taluka": "Jalkot",
+      "sdtcode_lg": "4229",
+      "dtcode_lg": "481",
+      "lat": 18.64513,
+      "lon": 77.18284
+    },
+    {
+      "awc_code": "27511150516.0",
+      "awc_name": "Desu Ta (Mini)",
+      "project": "Mukhed",
+      "reported_taluka": "Jalkot",
+      "sdtcode_lg": "4229",
+      "dtcode_lg": "481",
+      "lat": 18.5062,
+      "lon": 77.25068
+    },
+    {
+      "awc_code": "27511151001.0",
+      "awc_name": "Barabhaitanda Awc Mini",
+      "project": "Mukhed",
+      "reported_taluka": "Aurad",
+      "sdtcode_lg": "5456",
+      "dtcode_lg": "529",
+      "lat": 18.40799,
+      "lon": 77.36385
+    },
+    {
+      "awc_code": "27511120208.0",
+      "awc_name": "Gandhinagar Awc",
+      "project": "Loha",
+      "reported_taluka": "Nilanga",
+      "sdtcode_lg": "4233",
+      "dtcode_lg": "481",
+      "lat": 18.13199,
+      "lon": 76.74139
+    },
+    {
+      "awc_code": "27511170210.0",
+      "awc_name": "Ekdara 2",
+      "project": "Nanded",
+      "reported_taluka": "Basmath",
+      "sdtcode_lg": "4115",
+      "dtcode_lg": "477",
+      "lat": 19.2755,
+      "lon": 77.23476
+    },
+    {
+      "awc_code": "27511080649.0",
+      "awc_name": "Warwat 2",
+      "project": "Hadgaon",
+      "reported_taluka": "Kalamnuri",
+      "sdtcode_lg": "4114",
+      "dtcode_lg": "477",
+      "lat": 19.41994,
+      "lon": 77.40346
+    },
+    {
+      "awc_code": "27511160126.0",
+      "awc_name": "Takali Tb Awc",
+      "project": "Naigaon Khai.",
+      "reported_taluka": "Barshitakli",
+      "sdtcode_lg": "3994",
+      "dtcode_lg": "467",
+      "lat": 20.53165,
+      "lon": 77.08289
+    },
+    {
+      "awc_code": "27511110708.0",
+      "awc_name": "Jaldhara 1",
+      "project": "Kinwat (South)",
+      "reported_taluka": "Aurangabad",
+      "sdtcode_lg": "1481",
+      "dtcode_lg": "469",
+      "lat": 19.85276,
+      "lon": 75.30058
+    },
+    {
+      "awc_code": "27511050429.0",
+      "awc_name": "Takli",
+      "project": "Biloli",
+      "reported_taluka": "Vasai",
+      "sdtcode_lg": "4164",
+      "dtcode_lg": "665",
+      "lat": 19.45884,
+      "lon": 72.80936
+    },
+    {
+      "awc_code": "27511010705.0",
+      "awc_name": "DEAGAOCHAL-1",
+      "project": "NANDED CITY",
+      "reported_taluka": "Bhiwandi",
+      "sdtcode_lg": "4166",
+      "dtcode_lg": "497",
+      "lat": 19.30861,
+      "lon": 73.04981
+    },
+    {
+      "awc_code": "27511060102.0",
+      "awc_name": "Ballur 2",
+      "project": "Degloor",
+      "reported_taluka": "Kalyan",
+      "sdtcode_lg": "4168",
+      "dtcode_lg": "497",
+      "lat": 19.28044,
+      "lon": 73.19047
+    },
+    {
+      "awc_code": "27511100215.0",
+      "awc_name": "Chincholi",
+      "project": "Kandhar",
+      "reported_taluka": "Khed",
+      "sdtcode_lg": "4190",
+      "dtcode_lg": "490",
+      "lat": 18.78592,
+      "lon": 73.75863
+    },
+    {
+      "awc_code": "27511100434.0",
+      "awc_name": "Wahad Tanda Mini",
+      "project": "Kandhar",
+      "reported_taluka": "Mawal",
+      "sdtcode_lg": "4191",
+      "dtcode_lg": "490",
+      "lat": 18.79033,
+      "lon": 73.75385
+    },
+    {
+      "awc_code": "27511180321.0",
+      "awc_name": "Nimtek Mini Awc",
+      "project": "Umri",
+      "reported_taluka": "Pune City",
+      "sdtcode_lg": "4194",
+      "dtcode_lg": "490",
+      "lat": 18.48881,
+      "lon": 73.81652
+    },
+    {
+      "awc_code": "27511010923.0",
+      "awc_name": "GANIMPURA -1",
+      "project": "NANDED CITY",
+      "reported_taluka": "Haveli",
+      "sdtcode_lg": "4193",
+      "dtcode_lg": "490",
+      "lat": 18.61569,
+      "lon": 73.90921
+    }
+  ],
+  "note": "All 48 excluded points carry non-Nanded LGD subdistrict codes (e.g., 4086/4087/4089 Yavatmal border, 4114/4115 Hingoli border, 4527/5043 Telangana/Andhra coordinates) and remain excluded rather than mapped onto Nanded."
+}

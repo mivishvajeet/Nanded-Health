@@ -73,8 +73,8 @@ describe("Curated Nanded geography invariants", () => {
     expect(searchTalukas("नांदेड").map((r) => r.feature.properties.name_en)).toEqual(["Nanded"]);
 
     const elegaon = searchTalukas("elegaon");
-    expect(elegaon).toHaveLength(1);
-    expect(elegaon[0].feature.properties.name_en).toBe("Bhokar");
-    expect(elegaon[0].matchedEventLocality).toBe("Elegaon");
+    expect(elegaon.map((r) => r.feature.properties.name_en).sort()).toEqual(["Ardhapur", "Bhokar"]);
+    expect(elegaon.find((r) => r.feature.properties.name_en === "Bhokar")?.matchedEventLocality).toBe("Elegaon");
+    expect(elegaon.find((r) => r.feature.properties.name_en === "Ardhapur")?.matchedEventLocality).toBe("Yelegaon");
   });
 });

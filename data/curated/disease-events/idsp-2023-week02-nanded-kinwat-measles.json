@@ -1,0 +1,70 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2023/02/46",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Measles",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Islampura Kinwat Council area",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Kinwat",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_urban_body_polygon",
+    "join_basis": "Kinwat Municipal Council area matches LGD urban local body Kinwat (M Cl) (802735, Kinwat 4096).",
+    "matched_village_lgd_code": "802735",
+    "matched_village_census_2011_code": "802735",
+    "matched_village_name_lgd": "Kinwat (M Cl)"
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 2,
+    "year": 2023,
+    "bulletin_period": "9 January 2023 to 15 January 2023",
+    "event_id": "MH/NAN/2023/02/46",
+    "reported_start_date": "2023-01-13",
+    "reported_end_date": "2023-01-13",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 3,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 5,
+    "laboratory_samples_positive": 3,
+    "laboratory_note": "5 blood samples sent to NIV, Mumbai; 3 positive for Measles IgM ELISA.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "narrative_summary": "3 Measles cases in Islampura Kinwat Council area, Kinwat. 3 of 5 blood samples positive at NIV Mumbai. Active search, vaccination, and Vitamin A doses completed.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "NIV Mumbai",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "active_case_search",
+    "vaccination",
+    "vitamin_a",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W02-2023",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/5598982481677737839.pdf",
+      "locator": "PDF page 7",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Historical January 2023 episode, not a current outbreak.",
+      "5 blood samples collected exceeds 3 reported cases; sample counts kept strictly separate."
+    ]
+  }
+}

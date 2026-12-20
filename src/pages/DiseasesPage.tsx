@@ -18,7 +18,6 @@ import {
   MapPin,
   ShieldCheck,
 } from "lucide-react";
-import { CountUp } from "../components/MotionPrimitives";
 import { curatedDiseaseEvents } from "../lib/curatedData";
 import { navigateTo } from "../lib/router";
 import type { DiseaseEventRecord, Lang } from "../types/atlas";
@@ -60,17 +59,24 @@ const DISEASE_COLORS: Record<string, string> = {
   "Acute Diarrhoeal Disease": "#7b5e3b",
   "Hepatitis A": "#1d4d3a",
   Chikungunya: "#8d3f5b",
+  Cholera: "#9e2a2b",
+  Measles: "#6b4c7b",
+  "Acute Encephalitic Syndrome": "#3b4252",
+  "Scrub Typhus": "#4f6d3a",
 };
 
 function getResolutionBadge(ev: DiseaseEventRecord): { label: string; tone: "ok" | "warn" } {
   const res = ev.locality.geography_resolution;
-  if (res === "taluka_verified_village_unresolved") {
-    return { label: "Taluka verified · village unresolved", tone: "warn" };
+  if (res === "taluka_verified_village_unresolved" || res === "district_verified_taluka_ambiguous") {
+    return { label: "Village / taluka unresolved", tone: "warn" };
   }
   if (res === "census_only_village_no_lgd_polygon") {
     return { label: `Census-only ${ev.locality.matched_village_census_2011_code} (no polygon)`, tone: "warn" };
   }
-  if (res.includes("spelling_variant")) {
+  if (res.includes("urban_body")) {
+    return { label: `Urban ULB ${ev.locality.matched_village_lgd_code} · ${ev.locality.matched_village_name_lgd}`, tone: "ok" };
+  }
+  if (res.includes("spelling_variant") || res.includes("subcentre_village")) {
     return { label: `LGD ${ev.locality.matched_village_lgd_code} (${ev.locality.matched_village_name_lgd})`, tone: "ok" };
   }
   return { label: `LGD ${ev.locality.matched_village_lgd_code} · polygon verified`, tone: "ok" };
@@ -84,7 +90,7 @@ function getPdfPageHref(ev: DiseaseEventRecord): string {
 }
 
 export function DiseasesPage({ lang }: { lang: Lang }) {
-  const [yearFilter, setYearFilter] = useState<"all" | "2025" | "2026">("all");
+  const [yearFilter, setYearFilter] = useState<string>("all");
   const [diseaseFilter, setDiseaseFilter] = useState<string>("all");
   const [talukaFilter, setTalukaFilter] = useState<string>("all");
   const [selectedId, setSelectedId] = useState<string>(curatedDiseaseEvents[0]?.record_id ?? "");
@@ -94,18 +100,21 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
     let deaths = 0;
     let tested = 0;
     let positive = 0;
-    let y2025 = 0;
-    let y2026 = 0;
+    const byYear: Record<number, number> = {};
     for (const ev of curatedDiseaseEvents) {
       cases += ev.counts.reported_cases;
       deaths += ev.counts.reported_deaths;
       if (ev.counts.laboratory_samples_tested !== null) tested += ev.counts.laboratory_samples_tested;
       if (ev.counts.laboratory_samples_positive !== null) positive += ev.counts.laboratory_samples_positive;
-      if (ev.reporting.year === 2025) y2025 += 1;
-      if (ev.reporting.year === 2026) y2026 += 1;
+      byYear[ev.reporting.year] = (byYear[ev.reporting.year] ?? 0) + 1;
     }
-    return { cases, deaths, tested, positive, y2025, y2026 };
+    return { cases, deaths, tested, positive, byYear };
   }, []);
+
+  const availableYears = useMemo(
+    () => Object.keys(totals.byYear).sort(),
+    [totals.byYear]
+  );
 
   const talukas = useMemo(
     () =>
@@ -126,19 +135,26 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
     return [...map.values()].sort((a, b) => b.cases - a.cases);
   }, [yearFilter]);
 
-  const labComparison = useMemo(
-    () =>
-      curatedDiseaseEvents
-        .filter((ev) => ev.counts.laboratory_samples_tested !== null)
-        .map((ev) => ({
-          id: ev.record_id,
-          label: `${ev.locality.village_as_reported.split(" ")[0]} (${ev.disease.name === "Hepatitis A" ? "Hep A" : ev.disease.name === "Food Poisoning" ? "Food P." : ev.disease.name.slice(0, 6)})`,
-          Cases: ev.counts.reported_cases,
-          Tested: ev.counts.laboratory_samples_tested ?? 0,
-          Positive: ev.counts.laboratory_samples_positive ?? 0,
-        })),
-    []
-  );
+  const labComparison = useMemo(() => {
+    const pool = curatedDiseaseEvents.filter(
+      (ev) =>
+        ev.counts.laboratory_samples_tested !== null &&
+        (yearFilter === "all" || String(ev.reporting.year) === yearFilter)
+    );
+    // Keep chart legible: show up to 8 key tested events (always including Islapur 12 vs 13 if in pool)
+    const ranked = [...pool].sort((a, b) => {
+      if (a.record_id === "MH/NAN/2026/6/191") return -1;
+      if (b.record_id === "MH/NAN/2026/6/191") return 1;
+      return (b.counts.laboratory_samples_tested ?? 0) - (a.counts.laboratory_samples_tested ?? 0);
+    });
+    return ranked.slice(0, 8).map((ev) => ({
+      id: ev.record_id,
+      label: `${ev.locality.village_as_reported.split(/[\s,(]/)[0].slice(0, 10)} '${String(ev.reporting.year).slice(-2)}`,
+      Cases: ev.counts.reported_cases,
+      Tested: ev.counts.laboratory_samples_tested ?? 0,
+      Positive: ev.counts.laboratory_samples_positive ?? 0,
+    }));
+  }, [yearFilter]);
 
   const filtered = useMemo(
     () =>
@@ -169,12 +185,12 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
               ? "DISEASE & SURVEILLANCE · IDSP WEEKLY OUTBREAK REPORTS"
               : "रोग व निगराणी · IDSP आठवडी उद्रेक अहवाल"}
           </span>
-          <span className="pill-dark">52 of ~820 weekly PDFs checked · 2025–2026</span>
+          <span className="pill-dark">220 of ~820 weekly PDFs checked · 2021–2026</span>
         </div>
         <h1>
           {lang === "en"
-            ? "Ten verified outbreak bulletins from Nanded — with cases and lab samples strictly separated"
-            : "नांदेडमधील १० प्रमाणित IDSP उद्रेक नोंदी — रुग्ण व प्रयोगशाळा नमुने स्वतंत्रपणे"}
+            ? `${curatedDiseaseEvents.length} verified outbreak bulletins from Nanded (2021–2026) — cases and lab samples strictly separated`
+            : `नांदेडमधील ${curatedDiseaseEvents.length} प्रमाणित IDSP उद्रेक नोंदी (२०२१–२०२६)`}
         </h1>
         <p className="ed-hero-dek">
           {lang === "en"
@@ -184,19 +200,19 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
 
         <div className="lf-hero-stats dz-hero-stats">
           <div>
-            <strong><CountUp value={curatedDiseaseEvents.length} /></strong>
-            <span>Verified bulletins ({totals.y2025} in 2025 · {totals.y2026} in 2026)</span>
+            <strong>{curatedDiseaseEvents.length}</strong>
+            <span>Verified bulletins ({Object.entries(totals.byYear).sort().map(([y, c]) => `${c} in ${y}`).join(" · ")})</span>
           </div>
           <div>
-            <strong><CountUp value={totals.cases} /></strong>
+            <strong>{totals.cases.toLocaleString("en-IN")}</strong>
             <span>Bulletin-reported cases</span>
           </div>
           <div>
-            <strong><CountUp value={totals.deaths} /></strong>
+            <strong>{totals.deaths}</strong>
             <span>Reported deaths</span>
           </div>
           <div>
-            <strong><CountUp value={totals.tested} /></strong>
+            <strong>{totals.tested.toLocaleString("en-IN")}</strong>
             <span>Lab samples tested ({totals.positive} positive*)</span>
           </div>
         </div>
@@ -211,7 +227,7 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
               <p>Click any bar to filter the event register below.</p>
             </div>
             <div className="ed-toggle-pair" role="group" aria-label="Filter year">
-              {(["all", "2025", "2026"] as const).map((y) => (
+              {["all", ...availableYears].map((y) => (
                 <button
                   key={y}
                   type="button"
@@ -257,7 +273,7 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
           <div className="viz-card-head">
             <div>
               <h3>Cases vs lab samples tested &amp; positive</h3>
-              <p>Why sample counts are NEVER added to cases — notice Islapur (12 cases, 13 positive sera).</p>
+              <p>Up to 8 key tested events — notice Islapur (12 cases, 13 positive sera). Samples ≠ extra cases.</p>
             </div>
           </div>
           <div style={{ width: "100%", height: 270 }}>
@@ -491,15 +507,15 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
       <div className="home-transparency dz-coverage-note">
         <ShieldCheck size={20} />
         <div>
-          <h3>Archive coverage &amp; Harbal verification update</h3>
+          <h3>Archive coverage &amp; primary-source QA catches</h3>
           <p>
-            The earlier <b>Harbal (Kandhar)</b> discovery lead is now fully verified verbatim as{" "}
-            <code>MH/NAN/2026/37/1519</code> (Week 37, 2026 · 15 fever cases, 0 deaths, 7/7 Dengue IgM ELISA negative).
-            So far, <b>52 of ~820</b> historical IDSP weekly bulletins listed on{" "}
+            Scanned <b>220 of ~820</b> weekly bulletins (all of 2021–2026) on{" "}
             <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&lid=3689&linkid=406" target="_blank" rel="noreferrer">
               idsp.mohfw.gov.in
-            </a>{" "}
-            have been scanned; older multi-year bulletins remain in the research queue.
+            </a>
+            . Excluded official bulletin typo <code>MH/NAN/2025/27/1208</code> (labeled Nanded, actually Shahdol, MP).
+            Preserved internal lab-note contradiction in <code>MH/NAN/2023/45/1631</code> (Manatha) and typo prefix{" "}
+            <code>MH/KAJ/2022/50/995</code> (Shimpala, Biloli). Pre-2021 archives remain in the queue.
           </p>
         </div>
       </div>

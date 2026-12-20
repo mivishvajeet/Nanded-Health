@@ -1008,6 +1008,12 @@ body {
   background: #2d6f8e;
 }
 
+.lib-status-dot.pending {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
 .lib-status-dot.pending i {
   background: #c96f21;
 }
