@@ -258,6 +258,41 @@
       "status": "65_historical_names_extracted_current_completeness_pending",
       "contains_person_level_data": false,
       "aggregation_policy": "The 65 named entries are a historical list, not the complete current inventory. Compare with 2023 functional counts of 68 rural and 16 urban PHCs; do not infer the 19 missing names or operational status."
+    },
+    {
+      "dataset_id": "nanded-rh-chc-sdh-facility-register",
+      "title": "Nanded Rural Hospital, CHC and Sub-District Hospital register baseline",
+      "source_ids": [
+        "MOHFW-RHS-2022-23",
+        "GIPE-NAN-PIP-2018-19",
+        "CAG-MH-PUBLIC-HEALTH-AUDIT-2024",
+        "MH-PH-STAFFING-POSTS-2023",
+        "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility_candidate",
+      "measure_class": "facility_directory",
+      "status": "partial_historical_and_administrative_baseline",
+      "contains_person_level_data": false,
+      "aggregation_policy": "The ten named records are a source-backed subset, not a complete current inventory. Keep aggregate CHC counts separate from named records; null bed values mean not verified, not zero. No map marker until coordinates are independently verified."
+    },
+    {
+      "dataset_id": "nanded-subcentre-register-baseline",
+      "title": "Nanded Sub-Centre named locations and CHO-post roster attributes",
+      "source_ids": [
+        "NHM-NANDED-CHO-VACANCY-SC-2025",
+        "NHM-NANDED-CHO-SENIORITY-2025",
+        "DHS-MH-SUBCENTRE-MASTER-2008",
+        "MOHFW-RHS-2022-23"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility_candidate",
+      "measure_class": "facility_directory_and_staffing_admin",
+      "status": "partial_named_roster_not_complete_inventory",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Do not interpret CHO roster as proof of current facility operation. Keep 377 district aggregate separate from partial named list. No coordinates or map markers until independently verified."
     }
   ]
 }

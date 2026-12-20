@@ -959,6 +959,120 @@
         "Nanded-specific audit references"
       ],
       "notes": "Lists selected Nanded facilities including GMC, DH, SDHs, RHs, PHCs, UPHCs and UCHC. Sampled facilities only; not a complete district inventory."
+    },
+    {
+      "source_id": "GIPE-NAN-PIP-2018-19",
+      "publisher": "Gokhale Institute of Politics and Economics / National Health Mission",
+      "title": "Monitoring and Evaluation of Programme Implementation Plan, 2018-19: Nanded",
+      "landing_url": "https://gipe.ac.in/wp-content/uploads/2024/03/PIP-Nanded-2018-19.pdf",
+      "source_type": "historical_district_monitoring_report",
+      "publication_date": "2018",
+      "reference_period": "2018-19",
+      "geography_level": [
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "historical_facility_names_and_beds_verified",
+      "verified_locators": [
+        "Health Infrastructure section",
+        "PDF page 10"
+      ],
+      "notes": "Names four SDHs and historical bed capacities. Contains inconsistent RH count (12 vs 13); do not use as a current directory."
+    },
+    {
+      "source_id": "MH-PH-STAFFING-POSTS-2023",
+      "publisher": "Public Health Department, Government of Maharashtra",
+      "title": "Post-cadre sanctioned, vacant and likely vacant posts",
+      "landing_url": "https://officertransfer.maha-arogya.com/published_list/mo_a_vacancy_240323.pdf",
+      "source_type": "official_staffing_posting_pdf",
+      "publication_date": "2023-05-25",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "facility_names_and_classification_conflict_flagged",
+      "verified_locators": [
+        "PDF page 106"
+      ],
+      "notes": "Names RH Mahur, RH Barad, RH Mudkhed, RH Umri and a Loha facility labelled SDH. Another directory labels Loha RH; classification unresolved."
+    },
+    {
+      "source_id": "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022",
+      "publisher": "Central Medical Services Society",
+      "title": "NTEP tender directory of district TB units and linked health facilities",
+      "landing_url": "https://www.cmss.gov.in/wp-content/uploads/2022/10/TED-3.pdf",
+      "source_type": "official_administrative_directory",
+      "publication_date": "2022",
+      "geography_level": [
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "nanded_entries_verified",
+      "verified_locators": [
+        "PDF page 68",
+        "Nanded entries 491-497"
+      ],
+      "notes": "Administrative address directory names several Nanded hospitals. Not evidence of current operation or service availability."
+    },
+    {
+      "source_id": "NHM-NANDED-CHO-VACANCY-SC-2025",
+      "publisher": "National Health Mission, Health Department, Zilla Parishad Nanded",
+      "title": "Vacancy Sub Center for CHO",
+      "landing_url": "https://cdnbbs.s3waas.gov.in/s3f7696a9b362ac5a51c3dc8f098b73923/uploads/2025/06/20250617543371666.pdf",
+      "source_type": "official_district_staffing_roster",
+      "publication_date": "2025-06",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "67_named_subcentre_locations_extracted",
+      "verified_locators": [
+        "PDF pages 1-2"
+      ],
+      "notes": "Lists taluka, parent PHC and approved Sub-Centre name for CHO vacancy locations. Not a full operational facility census."
+    },
+    {
+      "source_id": "NHM-NANDED-CHO-SENIORITY-2025",
+      "publisher": "National Health Mission, Health Department, Zilla Parishad Nanded",
+      "title": "Inter-district transfer eligible-candidate seniority list with Sub-Centre details",
+      "landing_url": "https://cdnbbs.s3waas.gov.in/s3f7696a9b362ac5a51c3dc8f098b73923/uploads/2025/06/20250617912899955.pdf",
+      "source_type": "official_district_staffing_roster",
+      "publication_date": "2025-06",
+      "reference_date": "2025-02-28",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "39_nanded_facility_attribute_rows_extracted",
+      "verified_locators": [
+        "PDF pages 1-2"
+      ],
+      "notes": "Contains co-location, building status, area type and CHO-post occupancy for selected Sub-Centres. Individual staff names excluded."
+    },
+    {
+      "source_id": "DHS-MH-SUBCENTRE-MASTER-2008",
+      "publisher": "Directorate of Health Services, Government of Maharashtra",
+      "title": "District-wise locations of Subcentres",
+      "landing_url": "https://www.yumpu.com/xx/document/view/12310254/district-wise-locations-of-subcentres-government-of-maharashtra-",
+      "source_type": "historical_official_directory_mirror",
+      "publication_date": "2008-08-25",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "historical_indexed_mirror_only",
+      "verified_locators": [
+        "Printed pages 132 and 135"
+      ],
+      "notes": "Historical master list indexed on a third-party document mirror. Use only for reconciliation, not as a current authoritative directory."
     }
   ]
 }
