@@ -1,0 +1,65 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2014-W35-NAN-DENGUE",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Dengue",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Urban area, Umatwadi, Chikala, Gondwadsa (multi-taluka)",
+    "subcentre_as_reported": "Chikala, Gondwadsa",
+    "taluka_as_reported": "Mudkhed / Mahur / Nanded Urban",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "district_verified_taluka_ambiguous",
+    "join_basis": "Multi-taluka cluster spanning Mudkhed, Mahur, and Nanded Urban; no single polygon or taluka case split reported."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 35,
+    "year": 2014,
+    "bulletin_period": "IDSP 2014 Week 35",
+    "event_id": "IDSP-2014-W35-NAN-DENGUE",
+    "reported_start_date": "2014-08-25",
+    "reported_end_date": "2014-08-30",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 124,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 11,
+    "laboratory_samples_positive": 5,
+    "laboratory_note": "Out of 11 serum samples sent to MC Nanded, 5 positive for Dengue IgM ELISA. Separately, 79 peripheral blood smears were negative for malaria.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Entomological survey HI 36.36, CI 17.40, BI 45.45",
+  "narrative_summary": "124 Dengue cases reported across Urban Nanded, Umatwadi, Chikala, and Gondwadsa (PHCs Rohipimpelgaon & Sindhkhed; Mudkhed & Mahur talukas).",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "entomological_survey",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W35-2014",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/35th_wk14.pdf",
+      "locator": "PDF page 7",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "District-level aggregate only; case breakdown across Mudkhed, Mahur, and Nanded Urban not disclosed."
+    ]
+  }
+}

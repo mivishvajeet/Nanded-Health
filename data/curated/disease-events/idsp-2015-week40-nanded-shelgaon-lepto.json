@@ -1,0 +1,70 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2015-W40-NAN-SHELGAON",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Leptospirosis",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Shelgaon",
+    "subcentre_as_reported": "Shelgaon",
+    "taluka_as_reported": "Umri",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "544898",
+    "matched_village_census_2011_code": "544898",
+    "matched_village_name_lgd": "Shelgaon",
+    "matched_village_name_soi": "Sailgaon",
+    "matched_gp_name": "SHALGAON",
+    "join_basis": "Exact match 'Shelgaon' (SOI 'Sailgaon') in Umri taluka (4103)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 40,
+    "year": 2015,
+    "bulletin_period": "IDSP 2015 Week 40",
+    "event_id": "IDSP-2015-W40-NAN-SHELGAON",
+    "reported_start_date": "2015-09-22",
+    "reported_end_date": "2015-09-22",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 3,
+    "reported_deaths": 1,
+    "laboratory_samples_tested": 5,
+    "laboratory_samples_positive": 2,
+    "laboratory_note": "05 blood samples sent to B.J. Medical College Pune; 02 positive for Leptospirosis IgM ELISA.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Lab-confirmed leptospirosis (2/5 blood samples IgM ELISA positive)",
+  "narrative_summary": "3 cases and 1 death of Leptospirosis reported from SC Shelgaon, PHC Sindhi, Taluka Umri.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W40-2015",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2015/40th_wk15.pdf",
+      "locator": "PDF page 5",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Pre-2016 IDSP bullet used Roman serial number xxix."
+    ]
+  }
+}

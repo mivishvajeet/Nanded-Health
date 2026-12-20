@@ -1,0 +1,78 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2012-W33-NAN-KERUL",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Kerul",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Biloli",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_spelling_variant",
+    "matched_village_lgd_code": "545089",
+    "matched_village_census_2011_code": "545089",
+    "matched_village_name_lgd": "Kerur",
+    "matched_village_name_soi": "Kerur",
+    "matched_gp_name": "KERUR",
+    "join_basis": "Matched 'Kerul' to LGD 'Kerur' (545089) in Biloli taluka (4105)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 33,
+    "year": 2012,
+    "bulletin_period": "IDSP 2012 Weeks 33 & 35 (follow-up)",
+    "event_id": "IDSP-2012-W33-NAN-KERUL",
+    "reported_start_date": "2012-08-04",
+    "reported_end_date": "2012-08-04",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 20,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 2,
+    "laboratory_samples_positive": 0,
+    "laboratory_note": "Week 35 follow-up: 2 stool samples collected; both negative for cholera culture.",
+    "water_samples_note": "Contaminated water suspected; chlorination undertaken.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Contaminated water suspected",
+  "narrative_summary": "20 ADD cases reported from Village Kerul (Kerur), PHC Shankar Nagar, Block Biloli. Deduplicated across W33 initial report and W35 follow-up.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "water_chlorination",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W33-2012",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/33rd_wk12.pdf",
+      "locator": "PDF page 8",
+      "evidence_status": "page_reviewed"
+    },
+    {
+      "source_id": "IDSP-W35-2012",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/35th_wk12.pdf",
+      "locator": "PDF page 11 (follow-up)",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Bulletin spells 'Kerul'; LGD lists 'Kerur' (545089) in Biloli."
+    ]
+  }
+}

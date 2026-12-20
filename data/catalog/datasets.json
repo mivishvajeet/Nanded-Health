@@ -293,6 +293,20 @@
       "status": "partial_named_roster_not_complete_inventory",
       "contains_person_level_data": false,
       "aggregation_policy": "Do not interpret CHO roster as proof of current facility operation. Keep 377 district aggregate separate from partial named list. No coordinates or map markers until independently verified."
+    },
+    {
+      "dataset_id": "mohfw-health-dynamics-2022-23-nanded",
+      "title": "MoHFW Health Dynamics of India 2022–23 — Nanded Infrastructure & Maharashtra Staffing/Beds",
+      "source_ids": [
+        "MOHFW-RHS-2022-23"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "district_and_state",
+      "measure_class": "infrastructure_hr_and_beds",
+      "status": "verified_primary_pdf_transcribed",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Nanded counts come strictly from printed p. 104 (as on 31 Mar 2023). HR and bed tables (pp. 134, 139, 150, 160) are Maharashtra state & India totals only and must never be distributed to Nanded talukas or villages."
     }
   ]
 }

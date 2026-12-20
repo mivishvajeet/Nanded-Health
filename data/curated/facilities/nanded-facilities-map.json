@@ -4399,21 +4399,24 @@
       "category": "subcentre",
       "source_type_label": "SubCentre",
       "source_id": "DATAGOV-NIN-2025",
-      "source_label": "MoHFW NIN Health Facilities 2025",
+      "source_label": "MoHFW NIN 2025 + LivingAtlas/BharatMaps repair",
       "reported_taluka": "Kinwat",
       "spatial_taluka": "Kinwat",
       "subdt_lgd": "4096",
-      "village_lgd": "544367",
-      "village_name": "Dayal Dhanora",
+      "village_lgd": "544299",
+      "village_name": "Chikhli Bk",
       "address": "sub cneter chikhali bk",
       "pincode": "431810",
       "phone": null,
-      "lon": 78.14569,
-      "lat": 19.32307,
-      "coord_status": "nin_verified_in_taluka",
+      "lon": 78.25331,
+      "lat": 19.546334,
+      "coord_status": "cross_repaired_livingatlas_bharatmaps",
       "cross_verified": true,
-      "repaired": false,
-      "nin_orig_coord_flagged": null,
+      "repaired": true,
+      "nin_orig_coord_flagged": [
+        78.14569,
+        19.32307
+      ],
       "map_allowed": true,
       "shared_coord_count": 1,
       "beds_reported": null,
@@ -14069,5 +14072,6 @@
       "beds_reported": null,
       "edition": "2025"
     }
-  ]
+  ],
+  "repaired_count": 115
 }

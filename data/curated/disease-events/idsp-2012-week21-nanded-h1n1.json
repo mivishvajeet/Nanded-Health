@@ -1,0 +1,63 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2012-W21-NAN-H1N1",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Influenza A (H1N1)",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "District-level report (no village named)",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Nanded District",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "district_verified_taluka_ambiguous",
+    "join_basis": "W21 explicitly attributes all 6 new Maharashtra cases and 1 death (21–27 May 2012) to Nanded district; no village/taluka named."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 21,
+    "year": 2012,
+    "bulletin_period": "21 May 2012 to 27 May 2012 (IDSP 2012 Week 21)",
+    "event_id": "IDSP-2012-W21-NAN-H1N1",
+    "reported_start_date": "2012-05-21",
+    "reported_end_date": "2012-05-27",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 6,
+    "reported_deaths": 1,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "Part of ongoing Maharashtra H1N1 follow-up table (cumulative state 547 cases / 26 deaths to 20 May; W21 adds 6 cases / 1 death from Nanded).",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Seasonal Influenza A (H1N1) follow-up",
+  "narrative_summary": "6 new Influenza A (H1N1) cases and 1 death in Maharashtra during 21–27 May 2012, explicitly attributed in IDSP W21 to Nanded district.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "surveillance_followup"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W21-2012",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/21st_wk12.pdf",
+      "locator": "PDF page 12",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "State-level H1N1 row carries Maharashtra cumulative context; earlier W17 mention listed Mumbai/Nanded/Nashik/Parbhani without a district split and is excluded from Nanded totals."
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2018/03/0067",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Gaundgaon",
+    "subcentre_as_reported": "Malegaon",
+    "taluka_as_reported": "Loha",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "545313",
+    "matched_village_census_2011_code": "545313",
+    "matched_village_name_lgd": "Gaundgaon",
+    "matched_village_name_soi": "Gaundgaon",
+    "matched_gp_name": "GAOUNDGAON",
+    "join_basis": "Exact match 'Gaundgaon' in Loha taluka (4107)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 3,
+    "year": 2018,
+    "bulletin_period": "IDSP 2018 Week 03",
+    "event_id": "MH/NAN/2018/03/0067",
+    "reported_start_date": "2017-12-27",
+    "reported_end_date": "2017-12-27",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 73,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 5,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "05 stool samples and 14 water samples collected; results awaited in bulletin.",
+    "water_samples_note": "14 water samples collected; results awaited.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Contaminated water suspected (14 water samples collected; awaiting results)",
+  "narrative_summary": "73 ADD cases reported from Village Gaundgaon, SC Malegaon, PHC Malakoli, Taluka Loha. District RRT conducted house-to-house survey and organized a health camp.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "medical_camp",
+    "water_quality_testing",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W03-2018",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/032018.pdf",
+      "locator": "PDF page 7",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Stool (5) and water (14) lab results pending at bulletin publication."
+    ]
+  }
+}

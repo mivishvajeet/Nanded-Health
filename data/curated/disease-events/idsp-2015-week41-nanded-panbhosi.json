@@ -1,0 +1,71 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2015-W41-NAN-PANBHOSI",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Dengue",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Panbhosi",
+    "subcentre_as_reported": "Panbhosi",
+    "taluka_as_reported": "Kandhar",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_spelling_variant",
+    "matched_village_lgd_code": "545346",
+    "matched_village_census_2011_code": "545346",
+    "matched_village_name_lgd": "Panbhoshi",
+    "matched_village_name_soi": "Panbhoshi",
+    "matched_gp_name": "PANBHOSHI",
+    "join_basis": "Matched 'Panbhosi' to LGD 'Panbhoshi' (545346) in Kandhar taluka (4108)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 41,
+    "year": 2015,
+    "bulletin_period": "IDSP 2015 Week 41",
+    "event_id": "IDSP-2015-W41-NAN-PANBHOSI",
+    "reported_start_date": "2015-09-16",
+    "reported_end_date": "2015-09-16",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 15,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 7,
+    "laboratory_samples_positive": 4,
+    "laboratory_note": "04 out of 07 blood samples positive for Dengue; all 15 blood slides negative for malaria.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Vector-borne dengue cluster (4/7 positive)",
+  "narrative_summary": "15 Dengue cases reported from SC Panbhosi, PHC Panshevdi, Taluka Kandhar.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "source_reduction",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W41-2015",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2015/41st_wk15.pdf",
+      "locator": "PDF page 7",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Roman serial number xxxviii.; 15 malaria slides tested separately from 7 dengue samples."
+    ]
+  }
+}

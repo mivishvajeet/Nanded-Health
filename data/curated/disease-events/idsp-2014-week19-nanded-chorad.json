@@ -1,0 +1,71 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2014-W19-NAN-CHORAD",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Fever",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Chorad",
+    "subcentre_as_reported": "Gorwada",
+    "taluka_as_reported": "Mahur",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "544192",
+    "matched_village_census_2011_code": "544192",
+    "matched_village_name_lgd": "Chorad",
+    "matched_village_name_soi": "Chorad",
+    "matched_gp_name": "CHORAD",
+    "join_basis": "Exact match 'Chorad' in Mahur taluka (4095)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 19,
+    "year": 2014,
+    "bulletin_period": "IDSP 2014 Week 19",
+    "event_id": "IDSP-2014-W19-NAN-CHORAD",
+    "reported_start_date": "2014-04-29",
+    "reported_end_date": "2014-04-29",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 19,
+    "reported_deaths": 1,
+    "laboratory_samples_tested": 24,
+    "laboratory_samples_positive": 0,
+    "laboratory_note": "All 19 blood slides negative for malaria; 5 serum samples sent to MC Nanded (results awaited).",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "High vector indices reported (HI 35%, BI 60%)",
+  "narrative_summary": "19 fever cases and 1 death reported from Village Chorad, SC Gorwada, PHC Sindhkhed, Block Mahur. Fogging and dry-day education carried out.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "entomological_survey",
+    "fogging",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W19-2014",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/19th_wk14.pdf",
+      "locator": "PDF page 6",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "5 serum samples pending results at bulletin publication."
+    ]
+  }
+}

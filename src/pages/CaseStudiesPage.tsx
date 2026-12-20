@@ -892,7 +892,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
                 <ul>
                   <li>Primary IIPS NFHS-5 PDF spot-check &amp; NFHS-6 release</li>
                   <li>Monthly HMIS OPD/IPD, deliveries &amp; staffing tables</li>
-                  <li>Deeper IDSP scan (220 of ~820 weekly PDFs checked: all of 2021–2026; pre-2021 queued)</li>
+                  <li>Complete IDSP archive scan (817 of 820 weekly PDFs checked, 2009–2026; 60 verified Nanded records)</li>
                   <li>Coordinates for {FACILITIES_DOC.flagged_unmapped_count} quarantined pins &amp; Govt Ayurved College</li>
                   <li>Marathi press archives &amp; scanned GR documents</li>
                 </ul>

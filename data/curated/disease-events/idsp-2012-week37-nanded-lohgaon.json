@@ -1,0 +1,69 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2012-W37-NAN-LOHGAON",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Lohgaon",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Biloli",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "545076",
+    "matched_village_census_2011_code": "545076",
+    "matched_village_name_lgd": "Lohgaon",
+    "matched_village_name_soi": "Lohgaon",
+    "matched_gp_name": "LOHGAON",
+    "join_basis": "Exact match 'Lohgaon' in Biloli taluka (4105)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 37,
+    "year": 2012,
+    "bulletin_period": "IDSP 2012 Week 37",
+    "event_id": "IDSP-2012-W37-NAN-LOHGAON",
+    "reported_start_date": "2012-08-27",
+    "reported_end_date": "2012-08-27",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 25,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "water_samples_note": "Contaminated borewell water reported; chlorination done.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Contaminated borewell water",
+  "narrative_summary": "25 ADD cases reported from PHC Lohgaon, Block Biloli, attributed to contaminated borewell water.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "water_chlorination",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W37-2012",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/37th_wk12.pdf",
+      "locator": "PDF page 8",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Bulletin spells 'Distrcit Nanded' verbatim; no stool samples reported."
+    ]
+  }
+}

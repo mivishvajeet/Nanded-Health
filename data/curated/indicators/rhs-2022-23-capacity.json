@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "dataset_id": "mohfw-health-dynamics-2022-23-nanded",
+  "source_id": "MOHFW-RHS-2022-23",
+  "source_title": "Health Dynamics of India (Infrastructure & Human Resources) 2022–23",
+  "reference_date": "2023-03-31",
+  "publication_date": "2024-07",
+  "pdf_url": "https://nhm.tn.gov.in/wp-content/uploads/2026/Key_Statistics/RHS/RHS%202022-23.pdf",
+  "verification_method": "Transcribed directly from rendered PDFKit page images (offset: PDF page = printed page + 24).",
+  "nanded_functional_facilities": {
+    "printed_page": 104,
+    "pdf_page": 128,
+    "sub_centres_rural": 377,
+    "sub_centres_urban": 0,
+    "phcs_rural": 68,
+    "phcs_urban": 16,
+    "chcs_rural": 14,
+    "chcs_urban": 1,
+    "sdhs": 4,
+    "dhs": 1,
+    "medical_colleges": 1
+  },
+  "maharashtra_functional_facilities": {
+    "printed_page": 104,
+    "pdf_page": 128,
+    "districts_total": 36,
+    "sub_centres_rural": 10740,
+    "sub_centres_urban": 0,
+    "phcs_rural": 1906,
+    "phcs_urban": 906,
+    "chcs_rural": 261,
+    "chcs_urban": 220,
+    "sdhs": 95,
+    "dhs": 22,
+    "medical_colleges": 24
+  },
+  "state_only_warning": "Human-resource and bed-capacity tables below are published at Maharashtra state and All-India levels only — they are NOT Nanded district figures and must NEVER be distributed across talukas or villages.",
+  "maharashtra_beds_rural_plus_urban": {
+    "table": "Table 38",
+    "printed_page": 160,
+    "pdf_page": 184,
+    "maharashtra": {
+      "phc": 18276,
+      "chc": 15004,
+      "sdh": 7903,
+      "dh": 4108,
+      "medical_college": 16998
+    },
+    "india": {
+      "phc": 148729,
+      "chc": 180384,
+      "sdh": 111557,
+      "dh": 153815,
+      "medical_college": 224176
+    }
+  },
+  "maharashtra_hr_benchmarks": [
+    {
+      "role": "Rural PHC Doctors / Medical Officers (Allopathic)",
+      "table": "Table 15",
+      "printed_page": 134,
+      "pdf_page": 158,
+      "mh": {
+        "required": 1906,
+        "sanctioned": 4926,
+        "in_position": 4065,
+        "vacant": 861,
+        "shortfall": 0,
+        "shortfall_note": "* (Surplus vs 1/PHC norm)"
+      },
+      "india": {
+        "required": 25354,
+        "sanctioned": 41931,
+        "in_position": 32901,
+        "vacant": 9354,
+        "shortfall": 976
+      }
+    },
+    {
+      "role": "Rural CHC Specialists (Surgeons, OB/GYN, Physicians, Paediatricians)",
+      "table": "Table 20",
+      "printed_page": 139,
+      "pdf_page": 163,
+      "mh": {
+        "required": 1044,
+        "sanctioned": 515,
+        "in_position": 337,
+        "vacant": 178,
+        "shortfall": 707,
+        "shortfall_note": "67.7% shortfall vs 4/CHC IPHS norm"
+      },
+      "india": {
+        "required": 21964,
+        "sanctioned": 13232,
+        "in_position": 4413,
+        "vacant": 8967,
+        "shortfall": 17551
+      }
+    },
+    {
+      "role": "District Hospital Doctors & Specialists",
+      "table": "Table 31",
+      "printed_page": 150,
+      "pdf_page": 174,
+      "mh": {
+        "required": null,
+        "sanctioned": 1432,
+        "in_position": 1083,
+        "vacant": 349,
+        "shortfall": null
+      },
+      "india": {
+        "required": null,
+        "sanctioned": 33964,
+        "in_position": 27304,
+        "vacant": 6660,
+        "shortfall": null
+      }
+    },
+    {
+      "role": "Sub-District / SDH Doctors & Specialists",
+      "table": "Table 31",
+      "printed_page": 150,
+      "pdf_page": 174,
+      "mh": {
+        "required": null,
+        "sanctioned": 2040,
+        "in_position": 1359,
+        "vacant": 681,
+        "shortfall": null
+      },
+      "india": {
+        "required": null,
+        "sanctioned": 25407,
+        "in_position": 17723,
+        "vacant": 7684,
+        "shortfall": null
+      }
+    }
+  ]
+}

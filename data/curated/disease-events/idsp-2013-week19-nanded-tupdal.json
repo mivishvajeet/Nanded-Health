@@ -1,0 +1,66 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2013-W19-NAN-TUPDAL",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Tupdal",
+    "subcentre_as_reported": "Jahur",
+    "taluka_as_reported": "Mukhed",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "taluka_verified_village_unresolved",
+    "join_basis": "Ambiguous between LGD 'Tupdal Bk.' (545511) and 'Tupdal Kh.' (545512) in Mukhed taluka (4109); left unmapped rather than guessing Bk vs Kh."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 19,
+    "year": 2013,
+    "bulletin_period": "IDSP 2013 Week 19",
+    "event_id": "IDSP-2013-W19-NAN-TUPDAL",
+    "reported_start_date": "2013-05-05",
+    "reported_end_date": "2013-05-07",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 23,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "water_samples_note": "Well water consumed; chlorination performed.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Well water suspected",
+  "narrative_summary": "23 ADD cases reported from Village Tupdal, SC Jahur, PHC Rajura, Block Mukhed.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "water_chlorination",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W19-2013",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2013/19th_wk13.pdf",
+      "locator": "PDF page 5",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Bulletin omits Bk./Kh. qualifier; unmapped to avoid picking the wrong twin village."
+    ]
+  }
+}

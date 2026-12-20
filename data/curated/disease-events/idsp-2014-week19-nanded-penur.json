@@ -1,0 +1,70 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2014-W19-NAN-PENUR",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Fever",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Penur",
+    "subcentre_as_reported": "Penur",
+    "taluka_as_reported": "Loha",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "545270",
+    "matched_village_census_2011_code": "545270",
+    "matched_village_name_lgd": "Penur",
+    "matched_village_name_soi": "Penur",
+    "matched_gp_name": "PENUR",
+    "join_basis": "Exact match 'Penur' in Loha taluka (4107)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 19,
+    "year": 2014,
+    "bulletin_period": "IDSP 2014 Week 19",
+    "event_id": "IDSP-2014-W19-NAN-PENUR",
+    "reported_start_date": "2014-04-30",
+    "reported_end_date": "2014-05-07",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 16,
+    "reported_deaths": 1,
+    "laboratory_samples_tested": 20,
+    "laboratory_samples_positive": 0,
+    "laboratory_note": "All 16 blood slides negative for malaria; 4 serum samples sent to MC Nanded (results awaited).",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Entomological survey HI 3.33%, BI 3.9%",
+  "narrative_summary": "16 fever cases and 1 death reported from SC & PHC Penur, Block Loha.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "entomological_survey",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W19-2014",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/19th_wk14.pdf",
+      "locator": "PDF page 3",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "4 serum samples pending lab confirmation; 16 malaria slides + 4 serum combined as 20 lab samples tested, 0 confirmed positive at bulletin date."
+    ]
+  }
+}

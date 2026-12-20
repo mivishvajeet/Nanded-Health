@@ -52,7 +52,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <h2>What still needs deeper verification</h2>
         <ul className="about-list">
           <li>NFHS-6 (2023–24) Maharashtra District Compendium released 21 August 2026 on <code>nfhsiips.in</code> (guest login required; primary NFHS-5 PDF spot-check still queued).</li>
-          <li>Pre-2021 IDSP historical archives (220 of ~820 weekly PDFs scanned covering all of 2021–2026; 29 verified Nanded records extracted, excluding Shahdol MP typo <code>MH/NAN/2025/27/1208</code>).</li>
+          <li>Complete 2009–2026 IDSP scan: 817 of 820 weekly PDFs checked (99.6%; 3 unreachable 2009/2020 URLs remain); 60 verified Nanded records extracted (excluding Shahdol MP typo <code>MH/NAN/2025/27/1208</code>, Pune/Bhandara &lsquo;Nanded&rsquo; villages, and Parbhani/Latur GMC-lab mentions).</li>
           <li>Authoritative coordinates for the {FACILITIES_DOC.flagged_unmapped_count} quarantined facilities (incl. 28 non-Nanded border points, duplicate RH Naigaon in Mukhed, Kalambar &amp; Rahati homonyms) and Government Ayurved College Nanded.</li>
           <li>District HMIS monthly OPD/IPD/delivery tables, SHSRC publications, and local Marathi press archives verified against primary circulars.</li>
           <li>Row-level diff against <code>Nanded-Health-Research.zip</code> (not present in workspace).</li>

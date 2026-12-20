@@ -1,0 +1,71 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2018/24/855",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Loha",
+    "subcentre_as_reported": "Malegaon",
+    "taluka_as_reported": "Loha",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_urban_body_exact_match",
+    "matched_village_lgd_code": "802744",
+    "matched_village_census_2011_code": "802744",
+    "matched_village_name_lgd": "Loha (M Cl)",
+    "matched_village_name_soi": "Loha (urban)",
+    "join_basis": "Exact match 'Loha' town (ULB 802744, Loha M Cl) in Loha taluka (4107)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 24,
+    "year": 2018,
+    "bulletin_period": "IDSP 2018 Week 24",
+    "event_id": "MH/NAN/2018/24/855",
+    "reported_start_date": "2018-06-04",
+    "reported_end_date": "2018-06-04",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 38,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 2,
+    "laboratory_samples_positive": 0,
+    "laboratory_note": "02 stool samples tested; no organism isolated.",
+    "water_samples_note": "15 water samples collected; 05 contaminated.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Pipeline leakages near borewell (5/15 water samples contaminated)",
+  "narrative_summary": "38 ADD cases reported from Loha, PHC Malakoli, SC Malegaon. 5 of 15 water samples contaminated; 2 stool samples negative.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "water_quality_testing",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W24-2018",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/242018.pdf",
+      "locator": "PDF page 12",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Bulletin names SC Malegaon and PHC Malakoli alongside Village Loha; exact ward/hamlet not specified."
+    ]
+  }
+}

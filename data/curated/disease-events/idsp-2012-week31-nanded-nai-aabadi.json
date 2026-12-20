@@ -1,0 +1,65 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2012-W31-NAN-NAI-AABADI",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Nai Aabadi",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Mudkhed",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "taluka_verified_village_unresolved",
+    "join_basis": "'Nai Aabadi' absent from LGD revenue village register for Mudkhed (4101); likely urban ward/colony."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 31,
+    "year": 2012,
+    "bulletin_period": "IDSP 2012 Week 31",
+    "event_id": "IDSP-2012-W31-NAN-NAI-AABADI",
+    "reported_start_date": "2012-07-29",
+    "reported_end_date": "2012-08-05",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 27,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "water_samples_note": "Contaminated well water cited; chlorination carried out.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Contaminated well water",
+  "narrative_summary": "27 ADD cases reported from Nai Aabadi, Block Mudkhed, attributed to contaminated well water.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "medical_camp",
+    "water_chlorination",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W31-2012",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/31st_wk12.pdf",
+      "locator": "PDF page 3",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Locality 'Nai Aabadi' not present in LGD revenue villages; left unmapped honestly."
+    ]
+  }
+}

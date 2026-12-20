@@ -1,0 +1,71 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2013-W31-NAN-JAVALGAON",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Fever",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Javalgaon",
+    "subcentre_as_reported": "Javalgaon",
+    "taluka_as_reported": "Himayatnagar",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_spelling_variant",
+    "matched_village_lgd_code": "544430",
+    "matched_village_census_2011_code": "544430",
+    "matched_village_name_lgd": "Jawalgaon",
+    "matched_village_name_soi": "Jawalgaon",
+    "matched_gp_name": "JAWALGAON",
+    "join_basis": "Matched 'Javalgaon' to LGD 'Jawalgaon' (544430) in Himayatnagar taluka (4097)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 31,
+    "year": 2013,
+    "bulletin_period": "IDSP 2013 Week 31",
+    "event_id": "IDSP-2013-W31-NAN-JAVALGAON",
+    "reported_start_date": "2013-07-22",
+    "reported_end_date": "2013-07-22",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 23,
+    "reported_deaths": 1,
+    "laboratory_samples_tested": 3,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "3 serum samples collected (results awaited); blood smears negative for malaria.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Water storage in cement tanks; high entomological indices",
+  "narrative_summary": "23 fever cases and 1 death reported from Village/SC Javalgaon, PHC Haimayatnagar.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "entomological_survey",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W31-2013",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2013/31st_wk13.pdf",
+      "locator": "PDF page 9",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "3 serum results pending; malaria smear count not specified."
+    ]
+  }
+}

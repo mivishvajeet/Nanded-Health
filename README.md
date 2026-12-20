@@ -10,8 +10,8 @@
 ![Status](https://img.shields.io/badge/status-active%20development-1b4d38)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Marathi-285970)
 ![Map](https://img.shields.io/badge/map-MapLibre%20GL%20%2B%20OpenFreeMap-1b4d38)
-![Data](https://img.shields.io/badge/sources-61%20catalogued-b44527)
-![Tests](https://img.shields.io/badge/tests-29%2F29%20passing-1b4d38)
+![Data](https://img.shields.io/badge/sources-90%20catalogued-b44527)
+![Tests](https://img.shields.io/badge/tests-30%2F30%20passing-1b4d38)
 
 </div>
 
@@ -29,13 +29,13 @@ It is **not** a hospital booking app, live emergency bed tracker, medical advice
 |---|---|
 | Study area | Nanded district, Maharashtra (`LGD 485`, Census 2011 `511`, ~10,532 km²) |
 | Administrative hierarchy | **16 talukas** (`LGD 4095–4110`) → **1,588 revenue villages** |
-| Published records | **6,354** total (`1,588` villages + `507` facilities + `4,121` Anganwadis + `104` NFHS-5 + `5` mapped colleges + `29` IDSP bulletins) |
+| Published records | **6,385** total (`1,588` villages + `507` facilities + `4,121` Anganwadis + `104` NFHS-5 + `5` mapped colleges + `60` IDSP bulletins) |
 | Census 2011 population | **3,361,292** (`2,447,394` rural + `913,898` urban; exact sum verified vs `nanded.gov.in`) |
-| Healthcare facilities | **507 mapped** (`114` cross-repaired, `344` cross-verified, **86 quarantined** rather than guessed) |
+| Healthcare facilities | **507 mapped** (`115` cross-repaired, `344` cross-verified, **86 quarantined** rather than guessed) |
 | ICDS Anganwadis | **4,121 verified** across 16 talukas (**48** foreign-district geocodes audited & excluded) |
-| Outbreak surveillance | **29 verified IDSP bulletins (2021–2026)** from **220 of ~820** scanned PDFs |
+| Outbreak surveillance | **60 verified IDSP bulletins (2010–2026)** from **817 of 820** scanned PDFs (`99.6%`) |
 | Health indicators | **104 NFHS-5 (2019–21) vs NFHS-4 (2015–16)** indicators (`100` MH, `102` India, `4` suppressed `<25` cases) |
-| Catalogued sources | **61** primary & mirror entries across **18** datasets |
+| Catalogued sources | **90** primary & mirror entries across **19** datasets |
 | Languages & themes | English & Marathi · Light (paper) & Dark (night atlas) |
 | Basemap & stack | React 19, TypeScript, Vite, MapLibre GL JS (**keyless OpenFreeMap** vector tiles + Esri fallback), Recharts |
 
@@ -49,11 +49,11 @@ The application uses clean hash routing with 10 focused views:
 | `#/map` | **Explore Map** | Full MapLibre GL JS workspace with keyless OpenFreeMap vector tiles, 11 custom HiDPI SVG healthcare icons, clustering, lazy per-taluka villages, lazy `4,121` Anganwadis toggle, choropleth views, coordinate-repair arcs, and deep-linkable side panels |
 | `#/indicators` | **Health Indicators** | Plain-English Nanded vs Maharashtra vs India comparisons across 104 NFHS-5/4 indicators with interactive Recharts charts, polarity cues, suppressed-cell notes, and "out of 100" translations |
 | `#/facilities` | **Healthcare Infrastructure** | Filterable directory of 507 mapped hospitals, PHCs, CHCs/RHs, SDHs, Urban Centres, Sub-Centres, and blood banks reconciled against MoHFW RHS 2022–23 |
-| `#/diseases` | **Disease & Surveillance** | All 29 verified 2021–2026 IDSP bulletins (`911` reported cases, `3` deaths, `251` lab samples tested, `88` positive — strictly separated), dynamic year filters (`2021–2026`), clickable Recharts disease & lab-vs-case charts, PDF `#page=N` links, and map jumps |
+| `#/diseases` | **Disease & Surveillance** | All 60 verified 2010–2026 IDSP bulletins (`2,020` reported cases, `15` deaths, `411` lab samples tested, `107` positive — strictly separated), dynamic year filters (`2010–2026`), clickable Recharts disease & lab-vs-case charts, PDF `#page=N` links, and map jumps |
 | `#/case-studies` | **Flagship Case Study** | 7-chapter interactive editorial story with sticky scroll-spy TOC, live data-crunch funnel, embedded MapLibre repair-arc & Elegaon 3-way homonym maps, and clickable Recharts visualisers |
 | `#/nutrition` | **Anganwadi & Nutrition** | Taluka-level coverage for 4,121 verified ICDS Anganwadis paired with district child nutrition & anaemia indicators |
 | `#/education` | **Medical Education** | Healthcare education register separating ownership from affiliation (incl. GMC Nanded `150` MBBS & `~750 vs ~1,080` bed conflict, Government Ayurved College Nanded `100` BAMS / `230` beds pending coordinate, plus AISHE 2020 extract) |
-| `#/resources` | **Sources & Resources** | 3-pane master–detail research library covering all 61 sources with category bar chart, status filters, caveats, dataset provenance, and direct links |
+| `#/resources` | **Sources & Resources** | 3-pane master–detail research library covering all 90 sources with category bar chart, status filters, caveats, dataset provenance, and direct links |
 | `#/about` | **About & Methodology** | Core data-integrity rules, current coverage counts, conflicts, and open research queue |
 
 ## Map and geographic layers
@@ -93,7 +93,7 @@ flowchart TD
 - **Lab positives ≠ cases (`MH/NAN/2026/6/191`, Islapur, Kinwat):** **13 positive Hepatitis A IgM ELISA serum samples** out of 20 tested exceeded the **12 reported clinical cases** — textbook proof that lab counts must never be summed with cases.
 - **Official IDSP bulletin error excluded (`MH/NAN/2025/27/1208`):** mis-labeled `Maharashtra / Nanded` in Week 27, 2025 (p. 13), while the narrative describes *Village Nemach, PHC Jaitpur, District Shahdol (MP)*.
 - **Source typos & contradictions kept verbatim:** `MH/KAJ/2022/50/995` (Shimpala, Biloli, `121` Salmonella ADD cases), `MH/NAN/2023/45/1631` (Manatha, Hadgaon: conflicting `0/6` negative vs positive-death note), and GMC Nanded's `~750 vs ~1,080` bed disclosure discrepancy.
-- **Coordinate cross-repairs (`114` fixed, `86` quarantined):** includes `PHC Moghali` (repaired from Hingoli via Bharatmaps), `RH Umari` (`NIN-20673`, repaired via OpenStreetMap node `7225067235`), `NDMC Hyderbagh` / `Jangamwadi` / `Sangavi` / `Arabgalli` and `Shahapur SC` (repaired via LivingAtlas). `28` of the `86` quarantined rows are non-Nanded border districts inside the bounding box.
+- **Coordinate cross-repairs (`115` fixed, `86` quarantined):** includes `PHC Moghali` (repaired from Hingoli via Bharatmaps), `RH Umari` (`NIN-20673`, repaired via OpenStreetMap node `7225067235`), `NIN-166627 Chikhali bk` (repaired ~27 km north from Dayal Dhanora to `544299 Chikhli Bk` via LivingAtlas + BharatMaps), `NDMC Hyderbagh` / `Jangamwadi` / `Sangavi` / `Arabgalli` and `Shahapur SC` (repaired via LivingAtlas). `28` of the `86` quarantined rows are non-Nanded border districts inside the bounding box.
 - **5 inverted NFHS-5 polarities fixed:** protective/care-seeking indicators `#34` (neonatal tetanus), `#62` (ORS), `#63` (zinc), `#64` (diarrhoea care-seeking), and `#66` (fever/ARI care-seeking) corrected to `higher_better`.
 - **NFHS-6 (2023–24) status verified:** official IIPS release write-up confirms fieldwork ran May 2023–December 2024 and the **Maharashtra District Fact Sheet Compendium was released on 21 August 2026** behind guest login at `nfhsiips.in/nfhsuser/publication.php` (no login bypass performed).
 
@@ -112,9 +112,9 @@ flowchart TD
 | `src/pages/` | 10 editorial pages (`HomePage`, `MapPage`, `IndicatorsPage`, `FacilitiesPage`, `DiseasesPage`, `CaseStudiesPage`, `NutritionPage`, `EducationPage`, `ResourcesPage`, `AboutPage`) |
 | `src/components/` | `AtlasMap`, `DistrictPointCloud`, `StoryMap`, `FacilityIcon`, `SiteHeader`, `MotionPrimitives` |
 | `src/lib/` | Typed data loaders, lazy village & Anganwadi importers, search, analytics, SVG icon generator, router |
-| `src/__tests__/` | 9 Vitest suites (`29` assertions) covering geography, villages, facilities, icons, Anganwadis, NFHS-5, IDSP, router & CSS |
-| `data/catalog/` | Machine-readable `sources.json` (`61` entries) & `datasets.json` (`18` entries) |
-| `data/curated/` | Reconciled geography, facilities, 29 IDSP events, NFHS-5 indicators, Anganwadis, and education register |
+| `src/__tests__/` | 9 Vitest suites (`30` assertions) covering geography, villages, facilities, icons, Anganwadis, NFHS-5, RHS 2022–23, IDSP, router & CSS |
+| `data/catalog/` | Machine-readable `sources.json` (`90` entries) & `datasets.json` (`19` entries) |
+| `data/curated/` | Reconciled geography, facilities, 60 IDSP events (2010–2026), NFHS-5 indicators, RHS 2022–23 capacity/HR benchmarks, Anganwadis, and education register |
 | `data/reports/` | `village-reconciliation.json`, `facility-reconciliation.json`, `anganwadi-exclusion-audit.json` |
 | `scripts/validate_data_catalog.py` | Automated catalog, geometry, coordinate-extent, and invariant validator |
 | `docs/` | Architecture, data model, map guide, source discovery, and milestone reports (`milestone-8`, `milestone-9`) |
@@ -139,27 +139,28 @@ python3 scripts/validate_data_catalog.py
 
 Latest verified output on `feat/product-ux-multipage-and-deep-data`:
 - `tsc -b --pretty`: **0 errors**
-- `vitest run`: **9/9 test files, 29/29 tests passed**
+- `vitest run`: **9/9 test files, 30/30 tests passed**
 - `vite build`: **passed** (16 lazy taluka chunks + lazy `83.83 kB` gz Anganwadi chunk)
-- `validate_data_catalog.py`: **`61 sources, 18 datasets, 29 curated event records, 19 geography layers, 507 mapped facilities, 4121 Anganwadis, 104 NFHS-5 indicators`**
+- `validate_data_catalog.py`: **`90 sources, 19 datasets, 60 curated event records, 19 geography layers, 507 mapped facilities, 4121 Anganwadis, 104 NFHS-5 indicators`**
 
 ## Roadmap
 
 - [x] Fix MapLibre rendering, keyless OpenFreeMap basemap & 11 custom SVG facility icons
 - [x] Verified Nanded district, 16 talukas, and 1,588 reconciled lazy-loaded revenue villages
-- [x] Cross-repaired 507 health facilities (`114` repaired, `86` quarantined) + Census 2011 exact totals
+- [x] Cross-repaired 507 health facilities (`115` repaired, `86` quarantined) + Census 2011 exact totals
+- [x] MoHFW RHS 2022–23 primary tables transcribed from PDF images (Nanded counts p. 104; Maharashtra HR/beds pp. 134, 139, 150, 160)
 - [x] 4,121 verified ICDS Anganwadis (lazy map layer + 48-row exclusion audit)
 - [x] 104 NFHS-5/4 indicators with Maharashtra & India benchmarks (+ 5 polarity bug fixes)
-- [x] 29 verified IDSP outbreak bulletins spanning 2021–2026 (`220` of `~820` PDFs scanned)
+- [x] 60 verified IDSP outbreak bulletins spanning 2010–2026 (`817` of `820` PDFs scanned — `99.6%`)
 - [x] 10-page editorial atlas, archival landing page, 7-chapter case study & 3-pane resources library
-- [x] Automated validation & 29-test Vitest suite
+- [x] Automated validation & 30-test Vitest suite
 - [ ] Reconcile 3 additive catalog/validator merge conflicts with `origin/main` (PR #3) and open PR
 - [ ] Scan pre-2021 IDSP archives (`~600` older PDFs, 2009–2020) and retry 3 transient 2021–22 errors
 - [ ] Extract NFHS-6 Maharashtra District Compendium (via guest login on `nfhsiips.in`) & spot-check primary NFHS-5 PDF
 - [ ] Verify campus coordinate for Government Ayurved College Nanded & remaining 58 Nanded quarantined facility rows
 - [ ] Ingest monthly HMIS OPD/IPD/delivery tables, SHSRC reports, DHAP/GR PDFs, and verified Marathi press reports
 - [ ] Diff against `Nanded-Health-Research.zip` (when supplied)
-- [ ] Publish a verified hosted deployment
+- [x] GitHub Pages deployment workflow added (`.github/workflows/deploy.yml`, `VITE_BASE_PATH` in `vite.config.ts`) — enable **Settings → Pages → GitHub Actions** on GitHub to go live
 
 ## Contributing
 

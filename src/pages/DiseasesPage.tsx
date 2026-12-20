@@ -63,6 +63,11 @@ const DISEASE_COLORS: Record<string, string> = {
   Measles: "#6b4c7b",
   "Acute Encephalitic Syndrome": "#3b4252",
   "Scrub Typhus": "#4f6d3a",
+  Leptospirosis: "#6f4e37",
+  "Influenza A (H1N1)": "#355070",
+  "Viral Hepatitis": "#2a6f4e",
+  "Viral Fever": "#6c757d",
+  "Acute Gastroenteritis": "#a0522d",
 };
 
 function getResolutionBadge(ev: DiseaseEventRecord): { label: string; tone: "ok" | "warn" } {
@@ -185,11 +190,11 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
               ? "DISEASE & SURVEILLANCE · IDSP WEEKLY OUTBREAK REPORTS"
               : "रोग व निगराणी · IDSP आठवडी उद्रेक अहवाल"}
           </span>
-          <span className="pill-dark">220 of ~820 weekly PDFs checked · 2021–2026</span>
+          <span className="pill-dark">817 of 820 weekly PDFs checked · 2009–2026</span>
         </div>
         <h1>
           {lang === "en"
-            ? `${curatedDiseaseEvents.length} verified outbreak bulletins from Nanded (2021–2026) — cases and lab samples strictly separated`
+            ? `${curatedDiseaseEvents.length} verified outbreak bulletins from Nanded (2010–2026) — cases and lab samples strictly separated`
             : `नांदेडमधील ${curatedDiseaseEvents.length} प्रमाणित IDSP उद्रेक नोंदी (२०२१–२०२६)`}
         </h1>
         <p className="ed-hero-dek">
@@ -509,7 +514,7 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
         <div>
           <h3>Archive coverage &amp; primary-source QA catches</h3>
           <p>
-            Scanned <b>220 of ~820</b> weekly bulletins (all of 2021–2026) on{" "}
+            Scanned <b>817 of 820</b> weekly bulletins (<b>99.6%</b> of the 2009–2026 archive; only 3 unreachable 2009/2020 URLs) on{" "}
             <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&lid=3689&linkid=406" target="_blank" rel="noreferrer">
               idsp.mohfw.gov.in
             </a>

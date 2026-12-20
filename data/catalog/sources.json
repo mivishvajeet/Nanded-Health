@@ -66,9 +66,9 @@
         "district",
         "subdistrict"
       ],
-      "reuse_status": "review_required",
+      "reuse_status": "commercial_paywall_not_free",
       "verification_status": "discovered_not_reconciled",
-      "notes": "Use as a discovery and QA mirror only until reconciled against the original MoHFW HMIS export."
+      "notes": "Use as a discovery and QA mirror only until reconciled against the original MoHFW HMIS export. Verified 2026-12-21 via page JSON-LD: isAccessibleForFree=false (paid/gated; not scraped or bypassed)."
     },
     {
       "source_id": "DATAFUL-HMIS-MONTHLY-16308",
@@ -82,9 +82,9 @@
         "district",
         "subdistrict_if_present"
       ],
-      "reuse_status": "review_required",
+      "reuse_status": "commercial_paywall_not_free",
       "verification_status": "discovered_not_reconciled",
-      "notes": "Monthly rows are not automatically additive. Validate indicator flow/stock semantics and missing/provisional flags."
+      "notes": "Monthly rows are not automatically additive. Validate indicator flow/stock semantics and missing/provisional flags. Verified 2026-12-21 via page JSON-LD: isAccessibleForFree=false (paid/gated; not scraped or bypassed)."
     },
     {
       "source_id": "DATAFUL-HMIS-MONTHLY-2021-22-10157",
@@ -98,9 +98,9 @@
         "district",
         "subdistrict"
       ],
-      "reuse_status": "review_required",
+      "reuse_status": "commercial_paywall_not_free",
       "verification_status": "discovered_not_reconciled",
-      "notes": "Keep as a separate extract/edition until compared with the broad monthly series."
+      "notes": "Keep as a separate extract/edition until compared with the broad monthly series. Verified 2026-12-21 via page JSON-LD: isAccessibleForFree=false (paid/gated; not scraped or bypassed)."
     },
     {
       "source_id": "DATAFUL-HMIS-SUBDISTRICT-16982",
@@ -113,9 +113,9 @@
       "geography_level": [
         "subdistrict"
       ],
-      "reuse_status": "review_required",
+      "reuse_status": "commercial_paywall_not_free",
       "verification_status": "discovered_not_reconciled",
-      "notes": "Older schema and indicator set; do not merge into newer extracts without a documented crosswalk."
+      "notes": "Older schema and indicator set; do not merge into newer extracts without a documented crosswalk. Verified 2026-12-21 via page JSON-LD: isAccessibleForFree=false (paid/gated; not scraped or bypassed)."
     },
     {
       "source_id": "MRSAC-HEALTH-GIS",
@@ -1073,6 +1073,557 @@
         "Printed pages 132 and 135"
       ],
       "notes": "Historical master list indexed on a third-party document mirror. Use only for reconciliation, not as a current authoritative directory."
+    },
+    {
+      "source_id": "IDSP-W12-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 12",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/12th_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W35-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 35",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/35th_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7 & 11"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W03-2018",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2018 Week 03",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/032018.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2018",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W20-2018",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2018 Week 20",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/202018.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2018",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 12"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W22-2018",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2018 Week 22",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/222018.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2018",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W24-2018",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2018 Week 24",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/242018.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2018",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 12"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W34-2017",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2017 Week 34",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/342017.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2017",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W03-2016",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2016 Week 03",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/2609129231465987381.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2016",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 10"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W07-2016",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2016 Week 07",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/1544826741465987503.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2016",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 13"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W30-2015",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2015 Week 30",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2015/30th_wk15.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2015",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W40-2015",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2015 Week 40",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2015/40th_wk15.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2015",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 5"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W41-2015",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2015 Week 41",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2015/41st_wk15.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2015",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W19-2014",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2014 Week 19",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/19th_wk14.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2014",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 3"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W24-2014",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2014 Week 24",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/24th_wk14.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2014",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W35-2014",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2014 Week 35",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/35th_wk14.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2014",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W39-2014",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2014 Week 39",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/39th_wk14.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2014",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 6"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W19-2013",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2013 Week 19",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2013/19th_wk13.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2013",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 5"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W31-2013",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2013 Week 31",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2013/31st_wk13.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2013",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 9"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W46-2013",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2013 Week 46",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2013/46th_wk13.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2013",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 4"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W13-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 13",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/13th_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W21-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 21",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/21st_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 12"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W31-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 31",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/31st_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 3"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W33-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 33",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/33rd_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W37-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 37",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/37th_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W36-2011",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2011 Week 36",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2011/36th_wk11.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2011",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 9"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W39-2011",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2011 Week 39",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2011/39th_wk11.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2011",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 10"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W44-2011",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2011 Week 44",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2011/44th_wk11.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2011",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W10-2010",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2010 Week 10",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2010/10th_wk10.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2010",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 3"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W19-2010",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2010 Week 19",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2010/19th_wk10.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2010",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 6"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
     }
   ]
 }

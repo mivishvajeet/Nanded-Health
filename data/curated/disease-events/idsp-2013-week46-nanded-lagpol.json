@@ -1,0 +1,72 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2013-W46-NAN-LAGPOL",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Lagpol",
+    "subcentre_as_reported": "Karla",
+    "taluka_as_reported": "Biloli",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_spelling_variant",
+    "matched_village_lgd_code": "545054",
+    "matched_village_census_2011_code": "545054",
+    "matched_village_name_lgd": "Laghul",
+    "matched_village_name_soi": "Laghul",
+    "matched_gp_name": "LAGHUL",
+    "join_basis": "Matched 'Lagpol' (likely OCR/bulletin typo) to LGD 'Laghul' (545054) in Biloli taluka (4105) near Karla/Sagroli."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 46,
+    "year": 2013,
+    "bulletin_period": "IDSP 2013 Week 46",
+    "event_id": "IDSP-2013-W46-NAN-LAGPOL",
+    "reported_start_date": "2013-11-11",
+    "reported_end_date": "2013-11-13",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 18,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 18,
+    "laboratory_samples_positive": 0,
+    "laboratory_note": "18 stool samples collected; all negative for cholera culture.",
+    "water_samples_note": "Chlorination of water sources conducted.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Acute gastroenteritis; cholera ruled out in 18 stool samples",
+  "narrative_summary": "18 gastroenteritis/ADD cases reported from Village Lagpol, SC Karla, PHC Sagroli, Block Biloli.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "house_to_house_survey",
+    "medical_camp",
+    "water_chlorination",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W46-2013",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2013/46th_wk13.pdf",
+      "locator": "PDF page 4",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "'Lagpol' spelling retained verbatim alongside LGD 'Laghul' (545054) provisional match."
+    ]
+  }
+}
