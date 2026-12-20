@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "source_id": "CENSUS-2011-TALUKA-PCA",
+  "reference_year": 2011,
+  "district_total": 3361292,
+  "district_rural": 2447394,
+  "district_urban": 913898,
+  "note": "Exact Census 2011 taluka totals (sum verified against official nanded.gov.in total 3,361,292 = 2,447,394 rural + 913,898 urban). Historical 2011 figures; urban/NP reclassifications after 2011 are not reflected.",
+  "talukas": [
+    {
+      "subdt_lgd": "4095",
+      "name_en": "Mahur",
+      "total_pop_2011": 99940,
+      "rural_pop_2011": 99940,
+      "urban_pop_2011": 0,
+      "urban_pct_2011": 0.0,
+      "towns_2011": []
+    },
+    {
+      "subdt_lgd": "4096",
+      "name_en": "Kinwat",
+      "total_pop_2011": 247786,
+      "rural_pop_2011": 207732,
+      "urban_pop_2011": 40054,
+      "urban_pct_2011": 16.2,
+      "towns_2011": [
+        {
+          "code": "802735",
+          "name": "Kinwat Municipal Council",
+          "pop_2011": 28454
+        },
+        {
+          "code": "544383",
+          "name": "Gokunda Census Town",
+          "pop_2011": 11600
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4097",
+      "name_en": "Himayatnagar",
+      "total_pop_2011": 109727,
+      "rural_pop_2011": 109727,
+      "urban_pop_2011": 0,
+      "urban_pct_2011": 0.0,
+      "towns_2011": []
+    },
+    {
+      "subdt_lgd": "4098",
+      "name_en": "Hadgaon",
+      "total_pop_2011": 259986,
+      "rural_pop_2011": 232553,
+      "urban_pop_2011": 27433,
+      "urban_pct_2011": 10.6,
+      "towns_2011": [
+        {
+          "code": "802736",
+          "name": "Hadgaon Municipal Council",
+          "pop_2011": 27433
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4099",
+      "name_en": "Ardhapur",
+      "total_pop_2011": 109332,
+      "rural_pop_2011": 109332,
+      "urban_pop_2011": 0,
+      "urban_pct_2011": 0.0,
+      "towns_2011": []
+    },
+    {
+      "subdt_lgd": "4100",
+      "name_en": "Nanded",
+      "total_pop_2011": 719188,
+      "rural_pop_2011": 137229,
+      "urban_pop_2011": 581959,
+      "urban_pct_2011": 80.9,
+      "towns_2011": [
+        {
+          "code": "802737",
+          "name": "Nanded Waghala Municipal Corporation",
+          "pop_2011": 550439
+        },
+        {
+          "code": "544754",
+          "name": "Balirampur Census Town",
+          "pop_2011": 11939
+        },
+        {
+          "code": "544753",
+          "name": "Dhanegaon Census Town",
+          "pop_2011": 9809
+        },
+        {
+          "code": "544752",
+          "name": "Wajegaon Census Town",
+          "pop_2011": 9772
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4101",
+      "name_en": "Mudkhed",
+      "total_pop_2011": 115696,
+      "rural_pop_2011": 92179,
+      "urban_pop_2011": 23517,
+      "urban_pct_2011": 20.3,
+      "towns_2011": [
+        {
+          "code": "802738",
+          "name": "Mudkhed Municipal Council",
+          "pop_2011": 23517
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4102",
+      "name_en": "Bhokar",
+      "total_pop_2011": 138313,
+      "rural_pop_2011": 105414,
+      "urban_pop_2011": 32899,
+      "urban_pct_2011": 23.8,
+      "towns_2011": [
+        {
+          "code": "802739",
+          "name": "Bhokar Municipal Council",
+          "pop_2011": 32899
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4103",
+      "name_en": "Umri",
+      "total_pop_2011": 99019,
+      "rural_pop_2011": 85518,
+      "urban_pop_2011": 13501,
+      "urban_pct_2011": 13.6,
+      "towns_2011": [
+        {
+          "code": "802740",
+          "name": "Peth Umri Municipal Council",
+          "pop_2011": 13501
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4104",
+      "name_en": "Dharmabad",
+      "total_pop_2011": 96776,
+      "rural_pop_2011": 63035,
+      "urban_pop_2011": 33741,
+      "urban_pct_2011": 34.9,
+      "towns_2011": [
+        {
+          "code": "802741",
+          "name": "Dharmabad Municipal Council",
+          "pop_2011": 33741
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4105",
+      "name_en": "Biloli",
+      "total_pop_2011": 170159,
+      "rural_pop_2011": 140476,
+      "urban_pop_2011": 29683,
+      "urban_pct_2011": 17.4,
+      "towns_2011": [
+        {
+          "code": "802743",
+          "name": "Biloli Municipal Council",
+          "pop_2011": 14923
+        },
+        {
+          "code": "802742",
+          "name": "Kundalwadi Municipal Council",
+          "pop_2011": 14760
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4106",
+      "name_en": "Naigaon (Khairgaon)",
+      "total_pop_2011": 182868,
+      "rural_pop_2011": 182868,
+      "urban_pop_2011": 0,
+      "urban_pct_2011": 0.0,
+      "towns_2011": []
+    },
+    {
+      "subdt_lgd": "4107",
+      "name_en": "Loha",
+      "total_pop_2011": 241885,
+      "rural_pop_2011": 217760,
+      "urban_pop_2011": 24125,
+      "urban_pct_2011": 10.0,
+      "towns_2011": [
+        {
+          "code": "802744",
+          "name": "Loha Municipal Council",
+          "pop_2011": 24125
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4108",
+      "name_en": "Kandhar",
+      "total_pop_2011": 248870,
+      "rural_pop_2011": 224027,
+      "urban_pop_2011": 24843,
+      "urban_pct_2011": 10.0,
+      "towns_2011": [
+        {
+          "code": "802745",
+          "name": "Kandhar Municipal Council",
+          "pop_2011": 24843
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4109",
+      "name_en": "Mukhed",
+      "total_pop_2011": 293885,
+      "rural_pop_2011": 266235,
+      "urban_pop_2011": 27650,
+      "urban_pct_2011": 9.4,
+      "towns_2011": [
+        {
+          "code": "802746",
+          "name": "Mukhed Municipal Council",
+          "pop_2011": 27650
+        }
+      ]
+    },
+    {
+      "subdt_lgd": "4110",
+      "name_en": "Deglur",
+      "total_pop_2011": 227862,
+      "rural_pop_2011": 173369,
+      "urban_pop_2011": 54493,
+      "urban_pct_2011": 23.9,
+      "towns_2011": [
+        {
+          "code": "802747",
+          "name": "Deglur Municipal Council",
+          "pop_2011": 54493
+        }
+      ]
+    }
+  ]
+}

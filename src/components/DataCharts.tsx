@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { buildBaselineComparison, buildTalukaMetrics } from "../lib/analytics";
+import { FACILITIES_DOC } from "../lib/facilities";
 import { formatInteger } from "../lib/villages";
 import type { Lang } from "../types/atlas";
 
@@ -10,28 +11,39 @@ interface DataChartsProps {
   onJumpElegaon: () => void;
 }
 
-type TalukaChartMetric = "total" | "phc_hosp" | "subcentres" | "pop2011";
+type TalukaChartMetric = "total" | "phc_hosp" | "rate_rural" | "pop2011";
+
+const SRC_COUNTS = FACILITIES_DOC.source_counts ?? {};
+const NIN_TOTAL = SRC_COUNTS["DATAGOV-NIN-2025"] ?? 0;
+const BM_ADDED = SRC_COUNTS["RAMSERAPH-BHARATMAPS-HEALTH"] ?? 0;
+const REPAIRED = FACILITIES_DOC.cross_repaired_count ?? 0;
+const QUARANTINED = FACILITIES_DOC.flagged_unmapped_count ?? 0;
 
 const chartText = {
   en: {
     sectionEyebrow: "DISTRICT ANALYTICS & AUDIT",
-    sectionTitle: "Coverage, taluka distribution & data integrity",
+    sectionTitle: "Cross-repaired coverage, taluka equity & data integrity",
     sectionSub:
-      "Every chart derives directly from curated public sources. Click any taluka bar to zoom the map.",
+      "v2 fuses NIN 2025, Bharatmaps, and LivingAtlas, eliminating 18 duplicates and repairing 110 broken coordinates. Click any taluka bar to zoom.",
     talukaCardTitle: "All 16 talukas compared",
     metricTotal: "Mapped",
     metricPhcHosp: "Hosp + PHC",
-    metricSc: "Sub-Centres",
-    metricPop: "2011 Pop",
-    popCaveat: "*Historical Census 2011 rural village sum; excludes NWCMC/towns.",
-    baselineCardTitle: "MoHFW RHS 2022–23 vs mapped pins",
-    baselineSub: "Track = official RHS 2022–23 district count (p. 104). Bar = spatially audited NIN 2025 pins.",
-    auditCardTitle: "Spatial audit & source transparency",
-    ninAuditTitle: "NIN 2025 Health Facilities (506 Nanded/bbox rows)",
-    ninVerified: "Verified unique",
-    ninShared: "Shared coord.",
-    ninMismatch: "Taluka mismatch (quarantined)",
-    ninOutside: "Outside Nanded (quarantined)",
+    metricRate: "Rural / 100k",
+    metricPop: "2011 Total",
+    rateCaveat:
+      "*Rural PHCs + Sub-Centres per 100k Census 2011 rural population (apples-to-apples; excludes urban NWCMC/town hospitals).",
+    popCaveat:
+      "*Exact Census 2011 total (rural + urban); district sum verified = 3,361,292.",
+    baselineCardTitle: "MoHFW RHS 2022–23 vs v2 mapped",
+    baselineSub:
+      "Track = official RHS 2022–23 count (p. 104). Bar = cross-repaired & deduplicated v2 facilities.",
+    auditCardTitle: "Spatial repair & reconciliation audit",
+    facAuditTitle: `v2 Facility Fusion (${FACILITIES_DOC.mapped_count} mapped + ${QUARANTINED} quarantined)`,
+    facNinOrig: "NIN 2025 verified",
+    facRepaired: "NIN repaired (BM/LA)",
+    facBmAdded: "Bharatmaps added",
+    facOther: "NHP Dir / Blood banks",
+    facQuar: "Quarantined anomalies",
     lgdAuditTitle: "LGD Revenue Villages (1,660 raw rows)",
     lgdMatched: "Matched LGD ∩ C11 ∩ DataMeet",
     lgdOnly: "LGD only (pop null)",
@@ -41,28 +53,31 @@ const chartText = {
     elegaonCases: "Reported cases",
     elegaonDeaths: "Deaths",
     elegaonSamples: "Lab samples tested (IgM ELISA +)",
-    elegaonNote: "6 positive samples are laboratory tests, NOT 6 additional cases.",
-    elegaonBtn: "Inspect Elegaon on map",
+    elegaonNote:
+      "6 positive samples are laboratory tests, NOT 6 additional cases. PHC Moghali is now repaired beside Elegaon.",
+    elegaonBtn: "Inspect Elegaon + PHC Moghali",
   },
   mr: {
     sectionEyebrow: "जिल्हा विश्लेषण व पडताळणी",
-    sectionTitle: "व्याप्ती, तालुका तुलना व माहितीची विश्वासार्हता",
+    sectionTitle: "दुरुस्त व्याप्ती, तालुका तुलना व माहितीची अचूकता",
     sectionSub:
-      "प्रत्येक आलेख प्रमाणित सार्वजनिक स्रोतांवर आधारित आहे. नकाशावर झूम करण्यासाठी कोणत्याही तालुक्यावर क्लिक करा.",
+      "v2 मध्ये NIN 2025, Bharatmaps आणि LivingAtlas एकत्र करून ११० चुकीची स्थाने दुरुस्त केली व १८ डुप्लिकेट वगळले.",
     talukaCardTitle: "सर्व १६ तालुक्यांची तुलना",
     metricTotal: "एकूण केंद्रे",
     metricPhcHosp: "रुग्णालय+PHC",
-    metricSc: "उपकेंद्रे",
-    metricPop: "२०११ लोकसंख्या",
-    popCaveat: "*ऐतिहासिक जनगणना २०११ ग्रामीण गावांची बेरीज (शहरी वॉर्ड वगळून).",
-    baselineCardTitle: "MoHFW RHS 2022–23 विरुद्ध नकाशावरील नोंदी",
-    baselineSub: "राखाडी पट्टी = अधिकृत RHS 2022–23 संख्या. हिरवी पट्टी = अवकाशीय पडताळलेली NIN 2025 केंद्रे.",
-    auditCardTitle: "अवकाशीय तपासणी व पारदर्शकता",
-    ninAuditTitle: "NIN 2025 आरोग्य केंद्रे (५०६ नोंदी)",
-    ninVerified: "पडताळलेले स्थान",
-    ninShared: "सामायिक स्थान",
-    ninMismatch: "तालुका विसंगती (वगळले)",
-    ninOutside: "जिल्ह्याबाहेर (वगळले)",
+    metricRate: "ग्रामीण / १ लाख",
+    metricPop: "२०११ एकूण",
+    rateCaveat: "*प्रति १ लाख २०११ ग्रामीण लोकसंख्येमागे ग्रामीण PHC + उपकेंद्रे (शहरी केंद्रे वगळून).",
+    popCaveat: "*अधिकृत जनगणना २०११ एकूण लोकसंख्या (जिल्हा बेरीज = ३३,६१,२९२).",
+    baselineCardTitle: "MoHFW RHS 2022–23 विरुद्ध v2 नकाशा",
+    baselineSub: "राखाडी पट्टी = अधिकृत RHS 2022–23. हिरवी पट्टी = v2 दुरुस्त नकाशावरील केंद्रे.",
+    auditCardTitle: "दुरुस्ती व पारदर्शकता अहवाल",
+    facAuditTitle: `v2 आरोग्य केंद्र एकत्रीकरण (${FACILITIES_DOC.mapped_count} नकाशावर + ${QUARANTINED} वगळले)`,
+    facNinOrig: "NIN 2025 मूळ पडताळलेले",
+    facRepaired: "BM/LA द्वारे दुरुस्त",
+    facBmAdded: "Bharatmaps मधून जोडलेले",
+    facOther: "NHP / रक्तपेढ्या",
+    facQuar: "वगळलेल्या त्रुटी",
     lgdAuditTitle: "LGD महसूल गावे (१,६६० मूळ नोंदी)",
     lgdMatched: "LGD ∩ C11 ∩ DataMeet जुळणी",
     lgdOnly: "फक्त LGD",
@@ -72,8 +87,8 @@ const chartText = {
     elegaonCases: "नोंदवलेली प्रकरणे",
     elegaonDeaths: "मृत्यू",
     elegaonSamples: "तपासलेले नमुने (IgM ELISA +)",
-    elegaonNote: "६ सकारात्मक नमुने ही प्रयोगशाळा तपासणी आहे, अतिरिक्त ६ प्रकरणे नाहीत.",
-    elegaonBtn: "नकाशावर एलगाव पहा",
+    elegaonNote: "६ सकारात्मक नमुने ही प्रयोगशाळा तपासणी आहे, अतिरिक्त प्रकरणे नाहीत.",
+    elegaonBtn: "एलगाव आणि PHC मोगळी पहा",
   },
 } as const;
 
@@ -96,10 +111,10 @@ export function DataCharts({
           return r.facilities_total;
         case "phc_hosp":
           return r.hospitals_count + r.phc_urban_count;
-        case "subcentres":
-          return r.subcentres_count;
+        case "rate_rural":
+          return r.rural_phc_sc_per_100k_rural ?? 0;
         case "pop2011":
-          return r.pop_2011_village_sum;
+          return r.total_pop_2011;
       }
     };
     return [...talukaMetrics]
@@ -108,6 +123,10 @@ export function DataCharts({
   }, [talukaMetrics, metric]);
 
   const maxTalukaVal = Math.max(...sortedTalukas.map((x) => x.value), 1);
+
+  const ninCleanDirect = Math.max(NIN_TOTAL - REPAIRED, 0);
+  const otherDir = (SRC_COUNTS["DATAGOV-NHP-HOSPITALS-2025"] ?? 0) + (SRC_COUNTS["DATAGOV-NHP-BLOODBANKS-2015"] ?? 0);
+  const totalAuditPool = ninCleanDirect + REPAIRED + BM_ADDED + otherDir + QUARANTINED;
 
   return (
     <section className="analytics-band" aria-label={t.sectionTitle}>
@@ -129,7 +148,7 @@ export function DataCharts({
                 [
                   ["total", t.metricTotal],
                   ["phc_hosp", t.metricPhcHosp],
-                  ["subcentres", t.metricSc],
+                  ["rate_rural", t.metricRate],
                   ["pop2011", t.metricPop],
                 ] as const
               ).map(([id, label]) => (
@@ -166,16 +185,19 @@ export function DataCharts({
                   <span className="bar-value">
                     {metric === "pop2011"
                       ? `${formatInteger(Math.round(value / 1000), lang)}k`
-                      : formatInteger(value, lang)}
+                      : metric === "rate_rural"
+                        ? value.toFixed(1)
+                        : formatInteger(value, lang)}
                   </span>
                 </button>
               );
             })}
           </div>
+          {metric === "rate_rural" && <p className="chart-footnote">{t.rateCaveat}</p>}
           {metric === "pop2011" && <p className="chart-footnote">{t.popCaveat}</p>}
         </article>
 
-        {/* Card 2: Official RHS 2022-23 vs Mapped Pins */}
+        {/* Card 2: Official RHS 2022-23 vs v2 Mapped Pins */}
         <article className="chart-card">
           <div className="chart-card-head">
             <h3>{t.baselineCardTitle}</h3>
@@ -185,7 +207,8 @@ export function DataCharts({
           <div className="coverage-bars">
             {baselineRows.map((row) => {
               const denom = row.rhs ?? Math.max(row.mapped, 1);
-              const pct = Math.min(Math.round((row.mapped / denom) * 100), 100);
+              const pctRaw = Math.round((row.mapped / denom) * 100);
+              const widthPct = Math.min(pctRaw, 100);
               return (
                 <div key={row.id} className="cov-row">
                   <div className="cov-top">
@@ -193,13 +216,13 @@ export function DataCharts({
                     <span className="cov-stats">
                       <strong>{row.mapped}</strong>
                       {row.rhs !== null && <span> / {row.rhs}</span>}
-                      <em className={pct >= 90 ? "cov-pct hi" : pct >= 60 ? "cov-pct mid" : "cov-pct lo"}>
-                        {pct}%
+                      <em className={pctRaw >= 90 ? "cov-pct hi" : pctRaw >= 65 ? "cov-pct mid" : "cov-pct lo"}>
+                        {pctRaw}%
                       </em>
                     </span>
                   </div>
                   <div className="cov-track">
-                    <div className="cov-fill" style={{ width: `${pct}%` }} />
+                    <div className="cov-fill" style={{ width: `${widthPct}%` }} />
                   </div>
                   <small className="cov-note">{row.noteEn}</small>
                 </div>
@@ -208,35 +231,37 @@ export function DataCharts({
           </div>
         </article>
 
-        {/* Card 3: Spatial Audit & Elegaon Episode Semantics */}
+        {/* Card 3: Cross-Source Repair Audit & Elegaon Episode Semantics */}
         <article className="chart-card audit-stack">
           <div className="chart-card-head">
             <h3>{t.auditCardTitle}</h3>
           </div>
 
           <div className="audit-block">
-            <div className="audit-block-title">{t.ninAuditTitle}</div>
-            <div className="stacked-bar" role="img" aria-label="NIN 2025 spatial audit breakdown">
-              <span className="seg seg-ok" style={{ width: `${(277 / 506) * 100}%` }} title="277 verified unique" />
-              <span className="seg seg-shared" style={{ width: `${(30 / 506) * 100}%` }} title="30 shared coords" />
-              <span className="seg seg-warn" style={{ width: `${(124 / 506) * 100}%` }} title="124 taluka mismatch" />
-              <span className="seg seg-bad" style={{ width: `${(75 / 506) * 100}%` }} title="75 outside Nanded" />
+            <div className="audit-block-title">{t.facAuditTitle}</div>
+            <div className="stacked-bar" role="img" aria-label="Facility cross-source fusion breakdown">
+              <span className="seg seg-ok" style={{ width: `${(ninCleanDirect / totalAuditPool) * 100}%` }} />
+              <span className="seg seg-repair" style={{ width: `${(REPAIRED / totalAuditPool) * 100}%` }} />
+              <span className="seg seg-shared" style={{ width: `${(BM_ADDED / totalAuditPool) * 100}%` }} />
+              <span className="seg seg-slate" style={{ width: `${(otherDir / totalAuditPool) * 100}%` }} />
+              <span className="seg seg-bad" style={{ width: `${(QUARANTINED / totalAuditPool) * 100}%` }} />
             </div>
             <div className="audit-legend">
-              <span><i className="seg-ok" />{t.ninVerified} <b>277</b></span>
-              <span><i className="seg-shared" />{t.ninShared} <b>30</b></span>
-              <span><i className="seg-warn" />{t.ninMismatch} <b>124</b></span>
-              <span><i className="seg-bad" />{t.ninOutside} <b>75</b></span>
+              <span><i className="seg-ok" />{t.facNinOrig} <b>{ninCleanDirect}</b></span>
+              <span><i className="seg-repair" />{t.facRepaired} <b>{REPAIRED}</b></span>
+              <span><i className="seg-shared" />{t.facBmAdded} <b>{BM_ADDED}</b></span>
+              <span><i className="seg-slate" />{t.facOther} <b>{otherDir}</b></span>
+              <span><i className="seg-bad" />{t.facQuar} <b>{QUARANTINED}</b></span>
             </div>
           </div>
 
           <div className="audit-block">
             <div className="audit-block-title">{t.lgdAuditTitle}</div>
             <div className="stacked-bar" role="img" aria-label="LGD village reconciliation breakdown">
-              <span className="seg seg-ok" style={{ width: `${(1560 / 1660) * 100}%` }} title="1,560 triple matched" />
-              <span className="seg seg-shared" style={{ width: `${(28 / 1660) * 100}%` }} title="28 LGD only" />
-              <span className="seg seg-slate" style={{ width: `${(51 / 1660) * 100}%` }} title="51 dissolved parts" />
-              <span className="seg seg-warn" style={{ width: `${(21 / 1660) * 100}%` }} title="21 unassigned parcels" />
+              <span className="seg seg-ok" style={{ width: `${(1560 / 1660) * 100}%` }} />
+              <span className="seg seg-shared" style={{ width: `${(28 / 1660) * 100}%` }} />
+              <span className="seg seg-slate" style={{ width: `${(51 / 1660) * 100}%` }} />
+              <span className="seg seg-warn" style={{ width: `${(21 / 1660) * 100}%` }} />
             </div>
             <div className="audit-legend">
               <span><i className="seg-ok" />{t.lgdMatched} <b>1,560</b></span>

@@ -483,9 +483,9 @@ function addAtlasLayers(
 const mapText = {
   en: {
     badge: "MAP",
-    subBadge: "CARTO Light · LGD boundaries · 335 audited points",
-    subBadgeOsm: "OpenStreetMap · LGD boundaries · 335 audited points",
-    subBadgeNone: "Boundaries only · 335 audited points",
+    subBadge: "CARTO Light · LGD boundaries · 503 v2 audited points",
+    subBadgeOsm: "OpenStreetMap · LGD boundaries · 503 v2 audited points",
+    subBadgeNone: "Boundaries only · 503 v2 audited points",
     loadingVillages: "Loading villages…",
     reset: "Reset to district view",
     layers: "Layers & shading",
@@ -497,11 +497,11 @@ const mapText = {
     shadeNone: "Outlines",
     shadeFac: "Facilities",
     shadeRate: "Per 100k*",
-    shadePop: "2011 Pop*",
+    shadePop: "2011 Total",
     districtLayer: "District outline & mask",
     talukaLayer: "16 taluka boundaries",
     villageLayer: "Revenue villages (on taluka zoom)",
-    facilityLayer: "Healthcare facilities (335)",
+    facilityLayer: "Healthcare facilities (503)",
     labelLayer: "Taluka labels",
     tileWarning: "Some map tiles could not be loaded. Switch basemap or continue with boundaries.",
     useOsm: "Try OSM tiles",
@@ -525,9 +525,9 @@ const mapText = {
   },
   mr: {
     badge: "नकाशा",
-    subBadge: "स्वच्छ नकाशा · LGD सीमा · ३३५ आरोग्य केंद्रे",
-    subBadgeOsm: "OpenStreetMap · LGD सीमा · ३३५ आरोग्य केंद्रे",
-    subBadgeNone: "फक्त सीमा · ३३५ आरोग्य केंद्रे",
+    subBadge: "स्वच्छ नकाशा · LGD सीमा · ५०३ आरोग्य केंद्रे",
+    subBadgeOsm: "OpenStreetMap · LGD सीमा · ५०३ आरोग्य केंद्रे",
+    subBadgeNone: "फक्त सीमा · ५०३ आरोग्य केंद्रे",
     loadingVillages: "गावे लोड होत आहेत…",
     reset: "जिल्हा दृश्य पूर्ववत करा",
     layers: "थर व रंगछटा",
@@ -539,11 +539,11 @@ const mapText = {
     shadeNone: "सीमारेषा",
     shadeFac: "एकूण केंद्रे",
     shadeRate: "प्रति १ लाख*",
-    shadePop: "२०११ लोकसंख्या*",
+    shadePop: "२०११ एकूण",
     districtLayer: "जिल्हा सीमा",
     talukaLayer: "१६ तालुका सीमा",
     villageLayer: "महसूल गावे (तालुका निवडल्यावर)",
-    facilityLayer: "आरोग्य केंद्रे (३३५)",
+    facilityLayer: "आरोग्य केंद्रे (५०३)",
     labelLayer: "तालुका नावे",
     tileWarning: "काही नकाशा टाइल्स लोड झाल्या नाहीत. इतर नकाशा किंवा किमान मोड निवडा.",
     useOsm: "OSM वापरा",
@@ -1348,11 +1348,9 @@ export function AtlasMap({
                 {hovered.record.village_name ? ` · ${hovered.record.village_name}` : ""}
               </small>
               <small>{hovered.record.source_label}</small>
-              <small className={hovered.record.shared_coord_count > 1 ? "tooltip-warn" : ""}>
+              <small className={hovered.record.repaired ? "tooltip-repair" : hovered.record.coord_status === "shared_coordinate_in_taluka" ? "tooltip-warn" : ""}>
                 {COORD_STATUS_LABELS[hovered.record.coord_status]?.[lang] ?? hovered.record.coord_status}
-                {hovered.record.shared_coord_count > 1
-                  ? ` (${hovered.record.shared_coord_count}× ${t.sharedCoordNote})`
-                  : ""}
+                {hovered.record.repaired ? " ★" : ""}
               </small>
             </>
           ) : hovered.kind === "taluka" ? (

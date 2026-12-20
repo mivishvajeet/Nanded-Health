@@ -191,13 +191,34 @@ def main() -> int:
             require(f.get("beds_reported") != 0, f"facility {fid}: placeholder zero beds must be normalized to null", errors)
         fac_count = len(facs)
 
+    c11_path = GEOGRAPHY / "nanded-talukas-census2011.json"
+    if c11_path.exists():
+        c11_doc = load_json(c11_path)
+        t_rows = c11_doc.get("talukas", [])
+        require(len(t_rows) == 16, f"nanded-talukas-census2011.json: expected 16 talukas, got {len(t_rows)}", errors)
+        require(sum(r.get("total_pop_2011", 0) for r in t_rows) == 3361292, "nanded-talukas-census2011.json: district total sum != 3,361,292", errors)
+        require(sum(r.get("rural_pop_2011", 0) for r in t_rows) == 2447394, "nanded-talukas-census2011.json: district rural sum != 2,447,394", errors)
+        require(sum(r.get("urban_pop_2011", 0) for r in t_rows) == 913898, "nanded-talukas-census2011.json: district urban sum != 913,898", errors)
+
+    nfhs_path = ROOT / "data/curated/indicators/nfhs5-nanded.json"
+    ind_count = 0
+    if nfhs_path.exists():
+        nfhs_doc = load_json(nfhs_path)
+        require(nfhs_doc.get("source_id") in source_id_set, "nfhs5-nanded.json: unknown source_id", errors)
+        inds = nfhs_doc.get("indicators", [])
+        require(len(inds) == nfhs_doc.get("indicator_count"), "nfhs5-nanded.json: indicator_count mismatch", errors)
+        for ind in inds:
+            if ind.get("suppressed"):
+                require(ind.get("nanded_nfhs5") is None, f"nfhs5 #{ind.get('num')}: suppressed indicator must be null", errors)
+        ind_count = len(inds)
+
     if errors:
         print("DATA CATALOG VALIDATION FAILED")
         for error in errors:
             print(f"- {error}")
         return 1
 
-    print(f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, {len(list(EVENTS.glob('*.json')))} curated event records, {geo_count} geography layers, {fac_count} mapped facilities")
+    print(f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, {len(list(EVENTS.glob('*.json')))} curated event records, {geo_count} geography layers, {fac_count} mapped facilities, {ind_count} NFHS-5 indicators")
     return 0
 
 
