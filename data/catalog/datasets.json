@@ -3,15 +3,27 @@
   "datasets": [
     {
       "dataset_id": "nanded-idsp-outbreak-events",
-      "title": "Nanded district IDSP outbreak events",
-      "source_ids": ["IDSP-WEEKLY-OUTBREAKS", "IDSP-W33-2025"],
+      "title": "Nanded district IDSP outbreak events (2025–2026, 10 bulletin records)",
+      "source_ids": [
+        "IDSP-WEEKLY-OUTBREAKS",
+        "IDSP-W16-2025",
+        "IDSP-W22-2025",
+        "IDSP-W33-2025",
+        "IDSP-W03-2026",
+        "IDSP-W06-2026",
+        "IDSP-W15-2026",
+        "IDSP-W32-2026",
+        "IDSP-W33-2026",
+        "IDSP-W36-2026",
+        "IDSP-W37-2026"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "event_locality_as_reported",
       "measure_class": "programme_notification",
-      "status": "one_record_curated",
+      "status": "ten_records_curated_from_52_pdfs",
       "contains_person_level_data": false,
-      "aggregation_policy": "Do not convert event counts into annual incidence or village prevalence."
+      "aggregation_policy": "Do not convert event counts into annual incidence or village prevalence. Positive laboratory sample counts must never be added to reported case counts."
     },
     {
       "dataset_id": "nanded-hmis-annual-subdistrict",
@@ -111,15 +123,15 @@
     },
     {
       "dataset_id": "nanded-facilities-map",
-      "title": "Nanded cross-source fused healthcare facilities map dataset (503 mapped entries)",
-      "source_ids": ["DATAGOV-NIN-2025", "RAMSERAPH-BHARATMAPS-HEALTH", "RAMSERAPH-LIVINGATLAS-HEALTH", "DATAGOV-NHP-HOSPITALS-2025", "DATAGOV-NHP-BLOODBANKS-2015", "MOHFW-RHS-2022-23"],
+      "title": "Nanded cross-source fused healthcare facilities map dataset (505 mapped entries)",
+      "source_ids": ["DATAGOV-NIN-2025", "RAMSERAPH-BHARATMAPS-HEALTH", "RAMSERAPH-LIVINGATLAS-HEALTH", "OSM-NOMINATIM-RH-UMRI", "DATAGOV-NHP-HOSPITALS-2025", "DATAGOV-NHP-BLOODBANKS-2015", "MOHFW-RHS-2022-23"],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "facility",
       "measure_class": "facility_directory_and_location_evidence",
       "status": "curated_v2_cross_repaired_with_exceptions_quarantined",
       "contains_person_level_data": false,
-      "aggregation_policy": "503 facilities passing district + taluka polygon containment (110 cross-repaired from Bharatmaps/LivingAtlas, 60 unmatched Bharatmaps added, 17 BM + 1 NIN duplicate removed). 90 remaining exceptions quarantined in facility-reconciliation.json."
+      "aggregation_policy": "505 facilities passing district + taluka polygon containment (112 cross-repaired from Bharatmaps/LivingAtlas/OSM, 60 unmatched Bharatmaps added, 17 BM + 1 NIN duplicate removed). 88 remaining exceptions quarantined in facility-reconciliation.json."
     },
     {
       "dataset_id": "nanded-talukas-census2011",

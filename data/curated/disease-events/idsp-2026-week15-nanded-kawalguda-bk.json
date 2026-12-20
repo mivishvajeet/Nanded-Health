@@ -1,0 +1,95 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2026/15/603",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Suspected Food Poisoning",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Kawalguda (Bk.)",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Umri",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "544954",
+    "matched_village_census_2011_code": "544954",
+    "matched_village_name_lgd": "Kawalguda Bk.",
+    "matched_village_name_soi": "Kawalguda Bk.",
+    "matched_gp_name": "KAWALGUDA (BK)",
+    "join_basis": "Exact match for Kawalguda Bk. (544954, GP KAWALGUDA (BK)) in Umri taluka (4103). Distinct from adjacent Kawalguda kh. (544955)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 15,
+    "year": 2026,
+    "bulletin_period": "6 April 2026 to 12 April 2026",
+    "event_id": "MH/NAN/2026/15/603",
+    "reported_start_date": "2026-04-07",
+    "reported_end_date": "2026-04-08",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 65,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "No laboratory samples reported in Week 15 bulletin.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "age_group_as_reported": "5–70 years",
+  "probable_source": "Prasad consumed at a religious festival (4–5 hour symptom onset, as reported)",
+  "narrative_summary": "Largest single Nanded IDSP episode extracted so far: 65 cases of loose motion, vomiting, and abdominal pain 4–5 hours after eating prasad at a religious festival in Kawalguda (Bk.), Umri. Treated at PHC Umri, RH Umri, and 7 patients at GMC Nanded; bulletin reports all cases recovered.",
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-20673",
+      "label": "RH Umari (OSM repaired)",
+      "role": "treatment"
+    },
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (7 patients)",
+      "role": "referral_treatment"
+    }
+  ],
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "PHC Umri",
+      "role": "treatment",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    },
+    {
+      "facility_name_as_reported": "RH Umri",
+      "role": "treatment",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    },
+    {
+      "facility_name_as_reported": "GMC Nanded",
+      "role": "referral_treatment",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W15-2026",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/97194154481779188517.pdf",
+      "locator": "PDF page 20",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "This is a reported suspected food-poisoning episode, not annual incidence or village prevalence.",
+      "PHC Umri and RH Umari are linked via the separate Atlas facilities register (RH Umari repaired via OSM node 7225067235); bulletin itself contains no coordinates."
+    ]
+  }
+}

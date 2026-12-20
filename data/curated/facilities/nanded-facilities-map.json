@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "generated_date": "2026-12-20",
-  "mapped_count": 504,
-  "cross_repaired_count": 111,
-  "cross_verified_count": 341,
-  "flagged_unmapped_count": 89,
+  "mapped_count": 505,
+  "cross_repaired_count": 112,
+  "cross_verified_count": 342,
+  "flagged_unmapped_count": 88,
   "bharatmaps_duplicates_removed": 17,
   "nin_duplicates_removed": 1,
   "co_located_phc_sc_pairs": 27,
   "category_counts": {
     "subcentre": 375,
-    "chc_rh": 11,
+    "chc_rh": 12,
     "sdh": 4,
     "phc": 70,
     "urban_centre": 12,
@@ -22,7 +22,7 @@
     "directory_hospital": 25
   },
   "source_counts": {
-    "DATAGOV-NIN-2025": 416,
+    "DATAGOV-NIN-2025": 417,
     "RAMSERAPH-BHARATMAPS-HEALTH": 60,
     "DATAGOV-NHP-BLOODBANKS-2015": 3,
     "DATAGOV-NHP-HOSPITALS-2025": 25
@@ -35,7 +35,8 @@
     "cross_repaired_livingatlas": 3,
     "bharatmaps_verified_in_taluka": 54,
     "historical_directory_2015": 3,
-    "directory_point_in_district": 5
+    "directory_point_in_district": 5,
+    "cross_repaired_osm": 1
   },
   "official_baseline_rhs_2022_23": {
     "source_id": "MOHFW-RHS-2022-23",
@@ -13972,6 +13973,36 @@
       "nin_orig_coord_flagged": [
         77.34098,
         19.27099
+      ],
+      "map_allowed": true,
+      "shared_coord_count": 1,
+      "beds_reported": null,
+      "edition": "2025"
+    },
+    {
+      "id": "NIN-20673",
+      "name": "RH Umari",
+      "source_name_raw": "RH Umari",
+      "category": "chc_rh",
+      "source_type_label": "Rural Hospital / Community Health Centre (Public)",
+      "source_id": "DATAGOV-NIN-2025",
+      "source_label": "NIN 2025 (coord repaired via OpenStreetMap node 7225067235)",
+      "reported_taluka": "Umri",
+      "spatial_taluka": "Umri",
+      "subdt_lgd": "4103",
+      "village_lgd": "802740",
+      "village_name": "Peth Umri (M Cl)",
+      "address": "Karegaon Road / SH44, Umri",
+      "pincode": "431807",
+      "phone": null,
+      "lon": 77.64139,
+      "lat": 19.03649,
+      "coord_status": "cross_repaired_osm",
+      "cross_verified": true,
+      "repaired": true,
+      "nin_orig_coord_flagged": [
+        77.64729,
+        19.36552
       ],
       "map_allowed": true,
       "shared_coord_count": 1,

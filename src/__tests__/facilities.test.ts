@@ -11,18 +11,18 @@ import {
 import { isValidNandedCoordinate } from "../lib/geography";
 
 describe("Nanded v2 cross-repaired healthcare facilities", () => {
-  it("contains 504 unique mappable facilities with exact v2 category breakdown", () => {
+  it("contains 505 unique mappable facilities with exact v2 category breakdown", () => {
     expect(FACILITIES_DOC.schema_version).toBe(2);
-    expect(FACILITIES_DOC.mapped_count).toBe(504);
-    expect(NANDED_FACILITIES).toHaveLength(504);
-    expect(FACILITIES_DOC.cross_repaired_count).toBe(111);
-    expect(FACILITIES_DOC.cross_verified_count).toBe(341);
+    expect(FACILITIES_DOC.mapped_count).toBe(505);
+    expect(NANDED_FACILITIES).toHaveLength(505);
+    expect(FACILITIES_DOC.cross_repaired_count).toBe(112);
+    expect(FACILITIES_DOC.cross_verified_count).toBe(342);
     expect(FACILITIES_DOC.category_counts).toMatchObject({
       medical_college: 1,
       district_hospital: 1,
       women_hospital: 1,
       sdh: 4,
-      chc_rh: 11,
+      chc_rh: 12,
       phc: 70,
       urban_centre: 12,
       subcentre: 375,
@@ -43,7 +43,7 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
     }
   });
 
-  it("cross-repairs PHC Moghali, Markhel, NDMC Hyderbagh, and NDMC Jangamwadi while keeping RH Umari quarantined", () => {
+  it("cross-repairs PHC Moghali, Markhel, NDMC Hyderbagh, Jangamwadi, Sangavi, and RH Umari (OSM) while quarantining 88 remaining rows", () => {
     const moghali = NANDED_FACILITIES.find((f) => f.id === "NIN-41860");
     expect(moghali).toBeDefined();
     expect(moghali?.subdt_lgd).toBe("4102");
@@ -68,8 +68,11 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
     expect(sangavi?.village_lgd).toBe("943144");
     expect(sangavi?.coord_status).toBe("cross_repaired_livingatlas");
 
-    expect(NANDED_FACILITIES.some((f) => f.name.toLowerCase().includes("rh umari"))).toBe(false);
-    expect(FACILITIES_DOC.flagged_unmapped_count).toBe(89);
+    const umari = NANDED_FACILITIES.find((f) => f.id === "NIN-20673");
+    expect(umari?.subdt_lgd).toBe("4103");
+    expect(umari?.village_lgd).toBe("802740");
+    expect(umari?.coord_status).toBe("cross_repaired_osm");
+    expect(FACILITIES_DOC.flagged_unmapped_count).toBe(88);
   });
 
   it("keeps the two distinct Kinwat Andhbori village sub-centres separated (>20 km apart)", () => {
@@ -88,11 +91,11 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
     expect(searchFacilities("GMC").some((f) => f.category === "medical_college")).toBe(true);
     expect(searchFacilities("Blood Bank").length).toBeGreaterThanOrEqual(3);
     expect(searchFacilities("Moghali").some((f) => f.id === "NIN-41860")).toBe(true);
-    expect(getMajorHospitals().length).toBe(21);
+    expect(getMajorHospitals().length).toBe(22);
 
     const counts = getGroupCounts();
     const all = buildFacilitiesGeoJson(DEFAULT_ACTIVE_GROUPS);
-    expect(all.features).toHaveLength(504);
+    expect(all.features).toHaveLength(505);
 
     const onlyHospitals = buildFacilitiesGeoJson({
       ...DEFAULT_ACTIVE_GROUPS,

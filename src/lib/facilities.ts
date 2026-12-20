@@ -231,6 +231,10 @@ export const COORD_STATUS_LABELS: Record<string, { en: string; mr: string }> = {
     en: "Cross-repaired via LivingAtlas (NIN coord broken)",
     mr: "LivingAtlas द्वारे दुरुस्त स्थान (मूळ NIN त्रुटीपूर्ण)",
   },
+  cross_repaired_osm: {
+    en: "Cross-repaired via OpenStreetMap (NIN coord broken)",
+    mr: "OpenStreetMap द्वारे दुरुस्त स्थान (मूळ NIN त्रुटीपूर्ण)",
+  },
   bharatmaps_verified_in_taluka: {
     en: "Verified in taluka (Bharatmaps / NIC)",
     mr: "तालुक्यात पडताळलेले स्थान (Bharatmaps / NIC)",

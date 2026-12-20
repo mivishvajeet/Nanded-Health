@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { ANGANWADI_DOC } from "../lib/anganwadis";
+import { curatedDiseaseEvents } from "../lib/curatedData";
 import { FACILITIES_DOC } from "../lib/facilities";
 import { NFHS_DOC } from "../lib/indicators";
 import { navigateTo } from "../lib/router";
@@ -38,6 +39,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <div className="cs-nums-grid">
           <div><strong>{SOURCE_COUNT}</strong><span>Registered sources</span></div>
           <div><strong>{FACILITIES_DOC.mapped_count}</strong><span>Mapped facilities ({FACILITIES_DOC.cross_repaired_count} repaired)</span></div>
+          <div><strong>{curatedDiseaseEvents.length}</strong><span>Verified IDSP events (2025–26)</span></div>
           <div><strong>{ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")}</strong><span>Verified Anganwadis</span></div>
           <div><strong>{NFHS_DOC.indicator_count}</strong><span>NFHS-5 indicators ({NFHS_DOC.with_india_benchmark ?? 0} w/ India)</span></div>
         </div>
@@ -50,8 +52,8 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <h2>What still needs deeper verification</h2>
         <ul className="about-list">
           <li>Primary IIPS NFHS-5 PDF spot-check and NFHS-6 (when released).</li>
-          <li>IDSP weekly bulletin PDF for Harbal (Kandhar) fever investigation.</li>
-          <li>Authoritative coordinates for the {FACILITIES_DOC.flagged_unmapped_count} quarantined facilities (incl. RH Umari, RH Naigaon duplicate, PHC Kalambar, PHC Rahati) and Government Ayurved College Nanded.</li>
+          <li>Deeper historical IDSP archive scan (52 of ~820 weekly PDFs checked so far; 10 Nanded events extracted across 2025–26, incl. Harbal, Kandhar).</li>
+          <li>Authoritative coordinates for the {FACILITIES_DOC.flagged_unmapped_count} quarantined facilities (incl. duplicate RH Naigaon in Mukhed, Kalambar &amp; Rahati homonyms) and Government Ayurved College Nanded.</li>
           <li>District HMIS monthly OPD/IPD/delivery tables, SHSRC publications, and local Marathi press archives verified against primary circulars.</li>
           <li>Row-level diff against <code>Nanded-Health-Research.zip</code> (not present in workspace).</li>
         </ul>

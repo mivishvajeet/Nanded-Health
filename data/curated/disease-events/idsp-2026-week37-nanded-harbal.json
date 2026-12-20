@@ -1,0 +1,78 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2026/37/1519",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Fever",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Harbal",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Kandhar",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "545418",
+    "matched_village_census_2011_code": "545418",
+    "matched_village_name_lgd": "Harbal P.K.",
+    "matched_village_name_soi": "Harbal P.K.",
+    "matched_gp_name": "HARBAL (PK)",
+    "join_basis": "Exact match inside Kandhar taluka (4108): Harbal P.K. (545418, GP HARBAL (PK)). Distinct from Harbal P.U. (545217) in Loha taluka (4107)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 37,
+    "year": 2026,
+    "bulletin_period": "7 September 2026 to 13 September 2026",
+    "event_id": "MH/NAN/2026/37/1519",
+    "reported_start_date": "2026-09-11",
+    "reported_end_date": "2026-09-11",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 15,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 7,
+    "laboratory_samples_positive": 0,
+    "laboratory_note": "7 serum samples sent to GMC Nanded; all 7 tested negative for Dengue IgM ELISA.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "age_group_as_reported": "4 to 65 years",
+  "narrative_summary": "15 cases of fever reported from Village Harbal, Kandhar (ages 4–65). District RRT investigated; 7 serum samples sent to GMC Nanded all tested negative for Dengue IgM ELISA. Vector control and community awareness carried out.",
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "laboratory_testing"
+    }
+  ],
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "GMC Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "vector_control_activities",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W37-2026",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/35485102151796640105.pdf",
+      "locator": "PDF page 15",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Resolves the earlier Harbal discovery lead with exact primary PDF verification.",
+      "All 7 tested serum samples were negative for Dengue IgM ELISA; final aetiology is not published in the Week 37 bulletin."
+    ]
+  }
+}

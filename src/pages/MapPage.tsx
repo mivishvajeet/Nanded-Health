@@ -585,17 +585,48 @@ export function MapPage({ lang, theme, params }: MapPageProps) {
             </>
           )}
 
-          {activeEvents.map((ev) => (
-            <article key={ev.record_id} className="event">
-              <p className="eyebrow">IDSP Week {ev.reporting.bulletin_week}, {ev.reporting.year}</p>
-              <h3>{ev.disease.name} · {ev.locality.village_as_reported}</h3>
-              <strong>{ev.counts.reported_cases} reported cases</strong>
-              <p>{ev.counts.reported_deaths} deaths · {ev.counts.laboratory_samples_tested} samples tested ({ev.counts.laboratory_samples_positive} positive — not extra cases)</p>
-              <button type="button" className="mini-cta" onClick={() => navigateTo("case-studies")}>
-                <MapPin size={12} /> {lang === "en" ? "Read Elegaon case study" : "केस स्टडी वाचा"}
-              </button>
-            </article>
-          ))}
+          {activeEvents.map((ev) => {
+            const pdfHref = ev.source_evidence[0]?.url;
+            const labSummary =
+              ev.counts.laboratory_samples_tested !== null
+                ? `${ev.counts.laboratory_samples_tested} samples tested (${
+                    ev.counts.laboratory_samples_positive !== null
+                      ? `${ev.counts.laboratory_samples_positive} positive — not extra cases`
+                      : "result not reported"
+                  })`
+                : "No lab sample count reported";
+            return (
+              <article key={ev.record_id} className="event">
+                <p className="eyebrow">
+                  IDSP Week {ev.reporting.bulletin_week}, {ev.reporting.year}
+                </p>
+                <h3>
+                  {ev.disease.name} · {ev.locality.village_as_reported}
+                </h3>
+                <strong>{ev.counts.reported_cases} reported cases</strong>
+                <p>
+                  {ev.counts.reported_deaths} deaths · {labSummary}
+                </p>
+                <div className="badge-row">
+                  <button
+                    type="button"
+                    className="mini-cta"
+                    onClick={() => navigateTo(ev.record_id === "MH/NAN/2025/33/1525" ? "case-studies" : "diseases")}
+                  >
+                    <MapPin size={12} />{" "}
+                    {ev.record_id === "MH/NAN/2025/33/1525"
+                      ? lang === "en" ? "Open case study" : "केस स्टडी पहा"
+                      : lang === "en" ? "All IDSP records" : "सर्व नोंदी पहा"}
+                  </button>
+                  {pdfHref && (
+                    <a href={pdfHref} target="_blank" rel="noreferrer" className="mini-cta">
+                      PDF <ArrowUpRight size={11} />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
 
           {(talukaFeature || villageEntry || facilityEntry) && (
             <button type="button" className="district-link" onClick={resetDistrict}>

@@ -1,0 +1,78 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2026/3/71",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Wadgaon",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Nanded",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "544731",
+    "matched_village_census_2011_code": "544731",
+    "matched_village_name_lgd": "Wadgaon",
+    "matched_village_name_soi": "Wadgaon",
+    "matched_gp_name": "WADGAON",
+    "join_basis": "Unique exact match within reported subdistrict Nanded (4100). Eight other Wadgaon villages in other Nanded talukas excluded."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 3,
+    "year": 2026,
+    "bulletin_period": "12 January 2026 to 18 January 2026",
+    "event_id": "MH/NAN/2026/3/71",
+    "reported_start_date": "2026-01-14",
+    "reported_end_date": "2026-01-15",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 17,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "No laboratory sample counts reported in Week 3 bulletin.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "narrative_summary": "Cases of loose motions, stomach pain, and vomiting reported among workers at a sugarcane farm in Wadgaon (Nanded taluka). All cases were treated at Government Medical College (GMC) Nanded; ORS packets distributed and water sources chlorinated.",
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "treatment"
+    }
+  ],
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "Government Medical College (GMC) Nanded",
+      "role": "treatment",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "ors_distribution",
+    "water_chlorination",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W03-2026",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/24052485791772688905.pdf",
+      "locator": "PDF page 11",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "This is a reported outbreak episode among farm workers, not annual incidence or village prevalence.",
+      "No laboratory samples or pathogen confirmation were reported in the bulletin."
+    ]
+  }
+}

@@ -55,7 +55,7 @@ const CHAPTERS = [
   { id: "ch-purpose", num: "01", label: "Purpose & Scale" },
   { id: "ch-district", num: "02", label: "Two Worlds (Census)" },
   { id: "ch-pipeline", num: "03", label: "How We Crunch Data" },
-  { id: "ch-forensics", num: "04", label: "Repairing 111 Pins" },
+  { id: "ch-forensics", num: "04", label: `Repairing ${FACILITIES_DOC.cross_repaired_count ?? 112} Pins` },
   { id: "ch-network", num: "05", label: "Full Care Network" },
   { id: "ch-outcomes", num: "06", label: "Health Outcomes" },
   { id: "ch-gaps", num: "07", label: "Precision & Next" },
@@ -207,7 +207,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
         count: totalRawCrunched,
         color: "#4f647a",
         rule: "Pull official GeoParquet, CSV, PDF & Census tables",
-        detail: `${rawVillageRows.toLocaleString("en-IN")} village boundary rows (LGD + Census + DataMeet) + ${rawFacilityRows} facility rows (NIN, Bharatmaps, NHP, Blood Banks) + ${ANGANWADI_DOC.raw_matched_nanded.toLocaleString("en-IN")} Anganwadi rows + ${NFHS_DOC.indicator_count} NFHS-5 rows + ${COLLEGES_DOC.colleges.length} colleges + 16 taluka PCA rows + 1 IDSP event.`,
+        detail: `${rawVillageRows.toLocaleString("en-IN")} village boundary rows (LGD + Census + DataMeet) + ${rawFacilityRows} facility rows (NIN, Bharatmaps, NHP, Blood Banks) + ${ANGANWADI_DOC.raw_matched_nanded.toLocaleString("en-IN")} Anganwadi rows + ${NFHS_DOC.indicator_count} NFHS-5 rows + ${COLLEGES_DOC.colleges.length} colleges + 16 taluka PCA rows + ${curatedDiseaseEvents.length} IDSP events.`,
         sources: `${SOURCE_COUNT} catalogued sources`,
       },
       {
@@ -231,16 +231,16 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
         count: FACILITIES_DOC.flagged_unmapped_count + ANGANWADI_DOC.quarantined_outside_talukas,
         color: "#b84a2d",
         rule: "Hold back uncertain pins — NEVER guess locations",
-        detail: `${FACILITIES_DOC.flagged_unmapped_count} ambiguous facility rows (incl. RH Umari, RH Naigaon duplicate, Kalambar/Rahati homonyms) + ${ANGANWADI_DOC.quarantined_outside_talukas} out-of-district Anganwadis stay quarantined in audit logs.`,
-        sources: "137 rows quarantined transparently",
+        detail: `${FACILITIES_DOC.flagged_unmapped_count} ambiguous facility rows (incl. RH Naigaon duplicate, Kalambar/Rahati homonyms) + ${ANGANWADI_DOC.quarantined_outside_talukas} out-of-district Anganwadis stay quarantined in audit logs.`,
+        sources: `${FACILITIES_DOC.flagged_unmapped_count + ANGANWADI_DOC.quarantined_outside_talukas} rows quarantined transparently`,
       },
       {
         stage: "5. Published Atlas",
         count: totalPublishedRecords,
         color: "#1d4d3a",
         rule: "Ship verified, searchable, attributed public layers",
-        detail: `1,588 revenue villages + ${FACILITIES_DOC.mapped_count} health facility icons + ${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} clustered Anganwadis + ${NFHS_DOC.indicator_count} NFHS-5 indicators + 5 mapped colleges + 1 verified IDSP event.`,
-        sources: `${DATASET_COUNT} curated datasets · 28 automated tests`,
+        detail: `1,588 revenue villages + ${FACILITIES_DOC.mapped_count} health facility icons + ${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} clustered Anganwadis + ${NFHS_DOC.indicator_count} NFHS-5 indicators + ${COLLEGES_DOC.colleges.filter((c) => c.map_allowed).length} mapped colleges + ${curatedDiseaseEvents.length} verified IDSP events.`,
+        sources: `${DATASET_COUNT} curated datasets · automated tests`,
       },
     ],
     [totalRawCrunched, rawVillageRows, rawFacilityRows, totalPublishedRecords]
@@ -248,7 +248,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
 
   const activeStage = crunchStages[selectedStageIdx];
 
-  // Chapter 4: Repair Arcs + Mutually Exclusive Audit Donut (341 + 163 + 89 = 593)
+  // Chapter 4: Repair Arcs + Mutually Exclusive Audit Donut (342 + 163 + 88 = 593)
   const repairRecords = useMemo(
     () =>
       REPAIR_IDS.map((id) => getFacilityById(id)).filter(
@@ -292,7 +292,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
         name: "Multi-source verified",
         value: multi,
         color: "#1d4d3a",
-        desc: `${multi} facilities corroborated across more than one source — includes the ${FACILITIES_DOC.cross_repaired_count} broken NIN pins repaired via Bharatmaps & LivingAtlas.`,
+        desc: `${multi} facilities corroborated across more than one source — includes the ${FACILITIES_DOC.cross_repaired_count} broken NIN pins repaired via Bharatmaps, LivingAtlas, and OpenStreetMap.`,
       },
       {
         name: "Single-source verified",
@@ -304,7 +304,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
         name: "Quarantined anomalies",
         value: quar,
         color: "#b84a2d",
-        desc: `${quar} rows held off the map (incl. RH Umari misplaced in Hadgaon, duplicate RH Naigaon in Mukhed, Kalambar & Rahati homonym conflicts, and 28 non-Nanded border points).`,
+        desc: `${quar} rows held off the map (incl. duplicate RH Naigaon in Mukhed, Kalambar & Rahati homonym conflicts, and 28 non-Nanded border points).`,
       },
     ];
   }, []);
@@ -368,7 +368,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
           <div><strong><CountUp value={totalRawCrunched} /></strong><span>Raw rows audited</span></div>
           <div><strong><CountUp value={FACILITIES_DOC.mapped_count} /></strong><span>Health facilities mapped</span></div>
           <div><strong><CountUp value={ANGANWADI_DOC.verified_in_nanded_talukas} /></strong><span>Verified Anganwadis</span></div>
-          <div><strong><CountUp value={FACILITIES_DOC.cross_repaired_count ?? 111} /></strong><span>Broken pins repaired</span></div>
+          <div><strong><CountUp value={FACILITIES_DOC.cross_repaired_count ?? 112} /></strong><span>Broken pins repaired</span></div>
           <div><strong><CountUp value={SOURCE_COUNT} /></strong><span>Sources catalogued</span></div>
         </div>
       </section>
@@ -567,7 +567,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
             className="lf-section"
           >
             <span className="cs-step-label">CHAPTER 04 · SPATIAL DATA FORENSICS</span>
-            <h2>Repairing 111 broken government coordinates — while refusing to guess the other 89</h2>
+            <h2>Repairing {FACILITIES_DOC.cross_repaired_count} broken government coordinates — while refusing to guess the other {FACILITIES_DOC.flagged_unmapped_count}</h2>
             <p className="lf-prose">
               Raw <code>NIN 2025</code> records placed PHC Moghali inside Hingoli, dropped Nanded city NDMC clinics onto a Loha placeholder, and scattered dozens of Sub-Centres across state borders. Toggle <strong>Before / After</strong> or click any facility to watch its real vector arc.
             </p>
@@ -623,7 +623,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
               <div className="viz-card">
                 <div className="viz-card-head">
                   <div>
-                    <h3>Exact facility verification breakdown (593 total audited)</h3>
+                    <h3>Exact facility verification breakdown ({FACILITIES_DOC.mapped_count + FACILITIES_DOC.flagged_unmapped_count} total audited)</h3>
                     <p>Click any slice of the ring to see what belongs in it.</p>
                   </div>
                 </div>
@@ -673,7 +673,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
             className="lf-section"
           >
             <span className="cs-step-label">CHAPTER 05 · THE FULL CARE NETWORK</span>
-            <h2>504 health facilities + 4,121 Anganwadis vs official government counts</h2>
+            <h2>{FACILITIES_DOC.mapped_count} health facilities + {ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} Anganwadis vs official government counts</h2>
             <p className="lf-prose">
               Hospitals are only the tip of care. Integrating PM GatiShakti ICDS Anganwadis brought <strong>4,121</strong> frontline nutrition centres onto the same map — led by Nanded (522), tribal Kinwat (454), and Mukhed (417).
             </p>
@@ -681,7 +681,7 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
               <div className="viz-card">
                 <div className="viz-card-head">
                   <div>
-                    <h3>{networkView === "facilities" ? "Health facilities by taluka (504)" : "ICDS Anganwadis by taluka (4,121)"}</h3>
+                    <h3>{networkView === "facilities" ? `Health facilities by taluka (${FACILITIES_DOC.mapped_count})` : `ICDS Anganwadis by taluka (${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")})`}</h3>
                     <p>Toggle view or click a taluka bar to explore.</p>
                   </div>
                   <div className="ed-toggle-pair">
@@ -866,6 +866,9 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
                     </button>
                   ))}
                 </div>
+                <button type="button" className="btn-primary" onClick={() => navigateTo("diseases")}>
+                  Explore all {curatedDiseaseEvents.length} verified IDSP events <ArrowRight size={14} />
+                </button>
                 <a href="https://idsp.mohfw.gov.in/" target="_blank" rel="noreferrer" className="text-cta">
                   IDSP Weekly Outbreaks Portal <ArrowUpRight size={14} />
                 </a>
@@ -877,10 +880,11 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
                 <h4><CheckCircle2 size={15} /> Verified &amp; Live Now</h4>
                 <ul>
                   <li>16 LGD talukas &amp; 1,588 reconciled revenue villages</li>
-                  <li>504 health facilities (111 repaired, custom SVG icons)</li>
-                  <li>4,121 clustered ICDS Anganwadis on map</li>
-                  <li>104 NFHS-5/4 indicators w/ MH &amp; India benchmarks</li>
-                  <li>32 catalogued sources &amp; 28 passing unit tests</li>
+                  <li>{FACILITIES_DOC.mapped_count} health facilities ({FACILITIES_DOC.cross_repaired_count} repaired, custom SVG icons)</li>
+                  <li>{ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} clustered ICDS Anganwadis on map</li>
+                  <li>{curatedDiseaseEvents.length} verified IDSP outbreak bulletins (2025–26, incl. Harbal)</li>
+                  <li>{NFHS_DOC.indicator_count} NFHS-5/4 indicators w/ MH &amp; India benchmarks</li>
+                  <li>{SOURCE_COUNT} catalogued sources &amp; automated unit tests</li>
                 </ul>
               </div>
               <div className="lf-road-col next">
@@ -888,9 +892,9 @@ export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
                 <ul>
                   <li>Primary IIPS NFHS-5 PDF spot-check &amp; NFHS-6 release</li>
                   <li>Monthly HMIS OPD/IPD, deliveries &amp; staffing tables</li>
-                  <li>Exact weekly PDF for Harbal (Kandhar) fever inquiry</li>
-                  <li>Coordinates for 89 quarantined pins &amp; Govt Ayurved College</li>
-                  <li>0 news clippings &amp; 0 scanned docs ingested so far</li>
+                  <li>Deeper IDSP scan (52 of ~820 weekly PDFs checked so far)</li>
+                  <li>Coordinates for {FACILITIES_DOC.flagged_unmapped_count} quarantined pins &amp; Govt Ayurved College</li>
+                  <li>Marathi press archives &amp; scanned GR documents</li>
                 </ul>
               </div>
             </div>

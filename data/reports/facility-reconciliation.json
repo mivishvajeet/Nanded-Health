@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "generated_date": "2026-12-20",
-  "mapped_count_total": 504,
-  "cross_repaired_from_bharatmaps_or_livingatlas": 111,
-  "cross_verified_multi_source": 341,
+  "mapped_count_total": 505,
+  "cross_repaired_from_bharatmaps_or_livingatlas": 112,
+  "cross_verified_multi_source": 342,
   "bharatmaps_duplicates_removed": 17,
   "nin_spelling_duplicates_removed": 1,
   "co_located_phc_sc_pairs": 27,
   "unrelated_shared_centroid_clusters": 8,
   "mapped_by_category": {
     "subcentre": 375,
-    "chc_rh": 11,
+    "chc_rh": 12,
     "sdh": 4,
     "phc": 70,
     "urban_centre": 12,
@@ -22,7 +22,7 @@
     "directory_hospital": 25
   },
   "mapped_by_source": {
-    "DATAGOV-NIN-2025": 416,
+    "DATAGOV-NIN-2025": 417,
     "RAMSERAPH-BHARATMAPS-HEALTH": 60,
     "DATAGOV-NHP-BLOODBANKS-2015": 3,
     "DATAGOV-NHP-HOSPITALS-2025": 25
@@ -35,12 +35,13 @@
     "cross_repaired_livingatlas": 3,
     "bharatmaps_verified_in_taluka": 54,
     "historical_directory_2015": 3,
-    "directory_point_in_district": 5
+    "directory_point_in_district": 5,
+    "cross_repaired_osm": 1
   },
-  "quarantined_count": 89,
+  "quarantined_count": 88,
   "quarantined_by_reason": {
     "non_nanded_taluka_in_bbox": 28,
-    "taluka_mismatch_flagged": 37,
+    "taluka_mismatch_flagged": 36,
     "outside_district_flagged": 24
   },
   "quarantined_records": [
@@ -573,16 +574,6 @@
       "reason": "taluka_mismatch_flagged",
       "lon": 77.31595,
       "lat": 18.50568
-    },
-    {
-      "id": "NIN-20673",
-      "name": "RH Umari",
-      "category": "chc_rh",
-      "reported_taluka": "Umri",
-      "spatial_taluka": "Hadgaon",
-      "reason": "taluka_mismatch_flagged",
-      "lon": 77.64729,
-      "lat": 19.36552
     },
     {
       "id": "NIN-85128",

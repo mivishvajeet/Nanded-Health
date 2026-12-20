@@ -14,6 +14,7 @@ import {
 import { AtlasMap } from "../components/AtlasMap";
 import { FacilityIcon } from "../components/FacilityIcon";
 import { ANGANWADI_DOC } from "../lib/anganwadis";
+import { curatedDiseaseEvents } from "../lib/curatedData";
 import { CATEGORY_LABELS, FACILITIES_DOC, searchFacilities } from "../lib/facilities";
 import { searchTalukas } from "../lib/geography";
 import { NFHS_INDICATORS } from "../lib/indicators";
@@ -91,8 +92,8 @@ export function HomePage({ lang, theme }: HomePageProps) {
       Icon: Activity,
       titleEn: "Disease & Surveillance",
       titleMr: "रोग व निगराणी",
-      descEn: "Documented IDSP outbreak records with clear case vs laboratory sample counts.",
-      descMr: "प्रमाणित IDSP उद्रेक नोंदी व प्रयोगशाळा तपासणी माहिती.",
+      descEn: `${curatedDiseaseEvents.length} verified IDSP outbreak records (2025–26) with case vs lab sample counts separated.`,
+      descMr: `२०२५–२६ मधील ${curatedDiseaseEvents.length} प्रमाणित IDSP उद्रेक नोंदी व प्रयोगशाळा माहिती.`,
     },
     {
       route: "nutrition" as const,
