@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "data/catalog/sources.json"
 DATASETS = ROOT / "data/catalog/datasets.json"
 EVENTS = ROOT / "data/curated/disease-events"
+FACILITIES = ROOT / "data/curated/facilities"
 
 
 def load_json(path: Path):
@@ -44,6 +45,16 @@ def main() -> int:
             require(bool(dataset.get(field)), f"Dataset missing {field}: {dataset.get('dataset_id')}", errors)
         for source_id in dataset.get("source_ids", []):
             require(source_id in source_id_set, f"Unknown source_id {source_id} in {dataset.get('dataset_id')}", errors)
+
+    for path in sorted(FACILITIES.glob("*.json")):
+        facility_doc = load_json(path)
+        require(bool(facility_doc.get("dataset_id")), f"{path.name}: missing dataset_id", errors)
+        require(bool(facility_doc.get("source", {}).get("url")), f"{path.name}: missing source URL", errors)
+        records = facility_doc.get("records", [])
+        require(facility_doc.get("record_count") == len(records), f"{path.name}: record_count mismatch", errors)
+        for record in records:
+            for field in ("source_name", "facility_type", "district", "taluka", "source_status", "operational_status", "coordinates_status"):
+                require(bool(record.get(field)), f"{path.name}: record missing {field}", errors)
 
     for path in sorted(EVENTS.glob("*.json")):
         event = load_json(path)
