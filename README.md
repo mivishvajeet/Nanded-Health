@@ -1,16 +1,17 @@
 <div align="center">
 
-# Nanded Healthcare Atlas
+# Nanded Health Atlas
 ### नांदेड आरोग्य नकाशा
 
-**A public-data map for understanding healthcare access, reported disease events and health-system activity across Nanded district, Maharashtra.**
+**An evidence-backed public-health atlas for exploring healthcare infrastructure, health indicators, verified outbreak bulletins, Anganwadis, and medical education across all 16 talukas and 1,588 revenue villages of Nanded district, Maharashtra.**
 
-[What is this?](#what-is-this) · [Explore the map](#the-map) · [Data & evidence](#data-and-evidence) · [Run locally](#run-the-project) · [Roadmap](#roadmap)
+[What is this?](#what-is-this) · [Pages & experience](#pages-and-experience) · [Map & layers](#map-and-geographic-layers) · [Data & QA highlights](#data-evidence-and-qa-highlights) · [Run locally](#run-and-verify-locally) · [Roadmap](#roadmap)
 
-![Status](https://img.shields.io/badge/status-in%20development-orange)
-![Languages](https://img.shields.io/badge/languages-English%20%7C%20Marathi-blue)
-![Map](https://img.shields.io/badge/map-MapLibre%20GL%20JS-396b55)
-![Data](https://img.shields.io/badge/data-public%20sources%20only-647b65)
+![Status](https://img.shields.io/badge/status-active%20development-1b4d38)
+![Languages](https://img.shields.io/badge/languages-English%20%7C%20Marathi-285970)
+![Map](https://img.shields.io/badge/map-MapLibre%20GL%20%2B%20OpenFreeMap-1b4d38)
+![Data](https://img.shields.io/badge/sources-52%20catalogued-b44527)
+![Tests](https://img.shields.io/badge/tests-29%2F29%20passing-1b4d38)
 
 </div>
 
@@ -18,191 +19,107 @@
 
 ## What is this?
 
-Nanded Healthcare Atlas is a map-first public information project. It brings together verified public records that are usually scattered across government portals, reports, PDFs and health-programme bulletins.
+**Nanded Health Atlas** is an independent, map-first public-information platform built for citizens, students, researchers, journalists, public-health teams, and policymakers. It reconciles fragmented government directories, PDF outbreak bulletins, Census tables, household survey data, and geospatial mirrors onto one traceable district hierarchy.
 
-It is designed to help residents, researchers, journalists, public-health teams and planners answer questions such as:
-
-- **Where can I find a documented health facility?**
-- **Which disease events have been officially reported, where and when?**
-- **What does a hospital activity figure actually measure?**
-- **Which parts of the district have published data, and where is information missing?**
-- **Can I trace a number back to the original government source?**
-
-This is a public-data atlas, **not** a hospital booking service, medical advice service, live emergency directory or a measure of disease prevalence.
+It is **not** a hospital booking app, live emergency bed tracker, medical advice tool, or measure of population-wide disease prevalence.
 
 ## At a glance
 
-| | |
+| Metric | Current Verified Value |
 |---|---|
-| Study area | Nanded district, Maharashtra, India |
-| Administrative index | 16 talukas |
-| Languages | English and Marathi |
-| Map technology | MapLibre GL JS |
-| Basemap | OpenStreetMap |
-| Main views | Find care · Disease records · Hospital activity |
-| Data principle | Every published claim should have a source, period, geography and definition |
+| Study area | Nanded district, Maharashtra (`LGD 485`, Census 2011 `511`, ~10,532 km²) |
+| Administrative hierarchy | **16 talukas** (`LGD 4095–4110`) → **1,588 revenue villages** |
+| Published records | **6,354** total (`1,588` villages + `507` facilities + `4,121` Anganwadis + `104` NFHS-5 + `5` mapped colleges + `29` IDSP bulletins) |
+| Census 2011 population | **3,361,292** (`2,447,394` rural + `913,898` urban; exact sum verified vs `nanded.gov.in`) |
+| Healthcare facilities | **507 mapped** (`114` cross-repaired, `344` cross-verified, **86 quarantined** rather than guessed) |
+| ICDS Anganwadis | **4,121 verified** across 16 talukas (**48** foreign-district geocodes audited & excluded) |
+| Outbreak surveillance | **29 verified IDSP bulletins (2021–2026)** from **220 of ~820** scanned PDFs |
+| Health indicators | **104 NFHS-5 (2019–21) vs NFHS-4 (2015–16)** indicators (`100` MH, `102` India, `4` suppressed `<25` cases) |
+| Catalogued sources | **52** primary & mirror entries across **15** datasets |
+| Languages & themes | English & Marathi · Light (paper) & Dark (night atlas) |
+| Basemap & stack | React 19, TypeScript, Vite, MapLibre GL JS (**keyless OpenFreeMap** vector tiles + Esri fallback), Recharts |
 
-## The map
+## Pages and experience
 
-The map is the main way to explore the atlas. The application is built with MapLibre GL JS so geographic layers can be switched and explored without loading a huge unfiltered geography file into the browser.
+The application uses clean hash routing with 10 focused views:
 
-> **Current map status:** the application currently displays an OpenStreetMap orientation basemap. Verified Nanded district/taluka/village boundaries, facility points and additional health-data layers are still being sourced and reconciled. The map deliberately does not draw approximate boundaries or guessed facility locations.
-
-### What the map is intended to show
-
-| Layer | What it means | Current status |
+| Route | Page | What you can explore |
 |---|---|---|
-| District outline | Official Nanded district boundary | Awaiting verified boundary source |
-| Taluka boundaries | The 16 administrative talukas | Awaiting geometry and code reconciliation |
-| Village boundaries | Revenue-village polygons, searchable by name | Awaiting supplied research archive and row-level reconciliation |
-| Health facilities | Verified hospitals, PHCs, sub-centres and other facilities | Candidate directories found; coordinates not yet verified |
-| Disease events | Locations explicitly named in official outbreak reports | One Elegaon event curated; village geometry join pending |
-| Hospital activity | Facility-level service statistics such as OPD/IPD | Source editions and definitions under review |
-| Data coverage | Areas/periods with records, gaps or withheld values | Planned; missing data will not be displayed as zero |
+| `#/` | **Home** | Archival editorial landing page: live `6,354` odometer, `FIG. 01` real-coordinate point-cloud map (`4,626` dots), scroll-spy record dossier (`Islapur`), 2-column 4-map WGS84 story, specimen ledger with CSV download, sortable 16-taluka register, and methodology |
+| `#/map` | **Explore Map** | Full MapLibre GL JS workspace with keyless OpenFreeMap vector tiles, 11 custom HiDPI SVG healthcare icons, clustering, lazy per-taluka villages, lazy `4,121` Anganwadis toggle, choropleth views, coordinate-repair arcs, and deep-linkable side panels |
+| `#/indicators` | **Health Indicators** | Plain-English Nanded vs Maharashtra vs India comparisons across 104 NFHS-5/4 indicators with interactive Recharts charts, polarity cues, suppressed-cell notes, and "out of 100" translations |
+| `#/facilities` | **Healthcare Infrastructure** | Filterable directory of 507 mapped hospitals, PHCs, CHCs/RHs, SDHs, Urban Centres, Sub-Centres, and blood banks reconciled against MoHFW RHS 2022–23 |
+| `#/diseases` | **Disease & Surveillance** | All 29 verified 2021–2026 IDSP bulletins (`911` reported cases, `3` deaths, `251` lab samples tested, `88` positive — strictly separated), dynamic year filters (`2021–2026`), clickable Recharts disease & lab-vs-case charts, PDF `#page=N` links, and map jumps |
+| `#/case-studies` | **Flagship Case Study** | 7-chapter interactive editorial story with sticky scroll-spy TOC, live data-crunch funnel, embedded MapLibre repair-arc & Elegaon 3-way homonym maps, and clickable Recharts visualisers |
+| `#/nutrition` | **Anganwadi & Nutrition** | Taluka-level coverage for 4,121 verified ICDS Anganwadis paired with district child nutrition & anaemia indicators |
+| `#/education` | **Medical Education** | Healthcare education register separating ownership from affiliation (incl. GMC Nanded `150` MBBS & `~750 vs ~1,080` bed conflict, Government Ayurved College Nanded `100` BAMS / `230` beds pending coordinate, plus AISHE 2020 extract) |
+| `#/resources` | **Sources & Resources** | 3-pane master–detail research library covering all 52 sources with category bar chart, status filters, caveats, dataset provenance, and direct links |
+| `#/about` | **About & Methodology** | Core data-integrity rules, current coverage counts, conflicts, and open research queue |
 
-### How to read the map
+## Map and geographic layers
 
-1. Choose one of the three views: **Find care**, **Explore disease records** or **Hospital activity**.
-2. Search by village, taluka or facility name.
-3. Select a taluka to inspect its available records.
-4. Select a map feature or record to open its evidence panel.
-5. Follow the source link to the original report or dataset.
-6. Check the reporting period, geographic level and coverage note before comparing figures.
+The interactive map uses **keyless OpenFreeMap** vector styles (`positron`, `fiord`, `liberty`) with Esri Light/Dark Gray raster fallback — replacing earlier watermarked CARTO tiles with **zero exposed API keys**.
 
-### Map layers are not interchangeable
-
-- A **village boundary** describes an administrative geography.
-- A **facility point** describes a location supported by coordinate evidence.
-- A **disease-event marker** describes a reported event locality, not necessarily a facility.
-- A **service record** describes an activity or service documented by a source.
-- A **coverage layer** describes where information exists; it does not describe health status.
-
-The map must not imply that a facility is currently open, that a service is currently available, or that an area has zero disease simply because no record is visible.
-
-For the detailed layer plan, see the [Map guide](docs/map-guide.md).
-
-## Three ways to explore
-
-<details open>
-<summary><strong>1 · Find care</strong> — understand the facility landscape</summary>
-
-This view is intended to help people discover documented health facilities and understand what the source actually confirms.
-
-A facility record will keep separate fields for:
-- official/source name and facility type;
-- managing authority and administrative geography;
-- documented services and the source period;
-- address and coordinate evidence;
-- last verification date;
-- operational status, opening hours and current availability, only when independently supported.
-
-A listing in a directory is not proof that every service is currently available. No facility marker will be published from a guessed address or an unverified coordinate.
-</details>
-
-<details>
-<summary><strong>2 · Explore disease records</strong> — follow reported events</summary>
-
-This view is for official disease alerts and outbreak reports, with the source date, event period, reported geography, case/death counts, status and response notes.
-
-**Example: Elegaon chikungunya event, Bhokar (August 2025)**
-
-- IDSP event ID: `MH/NAN/2025/33/1525`
-- Reported cases: **10**
-- Reported deaths: **0**
-- Serum samples tested: **6**
-- Positive samples: **6**
-- Treatment location named in the bulletin: **PHC Moghali**
-- Laboratory testing location named in the bulletin: **GMC Nanded**
-
-The six positive samples are laboratory results; they are **not six additional cases**. The event locality, treatment facility and testing facility are three different geographic facts. Facility points remain hidden until their coordinates are verified.
-
-[Open the original IDSP Week 33, 2025 bulletin (PDF, page 25)](https://idsp.mohfw.gov.in/WriteReadData/l892s/59012980081759128805.pdf#page=25).
-</details>
-
-<details>
-<summary><strong>3 · Hospital activity</strong> — understand reported service workload</summary>
-
-This view is intended for statistics such as outpatient visits, inpatient admissions, dialysis sessions and other facility activity.
-
-Every figure must show:
-- facility and reporting geography;
-- reporting period and source edition;
-- indicator definition and unit;
-- whether it is a count, rate, ratio, capacity or survey estimate;
-- reporting coverage and known caveats.
-
-OPD/IPD workload is not the same as disease prevalence. Monthly values will not be added together unless the indicator is a flow and its definition permits aggregation.
-</details>
-
-## Understanding the district
-
-The atlas uses a 16-taluka administrative index:
-
-Ardhapur · Bhokar · Biloli · Deglur · Dharmabad · Hadgaon · Himayatnagar · Kandhar · Kinwat · Loha · Mahur · Mudkhed · Mukhed · Naigaon (Khairgaon) · Nanded · Umri.
-
-**Important:** Nanded district, Nanded taluka, Nanded-Waghala City Municipal Corporation (NWCMC), TB programme units, revenue villages, habitations/tandas, gram panchayats and municipal wards are not interchangeable geographies. The data model preserves those distinctions rather than forcing every record onto a village.
-
-## Data and evidence
-
-The project uses public-source discovery and a controlled data lifecycle. Sources are registered before their data is treated as publishable.
-
-### Sources being investigated
-
-| Source | What it can contribute | Status |
+| Layer | Status | Details |
 |---|---|---|
-| IDSP / MoHFW | Weekly disease outbreak reports | Elegaon bulletin record curated |
-| SHSRC Maharashtra HMIS Analyzer | Health-management indicators and comparisons | Portal located; export and definitions under review |
-| MoHFW HMIS historical datasets | Monthly/annual service activity | Secondary mirrors located; original-source reconciliation pending |
-| MRSAC Health GIS | Health-facility GIS and spatial planning context | Project located; downloadable layer availability unverified |
-| Nanded Collector hospital directory | Facility candidates | Directory located; coordinates and operational details need verification |
-| NFHS-6 / IIPS | District-level household survey indicators | Nanded district factsheet retrieval pending |
-| Government Medical College, Nanded | Facility-level clinical activity disclosures | Specific report editions under review |
+| District outline | Live | `nanded-district.geojson` (`LGD 485`, Census `511`, ~10,532 km²) |
+| 16 Taluka boundaries | Live | `nanded-talukas.geojson` (`LGD 4095–4110`), clickable & choropleth-ready |
+| 1,588 Revenue villages | Live (lazy) | 16 per-taluka GeoJSON chunks (`10–50 kB` gz each) joined with Census 2011 `t_pop2011`, Gram Panchayat names, and `has_event` flags |
+| 507 Health facilities | Live | 11 custom SVG icons (`medical_college`, `district_hospital`, `women_hospital`, `sdh`, `chc_rh`, `phc`, `urban_centre`, `subcentre`, `blood_bank`, `directory_hospital`, `other`) + dashed repair arcs |
+| 4,121 ICDS Anganwadis | Live (lazy) | Clustered lazy chunk (`83.83 kB` gz) toggled on demand; 48 foreign-district points excluded |
+| 25 Polygon-joined IDSP localities | Live | Joined across 24 distinct LGD villages/ULBs; 4 unresolved/Census-only records kept unmapped |
 
-See the [source discovery register](docs/source-discovery.md) and the machine-readable [source catalog](data/catalog/sources.json).
+**Geographic hierarchy:** Nanded district, Nanded taluka, Nanded-Waghala City Municipal Corporation (`802737`), revenue villages, Census-only villages, habitations/tandas, and Gram Panchayats remain distinct identifiers and are never silently swapped.
 
-### How a dataset becomes publishable
+## Data, evidence, and QA highlights
+
+Every dataset follows a controlled lifecycle from discovery to validation:
 
 ```mermaid
 flowchart TD
-    A["Discover public source"] --> B["Register source and dataset"]
-    B --> C["Retrieve authorized original"]
-    C --> D["Preserve edition and checksum"]
-    D --> E["Extract and normalize"]
-    E --> F["Validate time, units and geography"]
-    F --> G{"Evidence complete?"}
-    G -- "No" --> H["Withhold / document the gap"]
-    G -- "Yes" --> I["Review and curate"]
-    I --> J["Publish with source locator"]
+    A["Discover official source"] --> B["Register in data/catalog/sources.json"]
+    B --> C["Extract verbatim PDF / table / GeoParquet"]
+    C --> D["Spatial containment & homonym audit"]
+    D --> E{"Evidence verified?"}
+    E -- "No / conflicting" --> F["Quarantine or document conflict"]
+    E -- "Yes" --> G["Curate with page / coordinate locator"]
+    G --> H["Validate catalog, tests & build"]
+    H --> I["Publish in Atlas"]
 ```
 
-### Evidence rules
+### Real-world data-integrity catches preserved in this repo
 
-- **Missing is not zero.** Values can be reported, reported zero, missing, suppressed, pending verification, not applicable or withheld.
-- District totals are never distributed to villages.
-- Survey estimates, service workload, disease events, facility capacity and service mandates remain separate measure classes.
-- Reporting periods and source editions are preserved; conflicting editions are not silently merged.
-- Small-area data is reviewed to avoid exposing individuals.
-- Every mapped point needs coordinate evidence; every statistic needs a source locator.
-- Unmapped and unresolved source rows are retained for reconciliation rather than discarded.
+- **3-way Elegaon disambiguation (`MH/NAN/2025/33/1525`):** matched to Bhokar's `Ilegaon Patti Bhokar` (`544884`, SOI alias `Elegaon`, GP `ELEGAON (P.B.)`) — strictly distinct from Ardhapur's `Yelegaon` (`544664`, which has its own 2023 Dengue event `MH/NAN/2023/42/1484`) and Dharmabad's `Elegaon` (`544967`).
+- **Lab positives ≠ cases (`MH/NAN/2026/6/191`, Islapur, Kinwat):** **13 positive Hepatitis A IgM ELISA serum samples** out of 20 tested exceeded the **12 reported clinical cases** — textbook proof that lab counts must never be summed with cases.
+- **Official IDSP bulletin error excluded (`MH/NAN/2025/27/1208`):** mis-labeled `Maharashtra / Nanded` in Week 27, 2025 (p. 13), while the narrative describes *Village Nemach, PHC Jaitpur, District Shahdol (MP)*.
+- **Source typos & contradictions kept verbatim:** `MH/KAJ/2022/50/995` (Shimpala, Biloli, `121` Salmonella ADD cases), `MH/NAN/2023/45/1631` (Manatha, Hadgaon: conflicting `0/6` negative vs positive-death note), and GMC Nanded's `~750 vs ~1,080` bed disclosure discrepancy.
+- **Coordinate cross-repairs (`114` fixed, `86` quarantined):** includes `PHC Moghali` (repaired from Hingoli via Bharatmaps), `RH Umari` (`NIN-20673`, repaired via OpenStreetMap node `7225067235`), `NDMC Hyderbagh` / `Jangamwadi` / `Sangavi` / `Arabgalli` and `Shahapur SC` (repaired via LivingAtlas). `28` of the `86` quarantined rows are non-Nanded border districts inside the bounding box.
+- **5 inverted NFHS-5 polarities fixed:** protective/care-seeking indicators `#34` (neonatal tetanus), `#62` (ORS), `#63` (zinc), `#64` (diarrhoea care-seeking), and `#66` (fever/ARI care-seeking) corrected to `higher_better`.
+- **NFHS-6 (2023–24) status verified:** official IIPS release write-up confirms fieldwork ran May 2023–December 2024 and the **Maharashtra District Fact Sheet Compendium was released on 21 August 2026** behind guest login at `nfhsiips.in/nfhsuser/publication.php` (no login bypass performed).
+
+### Core evidence rules
+
+- **Missing is never zero** (unreported beds, lab results, and `<25`-case suppressed NFHS-5 rows stay `null` or `—`).
+- **Survey estimates are district-wide** (NFHS-5 values are never distributed onto talukas or villages).
+- **Episodes ≠ prevalence** (IDSP outbreak notifications are never framed as annual incidence).
+- **Ownership ≠ affiliation** (university affiliation never implies government ownership).
+- **Zero patient-level data** across the entire repository.
 
 ## Project structure
 
 | Path | Purpose |
 |---|---|
-| `src/` | React + TypeScript application |
-| `data/catalog/` | Source and dataset registries |
-| `data/curated/` | Reviewed, public-safe records |
-| `data/incoming/` | Local source downloads; do not commit restricted files |
-| `scripts/` | Validation and ingestion utilities |
-| `docs/map-guide.md` | Map layers, interactions and spatial rules |
-| `docs/data-model.md` | Geography and observation model |
-| `docs/data-management.md` | Data lifecycle and quality gates |
-| `docs/ingestion.md` | Reproducible ingestion workflow |
-| `docs/source-discovery.md` | Research source register |
+| `src/pages/` | 10 editorial pages (`HomePage`, `MapPage`, `IndicatorsPage`, `FacilitiesPage`, `DiseasesPage`, `CaseStudiesPage`, `NutritionPage`, `EducationPage`, `ResourcesPage`, `AboutPage`) |
+| `src/components/` | `AtlasMap`, `DistrictPointCloud`, `StoryMap`, `FacilityIcon`, `SiteHeader`, `MotionPrimitives` |
+| `src/lib/` | Typed data loaders, lazy village & Anganwadi importers, search, analytics, SVG icon generator, router |
+| `src/__tests__/` | 9 Vitest suites (`29` assertions) covering geography, villages, facilities, icons, Anganwadis, NFHS-5, IDSP, router & CSS |
+| `data/catalog/` | Machine-readable `sources.json` (`52` entries) & `datasets.json` (`15` entries) |
+| `data/curated/` | Reconciled geography, facilities, 29 IDSP events, NFHS-5 indicators, Anganwadis, and education register |
+| `data/reports/` | `village-reconciliation.json`, `facility-reconciliation.json`, `anganwadi-exclusion-audit.json` |
+| `scripts/validate_data_catalog.py` | Automated catalog, geometry, coordinate-extent, and invariant validator |
+| `docs/` | Architecture, data model, map guide, source discovery, and milestone reports (`milestone-8`, `milestone-9`) |
 
-## Run the project
-
-The repository contains the application source. To run the interactive map locally:
+## Run and verify locally
 
 ```bash
 git clone https://github.com/mivishvajeet/Nanded-Health.git
@@ -211,40 +128,42 @@ npm install
 npm run dev
 ```
 
-Open the local Vite URL printed in your terminal. To create a production build:
+Full quality gate:
 
 ```bash
+npm run typecheck
+npm test
 npm run build
+python3 scripts/validate_data_catalog.py
 ```
 
-To validate the source and dataset catalogs:
-
-```bash
-python scripts/validate_data_catalog.py
-```
-
-**Why isn't the live map embedded directly in this README?** GitHub README files render Markdown and supported diagrams, but they do not run an embedded MapLibre JavaScript application. The interactive map runs in the project web app; the README explains its layers and links to the application source. A public hosted-app link will be added once deployment is configured and verified.
+Latest verified output on `feat/product-ux-multipage-and-deep-data`:
+- `tsc -b --pretty`: **0 errors**
+- `vitest run`: **9/9 test files, 29/29 tests passed**
+- `vite build`: **passed** (16 lazy taluka chunks + lazy `83.83 kB` gz Anganwadi chunk)
+- `validate_data_catalog.py`: **`52 sources, 15 datasets, 29 curated event records, 19 geography layers, 507 mapped facilities, 4121 Anganwadis, 104 NFHS-5 indicators`**
 
 ## Roadmap
 
-- [x] React, TypeScript, Vite and MapLibre application shell
-- [x] English/Marathi interface foundation and 16-taluka index
-- [x] Public source register and machine-readable data catalog
-- [x] Curated Elegaon IDSP event with source-page reference
-- [x] Automated data-catalog validation
-- [ ] Import and reconcile official district/taluka/village boundaries
-- [ ] Build searchable village geometry and vector-tile pipeline
-- [ ] Verify facility identities, coordinates and source dates
-- [ ] Retrieve and reconcile official HMIS exports
-- [ ] Retrieve Nanded NFHS-6 district factsheet
-- [ ] Add facility, disease-event, hospital-activity and data-coverage layers
-- [ ] Publish a verified hosted interactive atlas
+- [x] Fix MapLibre rendering, keyless OpenFreeMap basemap & 11 custom SVG facility icons
+- [x] Verified Nanded district, 16 talukas, and 1,588 reconciled lazy-loaded revenue villages
+- [x] Cross-repaired 507 health facilities (`114` repaired, `86` quarantined) + Census 2011 exact totals
+- [x] 4,121 verified ICDS Anganwadis (lazy map layer + 48-row exclusion audit)
+- [x] 104 NFHS-5/4 indicators with Maharashtra & India benchmarks (+ 5 polarity bug fixes)
+- [x] 29 verified IDSP outbreak bulletins spanning 2021–2026 (`220` of `~820` PDFs scanned)
+- [x] 10-page editorial atlas, archival landing page, 7-chapter case study & 3-pane resources library
+- [x] Automated validation & 29-test Vitest suite
+- [ ] Reconcile 3 additive catalog/validator merge conflicts with `origin/main` (PR #3) and open PR
+- [ ] Scan pre-2021 IDSP archives (`~600` older PDFs, 2009–2020) and retry 3 transient 2021–22 errors
+- [ ] Extract NFHS-6 Maharashtra District Compendium (via guest login on `nfhsiips.in`) & spot-check primary NFHS-5 PDF
+- [ ] Verify campus coordinate for Government Ayurved College Nanded & remaining 58 Nanded quarantined facility rows
+- [ ] Ingest monthly HMIS OPD/IPD/delivery tables, SHSRC reports, DHAP/GR PDFs, and verified Marathi press reports
+- [ ] Diff against `Nanded-Health-Research.zip` (when supplied)
+- [ ] Publish a verified hosted deployment
 
-## Contributing and contact
+## Contributing
 
-This project prioritizes traceable evidence over map density. If you contribute a dataset, include its publisher, original URL, edition, reporting period, geography, units, reuse terms and page/row locator.
-
-Do not submit patient-level data, personal health records, guessed facility coordinates or unlicensed source files.
+Every contributed dataset must include its publisher, original URL, edition, reporting period, geography grain, units, reuse terms, and exact page/row locator. Do **not** submit patient-level data, guessed coordinates, placeholder zeros, or unlicensed files.
 
 ---
 
