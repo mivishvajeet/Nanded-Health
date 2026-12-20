@@ -33,7 +33,7 @@ export default function App() {
       case "diseases":
         return <DiseasesPage lang={lang} />;
       case "case-studies":
-        return <CaseStudiesPage lang={lang} />;
+        return <CaseStudiesPage lang={lang} theme={theme} />;
       case "nutrition":
         return <NutritionPage lang={lang} />;
       case "education":

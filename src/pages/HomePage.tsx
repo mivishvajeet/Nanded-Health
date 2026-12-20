@@ -241,6 +241,7 @@ export function HomePage({ lang, theme }: HomePageProps) {
             onSelectVillage={(lgd) => lgd && navigateTo("map", { village: lgd })}
             onSelectFacility={(id) => id && navigateTo("map", { facility: id })}
             resetSignal={0}
+            compact
           />
         </div>
       </section>

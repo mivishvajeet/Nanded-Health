@@ -78,6 +78,7 @@ interface AtlasMapProps {
   onSelectFacility: (facilityId: string | null) => void;
   resetSignal: number;
   showAnganwadisSignal?: number;
+  compact?: boolean;
 }
 
 const DISTRICT_SOURCE_ID = "nanded-district";
@@ -794,6 +795,7 @@ export function AtlasMap({
   onSelectFacility,
   resetSignal,
   showAnganwadisSignal = 0,
+  compact = false,
 }: AtlasMapProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const mapElRef = useRef<HTMLDivElement>(null);
@@ -1516,15 +1518,16 @@ export function AtlasMap({
       <div className="map-top">
         <div className="map-badges">
           <b>{t.badge}</b>
-          <span>{subBadge}</span>
-          {(loadingVillages || loadingAwc) && (
+          <span>{compact ? `${MAPPED_FAC_COUNT} health facilities · 16 talukas` : subBadge}</span>
+          {loadingVillages || loadingAwc ? (
             <span className="map-loading-pill">
               <Loader2 size={11} className="spin" />
               {loadingAwc ? t.loadingAwc : t.loadingVillages}
             </span>
-          )}
+          ) : null}
         </div>
-        <div className="map-toolbar">
+        {!compact && (
+          <div className="map-toolbar">
           <div className="shade-pills" role="group" aria-label={t.shading}>
             {(
               [
@@ -1589,7 +1592,8 @@ export function AtlasMap({
           >
             <Maximize2 size={14} />
           </button>
-        </div>
+          </div>
+        )}
       </div>
 
       {keyOpen && (
@@ -1826,8 +1830,17 @@ export function AtlasMap({
         </div>
       )}
 
-      {/* Floating facility icon filter bar — matching exact map icons + lazy Anganwadis toggle! */}
-      <div className="facility-filter-bar" role="group" aria-label="Filter healthcare facility layers">
+      {/* Floating facility icon filter bar — hidden on compact Home preview */}
+      {!compact ? (
+        <>
+          <div className="zoom-context-pill" aria-live="polite">
+            {zoomLevel >= 12.2
+              ? lang === "en" ? "Village detail" : "गाव पातळी"
+              : zoomLevel >= 9.6
+                ? lang === "en" ? "Taluka view" : "तालुका पातळी"
+                : lang === "en" ? "District view" : "जिल्हा पातळी"}
+          </div>
+          <div className="facility-filter-bar" role="group" aria-label="Filter healthcare facility layers">
         {FILTER_GROUP_META.map((g) => (
           <button
             key={g.id}
@@ -1852,6 +1865,12 @@ export function AtlasMap({
           <b>{formatInteger(ANGANWADI_DOC.verified_in_nanded_talukas, lang)}</b>
         </button>
       </div>
+        </>
+      ) : (
+        <div className="map-preview-hint">
+          {lang === "en" ? "Click any taluka or facility icon to open the full map →" : "संपूर्ण नकाशासाठी कोणत्याही तालुक्यावर किंवा चिन्हावर क्लिक करा →"}
+        </div>
+      )}
     </section>
   );
 }

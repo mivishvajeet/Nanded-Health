@@ -1,4 +1,14 @@
 import { useMemo, useState } from "react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { AlertCircle, ArrowUpRight, ChevronDown, Search } from "lucide-react";
 import { getDeltaTone, NFHS_DOC, NFHS_INDICATORS } from "../lib/indicators";
 import type { Lang, NfhsGroup, NfhsIndicator } from "../types/atlas";
@@ -138,6 +148,28 @@ export function IndicatorsPage({ lang }: IndicatorsPageProps) {
     };
   };
 
+  const chartRows = useMemo(
+    () =>
+      filtered
+        .filter((ind) => !ind.suppressed && ind.unit === "%" && getVals(ind).nanded !== null)
+        .slice(0, 8)
+        .map((ind) => {
+          const vals = getVals(ind);
+          const rawShort = (EXPLANATIONS[ind.num]?.plainEn ?? ind.label)
+            .replace(/\s*\([^)]*\)/g, "")
+            .slice(0, 22);
+          return {
+            num: ind.num,
+            short: rawShort.length >= 22 ? `${rawShort}…` : rawShort,
+            full: EXPLANATIONS[ind.num]?.plainEn ?? ind.label,
+            Nanded: vals.nanded,
+            Maharashtra: vals.mh,
+            India: vals.india,
+          };
+        }),
+    [filtered, yearMode]
+  );
+
   return (
     <div className="page-container">
       <div className="page-header">
@@ -203,6 +235,62 @@ export function IndicatorsPage({ lang }: IndicatorsPageProps) {
         ))}
       </div>
 
+      {chartRows.length >= 2 && yearMode !== "change" && (
+        <div className="viz-card">
+          <div className="viz-card-head">
+            <div>
+              <h3>
+                {lang === "en"
+                  ? `Visual comparison (${yearMode}) — click any bar to inspect`
+                  : `थेट तुलना (${yearMode}) — तपशिलासाठी क्लिक करा`}
+              </h3>
+              <p>
+                {lang === "en"
+                  ? `Showing up to 8 percentage indicators in this group comparing Nanded, Maharashtra, and India.`
+                  : "या गटातील नांदेड, महाराष्ट्र व भारताची तुलना."}
+              </p>
+            </div>
+          </div>
+          <div style={{ width: "100%", height: 290 }}>
+            <ResponsiveContainer>
+              <BarChart data={chartRows} margin={{ top: 8, right: 16, left: -10, bottom: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
+                <XAxis
+                  dataKey="short"
+                  tick={{ fill: "var(--ed-ink-soft)", fontSize: 10.5 }}
+                  interval={0}
+                  angle={-14}
+                  textAnchor="end"
+                  height={48}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis domain={[0, 100]} unit="%" tick={{ fill: "var(--ed-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <Tooltip
+                  content={({ active, payload }) => {
+                    if (!active || !payload?.length) return null;
+                    const row = payload[0].payload as { full: string; Nanded: number; Maharashtra: number; India: number };
+                    return (
+                      <div className="recharts-custom-tip">
+                        <strong>{row.full}</strong>
+                        <div className="tip-row"><span><i style={{ background: "#1d4d3a" }} />Nanded</span><b>{row.Nanded ?? "—"}%</b></div>
+                        <div className="tip-row"><span><i style={{ background: "#2d5f78" }} />Maharashtra</span><b>{row.Maharashtra ?? "—"}%</b></div>
+                        <div className="tip-row"><span><i style={{ background: "#b8844c" }} />India</span><b>{row.India ?? "—"}%</b></div>
+                        <div className="tip-hint">Click bar to open row below</div>
+                      </div>
+                    );
+                  }}
+                />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Bar dataKey="Nanded" fill="#1d4d3a" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = chartRows[idx]; if (r) setExpanded(r.num); }} />
+                <Bar dataKey="Maharashtra" fill="#2d5f78" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = chartRows[idx]; if (r) setExpanded(r.num); }} />
+                <Bar dataKey="India" fill="#b8844c" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = chartRows[idx]; if (r) setExpanded(r.num); }} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
+
       <div className="simple-bar-legend">
         <span><i className="leg-nanded" />Nanded</span>
         <span><i className="leg-mh-col" />Maharashtra</span>
@@ -225,7 +313,29 @@ export function IndicatorsPage({ lang }: IndicatorsPageProps) {
                 : `१०० पैकी सुमारे ${Math.round(vals.nanded)}`
               : null;
 
-          return (
+          const chartRows = useMemo(
+    () =>
+      filtered
+        .filter((ind) => !ind.suppressed && ind.unit === "%" && getVals(ind).nanded !== null)
+        .slice(0, 8)
+        .map((ind) => {
+          const vals = getVals(ind);
+          const rawShort = (EXPLANATIONS[ind.num]?.plainEn ?? ind.label)
+            .replace(/\s*\([^)]*\)/g, "")
+            .slice(0, 22);
+          return {
+            num: ind.num,
+            short: rawShort.length >= 22 ? `${rawShort}…` : rawShort,
+            full: EXPLANATIONS[ind.num]?.plainEn ?? ind.label,
+            Nanded: vals.nanded,
+            Maharashtra: vals.mh,
+            India: vals.india,
+          };
+        }),
+    [filtered, yearMode]
+  );
+
+  return (
             <div key={ind.num} className={isOpen ? "ind-item open" : "ind-item"}>
               <button
                 type="button"
