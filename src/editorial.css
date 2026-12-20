@@ -1120,3 +1120,289 @@ body {
     display: none;
   }
 }
+
+/* =====================================================================
+   Long-Form Flagship Case Study (7 Interactive Chapters + Sticky TOC)
+   ===================================================================== */
+.lf-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.lf-hero-stats strong {
+  display: block;
+  font-family: var(--ed-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-hero-stats span {
+  display: block;
+  font-size: 10.5px;
+  color: #b7d3c3;
+  margin-top: 2px;
+}
+
+.lf-layout {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.lf-toc {
+  position: sticky;
+  top: 84px;
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-line);
+  border-radius: 12px;
+  box-shadow: var(--ed-shadow-sm);
+}
+
+.lf-toc-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  color: var(--ed-muted);
+  padding: 2px 8px 8px;
+}
+
+.lf-toc button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--ed-ink-soft);
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.lf-toc button:hover {
+  background: var(--ed-surface-soft);
+  color: var(--ed-ink);
+}
+
+.lf-toc button.active {
+  background: var(--ed-pine-soft);
+  color: var(--ed-pine-dark);
+  font-weight: 700;
+}
+
+.lf-toc button em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-chapters {
+  display: grid;
+  gap: 54px;
+  min-width: 0;
+}
+
+.lf-section {
+  display: grid;
+  gap: 18px;
+  scroll-margin-top: 82px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ed-line);
+}
+
+.lf-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lf-section h2 {
+  font-family: var(--ed-serif);
+  font-size: clamp(24px, 2.7vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin: 0;
+  max-width: 780px;
+}
+
+.lf-prose {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ed-ink-soft);
+  margin: 0;
+  max-width: 760px;
+}
+
+.lf-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lf-pillars div {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-line);
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--ed-pine);
+  box-shadow: var(--ed-shadow-sm);
+}
+
+.lf-pillars strong {
+  font-family: var(--ed-serif);
+  font-size: 17px;
+  color: var(--ed-ink);
+}
+
+.lf-pillars p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ed-ink-soft);
+  margin: 0;
+}
+
+.lf-stage-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lf-stage-btn {
+  text-align: left;
+  border: 1px solid var(--ed-line);
+  background: var(--ed-surface);
+  border-radius: 10px;
+  padding: 12px 13px;
+  display: grid;
+  gap: 4px;
+  color: var(--ed-ink);
+  box-shadow: var(--ed-shadow-sm);
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.lf-stage-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--ed-pine);
+}
+
+.lf-stage-btn.active {
+  background: var(--ed-pine);
+  border-color: var(--ed-pine);
+  color: #fff;
+}
+
+.lf-stage-btn span {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.lf-stage-btn strong {
+  font-family: var(--ed-serif);
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-baseline-list {
+  display: grid;
+  gap: 11px;
+}
+
+.lf-base-row {
+  display: grid;
+  gap: 4px;
+}
+
+.lf-base-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ed-ink-soft);
+}
+
+.lf-base-top strong {
+  color: var(--ed-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.lf-roadmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.lf-road-col {
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--ed-shadow-sm);
+}
+
+.lf-road-col.done {
+  border-top: 3px solid var(--ed-pine);
+}
+
+.lf-road-col.next {
+  border-top: 3px solid var(--ed-amber);
+}
+
+.lf-road-col h4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ed-serif);
+  font-size: 17px;
+  margin: 0 0 10px;
+  color: var(--ed-ink);
+}
+
+.lf-road-col ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ed-ink-soft);
+}
+
+@media (max-width: 1140px) {
+  .lf-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lf-toc {
+    position: static;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .lf-toc-title {
+    display: none;
+  }
+
+  .lf-hero-stats,
+  .lf-stage-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lf-pillars,
+  .lf-roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+}

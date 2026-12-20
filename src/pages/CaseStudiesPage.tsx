@@ -1,18 +1,35 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bar,
   BarChart,
   CartesianGrid,
   Cell,
   Legend,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
-import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Database,
+  Filter,
+  MapPin,
+  ShieldAlert,
+  Sparkles,
+} from "lucide-react";
+import { CountUp } from "../components/MotionPrimitives";
 import { StoryMap, type StoryArc, type StoryPin } from "../components/StoryMap";
-import { getAnganwadisForTaluka } from "../lib/anganwadis";
+import {
+  buildBaselineComparison,
+  CENSUS_2011_DOC,
+  getTalukaCensus2011,
+} from "../lib/analytics";
+import { ANGANWADI_DOC, COLLEGES_DOC, getAnganwadisForTaluka } from "../lib/anganwadis";
 import { curatedDiseaseEvents } from "../lib/curatedData";
 import {
   FACILITIES_DOC,
@@ -20,8 +37,10 @@ import {
   getFacilityById,
 } from "../lib/facilities";
 import { NANDED_TALUKA_FEATURES } from "../lib/geography";
-import { NFHS_INDICATORS } from "../lib/indicators";
+import { NFHS_DOC, NFHS_INDICATORS } from "../lib/indicators";
 import { navigateTo } from "../lib/router";
+import sourcesRaw from "../../data/catalog/sources.json";
+import datasetsRaw from "../../data/catalog/datasets.json";
 import type { Lang } from "../types/atlas";
 
 interface CaseStudiesPageProps {
@@ -29,113 +48,60 @@ interface CaseStudiesPageProps {
   theme: "light" | "dark";
 }
 
-type StudyId = "elegaon" | "coordinates" | "paradox";
+const SOURCE_COUNT = (sourcesRaw as { sources: unknown[] }).sources.length;
+const DATASET_COUNT = (datasetsRaw as { datasets: unknown[] }).datasets.length;
 
-const HOMONYMS = [
-  {
-    id: "544664",
-    label: "Elegaon · Ardhapur",
-    talukaCode: "4099",
-    lon: 77.386,
-    lat: 19.245,
-    status: "excluded" as const,
-    summary: "Different taluka (Ardhapur 4099). Does not match the bulletin's Bhokar Gram Panchayat.",
-    detail: "This village is a homonym only. Plotting the Week 33 bulletin here would place cases in the wrong administrative block (~36 km west of Elegaon, Bhokar).",
-  },
-  {
-    id: "544967",
-    label: "Elegaon · Dharmabad",
-    talukaCode: "4104",
-    lon: 77.905,
-    lat: 18.882,
-    status: "excluded" as const,
-    summary: "Different taluka (Dharmabad 4104). Excluded during LGD + Gram Panchayat check.",
-    detail: "Although located in eastern Nanded, Dharmabad's Elegaon is unrelated to Sub-Centre / PHC Moghali.",
-  },
-  {
-    id: "544884",
-    label: "Ilegaon Patti Bhokar",
-    talukaCode: "4102",
-    lon: 77.7127,
-    lat: 19.1095,
-    status: "match" as const,
-    summary: "Exact match: Bhokar 4102 · SOI alias 'Elegaon' · GP ELEGAON (P.B.).",
-    detail: "Directly adjacent to Moghali village (LGD 544885) and cross-repaired PHC Moghali (NIN-41860). Verified as the documented Week 33 event locality.",
-  },
-  {
-    id: "NIN-41860",
-    label: "PHC Moghali (repaired)",
-    talukaCode: "4102",
-    lon: 77.7127,
-    lat: 19.118,
-    status: "facility" as const,
-    summary: "Primary Health Centre named in the bulletin — repaired from wrong Hingoli coordinate.",
-    detail: "Raw NIN 2025 placed PHC Moghali at 19.72631, 77.41152 (Hingoli district, ~75 km north-west). Bharatmaps restored it into Bhokar next to Elegaon.",
-  },
-];
-
-const ELEGAON_TIMELINE = [
-  {
-    date: "Aug 2025 · Onset",
-    title: "Localized cluster reported",
-    detail: "IDSP Weekly Outbreak Bulletin Week 33 logs event MH/NAN/2025/33/1525 from village Elegaon under Sub-Centre / PHC Moghali, Bhokar taluka.",
-  },
-  {
-    date: "Aug 2025 · Lab",
-    title: "6 serum samples tested",
-    detail: "Reference laboratory testing (IgM ELISA) returned 6 positive out of 6 tested. Epidemiological rule: positive lab samples confirm the outbreak — they are NOT added on top of the 10 reported cases.",
-  },
-  {
-    date: "Aug 2025 · Action",
-    title: "Containment & surveillance",
-    detail: "Local teams carried out house-to-house fever survey, symptomatic case management, anti-larval / vector control, and community awareness.",
-  },
-  {
-    date: "Dec 2026 · Audit",
-    title: "Village & PHC verified",
-    detail: "Crosswalked to LGD 544884 (Ilegaon Patti Bhokar) and paired with cross-repaired PHC Moghali (NIN-41860) — eliminating both homonym ambiguity and the broken Hingoli pin.",
-  },
-];
+const CHAPTERS = [
+  { id: "ch-purpose", num: "01", label: "Purpose & Scale" },
+  { id: "ch-district", num: "02", label: "Two Worlds (Census)" },
+  { id: "ch-pipeline", num: "03", label: "How We Crunch Data" },
+  { id: "ch-forensics", num: "04", label: "Repairing 111 Pins" },
+  { id: "ch-network", num: "05", label: "Full Care Network" },
+  { id: "ch-outcomes", num: "06", label: "Health Outcomes" },
+  { id: "ch-gaps", num: "07", label: "Precision & Next" },
+] as const;
 
 const REPAIR_IDS = ["NIN-41860", "NIN-42443", "NIN-168254", "NIN-7679", "NIN-94402"] as const;
 
-const PARADOX_NUMS = [
-  { num: 49, short: "Vaccines (1–2y)", full: "Toddlers fully vaccinated", why: "Routine immunisation improved sharply (+24.6 pts) and now nearly matches India (76.4%)." },
-  { num: 42, short: "Hospital births", full: "All institutional births", why: "Nearly 95 out of every 100 births now happen in a facility — ahead of India (88.6%)." },
-  { num: 43, short: "Public births", full: "Govt hospital deliveries", why: "Strong reliance on public hospitals (+16.0 pts), outpacing both Maharashtra and India." },
-  { num: 33, short: "4+ check-ups", full: "At least 4 antenatal visits", why: "Fell sharply from 70.5% to 53.5% (−17.0 pts) — well behind Maharashtra (70.3%)." },
-  { num: 81, short: "Child anaemia", full: "Children 6–59 mo anaemic", why: "Climbed +22.5 pts to 76.1% — roughly 3 out of every 4 young children." },
-  { num: 84, short: "Women anaemia", full: "Women 15–49 yr anaemic", why: "Rose +9.8 pts to 57.3%, higher than Maharashtra (54.2%)." },
+const HOMONYMS = [
+  { id: "544664", label: "Elegaon · Ardhapur", code: "4099", lon: 77.386, lat: 19.245, status: "excluded" as const, note: "Wrong taluka (~36 km west); does not match Bhokar Gram Panchayat." },
+  { id: "544967", label: "Elegaon · Dharmabad", code: "4104", lon: 77.905, lat: 18.882, status: "excluded" as const, note: "Wrong taluka in eastern Nanded; excluded during GP check." },
+  { id: "544884", label: "Ilegaon Patti Bhokar", code: "4102", lon: 77.7127, lat: 19.1095, status: "match" as const, note: "Exact match: SOI alias 'Elegaon', GP ELEGAON (P.B.), next to PHC Moghali." },
 ];
 
-interface TipEntry {
-  name?: string;
-  value?: number;
-  color?: string;
-}
+const OUTCOME_NUMS = [
+  { num: 49, short: "Vaccines", full: "Fully vaccinated toddlers (12–23 mo)", why: "Big +24.6 pt jump since 2015–16 — nearly matches India (76.4%)." },
+  { num: 42, short: "Hosp. births", full: "All institutional deliveries", why: "95 out of 100 births happen in a facility, ahead of India (88.6%)." },
+  { num: 43, short: "Govt births", full: "Deliveries in public hospitals", why: "Strong shift (+16.0 pts) toward affordable government maternity care." },
+  { num: 33, short: "4+ ANC", full: "Mothers with 4+ pregnancy check-ups", why: "Dropped sharply from 70.5% to 53.5% (−17.0 pts) — well behind Maharashtra (70.3%)." },
+  { num: 73, short: "Stunting", full: "Children under 5 too short for age", why: "Improved slowly (−4.4 pts to 36.0%), still affecting over 1 in 3 children." },
+  { num: 81, short: "Child anaemia", full: "Children 6–59 mo anaemic", why: "Surged +22.5 pts to 76.1% — about 3 out of every 4 young kids." },
+  { num: 84, short: "Women anaemia", full: "Women 15–49 yr anaemic", why: "Rose +9.8 pts to 57.3%, worse than Maharashtra (54.2%)." },
+  { num: 12, short: "Insurance", full: "Homes with health insurance", why: "Only 16 out of 100 homes covered — 25 points behind India (41.0%)." },
+];
 
-function CustomChartTooltip({
+function TipBox({
   active,
   payload,
   label,
   hint,
 }: {
   active?: boolean;
-  payload?: TipEntry[];
+  payload?: { name?: string; value?: number; color?: string }[];
   label?: string;
   hint?: string;
 }) {
-  if (!active || !payload || payload.length === 0) return null;
+  if (!active || !payload?.length) return null;
   return (
     <div className="recharts-custom-tip">
       <strong>{label}</strong>
-      {payload.map((entry, idx) => (
-        <div key={idx} className="tip-row">
+      {payload.map((p, i) => (
+        <div key={i} className="tip-row">
           <span>
-            <i style={{ background: entry.color ?? "#1d4d3a" }} />
-            {entry.name}
+            <i style={{ background: p.color ?? "#1d4d3a" }} />
+            {p.name}
           </span>
-          <b>{entry.value}</b>
+          <b>{typeof p.value === "number" ? p.value.toLocaleString("en-IN") : p.value}</b>
         </div>
       ))}
       {hint && <div className="tip-hint">{hint}</div>}
@@ -143,80 +109,146 @@ function CustomChartTooltip({
   );
 }
 
-export function CaseStudiesPage({ lang, theme }: CaseStudiesPageProps) {
-  const [study, setStudy] = useState<StudyId>("elegaon");
-  const [selectedHomonymId, setSelectedHomonymId] = useState("544884");
-  const [selectedMetricKey, setSelectedMetricKey] = useState("cases");
-  const [tlIdx, setTlIdx] = useState(0);
-
+export function CaseStudiesPage({ theme }: CaseStudiesPageProps) {
+  const [activeCh, setActiveCh] = useState<string>(CHAPTERS[0].id);
+  const [selectedTalukaCode, setSelectedTalukaCode] = useState<string>("4100");
+  const [selectedStageIdx, setSelectedStageIdx] = useState<number>(2);
+  const [selectedAuditSlice, setSelectedAuditSlice] = useState<number>(0);
   const [coordMode, setCoordMode] = useState<"before" | "after">("after");
   const [selectedRepairId, setSelectedRepairId] = useState<string>("NIN-41860");
-  const [selectedTalukaCode, setSelectedTalukaCode] = useState<string>("4100");
+  const [networkView, setNetworkView] = useState<"facilities" | "anganwadis">("facilities");
+  const [outcomeMode, setOutcomeMode] = useState<"compare" | "delta">("compare");
+  const [selectedOutcomeNum, setSelectedOutcomeNum] = useState<number>(81);
+  const [selectedHomonymId, setSelectedHomonymId] = useState<string>("544884");
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
-  const [selectedParadoxNum, setSelectedParadoxNum] = useState<number>(81);
+  // Exact live record counts — zero fabricated estimates
+  const rawVillageRows = 1660 + 1609 + 1723;
+  const rawFacilityRows =
+    FACILITIES_DOC.mapped_count +
+    FACILITIES_DOC.flagged_unmapped_count +
+    (FACILITIES_DOC.bharatmaps_duplicates_removed ?? 0) +
+    (FACILITIES_DOC.nin_duplicates_removed ?? 0);
+  const totalRawCrunched =
+    rawVillageRows +
+    rawFacilityRows +
+    ANGANWADI_DOC.raw_matched_nanded +
+    NFHS_DOC.indicator_count +
+    COLLEGES_DOC.colleges.length +
+    16 +
+    curatedDiseaseEvents.length;
 
-  const ev = curatedDiseaseEvents[0];
-  const pdfHref = ev.source_evidence[0]
-    ? `${ev.source_evidence[0].url}#page=25`
-    : "https://idsp.mohfw.gov.in/";
+  const totalPublishedRecords =
+    1588 +
+    FACILITIES_DOC.mapped_count +
+    ANGANWADI_DOC.verified_in_nanded_talukas +
+    NFHS_DOC.indicator_count +
+    COLLEGES_DOC.colleges.filter((c) => c.map_allowed).length +
+    curatedDiseaseEvents.length;
 
-  const selectedHomonym = HOMONYMS.find((h) => h.id === selectedHomonymId) ?? HOMONYMS[2];
+  // Scroll-spy for sticky reading rail
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (hit) setActiveCh(hit.target.id);
+      },
+      { threshold: [0.25, 0.55], rootMargin: "-15% 0px -45% 0px" }
+    );
+    CHAPTERS.forEach((c) => {
+      const el = sectionRefs.current[c.id];
+      if (el) obs.observe(el);
+    });
+    return () => obs.disconnect();
+  }, []);
 
-  const elePins: StoryPin[] = useMemo(
+  const jumpChapter = (id: string) => {
+    setActiveCh(id);
+    sectionRefs.current[id]?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // Chapter 2: All 16 talukas Rural vs Urban (exact Census 2011)
+  const talukaPopData = useMemo(
     () =>
-      HOMONYMS.map((h) => ({
-        id: h.id,
-        label: h.label,
-        lon: h.lon,
-        lat: h.lat,
-        color: h.status === "match" ? "#b84a2d" : h.status === "facility" ? "#1d4d3a" : "#707771",
-        muted: h.status === "excluded",
-      })),
+      NANDED_TALUKA_FEATURES.map((f) => {
+        const code = f.properties.subdistrict_lgd_code;
+        const c11 = getTalukaCensus2011(code);
+        const facs = getFacilitiesForTaluka(code);
+        return {
+          code,
+          name: f.properties.name_en.replace(" (Khairgaon)", ""),
+          fullName: f.properties.name_en,
+          Rural: c11?.rural_pop_2011 ?? 0,
+          Urban: c11?.urban_pop_2011 ?? 0,
+          total: c11?.total_pop_2011 ?? 0,
+          urbanPct: c11?.urban_pct_2011 ?? 0,
+          towns: c11?.towns_2011 ?? [],
+          facCount: facs.length,
+          majorCount: facs.filter((r) => r.category !== "subcentre").length,
+          scCount: facs.filter((r) => r.category === "subcentre").length,
+          repairedCount: facs.filter((r) => r.repaired).length,
+          awcCount: getAnganwadisForTaluka(code)?.anganwadi_count ?? 0,
+        };
+      }).sort((a, b) => b.total - a.total),
     []
   );
 
-  const eleMetricData = useMemo(
+  const selectedTaluka =
+    talukaPopData.find((t) => t.code === selectedTalukaCode) ?? talukaPopData[0];
+
+  // Chapter 3: Live Data-Crunch Funnel Stages
+  const crunchStages = useMemo(
     () => [
       {
-        key: "cases",
-        name: "Reported Cases",
-        value: ev.counts.reported_cases,
-        fill: "#b84a2d",
-        basis: "Primary bulletin count",
-        explain: "10 symptomatic Chikungunya cases recorded in Elegaon, Bhokar in IDSP Week 33, 2025.",
+        stage: "1. Raw Collected",
+        count: totalRawCrunched,
+        color: "#4f647a",
+        rule: "Pull official GeoParquet, CSV, PDF & Census tables",
+        detail: `${rawVillageRows.toLocaleString("en-IN")} village boundary rows (LGD + Census + DataMeet) + ${rawFacilityRows} facility rows (NIN, Bharatmaps, NHP, Blood Banks) + ${ANGANWADI_DOC.raw_matched_nanded.toLocaleString("en-IN")} Anganwadi rows + ${NFHS_DOC.indicator_count} NFHS-5 rows + ${COLLEGES_DOC.colleges.length} colleges + 16 taluka PCA rows + 1 IDSP event.`,
+        sources: `${SOURCE_COUNT} catalogued sources`,
       },
       {
-        key: "deaths",
-        name: "Deaths",
-        value: ev.counts.reported_deaths,
-        fill: "#5b645e",
-        basis: "Reported mortality",
-        explain: "Zero deaths reported in the Week 33 weekly summary for this event.",
+        stage: "2. Deduplicated",
+        count: totalRawCrunched - 51 - 18,
+        color: "#2d5f78",
+        rule: "Dissolve split polygon fragments & remove exact duplicates",
+        detail: "51 split LGD village polygon fragments were merged via ST_Union_Agg. 17 exact 0.00 km Bharatmaps duplicate Sub-Centres and 1 NIN spelling duplicate were removed before fusion.",
+        sources: "69 duplicate/fragment rows collapsed",
       },
       {
-        key: "tested",
-        name: "Samples Tested",
-        value: ev.counts.laboratory_samples_tested,
-        fill: "#2d5f78",
-        basis: "Diagnostic lab volume",
-        explain: "6 serum samples were drawn for IgM ELISA testing — NOT 6 extra patients.",
+        stage: "3. Spatially Audited",
+        count: totalPublishedRecords + FACILITIES_DOC.flagged_unmapped_count + ANGANWADI_DOC.quarantined_outside_talukas,
+        color: "#c96f21",
+        rule: "Check every coordinate inside LGD district & reported taluka",
+        detail: `Every hospital, PHC, Sub-Centre, Anganwadi, and college was tested with exact ST_Within polygon containment against all 16 LGD talukas — catching Hingoli, Telangana, Andhra, Loha, and Ardhapur misplacements.`,
+        sources: `${FACILITIES_DOC.cross_repaired_count} broken pins repaired via cross-check`,
       },
       {
-        key: "positive",
-        name: "IgM Positive",
-        value: ev.counts.laboratory_samples_positive,
-        fill: "#c96f21",
-        basis: "Confirmed lab subset",
-        explain: "All 6 tested samples returned positive for Chikungunya IgM ELISA. Never added to the 10 case total.",
+        stage: "4. Quarantined Out",
+        count: FACILITIES_DOC.flagged_unmapped_count + ANGANWADI_DOC.quarantined_outside_talukas,
+        color: "#b84a2d",
+        rule: "Hold back uncertain pins — NEVER guess locations",
+        detail: `${FACILITIES_DOC.flagged_unmapped_count} ambiguous facility rows (incl. RH Umari, RH Naigaon duplicate, Kalambar/Rahati homonyms) + ${ANGANWADI_DOC.quarantined_outside_talukas} out-of-district Anganwadis stay quarantined in audit logs.`,
+        sources: "137 rows quarantined transparently",
+      },
+      {
+        stage: "5. Published Atlas",
+        count: totalPublishedRecords,
+        color: "#1d4d3a",
+        rule: "Ship verified, searchable, attributed public layers",
+        detail: `1,588 revenue villages + ${FACILITIES_DOC.mapped_count} health facility icons + ${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} clustered Anganwadis + ${NFHS_DOC.indicator_count} NFHS-5 indicators + 5 mapped colleges + 1 verified IDSP event.`,
+        sources: `${DATASET_COUNT} curated datasets · 28 automated tests`,
       },
     ],
-    [ev]
+    [totalRawCrunched, rawVillageRows, rawFacilityRows, totalPublishedRecords]
   );
 
-  const activeEleMetric =
-    eleMetricData.find((d) => d.key === selectedMetricKey) ?? eleMetricData[0];
+  const activeStage = crunchStages[selectedStageIdx];
 
-  // Study 2: Repaired Coordinates
+  // Chapter 4: Repair Arcs + Mutually Exclusive Audit Donut (341 + 163 + 89 = 593)
   const repairRecords = useMemo(
     () =>
       REPAIR_IDS.map((id) => getFacilityById(id)).filter(
@@ -224,9 +256,7 @@ export function CaseStudiesPage({ lang, theme }: CaseStudiesPageProps) {
       ),
     []
   );
-
-  const activeRepair =
-    repairRecords.find((r) => r.id === selectedRepairId) ?? repairRecords[0];
+  const activeRepair = repairRecords.find((r) => r.id === selectedRepairId) ?? repairRecords[0];
 
   const repairPins: StoryPin[] = useMemo(
     () =>
@@ -247,442 +277,626 @@ export function CaseStudiesPage({ lang, theme }: CaseStudiesPageProps) {
             id: r.id,
             from: r.nin_orig_coord_flagged!,
             to: [r.lon, r.lat],
-            color: r.id === selectedRepairId ? "#b84a2d" : "#70857a",
+            color: r.id === selectedRepairId ? "#b84a2d" : "#6c8578",
           }))
         : [],
     [repairRecords, coordMode, selectedRepairId]
   );
 
-  const talukaChartData = useMemo(
-    () =>
-      NANDED_TALUKA_FEATURES.map((f) => {
-        const code = f.properties.subdistrict_lgd_code;
-        const facs = getFacilitiesForTaluka(code);
-        const major = facs.filter((r) => r.category !== "subcentre").length;
-        const sc = facs.filter((r) => r.category === "subcentre").length;
-        const repaired = facs.filter((r) => r.repaired).length;
-        return {
-          code,
-          name: f.properties.name_en.replace(" (Khairgaon)", ""),
-          fullName: f.properties.name_en,
-          major,
-          sc,
-          total: facs.length,
-          repaired,
-          awc: getAnganwadisForTaluka(code)?.anganwadi_count ?? 0,
-        };
-      }).sort((a, b) => b.total - a.total),
-    []
-  );
+  const auditPieData = useMemo(() => {
+    const multi = FACILITIES_DOC.cross_verified_count ?? 0;
+    const single = Math.max(FACILITIES_DOC.mapped_count - multi, 0);
+    const quar = FACILITIES_DOC.flagged_unmapped_count;
+    return [
+      {
+        name: "Multi-source verified",
+        value: multi,
+        color: "#1d4d3a",
+        desc: `${multi} facilities corroborated across more than one source — includes the ${FACILITIES_DOC.cross_repaired_count} broken NIN pins repaired via Bharatmaps & LivingAtlas.`,
+      },
+      {
+        name: "Single-source verified",
+        value: single,
+        color: "#7fb194",
+        desc: `${single} facilities that passed strict Nanded taluka polygon checks from a single directory (Bharatmaps, NIN, NHP 2025, or 2015 Blood Bank directory).`,
+      },
+      {
+        name: "Quarantined anomalies",
+        value: quar,
+        color: "#b84a2d",
+        desc: `${quar} rows held off the map (incl. RH Umari misplaced in Hadgaon, duplicate RH Naigaon in Mukhed, Kalambar & Rahati homonym conflicts, and 28 non-Nanded border points).`,
+      },
+    ];
+  }, []);
 
-  const activeTalukaRow =
-    talukaChartData.find((t) => t.code === selectedTalukaCode) ?? talukaChartData[0];
+  const activeAuditSlice = auditPieData[selectedAuditSlice];
 
-  // Study 3: NFHS-5 Paradox
+  // Chapter 5: Care Network + RHS Baseline
+  const baselineRows = useMemo(() => buildBaselineComparison(), []);
+
+  // Chapter 6: Whole-District NFHS-5 Outcomes
   const nfhsMap = useMemo(() => new Map(NFHS_INDICATORS.map((i) => [i.num, i])), []);
-  const paradoxData = useMemo(
+  const outcomeData = useMemo(
     () =>
-      PARADOX_NUMS.map((p) => {
-        const row = nfhsMap.get(p.num);
+      OUTCOME_NUMS.map((o) => {
+        const row = nfhsMap.get(o.num);
         return {
-          ...p,
+          ...o,
           nfhs4: row?.nanded_nfhs4 ?? 0,
           nfhs5: row?.nanded_nfhs5 ?? 0,
           mh: row?.mh_nfhs5_total ?? 0,
           india: row?.india_nfhs5_total ?? 0,
           delta: row?.delta ?? 0,
+          polarity: row?.polarity ?? "neutral",
         };
       }),
     [nfhsMap]
   );
 
-  const activeParadox =
-    paradoxData.find((p) => p.num === selectedParadoxNum) ?? paradoxData[4];
+  const activeOutcome =
+    outcomeData.find((o) => o.num === selectedOutcomeNum) ?? outcomeData[5];
 
-  const heroMeta =
-    study === "elegaon"
-      ? {
-          kicker: "CASE STUDY 01 · IDSP WEEK 33, 2025",
-          title: "Finding the right Elegaon: precision inside a district outbreak record",
-          dek: "How Gram Panchayat crosswalks, a repaired Primary Health Centre pin, and strict case-versus-lab counting turned one weekly bulletin row into a verifiable public record.",
-        }
-      : study === "coordinates"
-        ? {
-            kicker: "CASE STUDY 02 · SPATIAL DATA FORENSICS",
-            title: "How broken government pins hid entire talukas in Nanded",
-            dek: "Before cross-source repair, Hadgaon appeared to have only 2 clinics and Bhokar just 1. Cross-checking Bharatmaps and LivingAtlas restored 111 pins while keeping 89 uncertain rows quarantined.",
-          }
-        : {
-            kicker: "CASE STUDY 03 · NFHS-5 (2019–21) VS NFHS-4 (2015–16)",
-            title: "The mother & child paradox: soaring vaccines alongside worsening anaemia",
-            dek: "Between 2015–16 and 2019–21, hospital births and full vaccination jumped dramatically — yet 4+ pregnancy check-ups dropped 17 points and child anaemia reached 76%.",
-          };
+  // Chapter 7: Elegaon Disambiguation Map
+  const selectedHomonym = HOMONYMS.find((h) => h.id === selectedHomonymId) ?? HOMONYMS[2];
+  const elePins: StoryPin[] = useMemo(
+    () =>
+      HOMONYMS.map((h) => ({
+        id: h.id,
+        label: h.label,
+        lon: h.lon,
+        lat: h.lat,
+        color: h.status === "match" ? "#b84a2d" : "#707771",
+        muted: h.status === "excluded",
+      })),
+    []
+  );
 
   return (
     <div className="ed-case-page">
-      {/* Editorial Deep-Pine Hero Band */}
+      {/* Long-Form Flagship Hero */}
       <section className="ed-hero-band">
         <div className="ed-hero-kicker">
-          <span>{heroMeta.kicker}</span>
-          <span className="pill-dark">Historical &amp; Verified Evidence</span>
+          <span>FLAGSHIP PROJECT CASE STUDY · NANDED DISTRICT, MAHARASHTRA</span>
+          <span className="pill-dark">7 Interactive Chapters · Live Repository Data</span>
         </div>
-        <h1>{heroMeta.title}</h1>
-        <p className="ed-hero-dek">{heroMeta.dek}</p>
+        <h1>Rebuilding the health map of an entire Indian district from broken public data</h1>
+        <p className="ed-hero-dek">
+          How we collected {SOURCE_COUNT} government portals, PDFs, Census tables, and geospatial mirrors, crunched {totalRawCrunched.toLocaleString("en-IN")} raw rows, repaired {FACILITIES_DOC.cross_repaired_count} broken locations, exposed a 4× statistical distortion, and turned fragmented silos into an atlas ordinary citizens can actually read.
+        </p>
 
-        <div className="ed-hero-switcher" role="tablist" aria-label="Choose case study">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={study === "elegaon"}
-            className={study === "elegaon" ? "active" : ""}
-            onClick={() => setStudy("elegaon")}
-          >
-            <span>01 · Disease Surveillance</span>
-            <strong>Elegaon Chikungunya (2025)</strong>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={study === "coordinates"}
-            className={study === "coordinates" ? "active" : ""}
-            onClick={() => setStudy("coordinates")}
-          >
-            <span>02 · Geospatial Audit</span>
-            <strong>111 Repaired Facility Pins</strong>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={study === "paradox"}
-            className={study === "paradox" ? "active" : ""}
-            onClick={() => setStudy("paradox")}
-          >
-            <span>03 · Population Health</span>
-            <strong>Mother &amp; Child Paradox</strong>
-          </button>
+        <div className="lf-hero-stats">
+          <div><strong><CountUp value={totalRawCrunched} /></strong><span>Raw rows audited</span></div>
+          <div><strong><CountUp value={FACILITIES_DOC.mapped_count} /></strong><span>Health facilities mapped</span></div>
+          <div><strong><CountUp value={ANGANWADI_DOC.verified_in_nanded_talukas} /></strong><span>Verified Anganwadis</span></div>
+          <div><strong><CountUp value={FACILITIES_DOC.cross_repaired_count ?? 111} /></strong><span>Broken pins repaired</span></div>
+          <div><strong><CountUp value={SOURCE_COUNT} /></strong><span>Sources catalogued</span></div>
         </div>
       </section>
 
-      {study === "elegaon" ? (
-        <>
-          {/* Clickable Key Figures */}
-          <div className="ed-stat-strip" role="group" aria-label="Click a figure to inspect its definition">
-            {eleMetricData.map((m) => (
-              <button
-                key={m.key}
-                type="button"
-                className={`ed-stat-cell ${selectedMetricKey === m.key ? "active" : ""} ${m.key === "cases" ? "tone-clay" : ""}`}
-                onClick={() => setSelectedMetricKey(m.key)}
-              >
-                <strong>{m.value}</strong>
-                <span>{m.name}</span>
-                <small>{m.basis}</small>
-              </button>
-            ))}
-          </div>
+      {/* Main Long-Form Layout: Sticky Chapter Rail + 7 Deep Interactive Chapters */}
+      <div className="lf-layout">
+        <aside className="lf-toc" aria-label="Case study chapters">
+          <span className="lf-toc-title">On this page</span>
+          {CHAPTERS.map((ch) => (
+            <button
+              key={ch.id}
+              type="button"
+              className={activeCh === ch.id ? "active" : ""}
+              onClick={() => jumpChapter(ch.id)}
+            >
+              <em>{ch.num}</em>
+              <span>{ch.label}</span>
+            </button>
+          ))}
+        </aside>
 
-          {/* Embedded Real MapLibre StoryMap + Homonym Inspector */}
-          <section className="ed-map-showcase">
-            <StoryMap
-              key="elegaon"
-              theme={theme}
-              pins={elePins}
-              selectedPinId={selectedHomonym.id}
-              onSelectPin={setSelectedHomonymId}
-              focusCenter={[selectedHomonym.lon, selectedHomonym.lat]}
-              focusZoom={selectedHomonym.status === "excluded" ? 10.6 : 12.1}
-              highlightTalukaCode={selectedHomonym.talukaCode}
-              badgeText="Click any village pin on the live vector map"
-            />
-            <aside className="ed-inspector">
-              <span className="ed-inspector-kicker">Location Disambiguation</span>
-              <h3>{selectedHomonym.label}</h3>
-              <p><strong>{selectedHomonym.summary}</strong></p>
-              <p>{selectedHomonym.detail}</p>
-
-              <div className="ed-pick-list">
-                {HOMONYMS.map((h) => (
-                  <button
-                    key={h.id}
-                    type="button"
-                    className={`ed-pick-btn ${selectedHomonymId === h.id ? "active" : ""} ${h.status === "match" ? "match" : ""}`}
-                    onClick={() => setSelectedHomonymId(h.id)}
-                  >
-                    <span>{h.label}</span>
-                    <small>{h.status === "match" ? "MATCH" : h.status === "facility" ? "PHC" : "Excluded"}</small>
-                  </button>
-                ))}
+        <div className="lf-chapters">
+          {/* CHAPTER 01: Purpose & Why This Matters */}
+          <section
+            id="ch-purpose"
+            ref={(el) => {
+              sectionRefs.current["ch-purpose"] = el;
+            }}
+            className="lf-section"
+          >
+            <span className="cs-step-label">CHAPTER 01 · PURPOSE &amp; PROBLEM</span>
+            <h2>Public health data already exists — it is just impossible for a citizen to see together</h2>
+            <p className="lf-prose">
+              A resident of Nanded trying to answer simple questions — <em>Where is my nearest Primary Health Centre? How many Anganwadis serve my taluka? How is Nanded doing on child anaemia versus Maharashtra and India?</em> — faces half a dozen disconnected portals, scanned PDF bulletins, mismatched village spellings, and coordinates that quietly drop clinics into neighbouring districts.
+            </p>
+            <div className="lf-pillars">
+              <div>
+                <Database size={18} />
+                <strong>Unify silos</strong>
+                <p>Join LGD boundaries, Census 2011, NIN 2025, Bharatmaps, LivingAtlas, ICDS Anganwadis, NFHS-5, and IDSP onto one verified hierarchy.</p>
               </div>
-
-              <div className="hm-actions">
-                <button type="button" className="btn-primary" onClick={() => navigateTo("map", { village: "544884" })}>
-                  <MapPin size={14} /> Open on full map
-                </button>
+              <div>
+                <ShieldAlert size={18} />
+                <strong>Never fake gaps</strong>
+                <p>Missing beds stay blank (never zero). Conflicting disclosures (~750 vs ~1,080 GMC beds) stay visible. Uncertain pins stay quarantined.</p>
               </div>
-            </aside>
+              <div>
+                <Sparkles size={18} />
+                <strong>Built for humans</strong>
+                <p>Plain-English &amp; Marathi labels, custom SVG symbols instead of identical dots, and clickable charts that explain what the numbers mean.</p>
+              </div>
+            </div>
           </section>
 
-          {/* Clickable Recharts Bar Chart + Datum Inspector */}
-          <section className="ed-chart-split">
-            <div className="viz-card">
-              <div className="viz-card-head">
-                <div>
-                  <h3>Cases vs laboratory samples</h3>
-                  <p>Click any bar to inspect how the weekly bulletin counts it.</p>
+          {/* CHAPTER 02: One District, Two Worlds */}
+          <section
+            id="ch-district"
+            ref={(el) => {
+              sectionRefs.current["ch-district"] = el;
+            }}
+            className="lf-section"
+          >
+            <span className="cs-step-label">CHAPTER 02 · THE DISTRICT WE MAPPED</span>
+            <h2>3.36 million residents — split sharply between one urban hub and 15 rural talukas</h2>
+            <p className="lf-prose">
+              Early calculations divided combined urban + rural facilities by rural-only village sums — inflating Nanded taluka’s apparent facility rate roughly <strong>4×</strong>. Replacing that denominator with verified Census 2011 PCA totals (<strong>{CENSUS_2011_DOC.district_total.toLocaleString("en-IN")}</strong> = 2,447,394 rural + 913,898 urban) revealed the real divide. <strong>Click any taluka bar below to inspect it.</strong>
+            </p>
+            <div className="ed-chart-split">
+              <div className="viz-card">
+                <div className="viz-card-head">
+                  <div>
+                    <h3>Rural vs urban population across all 16 talukas</h3>
+                    <p>Census 2011 PCA (verified against nanded.gov.in total 3,361,292).</p>
+                  </div>
+                </div>
+                <div style={{ width: "100%", height: 390 }}>
+                  <ResponsiveContainer>
+                    <BarChart data={talukaPopData} layout="vertical" margin={{ top: 4, right: 18, left: 20, bottom: 4 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" horizontal={false} />
+                      <XAxis type="number" tickFormatter={(v) => `${Math.round(v / 1000)}k`} tick={{ fill: "var(--ed-muted)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                      <YAxis dataKey="name" type="category" width={92} tick={{ fill: "var(--ed-ink)", fontSize: 11.5 }} axisLine={false} tickLine={false} />
+                      <Tooltip content={<TipBox hint="Click bar to inspect taluka" />} />
+                      <Legend wrapperStyle={{ fontSize: 11 }} />
+                      <Bar dataKey="Rural" stackId="p" fill="#1d4d3a" cursor="pointer" onClick={(_b, idx) => { const r = talukaPopData[idx]; if (r) setSelectedTalukaCode(r.code); }} />
+                      <Bar dataKey="Urban" stackId="p" fill="#c96f21" radius={[0, 5, 5, 0]} cursor="pointer" onClick={(_b, idx) => { const r = talukaPopData[idx]; if (r) setSelectedTalukaCode(r.code); }} />
+                    </BarChart>
+                  </ResponsiveContainer>
                 </div>
               </div>
-              <div style={{ width: "100%", height: 270 }}>
-                <ResponsiveContainer>
-                  <BarChart data={eleMetricData} margin={{ top: 10, right: 18, left: -12, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
-                    <XAxis dataKey="name" tick={{ fill: "var(--ed-ink-soft)", fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <YAxis allowDecimals={false} tick={{ fill: "var(--ed-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <Tooltip content={<CustomChartTooltip hint="Click bar to inspect basis" />} />
-                    <Bar
-                      dataKey="value"
-                      name="Count"
-                      radius={[8, 8, 0, 0]}
-                      onClick={(_bar, idx) => {
-                        const row = eleMetricData[idx];
-                        if (row) setSelectedMetricKey(row.key);
-                      }}
-                      cursor="pointer"
-                    >
-                      {eleMetricData.map((entry) => (
-                        <Cell
-                          key={entry.key}
-                          fill={entry.fill}
-                          fillOpacity={selectedMetricKey === entry.key ? 1 : 0.42}
-                        />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
 
-            <aside className="ed-datum-panel">
-              <span className="ed-inspector-kicker">Selected Measure</span>
-              <strong className="big-num">{activeEleMetric.value}</strong>
-              <h4>{activeEleMetric.name}</h4>
-              <p>{activeEleMetric.explain}</p>
-              <a href={pdfHref} target="_blank" rel="noreferrer" className="text-cta inline-link">
-                Open IDSP Week 33 Bulletin ({ev.source_evidence[0]?.locator}) <ArrowUpRight size={14} />
-              </a>
-            </aside>
+              <aside className="ed-datum-panel">
+                <span className="ed-inspector-kicker">Selected Taluka</span>
+                <strong className="big-num">{selectedTaluka.total.toLocaleString("en-IN")}</strong>
+                <h4>{selectedTaluka.fullName}</h4>
+                <p>
+                  <b>{selectedTaluka.urbanPct.toFixed(1)}% urban</b> ({selectedTaluka.Urban.toLocaleString("en-IN")} urban · {selectedTaluka.Rural.toLocaleString("en-IN")} rural in 2011).
+                </p>
+                <p>
+                  Mapped today: <b>{selectedTaluka.facCount}</b> health facilities ({selectedTaluka.majorCount} major/PHC/urban, {selectedTaluka.scCount} Sub-Centres) and <b>{selectedTaluka.awcCount}</b> Anganwadis.
+                </p>
+                {selectedTaluka.towns.length > 0 && (
+                  <small className="muted-cell">
+                    2011 towns: {selectedTaluka.towns.map((t) => t.name).join(", ")}
+                  </small>
+                )}
+                <button type="button" className="btn-primary" onClick={() => navigateTo("map", { taluka: selectedTaluka.fullName })}>
+                  <MapPin size={14} /> Open {selectedTaluka.name} on map
+                </button>
+              </aside>
+            </div>
           </section>
 
-          {/* Interactive Editorial Timeline */}
-          <section className="viz-card">
-            <div className="viz-card-head">
-              <div>
-                <h3>Event &amp; verification timeline</h3>
-                <p>Select any milestone to read what occurred and what was audited.</p>
-              </div>
-            </div>
-            <div className="ed-timeline-rail">
-              {ELEGAON_TIMELINE.map((step, idx) => (
+          {/* CHAPTER 03: Interactive Data-Crunch Pipeline */}
+          <section
+            id="ch-pipeline"
+            ref={(el) => {
+              sectionRefs.current["ch-pipeline"] = el;
+            }}
+            className="lf-section"
+          >
+            <span className="cs-step-label">CHAPTER 03 · HOW WE GET &amp; CRUNCH THE DATA</span>
+            <h2>From {totalRawCrunched.toLocaleString("en-IN")} raw rows to {totalPublishedRecords.toLocaleString("en-IN")} verified public records</h2>
+            <p className="lf-prose">
+              We used DuckDB spatial SQL, Python reconciliation scripts, and polygon containment tests against official LGD boundaries to turn noisy datasets into clean layers. <strong>Click any stage below to watch what gets filtered, repaired, or published.</strong>
+            </p>
+
+            <div className="lf-stage-strip">
+              {crunchStages.map((s, idx) => (
                 <button
-                  key={step.date}
+                  key={s.stage}
                   type="button"
-                  className={tlIdx === idx ? "ed-tl-node active" : "ed-tl-node"}
-                  onClick={() => setTlIdx(idx)}
+                  className={selectedStageIdx === idx ? "lf-stage-btn active" : "lf-stage-btn"}
+                  onClick={() => setSelectedStageIdx(idx)}
                 >
-                  <i className="tl-dot" />
-                  <span>{step.date}</span>
-                  <strong>{step.title}</strong>
+                  <Filter size={13} style={{ color: selectedStageIdx === idx ? "#fff" : s.color }} />
+                  <span>{s.stage}</span>
+                  <strong>{s.count.toLocaleString("en-IN")}</strong>
                 </button>
               ))}
             </div>
-            <div className="ed-tl-card">{ELEGAON_TIMELINE[tlIdx].detail}</div>
+
+            <div className="ed-chart-split">
+              <div className="viz-card">
+                <div className="viz-card-head">
+                  <div>
+                    <h3>Interactive record-crunch funnel</h3>
+                    <p>Click any bar to inspect the exact rules applied at that stage.</p>
+                  </div>
+                </div>
+                <div style={{ width: "100%", height: 280 }}>
+                  <ResponsiveContainer>
+                    <BarChart data={crunchStages} layout="vertical" margin={{ top: 4, right: 26, left: 16, bottom: 4 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" horizontal={false} />
+                      <XAxis type="number" tickFormatter={(v) => `${(v / 1000).toFixed(1)}k`} tick={{ fill: "var(--ed-muted)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                      <YAxis dataKey="stage" type="category" width={128} tick={{ fill: "var(--ed-ink)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                      <Tooltip content={<TipBox hint="Click bar to inspect stage" />} />
+                      <Bar
+                        dataKey="count"
+                        name="Rows"
+                        radius={[0, 6, 6, 0]}
+                        cursor="pointer"
+                        onClick={(_b, idx) => setSelectedStageIdx(idx)}
+                      >
+                        {crunchStages.map((entry, idx) => (
+                          <Cell
+                            key={entry.stage}
+                            fill={entry.color}
+                            fillOpacity={selectedStageIdx === idx ? 1 : 0.36}
+                          />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <aside className="ed-datum-panel">
+                <span className="ed-inspector-kicker">{activeStage.stage}</span>
+                <strong className="big-num">{activeStage.count.toLocaleString("en-IN")}</strong>
+                <h4>{activeStage.rule}</h4>
+                <p>{activeStage.detail}</p>
+                <small className="muted-cell">{activeStage.sources}</small>
+                <button type="button" className="text-cta" onClick={() => navigateTo("resources")}>
+                  Browse all {SOURCE_COUNT} sources <ArrowRight size={14} />
+                </button>
+              </aside>
+            </div>
           </section>
 
-          {/* Airy 2-Column Editorial Prose */}
-          <div className="ed-prose-grid">
-            <div>
-              <span className="ed-inspector-kicker">Response &amp; Context</span>
-              <h3>Why precise mapping changes action</h3>
-              <p>
-                Local health teams documented house-to-house fever screening, serum sampling, vector-control activities, and community awareness. Linking the report to Bhokar’s <b>Ilegaon Patti Bhokar (LGD 544884)</b> rather than its Ardhapur or Dharmabad homonyms keeps surveillance records aligned with the real catchment of <b>PHC Moghali</b>.
-              </p>
-            </div>
-            <div>
-              <span className="ed-inspector-kicker">Limitations &amp; Sources</span>
-              <h3>What this bulletin does not establish</h3>
-              <ul>
-                <li>No household or population-tested denominator is published, so community attack rate cannot be calculated.</li>
-                <li>Historical August 2025 summary — not a live or ongoing outbreak alert.</li>
-                <li>No individual patient line lists are published here.</li>
-              </ul>
-              <button type="button" className="text-cta" onClick={() => navigateTo("resources")}>
-                Browse full source record in Resources Library <ArrowRight size={14} />
-              </button>
-            </div>
-          </div>
-        </>
-      ) : study === "coordinates" ? (
-        <>
-          <div className="ed-stat-strip">
-            <div className="ed-stat-cell tone-pine"><strong>{FACILITIES_DOC.mapped_count}</strong><span>Verified mapped pins</span><small>Up from 335 in v1</small></div>
-            <div className="ed-stat-cell tone-clay"><strong>{FACILITIES_DOC.cross_repaired_count}</strong><span>Broken coordinates fixed</span><small>Via Bharatmaps &amp; LivingAtlas</small></div>
-            <div className="ed-stat-cell"><strong>{FACILITIES_DOC.cross_verified_count}</strong><span>Multi-source verified</span><small>Cross-checked across mirrors</small></div>
-            <div className="ed-stat-cell"><strong>{FACILITIES_DOC.flagged_unmapped_count}</strong><span>Quarantined rows</span><small>Kept off map — never guessed</small></div>
-          </div>
+          {/* CHAPTER 04: Spatial Forensics — Live Repair Map + Audit Pie */}
+          <section
+            id="ch-forensics"
+            ref={(el) => {
+              sectionRefs.current["ch-forensics"] = el;
+            }}
+            className="lf-section"
+          >
+            <span className="cs-step-label">CHAPTER 04 · SPATIAL DATA FORENSICS</span>
+            <h2>Repairing 111 broken government coordinates — while refusing to guess the other 89</h2>
+            <p className="lf-prose">
+              Raw <code>NIN 2025</code> records placed PHC Moghali inside Hingoli, dropped Nanded city NDMC clinics onto a Loha placeholder, and scattered dozens of Sub-Centres across state borders. Toggle <strong>Before / After</strong> or click any facility to watch its real vector arc.
+            </p>
 
-          <section className="ed-map-showcase">
-            <StoryMap
-              key="coordinates"
-              theme={theme}
-              pins={repairPins}
-              arcs={repairArcs}
-              selectedPinId={selectedRepairId}
-              onSelectPin={setSelectedRepairId}
-              badgeText={coordMode === "before" ? "Before: faulty raw NIN 2025 coordinates" : "After: dashed arcs from old NIN pin → verified campus"}
-            />
-            <aside className="ed-inspector">
-              <div className="ed-toggle-pair" role="group" aria-label="Before and after toggle">
-                <button type="button" className={coordMode === "before" ? "active" : ""} onClick={() => setCoordMode("before")}>
-                  Before (Raw)
-                </button>
-                <button type="button" className={coordMode === "after" ? "active" : ""} onClick={() => setCoordMode("after")}>
-                  After (Fixed)
-                </button>
-              </div>
-              <h3>{activeRepair?.name}</h3>
-              <p>
-                Moved from faulty raw coordinate{" "}
-                <code>
-                  {activeRepair?.nin_orig_coord_flagged?.[1].toFixed(4)},{" "}
-                  {activeRepair?.nin_orig_coord_flagged?.[0].toFixed(4)}
-                </code>{" "}
-                to verified village <b>{activeRepair?.village_name}</b> ({activeRepair?.spatial_taluka}).
-              </p>
-              <div className="ed-pick-list">
-                {repairRecords.map((r) => (
-                  <button
-                    key={r.id}
-                    type="button"
-                    className={selectedRepairId === r.id ? "ed-pick-btn active" : "ed-pick-btn"}
-                    onClick={() => setSelectedRepairId(r.id)}
-                  >
-                    <span>{r.name.replace("NDMC ", "").replace(" Municipal Hospital", "")}</span>
-                    <small>{r.spatial_taluka}</small>
+            <section className="ed-map-showcase">
+              <StoryMap
+                key="lf-repairs"
+                theme={theme}
+                pins={repairPins}
+                arcs={repairArcs}
+                selectedPinId={selectedRepairId}
+                onSelectPin={setSelectedRepairId}
+                badgeText={coordMode === "before" ? "Before: raw broken NIN pins" : "After: dashed arcs → verified campus"}
+              />
+              <aside className="ed-inspector">
+                <div className="ed-toggle-pair" role="group" aria-label="Before and after repair">
+                  <button type="button" className={coordMode === "before" ? "active" : ""} onClick={() => setCoordMode("before")}>
+                    Before (Raw)
                   </button>
-                ))}
-              </div>
-              <button type="button" className="btn-primary" onClick={() => navigateTo("map", { facility: selectedRepairId })}>
-                <MapPin size={14} /> Inspect arc on full map
-              </button>
-            </aside>
-          </section>
+                  <button type="button" className={coordMode === "after" ? "active" : ""} onClick={() => setCoordMode("after")}>
+                    After (Fixed)
+                  </button>
+                </div>
+                <h3>{activeRepair?.name}</h3>
+                <p>
+                  Moved from broken coordinate{" "}
+                  <code>
+                    {activeRepair?.nin_orig_coord_flagged?.[1].toFixed(4)},{" "}
+                    {activeRepair?.nin_orig_coord_flagged?.[0].toFixed(4)}
+                  </code>{" "}
+                  into <b>{activeRepair?.village_name}</b> ({activeRepair?.spatial_taluka}).
+                </p>
+                <div className="ed-pick-list">
+                  {repairRecords.map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      className={selectedRepairId === r.id ? "ed-pick-btn active" : "ed-pick-btn"}
+                      onClick={() => setSelectedRepairId(r.id)}
+                    >
+                      <span>{r.name.replace("NDMC ", "").replace(" Municipal Hospital", "")}</span>
+                      <small>{r.spatial_taluka}</small>
+                    </button>
+                  ))}
+                </div>
+                <button type="button" className="btn-primary" onClick={() => navigateTo("map", { facility: selectedRepairId })}>
+                  <MapPin size={14} /> Open arc on full map
+                </button>
+              </aside>
+            </section>
 
-          <section className="ed-chart-split">
-            <div className="viz-card">
-              <div className="viz-card-head">
-                <div>
-                  <h3>Facilities mapped across all 16 talukas</h3>
-                  <p>Click any taluka bar to inspect its hospitals, Sub-Centres, repairs, and Anganwadis.</p>
+            <div className="ed-chart-split">
+              <div className="viz-card">
+                <div className="viz-card-head">
+                  <div>
+                    <h3>Exact facility verification breakdown (593 total audited)</h3>
+                    <p>Click any slice of the ring to see what belongs in it.</p>
+                  </div>
+                </div>
+                <div style={{ width: "100%", height: 260 }}>
+                  <ResponsiveContainer>
+                    <PieChart>
+                      <Pie
+                        data={auditPieData}
+                        dataKey="value"
+                        nameKey="name"
+                        innerRadius={64}
+                        outerRadius={98}
+                        paddingAngle={3}
+                        cursor="pointer"
+                        onClick={(_p, idx) => setSelectedAuditSlice(idx)}
+                      >
+                        {auditPieData.map((entry, idx) => (
+                          <Cell
+                            key={entry.name}
+                            fill={entry.color}
+                            opacity={selectedAuditSlice === idx ? 1 : 0.45}
+                          />
+                        ))}
+                      </Pie>
+                      <Tooltip content={<TipBox hint="Click slice to inspect" />} />
+                      <Legend wrapperStyle={{ fontSize: 11.5 }} />
+                    </PieChart>
+                  </ResponsiveContainer>
                 </div>
               </div>
-              <div style={{ width: "100%", height: 380 }}>
-                <ResponsiveContainer>
-                  <BarChart data={talukaChartData} layout="vertical" margin={{ top: 4, right: 20, left: 26, bottom: 4 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" horizontal={false} />
-                    <XAxis type="number" tick={{ fill: "var(--ed-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis dataKey="name" type="category" width={92} tick={{ fill: "var(--ed-ink)", fontSize: 11.5 }} axisLine={false} tickLine={false} />
-                    <Tooltip content={<CustomChartTooltip hint="Click bar to inspect taluka" />} />
-                    <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <Bar
-                      dataKey="major"
-                      stackId="a"
-                      name="Hospitals / PHC / Urban"
-                      fill="#1d4d3a"
-                      cursor="pointer"
-                      onClick={(_bar, idx) => {
-                        const row = talukaChartData[idx];
-                        if (row) setSelectedTalukaCode(row.code);
-                      }}
-                    />
-                    <Bar
-                      dataKey="sc"
-                      stackId="a"
-                      name="Sub-Centres"
-                      fill="#7fb194"
-                      radius={[0, 6, 6, 0]}
-                      cursor="pointer"
-                      onClick={(_bar, idx) => {
-                        const row = talukaChartData[idx];
-                        if (row) setSelectedTalukaCode(row.code);
-                      }}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
 
-            <aside className="ed-datum-panel">
-              <span className="ed-inspector-kicker">Selected Taluka</span>
-              <strong className="big-num">{activeTalukaRow.total}</strong>
-              <h4>{activeTalukaRow.fullName}</h4>
-              <p>
-                Includes <b>{activeTalukaRow.major}</b> hospitals/PHCs/urban centres,{" "}
-                <b>{activeTalukaRow.sc}</b> Sub-Centres,{" "}
-                <b>{activeTalukaRow.repaired}</b> cross-repaired pins, and{" "}
-                <b>{activeTalukaRow.awc}</b> verified ICDS Anganwadis.
-              </p>
-              <button type="button" className="btn-primary" onClick={() => navigateTo("map", { taluka: activeTalukaRow.fullName })}>
-                <MapPin size={14} /> Explore {activeTalukaRow.name}
-              </button>
-            </aside>
+              <aside className="ed-datum-panel">
+                <span className="ed-inspector-kicker">Selected Audit Group</span>
+                <strong className="big-num">{activeAuditSlice.value}</strong>
+                <h4>{activeAuditSlice.name}</h4>
+                <p>{activeAuditSlice.desc}</p>
+              </aside>
+            </div>
           </section>
-        </>
-      ) : (
-        <>
-          <section className="ed-chart-split">
-            <div className="viz-card">
-              <div className="viz-card-head">
-                <div>
-                  <h3>Nanded (2015–16 vs 2019–21) compared with Maharashtra &amp; India</h3>
-                  <p>Click any group of bars to read what the shift means for families.</p>
+
+          {/* CHAPTER 05: Full Care Network (Facilities + Anganwadis + RHS Baseline) */}
+          <section
+            id="ch-network"
+            ref={(el) => {
+              sectionRefs.current["ch-network"] = el;
+            }}
+            className="lf-section"
+          >
+            <span className="cs-step-label">CHAPTER 05 · THE FULL CARE NETWORK</span>
+            <h2>504 health facilities + 4,121 Anganwadis vs official government counts</h2>
+            <p className="lf-prose">
+              Hospitals are only the tip of care. Integrating PM GatiShakti ICDS Anganwadis brought <strong>4,121</strong> frontline nutrition centres onto the same map — led by Nanded (522), tribal Kinwat (454), and Mukhed (417).
+            </p>
+            <div className="ed-chart-split">
+              <div className="viz-card">
+                <div className="viz-card-head">
+                  <div>
+                    <h3>{networkView === "facilities" ? "Health facilities by taluka (504)" : "ICDS Anganwadis by taluka (4,121)"}</h3>
+                    <p>Toggle view or click a taluka bar to explore.</p>
+                  </div>
+                  <div className="ed-toggle-pair">
+                    <button type="button" className={networkView === "facilities" ? "active" : ""} onClick={() => setNetworkView("facilities")}>
+                      Facilities
+                    </button>
+                    <button type="button" className={networkView === "anganwadis" ? "active" : ""} onClick={() => setNetworkView("anganwadis")}>
+                      Anganwadis
+                    </button>
+                  </div>
+                </div>
+                <div style={{ width: "100%", height: 340 }}>
+                  <ResponsiveContainer>
+                    <BarChart
+                      data={[...talukaPopData].sort((a, b) =>
+                        networkView === "facilities" ? b.facCount - a.facCount : b.awcCount - a.awcCount
+                      )}
+                      margin={{ top: 8, right: 12, left: -12, bottom: 38 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
+                      <XAxis dataKey="name" angle={-28} textAnchor="end" interval={0} height={58} tick={{ fill: "var(--ed-ink-soft)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fill: "var(--ed-muted)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                      <Tooltip content={<TipBox hint="Click to view on map" />} />
+                      {networkView === "facilities" ? (
+                        <>
+                          <Bar dataKey="majorCount" stackId="n" name="Major / PHC / Urban" fill="#1d4d3a" cursor="pointer" onClick={(_b, idx) => { const sorted = [...talukaPopData].sort((a, b) => b.facCount - a.facCount); if (sorted[idx]) navigateTo("map", { taluka: sorted[idx].fullName }); }} />
+                          <Bar dataKey="scCount" stackId="n" name="Sub-Centres" fill="#7fb194" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const sorted = [...talukaPopData].sort((a, b) => b.facCount - a.facCount); if (sorted[idx]) navigateTo("map", { taluka: sorted[idx].fullName }); }} />
+                        </>
+                      ) : (
+                        <Bar dataKey="awcCount" name="Anganwadis" fill="#c96f21" radius={[5, 5, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const sorted = [...talukaPopData].sort((a, b) => b.awcCount - a.awcCount); if (sorted[idx]) navigateTo("map", { taluka: sorted[idx].fullName, anganwadis: "1" }); }} />
+                      )}
+                    </BarChart>
+                  </ResponsiveContainer>
                 </div>
               </div>
-              <div style={{ width: "100%", height: 360 }}>
-                <ResponsiveContainer>
-                  <BarChart data={paradoxData} margin={{ top: 10, right: 16, left: -10, bottom: 16 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
-                    <XAxis dataKey="short" tick={{ fill: "var(--ed-ink)", fontSize: 11.5 }} axisLine={false} tickLine={false} />
-                    <YAxis domain={[0, 100]} unit="%" tick={{ fill: "var(--ed-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <Tooltip content={<CustomChartTooltip hint="Click bar group for details" />} />
-                    <Legend wrapperStyle={{ fontSize: 11 }} />
-                    <Bar dataKey="nfhs4" name="Nanded 2015–16" fill="#c7c1b3" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = paradoxData[idx]; if (r) setSelectedParadoxNum(r.num); }} />
-                    <Bar dataKey="nfhs5" name="Nanded 2019–21" fill="#1d4d3a" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = paradoxData[idx]; if (r) setSelectedParadoxNum(r.num); }} />
-                    <Bar dataKey="mh" name="Maharashtra" fill="#2d5f78" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = paradoxData[idx]; if (r) setSelectedParadoxNum(r.num); }} />
-                    <Bar dataKey="india" name="India" fill="#b8844c" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = paradoxData[idx]; if (r) setSelectedParadoxNum(r.num); }} />
-                  </BarChart>
-                </ResponsiveContainer>
+
+              <div className="viz-card">
+                <div className="viz-card-head">
+                  <div>
+                    <h3>RHS 2022–23 target vs mapped</h3>
+                    <p>Official MoHFW benchmark (p. 104).</p>
+                  </div>
+                </div>
+                <div className="lf-baseline-list">
+                  {baselineRows.map((b) => {
+                    const pct = b.rhs ? Math.min(Math.round((b.mapped / b.rhs) * 100), 100) : 100;
+                    return (
+                      <div key={b.id} className="lf-base-row">
+                        <div className="lf-base-top">
+                          <span>{b.labelEn}</span>
+                          <strong>{b.mapped} / {b.rhs ?? "—"}</strong>
+                        </div>
+                        <div className="sbar-track">
+                          <div className="sbar-fill nanded" style={{ width: `${pct}%` }} />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <button type="button" className="text-cta inline-link" onClick={() => navigateTo("facilities")}>
+                  Open full facility directory <ArrowRight size={14} />
+                </button>
               </div>
             </div>
-
-            <aside className="ed-datum-panel">
-              <span className="ed-inspector-kicker">Selected Indicator</span>
-              <strong className="big-num">{activeParadox.nfhs5}%</strong>
-              <h4>{activeParadox.full}</h4>
-              <p>
-                About <b>{Math.round(activeParadox.nfhs5)} out of every 100</b> in Nanded (2019–21), compared to{" "}
-                <b>{activeParadox.nfhs4}%</b> in 2015–16, <b>{activeParadox.mh}%</b> in Maharashtra, and{" "}
-                <b>{activeParadox.india}%</b> across India.
-              </p>
-              <p>{activeParadox.why}</p>
-              <button type="button" className="text-cta" onClick={() => navigateTo("indicators")}>
-                Explore all 104 indicators <ArrowRight size={14} />
-              </button>
-            </aside>
           </section>
-          <p className="micro-note">
-            Source: NFHS-5 (2019–21) &amp; NFHS-4 (2015–16) District/State fact sheet CSV mirror. District-wide household estimates only — never downscaled to villages. 53.5% (4+ ANC) and 76.1% (child anaemia) independently corroborated by NHSRC India.
-          </p>
-        </>
-      )}
+
+          {/* CHAPTER 06: Whole-District Health Outcomes (NFHS-5) */}
+          <section
+            id="ch-outcomes"
+            ref={(el) => {
+              sectionRefs.current["ch-outcomes"] = el;
+            }}
+            className="lf-section"
+          >
+            <span className="cs-step-label">CHAPTER 06 · WHOLE-DISTRICT HEALTH OUTCOMES (NFHS-5)</span>
+            <h2>Access rose dramatically — yet anaemia, check-ups, and insurance demand urgent focus</h2>
+            <p className="lf-prose">
+              Between 2015–16 and 2019–21, hospital births and full vaccination climbed sharply. At the same time, 4+ pregnancy check-ups fell 17 points, child anaemia climbed to 76.1%, and only 15.7% of households had health insurance (versus 41.0% across India). <strong>Click any indicator bar to inspect it.</strong>
+            </p>
+            <div className="ed-chart-split">
+              <div className="viz-card">
+                <div className="viz-card-head">
+                  <div>
+                    <h3>{outcomeMode === "compare" ? "Nanded vs Maharashtra vs India (2019–21)" : "5-year change in Nanded (percentage points)"}</h3>
+                    <p>Toggle mode or click any bar to inspect plain-English meaning.</p>
+                  </div>
+                  <div className="ed-toggle-pair">
+                    <button type="button" className={outcomeMode === "compare" ? "active" : ""} onClick={() => setOutcomeMode("compare")}>
+                      Compare regions
+                    </button>
+                    <button type="button" className={outcomeMode === "delta" ? "active" : ""} onClick={() => setOutcomeMode("delta")}>
+                      5-year shift
+                    </button>
+                  </div>
+                </div>
+                <div style={{ width: "100%", height: 340 }}>
+                  <ResponsiveContainer>
+                    {outcomeMode === "compare" ? (
+                      <BarChart data={outcomeData} margin={{ top: 8, right: 12, left: -12, bottom: 26 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
+                        <XAxis dataKey="short" angle={-20} textAnchor="end" interval={0} height={46} tick={{ fill: "var(--ed-ink-soft)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                        <YAxis domain={[0, 100]} unit="%" tick={{ fill: "var(--ed-muted)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                        <Tooltip content={<TipBox hint="Click bar to inspect indicator" />} />
+                        <Legend wrapperStyle={{ fontSize: 11 }} />
+                        <Bar dataKey="nfhs5" name="Nanded" fill="#1d4d3a" radius={[3, 3, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = outcomeData[idx]; if (r) setSelectedOutcomeNum(r.num); }} />
+                        <Bar dataKey="mh" name="Maharashtra" fill="#2d5f78" radius={[3, 3, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = outcomeData[idx]; if (r) setSelectedOutcomeNum(r.num); }} />
+                        <Bar dataKey="india" name="India" fill="#b8844c" radius={[3, 3, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = outcomeData[idx]; if (r) setSelectedOutcomeNum(r.num); }} />
+                      </BarChart>
+                    ) : (
+                      <BarChart data={outcomeData} margin={{ top: 8, right: 12, left: -12, bottom: 26 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
+                        <XAxis dataKey="short" angle={-20} textAnchor="end" interval={0} height={46} tick={{ fill: "var(--ed-ink-soft)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                        <YAxis tick={{ fill: "var(--ed-muted)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                        <Tooltip content={<TipBox hint="Green = improved · Red = worsened" />} />
+                        <Bar dataKey="delta" name="Change (pts)" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = outcomeData[idx]; if (r) setSelectedOutcomeNum(r.num); }}>
+                          {outcomeData.map((d) => {
+                            const good = d.polarity === "higher_better" ? d.delta > 0 : d.delta < 0;
+                            return <Cell key={d.num} fill={good ? "#1d4d3a" : "#b84a2d"} />;
+                          })}
+                        </Bar>
+                      </BarChart>
+                    )}
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <aside className="ed-datum-panel">
+                <span className="ed-inspector-kicker">Selected Outcome</span>
+                <strong className="big-num">{activeOutcome.nfhs5}%</strong>
+                <h4>{activeOutcome.full}</h4>
+                <p>
+                  About <b>{Math.round(activeOutcome.nfhs5)} out of every 100</b> in Nanded (2019–21). Earlier in 2015–16: <b>{activeOutcome.nfhs4}%</b>. Maharashtra: <b>{activeOutcome.mh}%</b>. India: <b>{activeOutcome.india}%</b>.
+                </p>
+                <p>{activeOutcome.why}</p>
+                <button type="button" className="text-cta" onClick={() => navigateTo("indicators")}>
+                  Compare all 104 indicators <ArrowRight size={14} />
+                </button>
+              </aside>
+            </div>
+          </section>
+
+          {/* CHAPTER 07: Outbreak Precision + Honest Roadmap */}
+          <section
+            id="ch-gaps"
+            ref={(el) => {
+              sectionRefs.current["ch-gaps"] = el;
+            }}
+            className="lf-section"
+          >
+            <span className="cs-step-label">CHAPTER 07 · OUTBREAK PRECISION &amp; WHAT COMES NEXT</span>
+            <h2>From one Chikungunya bulletin row to an honest roadmap of what is still missing</h2>
+            <p className="lf-prose">
+              A single surveillance report — IDSP Week 33, 2025 (<strong>10 reported cases, 0 deaths, 6 positive lab samples that are NOT extra cases</strong>) — illustrates why every earlier chapter matters: three villages share similar spellings, so clicking below proves how Gram Panchayat checks lock onto <strong>Ilegaon Patti Bhokar (LGD 544884)</strong> right next to repaired <strong>PHC Moghali</strong>.
+            </p>
+
+            <section className="ed-map-showcase">
+              <StoryMap
+                key="lf-elegaon"
+                theme={theme}
+                pins={elePins}
+                selectedPinId={selectedHomonym.id}
+                onSelectPin={setSelectedHomonymId}
+                focusCenter={[selectedHomonym.lon, selectedHomonym.lat]}
+                focusZoom={selectedHomonym.status === "match" ? 11.8 : 10.4}
+                highlightTalukaCode={selectedHomonym.code}
+                badgeText="IDSP Week 33, 2025 — historical record (not an active outbreak)"
+              />
+              <aside className="ed-inspector">
+                <span className="ed-inspector-kicker">3-Way Homonym Check</span>
+                <h3>{selectedHomonym.label}</h3>
+                <p>{selectedHomonym.note}</p>
+                <div className="ed-pick-list">
+                  {HOMONYMS.map((h) => (
+                    <button
+                      key={h.id}
+                      type="button"
+                      className={`ed-pick-btn ${selectedHomonymId === h.id ? "active" : ""} ${h.status === "match" ? "match" : ""}`}
+                      onClick={() => setSelectedHomonymId(h.id)}
+                    >
+                      <span>{h.label}</span>
+                      <small>{h.status === "match" ? "MATCH" : "Excluded"}</small>
+                    </button>
+                  ))}
+                </div>
+                <a href="https://idsp.mohfw.gov.in/" target="_blank" rel="noreferrer" className="text-cta">
+                  IDSP Weekly Outbreaks Portal <ArrowUpRight size={14} />
+                </a>
+              </aside>
+            </section>
+
+            <div className="lf-roadmap-grid">
+              <div className="lf-road-col done">
+                <h4><CheckCircle2 size={15} /> Verified &amp; Live Now</h4>
+                <ul>
+                  <li>16 LGD talukas &amp; 1,588 reconciled revenue villages</li>
+                  <li>504 health facilities (111 repaired, custom SVG icons)</li>
+                  <li>4,121 clustered ICDS Anganwadis on map</li>
+                  <li>104 NFHS-5/4 indicators w/ MH &amp; India benchmarks</li>
+                  <li>32 catalogued sources &amp; 28 passing unit tests</li>
+                </ul>
+              </div>
+              <div className="lf-road-col next">
+                <h4><ShieldAlert size={15} /> Honestly Pending / Next Queue</h4>
+                <ul>
+                  <li>Primary IIPS NFHS-5 PDF spot-check &amp; NFHS-6 release</li>
+                  <li>Monthly HMIS OPD/IPD, deliveries &amp; staffing tables</li>
+                  <li>Exact weekly PDF for Harbal (Kandhar) fever inquiry</li>
+                  <li>Coordinates for 89 quarantined pins &amp; Govt Ayurved College</li>
+                  <li>0 news clippings &amp; 0 scanned docs ingested so far</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }
