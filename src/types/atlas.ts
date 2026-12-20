@@ -1,6 +1,6 @@
 export type Lang = "en" | "mr";
 export type View = "care" | "disease" | "hospital";
-export type BasemapMode = "osm" | "light" | "none";
+export type BasemapMode = "light" | "streets" | "esri" | "none";
 export type MapStatus = "loading" | "ready" | "tile_warning" | "webgl_error";
 
 export interface LayerVisibility {

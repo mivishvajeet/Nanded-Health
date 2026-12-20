@@ -156,6 +156,30 @@
       "status": "integrated_from_unmerged_research_branches",
       "contains_person_level_data": false,
       "aggregation_policy": "Preserved verbatim from unmerged research branches with original caveats; unmapped until identity-crosswalked to verified coordinates."
+    },
+    {
+      "dataset_id": "nanded-anganwadis-summary",
+      "title": "Nanded ICDS Anganwadi centres summary by 16 talukas and 1,066 LGD villages (4,121 verified)",
+      "source_ids": ["GATISHAKTI-ICDS-ANGANWADIS"],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "subdistrict_and_village_count",
+      "measure_class": "facility_count",
+      "status": "curated_filtered_to_nanded_lgd_talukas",
+      "contains_person_level_data": false,
+      "aggregation_policy": "48 rows with out-of-district LGD codes excluded. Individual AWC names/points kept out of initial bundle to prevent map clutter."
+    },
+    {
+      "dataset_id": "nanded-health-colleges",
+      "title": "Nanded medical, dental, pharmacy and physiotherapy colleges (AISHE 2020 initial extract)",
+      "source_ids": ["NCOG-AISHE-COLLEGES"],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "institution",
+      "measure_class": "education_register",
+      "status": "curated_partial_pending_muhs_ncism",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Ownership strictly separated from university affiliation; bad rounded coordinate (Indira College of Pharmacy) flagged non-mappable."
     }
   ]
 }

@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { buildBaselineComparison, buildTalukaMetrics } from "../lib/analytics";
+import { ANGANWADI_DOC, getAnganwadisForTaluka } from "../lib/anganwadis";
 import { FACILITIES_DOC } from "../lib/facilities";
 import { formatInteger } from "../lib/villages";
 import type { Lang } from "../types/atlas";
@@ -11,7 +13,7 @@ interface DataChartsProps {
   onJumpElegaon: () => void;
 }
 
-type TalukaChartMetric = "total" | "phc_hosp" | "rate_rural" | "pop2011";
+type TalukaChartMetric = "total" | "phc_hosp" | "anganwadi" | "pop2011";
 
 const SRC_COUNTS = FACILITIES_DOC.source_counts ?? {};
 const NIN_TOTAL = SRC_COUNTS["DATAGOV-NIN-2025"] ?? 0;
@@ -21,29 +23,26 @@ const QUARANTINED = FACILITIES_DOC.flagged_unmapped_count ?? 0;
 
 const chartText = {
   en: {
-    sectionEyebrow: "DISTRICT ANALYTICS & AUDIT",
-    sectionTitle: "Cross-repaired coverage, taluka equity & data integrity",
-    sectionSub:
-      "v2 fuses NIN 2025, Bharatmaps, and LivingAtlas, eliminating 18 duplicates and repairing 110 broken coordinates. Click any taluka bar to zoom.",
-    talukaCardTitle: "All 16 talukas compared",
-    metricTotal: "Mapped",
+    sectionEyebrow: "SIMPLE TALUKA COMPARISON",
+    sectionTitle: "Compare all 16 talukas at a glance",
+    sectionSub: "Tap any taluka bar to zoom straight to it on the map.",
+    talukaCardTitle: "Health & childcare centres by taluka",
+    metricTotal: "Facilities",
     metricPhcHosp: "Hosp + PHC",
-    metricRate: "Rural / 100k",
-    metricPop: "2011 Total",
-    rateCaveat:
-      "*Rural PHCs + Sub-Centres per 100k Census 2011 rural population (apples-to-apples; excludes urban NWCMC/town hospitals).",
-    popCaveat:
-      "*Exact Census 2011 total (rural + urban); district sum verified = 3,361,292.",
-    baselineCardTitle: "MoHFW RHS 2022–23 vs v2 mapped",
+    metricAwc: "Anganwadis",
+    metricPop: "Population",
+    awcCaveat: `*Verified PM GatiShakti / ICDS Anganwadis inside Nanded talukas (${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} total; ${ANGANWADI_DOC.quarantined_outside_talukas} bad geocodes excluded).`,
+    popCaveat: "*Census 2011 total (rural + urban); district sum = 3,361,292.",
+    baselineCardTitle: "How complete is the map?",
     baselineSub:
-      "Track = official RHS 2022–23 count (p. 104). Bar = cross-repaired & deduplicated v2 facilities.",
-    auditCardTitle: "Spatial repair & reconciliation audit",
-    facAuditTitle: `v2 Facility Fusion (${FACILITIES_DOC.mapped_count} mapped + ${QUARANTINED} quarantined)`,
+      "Official government count (MoHFW RHS 2022–23) vs mapped icons on this atlas.",
+    auditToggle: `For researchers: open data quality & repair audit (${FACILITIES_DOC.mapped_count} mapped · ${REPAIRED} repaired · ${QUARANTINED} excluded)`,
+    facAuditTitle: `Facility fusion (${FACILITIES_DOC.mapped_count} mapped + ${QUARANTINED} quarantined)`,
     facNinOrig: "NIN 2025 verified",
     facRepaired: "NIN repaired (BM/LA)",
     facBmAdded: "Bharatmaps added",
     facOther: "NHP Dir / Blood banks",
-    facQuar: "Quarantined anomalies",
+    facQuar: "Excluded anomalies",
     lgdAuditTitle: "LGD Revenue Villages (1,660 raw rows)",
     lgdMatched: "Matched LGD ∩ C11 ∩ DataMeet",
     lgdOnly: "LGD only (pop null)",
@@ -54,25 +53,24 @@ const chartText = {
     elegaonDeaths: "Deaths",
     elegaonSamples: "Lab samples tested (IgM ELISA +)",
     elegaonNote:
-      "6 positive samples are laboratory tests, NOT 6 additional cases. PHC Moghali is now repaired beside Elegaon.",
-    elegaonBtn: "Inspect Elegaon + PHC Moghali",
+      "6 positive samples are laboratory tests, NOT 6 additional cases. PHC Moghali is repaired right beside Elegaon.",
+    elegaonBtn: "Open Elegaon on map",
   },
   mr: {
-    sectionEyebrow: "जिल्हा विश्लेषण व पडताळणी",
-    sectionTitle: "दुरुस्त व्याप्ती, तालुका तुलना व माहितीची अचूकता",
-    sectionSub:
-      "v2 मध्ये NIN 2025, Bharatmaps आणि LivingAtlas एकत्र करून ११० चुकीची स्थाने दुरुस्त केली व १८ डुप्लिकेट वगळले.",
-    talukaCardTitle: "सर्व १६ तालुक्यांची तुलना",
-    metricTotal: "एकूण केंद्रे",
+    sectionEyebrow: "सोपी तालुका तुलना",
+    sectionTitle: "सर्व १६ तालुक्यांची एका नजरेत तुलना",
+    sectionSub: "नकाशावर थेट पाहण्यासाठी कोणत्याही तालुक्यावर क्लिक करा.",
+    talukaCardTitle: "तालुक्यानुसार आरोग्य व अंगणवाडी केंद्रे",
+    metricTotal: "आरोग्य केंद्रे",
     metricPhcHosp: "रुग्णालय+PHC",
-    metricRate: "ग्रामीण / १ लाख",
-    metricPop: "२०११ एकूण",
-    rateCaveat: "*प्रति १ लाख २०११ ग्रामीण लोकसंख्येमागे ग्रामीण PHC + उपकेंद्रे (शहरी केंद्रे वगळून).",
-    popCaveat: "*अधिकृत जनगणना २०११ एकूण लोकसंख्या (जिल्हा बेरीज = ३३,६१,२९२).",
-    baselineCardTitle: "MoHFW RHS 2022–23 विरुद्ध v2 नकाशा",
-    baselineSub: "राखाडी पट्टी = अधिकृत RHS 2022–23. हिरवी पट्टी = v2 दुरुस्त नकाशावरील केंद्रे.",
-    auditCardTitle: "दुरुस्ती व पारदर्शकता अहवाल",
-    facAuditTitle: `v2 आरोग्य केंद्र एकत्रीकरण (${FACILITIES_DOC.mapped_count} नकाशावर + ${QUARANTINED} वगळले)`,
+    metricAwc: "अंगणवाड्या",
+    metricPop: "लोकसंख्या",
+    awcCaveat: `*PM GatiShakti / ICDS अंतर्गत पडताळलेल्या अंगणवाड्या (एकूण ${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")}).`,
+    popCaveat: "*जनगणना २०११ एकूण लोकसंख्या (जिल्हा बेरीज = ३३,६१,२९२).",
+    baselineCardTitle: "नकाशाची व्याप्ती किती पूर्ण आहे?",
+    baselineSub: "अधिकृत शासन आकडेवारी (RHS 2022–23) विरुद्ध नकाशावरील चिन्हे.",
+    auditToggle: `संशोधकांसाठी: डेटा पडताळणी व दुरुस्ती अहवाल (${FACILITIES_DOC.mapped_count} नकाशावर · ${REPAIRED} दुरुस्त · ${QUARANTINED} वगळले)`,
+    facAuditTitle: `केंद्र एकत्रीकरण (${FACILITIES_DOC.mapped_count} नकाशावर + ${QUARANTINED} वगळले)`,
     facNinOrig: "NIN 2025 मूळ पडताळलेले",
     facRepaired: "BM/LA द्वारे दुरुस्त",
     facBmAdded: "Bharatmaps मधून जोडलेले",
@@ -88,7 +86,7 @@ const chartText = {
     elegaonDeaths: "मृत्यू",
     elegaonSamples: "तपासलेले नमुने (IgM ELISA +)",
     elegaonNote: "६ सकारात्मक नमुने ही प्रयोगशाळा तपासणी आहे, अतिरिक्त प्रकरणे नाहीत.",
-    elegaonBtn: "एलगाव आणि PHC मोगळी पहा",
+    elegaonBtn: "नकाशावर एलगाव पहा",
   },
 } as const;
 
@@ -111,8 +109,8 @@ export function DataCharts({
           return r.facilities_total;
         case "phc_hosp":
           return r.hospitals_count + r.phc_urban_count;
-        case "rate_rural":
-          return r.rural_phc_sc_per_100k_rural ?? 0;
+        case "anganwadi":
+          return getAnganwadisForTaluka(r.subdt_lgd)?.anganwadi_count ?? 0;
         case "pop2011":
           return r.total_pop_2011;
       }
@@ -125,7 +123,9 @@ export function DataCharts({
   const maxTalukaVal = Math.max(...sortedTalukas.map((x) => x.value), 1);
 
   const ninCleanDirect = Math.max(NIN_TOTAL - REPAIRED, 0);
-  const otherDir = (SRC_COUNTS["DATAGOV-NHP-HOSPITALS-2025"] ?? 0) + (SRC_COUNTS["DATAGOV-NHP-BLOODBANKS-2015"] ?? 0);
+  const otherDir =
+    (SRC_COUNTS["DATAGOV-NHP-HOSPITALS-2025"] ?? 0) +
+    (SRC_COUNTS["DATAGOV-NHP-BLOODBANKS-2015"] ?? 0);
   const totalAuditPool = ninCleanDirect + REPAIRED + BM_ADDED + otherDir + QUARANTINED;
 
   return (
@@ -138,8 +138,8 @@ export function DataCharts({
         <p className="analytics-sub">{t.sectionSub}</p>
       </div>
 
-      <div className="analytics-grid">
-        {/* Card 1: 16 Taluka Interactive Bar Chart */}
+      {/* 2 Clean, Simple Citizen-Friendly Cards */}
+      <div className="analytics-grid two-col">
         <article className="chart-card">
           <div className="chart-card-head">
             <h3>{t.talukaCardTitle}</h3>
@@ -148,7 +148,7 @@ export function DataCharts({
                 [
                   ["total", t.metricTotal],
                   ["phc_hosp", t.metricPhcHosp],
-                  ["rate_rural", t.metricRate],
+                  ["anganwadi", t.metricAwc],
                   ["pop2011", t.metricPop],
                 ] as const
               ).map(([id, label]) => (
@@ -180,24 +180,24 @@ export function DataCharts({
                     {lang === "en" ? row.name_en : row.name_mr}
                   </span>
                   <span className="bar-track">
-                    <span className="bar-fill" style={{ width: `${pct}%` }} />
+                    <span
+                      className={`bar-fill ${metric === "anganwadi" ? "awc" : ""}`}
+                      style={{ width: `${pct}%` }}
+                    />
                   </span>
                   <span className="bar-value">
                     {metric === "pop2011"
                       ? `${formatInteger(Math.round(value / 1000), lang)}k`
-                      : metric === "rate_rural"
-                        ? value.toFixed(1)
-                        : formatInteger(value, lang)}
+                      : formatInteger(value, lang)}
                   </span>
                 </button>
               );
             })}
           </div>
-          {metric === "rate_rural" && <p className="chart-footnote">{t.rateCaveat}</p>}
+          {metric === "anganwadi" && <p className="chart-footnote">{t.awcCaveat}</p>}
           {metric === "pop2011" && <p className="chart-footnote">{t.popCaveat}</p>}
         </article>
 
-        {/* Card 2: Official RHS 2022-23 vs v2 Mapped Pins */}
         <article className="chart-card">
           <div className="chart-card-head">
             <h3>{t.baselineCardTitle}</h3>
@@ -216,7 +216,11 @@ export function DataCharts({
                     <span className="cov-stats">
                       <strong>{row.mapped}</strong>
                       {row.rhs !== null && <span> / {row.rhs}</span>}
-                      <em className={pctRaw >= 90 ? "cov-pct hi" : pctRaw >= 65 ? "cov-pct mid" : "cov-pct lo"}>
+                      <em
+                        className={
+                          pctRaw >= 90 ? "cov-pct hi" : pctRaw >= 65 ? "cov-pct mid" : "cov-pct lo"
+                        }
+                      >
                         {pctRaw}%
                       </em>
                     </span>
@@ -230,13 +234,15 @@ export function DataCharts({
             })}
           </div>
         </article>
+      </div>
 
-        {/* Card 3: Cross-Source Repair Audit & Elegaon Episode Semantics */}
-        <article className="chart-card audit-stack">
-          <div className="chart-card-head">
-            <h3>{t.auditCardTitle}</h3>
-          </div>
-
+      {/* Collapsible Researcher Audit Drawer — keeps main UI uncluttered while preserving 100% transparency */}
+      <details className="audit-drawer">
+        <summary>
+          <span>{t.auditToggle}</span>
+          <ChevronDown size={15} />
+        </summary>
+        <div className="audit-drawer-body">
           <div className="audit-block">
             <div className="audit-block-title">{t.facAuditTitle}</div>
             <div className="stacked-bar" role="img" aria-label="Facility cross-source fusion breakdown">
@@ -295,8 +301,8 @@ export function DataCharts({
               {t.elegaonBtn}
             </button>
           </div>
-        </article>
-      </div>
+        </div>
+      </details>
     </section>
   );
 }

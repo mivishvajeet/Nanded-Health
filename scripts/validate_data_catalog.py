@@ -212,13 +212,31 @@ def main() -> int:
                 require(ind.get("nanded_nfhs5") is None, f"nfhs5 #{ind.get('num')}: suppressed indicator must be null", errors)
         ind_count = len(inds)
 
+    aw_path = FACILITIES / "nanded-anganwadis-summary.json"
+    aw_count = 0
+    if aw_path.exists():
+        aw_doc = load_json(aw_path)
+        require(aw_doc.get("source_id") in source_id_set, "nanded-anganwadis-summary.json: unknown source_id", errors)
+        t_list = aw_doc.get("talukas", [])
+        require(len(t_list) == 16, "nanded-anganwadis-summary.json: expected 16 talukas", errors)
+        aw_count = sum(r.get("anganwadi_count", 0) for r in t_list)
+        require(aw_count == aw_doc.get("verified_in_nanded_talukas"), "nanded-anganwadis-summary.json: total mismatch", errors)
+
+    edu_path = ROOT / "data/curated/education/nanded-health-colleges.json"
+    if edu_path.exists():
+        edu_doc = load_json(edu_path)
+        require(edu_doc.get("source_id") in source_id_set, "nanded-health-colleges.json: unknown source_id", errors)
+        for col in edu_doc.get("colleges", []):
+            if col.get("coord_status") == "outside_district_flagged":
+                require(col.get("map_allowed") is False, f"college {col.get('aishe_code')}: flagged college must not be mapped", errors)
+
     if errors:
         print("DATA CATALOG VALIDATION FAILED")
         for error in errors:
             print(f"- {error}")
         return 1
 
-    print(f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, {len(list(EVENTS.glob('*.json')))} curated event records, {geo_count} geography layers, {fac_count} mapped facilities, {ind_count} NFHS-5 indicators")
+    print(f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, {len(list(EVENTS.glob('*.json')))} curated event records, {geo_count} geography layers, {fac_count} mapped facilities, {aw_count} Anganwadis, {ind_count} NFHS-5 indicators")
     return 0
 
 

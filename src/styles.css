@@ -2405,3 +2405,520 @@ footer {
     display: none;
   }
 }
+
+/* =========================================================
+   Custom SVG Map Icons, Icon Key & Basemap Controls
+   ========================================================= */
+.fac-svg-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.fac-panel-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fac-panel-head h2 {
+  font-size: 20px;
+  line-height: 1.18;
+}
+
+.tooltip-head-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.map-key-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px !important;
+  width: auto !important;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.icon-key-popover {
+  right: 12px;
+  top: 48px;
+  width: 248px;
+}
+
+.icon-key-grid {
+  display: grid;
+  gap: 6px;
+}
+
+.icon-key-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--ink);
+}
+
+.basemap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.college-mini {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 2px;
+}
+
+.college-mini:last-child {
+  border-bottom: 0;
+}
+
+.college-mini strong {
+  font-size: 10.5px;
+  color: var(--ink);
+}
+
+.college-mini small {
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+/* =========================================================
+   Simplified 2-Column Taluka Charts & Researcher Audit Drawer
+   ========================================================= */
+.analytics-grid.two-col {
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.bar-fill.awc {
+  background: #c46d28;
+}
+
+.audit-drawer {
+  margin-top: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.audit-drawer summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.audit-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.audit-drawer[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.audit-drawer-body {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* =========================================================
+   Citizen-Friendly NFHS-5 Report Card ("Out of 10" + 3 Bars)
+   ========================================================= */
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.story-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  border-radius: 4px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.story-card.bad {
+  border-top-color: #b64728;
+}
+
+.story-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.story-title {
+  font: 700 12.5px Manrope, "Noto Sans Devanagari", sans-serif;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.story-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.story-pill.good {
+  background: #dceadf;
+  color: #1c4e30;
+}
+
+.story-pill.bad {
+  background: #f5dfd8;
+  color: #8b331b;
+}
+
+.story-big {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.story-big strong {
+  font: 800 30px Manrope, sans-serif;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.story-big span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.ten-strip {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+
+.ten-pip {
+  height: 11px;
+  border-radius: 2px;
+  background: #e6e2d8;
+}
+
+.ten-pip.filled.good {
+  background: #2f6b4b;
+}
+
+.ten-pip.filled.bad {
+  background: #b64728;
+}
+
+.ten-pip.filled.neutral {
+  background: #4e6b7c;
+}
+
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.story-meta b {
+  color: var(--ink);
+}
+
+.mh-flag {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.mh-flag.better {
+  background: #dceadf;
+  color: #1f4f32;
+}
+
+.mh-flag.worse {
+  background: #f5dfd8;
+  color: #8b331b;
+}
+
+.simple-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.simple-bar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.simple-bar-legend i {
+  width: 11px;
+  height: 7px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.leg-prev {
+  background: #c8c3b8;
+}
+
+.leg-now-good {
+  background: #2f6b4b;
+}
+
+.leg-now-bad {
+  background: #b64728;
+}
+
+.leg-mh {
+  background: #3d4841;
+}
+
+.simple-nfhs-list {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.simple-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) minmax(240px, 1.35fr) 118px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.simple-row:first-child {
+  border-top: 0;
+}
+
+.simple-title {
+  font: 700 12px Manrope, "Noto Sans Devanagari", sans-serif;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.simple-raw {
+  margin-top: 2px;
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.simple-bars {
+  display: grid;
+  gap: 5px;
+}
+
+.sbar-line {
+  display: grid;
+  grid-template-columns: 92px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.sbar-lbl {
+  font-size: 9.5px;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sbar-lbl.strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sbar-track {
+  height: 8px;
+  background: #ebe7dd;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sbar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 260ms ease;
+}
+
+.sbar-fill.prev {
+  background: #beb9ad;
+}
+
+.sbar-fill.now.good {
+  background: #2f6b4b;
+}
+
+.sbar-fill.now.bad {
+  background: #b64728;
+}
+
+.sbar-fill.now.neutral {
+  background: #4e6b7c;
+}
+
+.sbar-fill.mh {
+  background: #3d4841;
+}
+
+.sbar-val {
+  font-size: 9.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sbar-val.strong {
+  font-size: 10.5px;
+  color: var(--ink);
+}
+
+.simple-bars-suppressed {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.simple-verdict {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.verdict-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.verdict-chip.good {
+  background: #dceadf;
+  color: #1f4f32;
+}
+
+.verdict-chip.bad {
+  background: #f5dfd8;
+  color: #8b331b;
+}
+
+.verdict-chip.neutral {
+  background: #eceae1;
+  color: #5a5d54;
+}
+
+/* Dark theme parity for new citizen components */
+[data-theme="dark"] .ten-pip,
+[data-theme="dark"] .sbar-track {
+  background: #2b352f;
+}
+
+[data-theme="dark"] .leg-mh,
+[data-theme="dark"] .sbar-fill.mh {
+  background: #b6c2ba;
+}
+
+[data-theme="dark"] .story-pill.good,
+[data-theme="dark"] .mh-flag.better,
+[data-theme="dark"] .verdict-chip.good {
+  background: #1c3627;
+  color: #8dd6aa;
+}
+
+[data-theme="dark"] .story-pill.bad,
+[data-theme="dark"] .mh-flag.worse,
+[data-theme="dark"] .verdict-chip.bad {
+  background: #3b2019;
+  color: #f0a48a;
+}
+
+[data-theme="dark"] .verdict-chip.neutral {
+  background: #2c312d;
+  color: #cbd0c9;
+}
+
+[data-theme="dark"] .audit-drawer summary {
+  color: #c2cbc1;
+}
+
+@media (max-width: 1120px) {
+  .story-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-grid.two-col,
+  .audit-drawer-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .simple-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .simple-verdict {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .sbar-line {
+    grid-template-columns: 82px 1fr 40px;
+  }
+
+  .icon-key-popover {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}

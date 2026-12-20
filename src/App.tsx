@@ -17,11 +17,17 @@ import {
 } from "lucide-react";
 import { AtlasMap } from "./components/AtlasMap";
 import { DataCharts } from "./components/DataCharts";
+import { FacilityIcon } from "./components/FacilityIcon";
 import { NfhsExplorer } from "./components/NfhsExplorer";
 import { CENSUS_2011_DOC, getTalukaCensus2011 } from "./lib/analytics";
+import {
+  ANGANWADI_DOC,
+  COLLEGES_DOC,
+  getAnganwadiCountForVillage,
+  getAnganwadisForTaluka,
+} from "./lib/anganwadis";
 import { curatedDiseaseEvents } from "./lib/curatedData";
 import {
-  CATEGORY_COLORS,
   CATEGORY_LABELS,
   COORD_STATUS_LABELS,
   FACILITIES_DOC,
@@ -77,14 +83,14 @@ const SHORT_CATEGORY: Record<FacilityCategory, string> = {
 const text = {
   en: {
     title: "Nanded Healthcare Atlas",
-    sub: `${MAPPED_COUNT} cross-repaired healthcare facilities, 1,588 LGD revenue villages, verified Census 2011 totals (3.36M), 104 NFHS-5 indicators, and IDSP outbreak citations across all 16 talukas.`,
+    sub: `Explore ${MAPPED_COUNT} hospitals, PHCs, clinics & blood banks, ${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} Anganwadis, 1,588 villages, and Nanded's simple health report card.`,
     search: "Search hospital, PHC, village, taluka or code",
     care: "Find care",
     disease: "Disease records",
     hospital: "Infrastructure & baseline",
     district: "Nanded district",
     eyebrow: "DISTRICT FIELD ATLAS · MAHARASHTRA",
-    aside: `${MAPPED_COUNT} mapped · ${REPAIRED_COUNT} repaired · 1,588 villages · 16 talukas`,
+    aside: `${MAPPED_COUNT} health icons · ${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} Anganwadis · 16 talukas`,
     railTitle: "TALUKA INDEX",
     facResults: "HEALTH FACILITIES",
     villageResults: "REVENUE VILLAGES",
@@ -160,6 +166,10 @@ const text = {
     sharedWarning: "Multiple unrelated entries share this exact coordinate (likely street/area geocode).",
     hoursLabel: "Reported hours",
     specialtiesLabel: "Specialties",
+    anganwadiLabel: "ICDS Anganwadi centres",
+    anganwadiNote: "PM GatiShakti / ICDS matched count (unmatched ≠ zero).",
+    collegesTitle: "MEDICAL & HEALTH COLLEGES (AISHE 2020)",
+    collegesNote: "University affiliation does not imply government ownership.",
     noFacInVillage: "No mapped NIN/NHP/Bharatmaps facility point falls inside this revenue-village polygon.",
     noFacInTaluka: "No mapped facility passed taluka-containment checks here yet.",
     footerTagline: "Evidence before inference · नोंदींवर आधारित माहिती",
@@ -250,6 +260,10 @@ const text = {
     sharedWarning: "अनेक स्वतंत्र नोंदींचे स्थान एकच आहे (अंदाजे परिसर स्थान).",
     hoursLabel: "वेळ",
     specialtiesLabel: "विशेष सेवा",
+    anganwadiLabel: "ICDS अंगणवाडी केंद्रे",
+    anganwadiNote: "PM GatiShakti / ICDS पडताळलेली संख्या.",
+    collegesTitle: "वैद्यकीय व आरोग्य महाविद्यालये (AISHE 2020)",
+    collegesNote: "विद्यापीठ संलग्नता म्हणजे शासकीय मालकी नव्हे.",
     noFacInVillage: "या गाव सीमेत कोणताही पडताळलेला बिंदू आढळला नाही.",
     noFacInTaluka: "या तालुक्यात अद्याप पडताळलेला बिंदू उपलब्ध नाही.",
     footerTagline: "नोंदींवर आधारित माहिती · Evidence before inference",
@@ -584,10 +598,7 @@ export default function App() {
                   >
                     <span className="taluka-label">
                       <span className="fac-row-name">
-                        <i
-                          className="chip-dot"
-                          style={{ background: CATEGORY_COLORS[f.category] }}
-                        />
+                        <FacilityIcon category={f.category} size={15} />
                         {f.name}
                       </span>
                       <small className="village-meta">
@@ -696,14 +707,17 @@ export default function App() {
           {/* FACILITY DETAIL PANEL */}
           {facilityEntry ? (
             <>
-              <div>
-                <p className="eyebrow">{CATEGORY_LABELS[facilityEntry.category][lang]}</p>
-                <h2>{facilityEntry.name}</h2>
-                <small>
-                  {facilityEntry.spatial_taluka ?? facilityEntry.reported_taluka ?? "Nanded"}
-                  {facilityEntry.village_name ? ` · ${facilityEntry.village_name}` : ""} ·{" "}
-                  {t.district}
-                </small>
+              <div className="fac-panel-head">
+                <FacilityIcon category={facilityEntry.category} size={34} />
+                <div>
+                  <p className="eyebrow">{CATEGORY_LABELS[facilityEntry.category][lang]}</p>
+                  <h2>{facilityEntry.name}</h2>
+                  <small>
+                    {facilityEntry.spatial_taluka ?? facilityEntry.reported_taluka ?? "Nanded"}
+                    {facilityEntry.village_name ? ` · ${facilityEntry.village_name}` : ""} ·{" "}
+                    {t.district}
+                  </small>
+                </div>
               </div>
 
               {(facilityEntry.repaired || facilityEntry.cross_verified) && (
@@ -864,6 +878,15 @@ export default function App() {
                   </strong>
                   <small>{t.pop2011Note}</small>
                 </div>
+                <div>
+                  <span>{t.anganwadiLabel}</span>
+                  <strong>
+                    {getAnganwadiCountForVillage(villageEntry.vil_lgd) > 0
+                      ? formatInteger(getAnganwadiCountForVillage(villageEntry.vil_lgd), lang)
+                      : "—"}
+                  </strong>
+                  <small>{t.anganwadiNote}</small>
+                </div>
                 {villageEntry.aliases.length > 0 && (
                   <div>
                     <span>{t.altNamesLabel}</span>
@@ -900,10 +923,7 @@ export default function App() {
                         onClick={() => handleSelectFacility(f.id)}
                       >
                         <span className="fac-row-name">
-                          <i
-                            className="chip-dot"
-                            style={{ background: CATEGORY_COLORS[f.category] }}
-                          />
+                          <FacilityIcon category={f.category} size={15} />
                           {f.name}
                         </span>
                         <small>{CATEGORY_LABELS[f.category].en.split(" ")[0]}</small>
@@ -986,7 +1006,17 @@ export default function App() {
                         .join(" · ")}
                     </small>
                   )}
-                  <small className="micro-note">{t.talukaPopNote}</small>
+                  <small className="micro-note">
+                    {t.anganwadiLabel}:{" "}
+                    <b>
+                      {formatInteger(
+                        getAnganwadisForTaluka(talukaFeature.properties.subdistrict_lgd_code)
+                          ?.anganwadi_count ?? 0,
+                        lang
+                      )}
+                    </b>{" "}
+                    ({t.talukaPopNote})
+                  </small>
                 </div>
               )}
 
@@ -1006,10 +1036,7 @@ export default function App() {
                         onClick={() => handleSelectFacility(f.id)}
                       >
                         <span className="fac-row-name">
-                          <i
-                            className="chip-dot"
-                            style={{ background: CATEGORY_COLORS[f.category] }}
-                          />
+                          <FacilityIcon category={f.category} size={15} />
                           {f.name}
                         </span>
                         <small>{SHORT_CATEGORY[f.category]}</small>
@@ -1157,6 +1184,22 @@ export default function App() {
                     <b>{t.quarantinedTitle}</b>
                     <div>{t.quarantinedBody}</div>
                   </div>
+
+                  <div className="baseline-card">
+                    <div className="rail-title">{t.collegesTitle}</div>
+                    <div className="village-mini-list">
+                      {COLLEGES_DOC.colleges.map((c) => (
+                        <div key={c.aishe_code} className="college-mini">
+                          <strong>{c.name}</strong>
+                          <small>
+                            {c.discipline} · {c.ownership.replace(/_/g, " ")} ·{" "}
+                            {c.map_allowed ? c.taluka : "coord flagged"}
+                          </small>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="micro-note">{t.collegesNote}</p>
+                  </div>
                 </>
               ) : view === "disease" ? null : (
                 <>
@@ -1173,10 +1216,7 @@ export default function App() {
                           onClick={() => handleSelectFacility(f.id)}
                         >
                           <span className="fac-row-name">
-                            <i
-                              className="chip-dot"
-                              style={{ background: CATEGORY_COLORS[f.category] }}
-                            />
+                            <FacilityIcon category={f.category} size={15} />
                             {f.name}
                           </span>
                           <small>{f.spatial_taluka}</small>

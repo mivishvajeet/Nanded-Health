@@ -297,6 +297,44 @@
       "verification_status": "secondary_csv_pending_primary_pdf_spotcheck",
       "verified_locators": ["NFHS-5-Districts.csv District='Nanded' (104 rows) joined to NFHS-5-States.csv state='Maharashtra' (100 matched)"],
       "notes": "Household survey estimates apply to Nanded district as a whole; NEVER downscale to talukas or villages. Suppressed (<25 unweighted cases) rows stored as null; 25-49 unweighted case notes preserved. NFHS-6 district PDF retrieval still pending."
+    },
+    {
+      "source_id": "GATISHAKTI-ICDS-ANGANWADIS",
+      "publisher": "PM GatiShakti / Ministry of Women and Child Development ICDS (mirrored via ramSeraph/indian_facilities)",
+      "title": "ICDS Anganwadi Centres (Nanded extract: 4,121 verified in 16 talukas, 48 bad geocodes excluded)",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2024",
+      "geography_level": ["subdistrict", "village"],
+      "reuse_status": "review_required",
+      "verification_status": "filtered_to_lgd_talukas_with_bad_geocodes_excluded",
+      "verified_locators": ["GatiShakti_ICDS_Anganvadis.parquet filtered to sdtcode_lg 4095-4110 (3,995 AWCs joined to 1,066 LGD villages)"],
+      "notes": "Aggregated cleanly to taluka and LGD village counts to keep the atlas responsive and uncluttered; 48 rows with other-district LGD codes (bad geocodes) are excluded."
+    },
+    {
+      "source_id": "NCOG-AISHE-COLLEGES",
+      "publisher": "NCOG / AISHE Higher Education Survey 2020 (mirrored via ramSeraph/indian_facilities)",
+      "title": "AISHE Colleges Directory 2020 (Nanded health/medical/dental/pharmacy/physiotherapy extract)",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/education",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2020",
+      "geography_level": ["institution"],
+      "reuse_status": "review_required",
+      "verification_status": "clipped_to_nanded_with_ownership_separated",
+      "verified_locators": ["NCOG_Colleges.parquet clipped to Nanded LGD talukas (5 inside + 1 bad-coord flagged)"],
+      "notes": "Ownership kept separate from MUHS/SRTMU affiliation. Incomplete relative to live MUHS/NCISM/DMER lists (e.g., Govt Ayurved College Nanded pending primary citation)."
+    },
+    {
+      "source_id": "OPENFREEMAP-VECTOR-TILES",
+      "publisher": "OpenFreeMap / OpenMapTiles / OpenStreetMap contributors",
+      "title": "OpenFreeMap keyless vector basemap styles (Positron / Fiord / Liberty)",
+      "landing_url": "https://openfreemap.org/",
+      "source_type": "open_basemap_tiles",
+      "geography_level": ["world"],
+      "reuse_status": "approved_open_attribution",
+      "verification_status": "live_http_200_keyless_verified",
+      "verified_locators": ["https://tiles.openfreemap.org/styles/positron", "https://tiles.openfreemap.org/styles/fiord", "https://tiles.openfreemap.org/styles/liberty"],
+      "notes": "Replaced CARTO raster tiles after CARTO began injecting 'API KEY REQUIRED' watermarks on unauthenticated requests."
     }
   ]
 }
