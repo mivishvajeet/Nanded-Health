@@ -49,6 +49,29 @@ def main() -> int:
         for source_id in dataset.get("source_ids", []):
             require(source_id in source_id_set, f"Unknown source_id {source_id} in {dataset.get('dataset_id')}", errors)
 
+    for path in sorted(FACILITIES.glob("*.json")):
+        if path.name in ("nanded-facilities-map.json", "nanded-anganwadis-summary.json"):
+            continue
+        facility_doc = load_json(path)
+        if "records" not in facility_doc:
+            continue
+        records = facility_doc.get("records", [])
+        if path.name == "phcs-legacy-register.json":
+            require(bool(facility_doc.get("dataset_id")), f"{path.name}: missing dataset_id", errors)
+            require(bool(facility_doc.get("source", {}).get("url")), f"{path.name}: missing source URL", errors)
+            require(facility_doc.get("record_count") == len(records), f"{path.name}: record_count mismatch", errors)
+            for record in records:
+                for field in ("source_name", "facility_type", "district", "taluka", "source_status", "operational_status", "coordinates_status"):
+                    require(bool(record.get(field)), f"{path.name}: record missing {field}", errors)
+        else:
+            require(
+                bool(facility_doc.get("dataset_id") or facility_doc.get("register_id") or facility_doc.get("title")),
+                f"{path.name}: missing dataset_id/register_id/title",
+                errors,
+            )
+            if "record_count" in facility_doc:
+                require(facility_doc.get("record_count") == len(records), f"{path.name}: record_count mismatch", errors)
+
     for path in sorted(EVENTS.glob("*.json")):
         event = load_json(path)
         for field in ("record_id", "event_type", "disease", "locality", "reporting", "counts", "facility_roles", "source_evidence", "publication"):

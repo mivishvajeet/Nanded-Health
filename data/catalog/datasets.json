@@ -243,6 +243,21 @@
       "status": "curated_partial_pending_muhs_ncism",
       "contains_person_level_data": false,
       "aggregation_policy": "Ownership strictly separated from university affiliation; bad rounded coordinate (Indira College of Pharmacy) flagged non-mappable."
+    },
+    {
+      "dataset_id": "nanded-phc-named-register-legacy",
+      "title": "Named Nanded PHCs from historical Maharashtra functional PHC register",
+      "source_ids": [
+        "MAHA-NRHM-FUNCTIONAL-PHC-LIST",
+        "MOHFW-HEALTH-DYNAMICS-2022-23"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility",
+      "measure_class": "facility_directory",
+      "status": "65_historical_names_extracted_current_completeness_pending",
+      "contains_person_level_data": false,
+      "aggregation_policy": "The 65 named entries are a historical list, not the complete current inventory. Compare with 2023 functional counts of 68 rural and 16 urban PHCs; do not infer the 19 missing names or operational status."
     }
   ]
 }
