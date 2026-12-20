@@ -1,0 +1,331 @@
+import { useMemo, useState } from "react";
+import { AlertCircle, ArrowUpRight, ChevronDown, Search } from "lucide-react";
+import { getDeltaTone, NFHS_DOC, NFHS_INDICATORS } from "../lib/indicators";
+import type { Lang, NfhsGroup, NfhsIndicator } from "../types/atlas";
+
+interface IndicatorsPageProps {
+  lang: Lang;
+}
+
+type YearMode = "2019-21" | "2015-16" | "change";
+
+const EXPLANATIONS: Record<number, { plainEn: string; plainMr: string; whyEn: string }> = {
+  12: {
+    plainEn: "Homes where at least one family member has health insurance",
+    plainMr: "आरोग्य विमा असलेली कुटुंबे",
+    whyEn: "Protects families from falling into debt during sudden hospitalisation. Nanded (15.7%) lags far behind India (41.0%).",
+  },
+  33: {
+    plainEn: "Mothers who completed at least 4 antenatal check-ups",
+    plainMr: "किमान ४ गरोदरपण तपासण्या",
+    whyEn: "Regular visits catch high blood pressure, anaemia, and delivery risks early. Nanded dropped from 70.5% to 53.5%.",
+  },
+  42: {
+    plainEn: "Babies delivered inside a hospital or health facility",
+    plainMr: "रुग्णालयातील सुरक्षित प्रसूती",
+    whyEn: "Skilled attendance reduces both maternal and newborn deaths during childbirth.",
+  },
+  43: {
+    plainEn: "Babies delivered in a government hospital or PHC",
+    plainMr: "शासकीय रुग्णालयातील प्रसूती",
+    whyEn: "Shows how strongly families rely on public hospitals for affordable maternity care.",
+  },
+  49: {
+    plainEn: "Toddlers (12–23 months) who received all basic vaccines",
+    plainMr: "पूर्ण लसीकरण झालेली बालके (१–२ वर्षे)",
+    whyEn: "Prevents measles, polio, tetanus, tuberculosis, and severe childhood infections.",
+  },
+  73: {
+    plainEn: "Children under 5 who are too short for their age (stunted)",
+    plainMr: "उंची कमी असलेली बालके (Stunting)",
+    whyEn: "Measures long-term undernutrition affecting growth and early brain development.",
+  },
+  74: {
+    plainEn: "Children under 5 who are too thin for their height (wasted)",
+    plainMr: "वजन कमी असलेली बालके (Wasting)",
+    whyEn: "Signals recent severe weight loss or illness requiring urgent nutrition support.",
+  },
+  81: {
+    plainEn: "Young children (6–59 months) with anaemia (low haemoglobin)",
+    plainMr: "लहान मुलांमधील अ‍ॅनिमिया (रक्तक्षय)",
+    whyEn: "Low iron harms energy, immunity, and learning. Nanded rose sharply from 53.6% to 76.1%.",
+  },
+  84: {
+    plainEn: "Women (15–49 years) with anaemia",
+    plainMr: "महिलांमधील अ‍ॅनिमिया",
+    whyEn: "Increases fatigue and serious complications during pregnancy and childbirth.",
+  },
+  88: {
+    plainEn: "Women with high blood sugar (or taking diabetes medicine)",
+    plainMr: "महिलांमधील उच्च रक्तातील साखर",
+    whyEn: "Tracks adult diabetes burden needing steady screening and medicine at PHCs.",
+  },
+  91: {
+    plainEn: "Men with high blood sugar (or taking diabetes medicine)",
+    plainMr: "पुरुषांमधील उच्च रक्तातील साखर",
+    whyEn: "Tracks adult diabetes burden needing steady screening and medicine at PHCs.",
+  },
+  94: {
+    plainEn: "Women with high blood pressure (or taking medicine)",
+    plainMr: "महिलांमधील उच्च रक्तदाब",
+    whyEn: "Untreated hypertension raises stroke and heart-disease risk.",
+  },
+  97: {
+    plainEn: "Men with high blood pressure (or taking medicine)",
+    plainMr: "पुरुषांमधील उच्च रक्तदाब",
+    whyEn: "Untreated hypertension raises stroke and heart-disease risk.",
+  },
+  102: {
+    plainEn: "Men (15 years and older) who use any tobacco product",
+    plainMr: "तंबाखू वापरणारे पुरुष (१५+)",
+    whyEn: "Tobacco is a leading preventable cause of oral cancer, lung disease, and heart attacks.",
+  },
+};
+
+const GROUPS: { id: NfhsGroup; en: string; mr: string }[] = [
+  { id: "maternal_care", en: "Mothers & births", mr: "माता व प्रसूती" },
+  { id: "nutrition_anaemia", en: "Nutrition & anaemia", mr: "पोषण व अ‍ॅनिमिया" },
+  { id: "immunisation_child_health", en: "Vaccines & children", mr: "लसीकरण" },
+  { id: "ncd_screening_risk", en: "Diabetes, BP & risk", mr: "साखर व रक्तदाब" },
+  { id: "household_insurance", en: "Water, fuel & insurance", mr: "पाणी व विमा" },
+  { id: "family_planning", en: "Family planning", mr: "कुटुंब नियोजन" },
+  { id: "demographics_vital", en: "Population & records", mr: "लोकसंख्या" },
+  { id: "all", en: "All 104", mr: "सर्व १०४" },
+];
+
+export function IndicatorsPage({ lang }: IndicatorsPageProps) {
+  const [group, setGroup] = useState<NfhsGroup>("nutrition_anaemia");
+  const [yearMode, setYearMode] = useState<YearMode>("2019-21");
+  const [query, setQuery] = useState("");
+  const [expanded, setExpanded] = useState<number | null>(81);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return NFHS_INDICATORS.filter((ind) => {
+      if (group !== "all" && ind.group !== group) return false;
+      if (q) {
+        const exp = EXPLANATIONS[ind.num];
+        const hay = `${ind.label} ${exp?.plainEn ?? ""} ${exp?.plainMr ?? ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [group, query]);
+
+  const maxFor = (ind: NfhsIndicator) =>
+    ind.unit === "%"
+      ? 100
+      : Math.max(
+          1000,
+          ind.nanded_nfhs5 ?? 0,
+          ind.nanded_nfhs4 ?? 0,
+          ind.mh_nfhs5_total ?? 0,
+          ind.india_nfhs5_total ?? 0
+        );
+
+  const getVals = (ind: NfhsIndicator) => {
+    if (yearMode === "2015-16") {
+      return {
+        nanded: ind.nanded_nfhs4,
+        mh: ind.mh_nfhs4_total,
+        india: ind.india_nfhs4_total ?? null,
+      };
+    }
+    return {
+      nanded: ind.nanded_nfhs5,
+      mh: ind.mh_nfhs5_total,
+      india: ind.india_nfhs5_total ?? null,
+    };
+  };
+
+  return (
+    <div className="page-container">
+      <div className="page-header">
+        <p className="eyebrow">
+          {lang === "en" ? "HEALTH INDICATORS · NFHS-5 & NFHS-4" : "आरोग्य निर्देशक · NFHS-5 व NFHS-4"}
+        </p>
+        <h1>
+          {lang === "en"
+            ? "Nanded compared with Maharashtra and India"
+            : "नांदेड, महाराष्ट्र आणि भारताची तुलना"}
+        </h1>
+        <p className="page-lead">
+          {lang === "en"
+            ? "Click any row to see what the number means, why it matters, and its source. District-wide survey estimates only — never split across individual villages."
+            : "अधिक माहिती, अर्थ आणि मूळ स्रोतासाठी कोणत्याही ओळीवर क्लिक करा. हे जिल्हा-स्तरीय अंदाज आहेत."}
+        </p>
+      </div>
+
+      {/* Controls: Year mode + Search */}
+      <div className="ind-controls">
+        <div className="segmented" role="group" aria-label="Reporting period">
+          {(
+            [
+              ["2019-21", "2019–21 (NFHS-5)"],
+              ["2015-16", "2015–16 (NFHS-4)"],
+              ["change", lang === "en" ? "Change over time" : "बदल"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={yearMode === id}
+              className={yearMode === id ? "active" : ""}
+              onClick={() => setYearMode(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <label className="nfhs-search">
+          <Search size={14} />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={lang === "en" ? "Search indicator (e.g., anaemia, insurance)…" : "निर्देशक शोधा…"}
+          />
+        </label>
+      </div>
+
+      <div className="nfhs-tabs ind-group-tabs" role="tablist" aria-label="Indicator topics">
+        {GROUPS.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            role="tab"
+            aria-selected={group === g.id}
+            className={group === g.id ? "active" : ""}
+            onClick={() => setGroup(g.id)}
+          >
+            {lang === "en" ? g.en : g.mr}
+          </button>
+        ))}
+      </div>
+
+      <div className="simple-bar-legend">
+        <span><i className="leg-nanded" />Nanded</span>
+        <span><i className="leg-mh-col" />Maharashtra</span>
+        <span><i className="leg-india" />India</span>
+        <span className="nfhs-count">{filtered.length} / {NFHS_DOC.indicator_count}</span>
+      </div>
+
+      <div className="ind-accordion">
+        {filtered.map((ind) => {
+          const isOpen = expanded === ind.num;
+          const exp = EXPLANATIONS[ind.num];
+          const vals = getVals(ind);
+          const max = maxFor(ind);
+          const tone = getDeltaTone(ind);
+          const unitStr = ind.unit === "%" ? "%" : "";
+          const outOfHundred =
+            ind.unit === "%" && vals.nanded !== null
+              ? lang === "en"
+                ? `About ${Math.round(vals.nanded)} out of every 100`
+                : `१०० पैकी सुमारे ${Math.round(vals.nanded)}`
+              : null;
+
+          return (
+            <div key={ind.num} className={isOpen ? "ind-item open" : "ind-item"}>
+              <button
+                type="button"
+                className="ind-row-btn"
+                aria-expanded={isOpen}
+                onClick={() => setExpanded(isOpen ? null : ind.num)}
+              >
+                <div className="ind-title-col">
+                  <div className="ind-title">
+                    {exp ? (lang === "en" ? exp.plainEn : exp.plainMr) : ind.label}
+                  </div>
+                  <div className="ind-sub">
+                    {ind.polarity === "higher_better"
+                      ? lang === "en" ? "Higher is better" : "जास्त चांगले"
+                      : ind.polarity === "lower_better"
+                        ? lang === "en" ? "Lower is better" : "कमी चांगले"
+                        : lang === "en" ? "Context measure" : "संदर्भ आकडा"}
+                    {outOfHundred ? ` · ${outOfHundred}` : ""}
+                  </div>
+                  {ind.suppressed && (
+                    <small className="nfhs-warn">
+                      <AlertCircle size={11} /> {lang === "en" ? "Too few survey responses (<25) to show safely — not zero." : "नमुने अपुरे (<२५) — शून्य नाही."}
+                    </small>
+                  )}
+                </div>
+
+                {ind.suppressed ? (
+                  <div className="ind-suppressed-cell">Not shown (&lt;25 cases)</div>
+                ) : yearMode === "change" ? (
+                  <div className="ind-change-cell">
+                    <span>{ind.nanded_nfhs4 !== null ? `${ind.nanded_nfhs4}${unitStr}` : "—"}</span>
+                    <span>→</span>
+                    <strong>{ind.nanded_nfhs5 !== null ? `${ind.nanded_nfhs5}${unitStr}` : "—"}</strong>
+                    {ind.delta !== null && (
+                      <em className={`verdict-chip ${tone}`}>
+                        {ind.delta > 0 ? `+${ind.delta}` : ind.delta}
+                        {unitStr === "%" ? " pts" : ""}
+                      </em>
+                    )}
+                  </div>
+                ) : (
+                  <div className="simple-bars">
+                    <div className="sbar-line">
+                      <span className="sbar-lbl strong">Nanded</span>
+                      <div className="sbar-track">
+                        <div className="sbar-fill nanded" style={{ width: `${vals.nanded !== null ? Math.min((vals.nanded / max) * 100, 100) : 0}%` }} />
+                      </div>
+                      <strong className="sbar-val strong">{vals.nanded !== null ? `${vals.nanded}${unitStr}` : "—"}</strong>
+                    </div>
+                    <div className="sbar-line">
+                      <span className="sbar-lbl">Maharashtra</span>
+                      <div className="sbar-track">
+                        <div className="sbar-fill mh-bar" style={{ width: `${vals.mh !== null ? Math.min((vals.mh / max) * 100, 100) : 0}%` }} />
+                      </div>
+                      <span className="sbar-val">{vals.mh !== null ? `${vals.mh}${unitStr}` : "—"}</span>
+                    </div>
+                    <div className="sbar-line">
+                      <span className="sbar-lbl">India</span>
+                      <div className="sbar-track">
+                        <div className="sbar-fill india-bar" style={{ width: `${vals.india !== null ? Math.min((vals.india / max) * 100, 100) : 0}%` }} />
+                      </div>
+                      <span className="sbar-val">{vals.india !== null ? `${vals.india}${unitStr}` : "—"}</span>
+                    </div>
+                  </div>
+                )}
+
+                <ChevronDown size={16} className="ind-chev" />
+              </button>
+
+              {isOpen && (
+                <div className="ind-detail-drawer">
+                  <div>
+                    <span>{lang === "en" ? "Why this matters" : "हे का महत्त्वाचे आहे"}</span>
+                    <p>
+                      {exp?.whyEn ??
+                        (lang === "en"
+                          ? "Tracks population-level health conditions or service access in Nanded district."
+                          : "नांदेड जिल्ह्यातील सार्वजनिक आरोग्य स्थिती दर्शवते.")}
+                    </p>
+                  </div>
+                  <div>
+                    <span>{lang === "en" ? "Exact survey wording" : "मूळ सर्वेक्षण व्याख्या"}</span>
+                    <p>{ind.raw_indicator || ind.label} (Unit: {ind.unit})</p>
+                  </div>
+                  <div>
+                    <span>{lang === "en" ? "Data period & limits" : "कालावधी व मर्यादा"}</span>
+                    <p>
+                      NFHS-5 (2019–21) &amp; NFHS-4 (2015–16). Secondary CSV mirror pending primary IIPS PDF spot-check.
+                      {ind.note_nfhs5 ? ` Note: ${ind.note_nfhs5}` : ""}
+                    </p>
+                    <a className="text-cta inline-link" href="https://www.nfhsiips.in" target="_blank" rel="noreferrer">
+                      Official NFHS portal <ArrowUpRight size={13} />
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

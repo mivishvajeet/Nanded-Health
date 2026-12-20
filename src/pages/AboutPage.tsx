@@ -1,0 +1,61 @@
+import { ArrowRight } from "lucide-react";
+import { ANGANWADI_DOC } from "../lib/anganwadis";
+import { FACILITIES_DOC } from "../lib/facilities";
+import { NFHS_DOC } from "../lib/indicators";
+import { navigateTo } from "../lib/router";
+import sourcesRaw from "../../data/catalog/sources.json";
+import type { Lang } from "../types/atlas";
+
+const SOURCE_COUNT = (sourcesRaw as { sources: unknown[] }).sources.length;
+
+export function AboutPage({ lang }: { lang: Lang }) {
+  return (
+    <div className="page-container narrow">
+      <div className="page-header">
+        <p className="eyebrow">{lang === "en" ? "ABOUT & METHODOLOGY" : "माहिती व कार्यपद्धती"}</p>
+        <h1>{lang === "en" ? "How Nanded Health Atlas handles public data" : "नांदेड आरोग्य नकाशाची कार्यपद्धती"}</h1>
+        <p className="page-lead">
+          {lang === "en"
+            ? "An independent, evidence-backed public-data atlas built for residents, students, journalists, researchers, and policymakers."
+            : "नागरिक, विद्यार्थी, पत्रकार, संशोधक आणि धोरणकर्त्यांसाठी पुराव्यांवर आधारित नकाशा."}
+        </p>
+      </div>
+
+      <section className="about-block">
+        <h2>Core data rules</h2>
+        <ul className="about-list">
+          <li><b>Missing data is never zero:</b> Blank bed counts, unmatched village joins, and suppressed NFHS-5 rows (&lt;25 cases) stay explicit nulls or dashes.</li>
+          <li><b>No silent merges:</b> Different survey years (2011 Census, 2015–16 NFHS-4, 2019–21 NFHS-5, 2022–23 RHS, 2025 NIN) remain clearly labelled.</li>
+          <li><b>Conflicts stay visible:</b> Example — Dr. S.C. GMC Nanded bed disclosures vary (~750 vs ~1,080 across sources); both are noted rather than choosing silently.</li>
+          <li><b>Never invent coordinates:</b> {FACILITIES_DOC.flagged_unmapped_count} uncertain facility pins and {ANGANWADI_DOC.quarantined_outside_talukas} out-of-district Anganwadi points stay quarantined instead of guessed.</li>
+          <li><b>No patient data:</b> Only institutional, aggregate, and officially published surveillance summaries are included.</li>
+          <li><b>No watermarks or leaked keys:</b> Maps use keyless OpenFreeMap vector tiles (with Esri Light/Dark Gray fallback).</li>
+        </ul>
+      </section>
+
+      <section className="about-block">
+        <h2>Current coverage at a glance</h2>
+        <div className="cs-nums-grid">
+          <div><strong>{SOURCE_COUNT}</strong><span>Registered sources</span></div>
+          <div><strong>{FACILITIES_DOC.mapped_count}</strong><span>Mapped facilities ({FACILITIES_DOC.cross_repaired_count} repaired)</span></div>
+          <div><strong>{ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")}</strong><span>Verified Anganwadis</span></div>
+          <div><strong>{NFHS_DOC.indicator_count}</strong><span>NFHS-5 indicators ({NFHS_DOC.with_india_benchmark ?? 0} w/ India)</span></div>
+        </div>
+        <button type="button" className="text-cta" onClick={() => navigateTo("resources")}>
+          Browse full Sources &amp; Resources library <ArrowRight size={14} />
+        </button>
+      </section>
+
+      <section className="about-block">
+        <h2>What still needs deeper verification</h2>
+        <ul className="about-list">
+          <li>Primary IIPS NFHS-5 PDF spot-check and NFHS-6 (when released).</li>
+          <li>IDSP weekly bulletin PDF for Harbal (Kandhar) fever investigation.</li>
+          <li>Authoritative coordinates for the {FACILITIES_DOC.flagged_unmapped_count} quarantined facilities (incl. RH Umari, RH Naigaon duplicate, PHC Kalambar, PHC Rahati) and Government Ayurved College Nanded.</li>
+          <li>District HMIS monthly OPD/IPD/delivery tables, SHSRC publications, and local Marathi press archives verified against primary circulars.</li>
+          <li>Row-level diff against <code>Nanded-Health-Research.zip</code> (not present in workspace).</li>
+        </ul>
+      </section>
+    </div>
+  );
+}

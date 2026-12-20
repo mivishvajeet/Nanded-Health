@@ -142,6 +142,8 @@ export interface NfhsIndicator {
   mh_nfhs5_rural: number | null;
   mh_nfhs5_urban: number | null;
   mh_nfhs4_total: number | null;
+  india_nfhs5_total?: number | null;
+  india_nfhs4_total?: number | null;
   note_nfhs5: string | null;
   note_nfhs4: string | null;
   suppressed: boolean;
@@ -156,6 +158,7 @@ export interface NfhsDocument {
   indicator_count: number;
   with_nfhs5_value: number;
   with_mh_benchmark: number;
+  with_india_benchmark?: number;
   suppressed_count: number;
   note: string;
   indicators: NfhsIndicator[];

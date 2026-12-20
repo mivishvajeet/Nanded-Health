@@ -1288,8 +1288,8 @@ header {
   width: 25px;
   height: 25px;
   border-radius: 50%;
-  background: rgba(182, 71, 40, 0.3);
-  animation: atlas-pulse 1.9s ease-out infinite;
+  background: rgba(182, 71, 40, 0.24);
+  border: 1.5px solid rgba(182, 71, 40, 0.55);
 }
 
 .pulse-label {
@@ -3798,5 +3798,1359 @@ footer {
   .pipeline-kpis,
   .source-cards-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Editorial Multi-Page Architecture (Home, Map, Indicators,
+   Case Studies, Facilities, Diseases, Nutrition, Education,
+   Resources, About) — Calm Public-Interest Design
+   ========================================================= */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--bg, #f4f1e9);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  padding: 7px 11px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.nav-link:hover {
+  background: var(--accent-soft);
+  color: var(--green-dark);
+}
+
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--green-dark);
+}
+
+.nav-more-wrap {
+  position: relative;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 220px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+  z-index: 40;
+}
+
+.nav-dropdown button {
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 8px 10px;
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.nav-dropdown button:hover,
+.nav-dropdown button.active {
+  background: var(--accent-soft);
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  padding: 12px 18px 18px;
+  display: grid;
+  gap: 4px;
+  z-index: 45;
+}
+
+.mobile-drawer button {
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mobile-drawer button.active {
+  background: var(--accent-soft);
+  color: var(--green-dark);
+}
+
+/* Primary Buttons & Text CTAs */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: var(--green);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 150ms ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.text-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  color: var(--green-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.text-cta:hover {
+  text-decoration: underline;
+}
+
+.text-cta.muted {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.inline-link {
+  margin-top: 6px;
+}
+
+/* Home Page */
+.home-page {
+  display: grid;
+  gap: 44px;
+  padding: 36px 0 44px;
+}
+
+.home-hero {
+  max-width: 780px;
+  display: grid;
+  gap: 14px;
+}
+
+.home-hero h1 {
+  font: 800 clamp(28px, 3.8vw, 44px) Manrope, "Noto Sans Devanagari", sans-serif;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.home-lead {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 660px;
+}
+
+.home-search-wrap {
+  position: relative;
+  margin-top: 6px;
+  max-width: 680px;
+}
+
+.home-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+  color: var(--muted);
+}
+
+.home-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.home-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.home-search-results button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  color: var(--ink);
+}
+
+.home-search-results button:first-child {
+  border-top: 0;
+}
+
+.home-search-results button:hover {
+  background: var(--accent-soft);
+}
+
+.home-search-results button span {
+  flex: 1;
+  display: grid;
+}
+
+.home-search-results button b {
+  font-size: 12px;
+}
+
+.home-search-results button small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.hs-tag {
+  flex: 0 0 auto !important;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+}
+
+.hs-empty {
+  padding: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.section-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.section-head-row h2 {
+  font: 800 clamp(20px, 2.2vw, 26px) Manrope, "Noto Sans Devanagari", sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.home-map-frame {
+  position: relative;
+  height: 460px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-map-frame .map-stage {
+  height: 100%;
+  width: 100%;
+}
+
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.snapshot-card {
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.snapshot-card:hover {
+  border-color: var(--green);
+  box-shadow: var(--shadow-sm);
+}
+
+.snap-period {
+  font-size: 9.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.snapshot-card h3 {
+  font: 700 13px Manrope, "Noto Sans Devanagari", sans-serif;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.snap-value strong {
+  display: block;
+  font: 800 28px Manrope, sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--green-dark);
+}
+
+.snap-value span {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.snap-compare {
+  display: flex;
+  gap: 10px;
+  font-size: 10px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.topic-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px;
+  color: var(--ink);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.topic-card:hover {
+  border-color: var(--green);
+  box-shadow: var(--shadow-sm);
+}
+
+.topic-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--green-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.topic-card h3 {
+  font: 700 14px Manrope, "Noto Sans Devanagari", sans-serif;
+  margin: 0 0 4px;
+}
+
+.topic-card p {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.topic-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.home-feature-story {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.home-feature-story h2 {
+  font: 800 22px Manrope, "Noto Sans Devanagari", sans-serif;
+  margin: 6px 0 10px;
+  line-height: 1.25;
+}
+
+.home-feature-story p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+
+.feature-story-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.feature-story-stats div {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px;
+  text-align: center;
+}
+
+.feature-story-stats strong {
+  display: block;
+  font: 800 22px Manrope, sans-serif;
+  color: var(--accent);
+}
+
+.feature-story-stats span {
+  font-size: 9.5px;
+  color: var(--ink-soft);
+}
+
+.home-transparency {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--green-dark);
+}
+
+.home-transparency h3 {
+  font: 700 14px Manrope, sans-serif;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.home-transparency p {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.transparency-actions {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Shared Inner Page Shell */
+.page-container {
+  padding: 32px 0 48px;
+  display: grid;
+  gap: 24px;
+}
+
+.page-container.narrow {
+  max-width: 820px;
+}
+
+.page-header {
+  display: grid;
+  gap: 10px;
+  max-width: 780px;
+}
+
+.page-header h1 {
+  font: 800 clamp(24px, 3vw, 36px) Manrope, "Noto Sans Devanagari", sans-serif;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  margin: 0;
+}
+
+.page-lead {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.map-page {
+  padding: 10px 0 20px;
+}
+
+.map-page-workspace {
+  height: clamp(600px, calc(100vh - 135px), 920px);
+}
+
+/* Indicators Page */
+.ind-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ind-group-tabs {
+  margin-bottom: -8px;
+}
+
+.nfhs-search.wide {
+  min-width: 300px;
+}
+
+.cat-select {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.leg-nanded,
+.sbar-fill.nanded {
+  background: #2f6b4b;
+}
+
+.leg-mh-col,
+.sbar-fill.mh-bar {
+  background: #3d6b80;
+}
+
+.leg-india,
+.sbar-fill.india-bar {
+  background: #8a7f6d;
+}
+
+.ind-accordion {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ind-item {
+  border-top: 1px solid var(--line);
+}
+
+.ind-item:first-child {
+  border-top: 0;
+}
+
+.ind-row-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) minmax(250px, 1.3fr) 24px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+}
+
+.ind-row-btn:hover {
+  background: var(--accent-soft);
+}
+
+.ind-item.open .ind-chev {
+  transform: rotate(180deg);
+}
+
+.ind-title {
+  font: 700 12.5px Manrope, "Noto Sans Devanagari", sans-serif;
+  line-height: 1.35;
+}
+
+.ind-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.ind-suppressed-cell {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ind-change-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ind-detail-drawer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 14px 18px 18px;
+  background: var(--surface-alt);
+  border-top: 1px solid var(--line);
+}
+
+.ind-detail-drawer span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.ind-detail-drawer p {
+  font-size: 11.5px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Case Studies Editorial Page */
+.story-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.story-selector button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.story-selector button.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.editorial-story {
+  display: grid;
+  gap: 24px;
+}
+
+.story-disclaimer {
+  padding: 10px 14px;
+  background: #f5efe2;
+  border: 1px solid #d8c7a3;
+  border-radius: 4px;
+  font-size: 11.5px;
+  color: #5b451c;
+}
+
+[data-theme="dark"] .story-disclaimer {
+  background: #2b2518;
+  border-color: #6b562d;
+  color: #ead3a1;
+}
+
+.cs-block {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.cs-block h2 {
+  font: 800 22px Manrope, sans-serif;
+  margin: 0;
+}
+
+.cs-block h3 {
+  font: 800 18px Manrope, sans-serif;
+  margin: 0;
+}
+
+.cs-block p,
+.cs-block li {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.cs-block ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.cs-step-label {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.cs-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.cs-split {
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.cs-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cs-figure {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.cs-figure figcaption {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+}
+
+.homonym-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hm-btn {
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.hm-btn.active {
+  background: #4e544d;
+  border-color: #4e544d;
+  color: #fff;
+}
+
+.hm-btn.match.active {
+  background: #b64728;
+  border-color: #b64728;
+}
+
+.hm-detail {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.hm-detail p {
+  font-size: 11.5px;
+}
+
+.hm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.timeline-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tl-btn {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  padding: 10px 12px;
+  border-radius: 4px;
+  display: grid;
+  gap: 3px;
+  color: var(--ink);
+}
+
+.tl-btn span {
+  font-size: 9.5px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tl-btn strong {
+  font-size: 11.5px;
+}
+
+.tl-btn.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.tl-btn.active span {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tl-detail {
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-left: 3px solid var(--green);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.cs-nums-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-nums-top {
+  margin: 10px 0;
+}
+
+.cs-nums-grid div {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.cs-nums-grid strong {
+  display: block;
+  font: 800 22px Manrope, sans-serif;
+  color: var(--green-dark);
+}
+
+.cs-nums-grid span {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.cs-limits {
+  background: var(--surface-alt);
+}
+
+.cs-sources {
+  display: grid;
+  gap: 8px;
+}
+
+.source-btn {
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Resources Library */
+.resource-groups {
+  display: grid;
+  gap: 10px;
+}
+
+.res-group {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.res-group summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  color: var(--ink);
+}
+
+.res-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.res-group summary span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.res-group summary em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--surface-alt);
+  padding: 2px 7px;
+  border-radius: 99px;
+  color: var(--ink-soft);
+}
+
+.res-group[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.res-list {
+  border-top: 1px solid var(--line);
+}
+
+.res-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.res-row:first-child {
+  border-top: 0;
+}
+
+.res-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.res-meta-top code {
+  font-size: 9.5px;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.res-row h3 {
+  font: 700 13.5px Manrope, sans-serif;
+  margin: 0 0 3px;
+}
+
+.res-pub {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.res-notes {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+
+.res-datasets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.res-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--green-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.res-link-btn:hover {
+  background: var(--accent-soft);
+}
+
+/* Facilities, Diseases, Nutrition, Education, About */
+.table-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.clean-table th,
+.clean-table td {
+  padding: 11px 14px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+
+.clean-table thead th {
+  border-top: 0;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-alt);
+}
+
+.muted-cell {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.fac-dir-grid,
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fac-dir-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px;
+  color: var(--ink);
+}
+
+.fac-dir-card:hover {
+  border-color: var(--green);
+}
+
+.fac-dir-info {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+
+.fac-dir-info strong {
+  font-size: 12.5px;
+}
+
+.fac-dir-info small,
+.fac-dir-src {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.disease-feature-card,
+.pending-lead-box,
+.edu-card,
+.about-block {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.df-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.warn-pill {
+  background: #f5efe2;
+  color: #6b4e16;
+}
+
+.pending-lead-box {
+  border-style: dashed;
+  background: var(--surface-alt);
+}
+
+.two-panel-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+}
+
+.nut-list {
+  display: grid;
+  gap: 10px;
+}
+
+.nut-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+}
+
+.nut-item div {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nut-item small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.edu-disc {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.edu-dl {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.edu-dl div {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  gap: 8px;
+}
+
+.edu-dl dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.edu-dl dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.about-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Site Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-left strong {
+  color: var(--ink);
+}
+
+.footer-links {
+  display: flex;
+  gap: 14px;
+}
+
+.footer-links button {
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.footer-links button:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
+@media (max-width: 1080px) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+  }
+
+  .snapshot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-feature-story,
+  .cs-split,
+  .cs-two-col,
+  .two-panel-grid,
+  .ind-detail-drawer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 0 12px;
+  }
+
+  .home-search-box {
+    flex-wrap: wrap;
+  }
+
+  .home-search-box .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .snapshot-grid,
+  .topic-grid,
+  .fac-dir-grid,
+  .edu-grid,
+  .timeline-steps,
+  .cs-nums-grid,
+  .feature-story-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ind-row-btn {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .home-transparency {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .transparency-actions {
+    margin-left: 0;
+    align-items: flex-start;
+  }
+
+  .res-row {
+    flex-direction: column;
+  }
+
+  .nfhs-search.wide {
+    min-width: 0;
+    width: 100%;
   }
 }

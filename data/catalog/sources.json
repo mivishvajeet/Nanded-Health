@@ -335,6 +335,67 @@
       "verification_status": "live_http_200_keyless_verified",
       "verified_locators": ["https://tiles.openfreemap.org/styles/positron", "https://tiles.openfreemap.org/styles/fiord", "https://tiles.openfreemap.org/styles/liberty"],
       "notes": "Replaced CARTO raster tiles after CARTO began injecting 'API KEY REQUIRED' watermarks on unauthenticated requests."
+    },
+    {
+      "source_id": "NANDED-GOV-HOSPITALS",
+      "publisher": "Nanded District Administration (nanded.gov.in)",
+      "title": "Official District Hospitals & Major Health Facilities Directory",
+      "landing_url": "https://nanded.gov.in/public-utility-category/hospitals/",
+      "source_type": "official_directory",
+      "geography_level": ["district", "facility"],
+      "reuse_status": "review_required",
+      "verification_status": "verified_public_directory",
+      "verified_locators": ["Dr. Shankarrao Chavan Govt Hospital (Vishnupuri), Government Women's Hospital (Shyam Nagar), S.G.G.S. Memorial Govt Hospital (Vazirabad)"],
+      "notes": "Provides addresses and institutional contacts for major government hospitals."
+    },
+    {
+      "source_id": "GMC-NANDED-OFFICIAL",
+      "publisher": "Dr. Shankarrao Chavan Government Medical College, Nanded",
+      "title": "SCGMC Nanded Official Institutional Disclosures (MBBS Intake & Departments)",
+      "landing_url": "https://drscgmcnanded.in/",
+      "source_type": "official_facility_disclosure",
+      "geography_level": ["institution"],
+      "reuse_status": "review_required",
+      "verification_status": "web_checked_bed_conflict_flagged",
+      "verified_locators": ["150 MBBS seats/year (15% AIQ, 84% State Merit, 1 Central seat); 21 departments"],
+      "notes": "Hospital bed disclosures vary (~750 vs ~1,080 across sources); conflict preserved transparently pending primary inspection."
+    },
+    {
+      "source_id": "GAC-NANDED-OFFICIAL",
+      "publisher": "Government Ayurved College, Nanded",
+      "title": "Government Ayurved College & Hospital Official Website (est. 1956)",
+      "landing_url": "https://gacnanded.com/",
+      "source_type": "official_facility_disclosure",
+      "geography_level": ["institution"],
+      "reuse_status": "review_required",
+      "verification_status": "web_checked_pending_coord",
+      "verified_locators": ["100 BAMS seats (up to 125 incl. EWS); 230 IPD beds at attached hospital; MUHS affiliated"],
+      "notes": "Absent from AISHE 2020 mirror; coordinate kept null (unmapped) until verified."
+    },
+    {
+      "source_id": "IFPRI-NANDED-DNP-NFHS5",
+      "publisher": "IFPRI / NITI Aayog (CGSpace Repository)",
+      "title": "Nanded District Nutrition Profile (NFHS-5, 2019–21)",
+      "landing_url": "https://hdl.handle.net/10568/119934",
+      "source_type": "official_statistical_report",
+      "publication_date": "2022",
+      "geography_level": ["district"],
+      "reuse_status": "review_required",
+      "verification_status": "discovered_pending_pdf_extraction",
+      "verified_locators": ["CGSpace handle 10568/119934"],
+      "notes": "Secondary analytical synthesis of NFHS-5 nutrition and intervention indicators for Nanded."
+    },
+    {
+      "source_id": "NFHS-OFFICIAL-PORTAL",
+      "publisher": "International Institute for Population Sciences (IIPS) / MoHFW",
+      "title": "National Family Health Survey (NFHS) Official Portal & DHS Maharashtra Report",
+      "landing_url": "https://www.nfhsiips.in",
+      "source_type": "official_survey_portal",
+      "geography_level": ["state", "district"],
+      "reuse_status": "review_required",
+      "verification_status": "primary_portal_reference",
+      "verified_locators": ["DHS Program Maharashtra NFHS-5 Final Report (FA35) & NFHS official portal"],
+      "notes": "Primary reference for spot-checking the transcribed NFHS-5 CSV values."
     }
   ]
 }
