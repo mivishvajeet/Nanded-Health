@@ -39,7 +39,12 @@ import {
   NANDED_DISTRICT_FEATURE,
   NANDED_TALUKA_FEATURES,
 } from "../lib/geography";
-import { registerFacilityMapIcons } from "../lib/mapIcons";
+import {
+  ANGANWADI_DOC,
+  loadAnganwadiGeoJson,
+  type AnganwadiPointProps,
+} from "../lib/anganwadis";
+import { buildAnganwadiIconSvg, registerFacilityMapIcons } from "../lib/mapIcons";
 import {
   formatInteger,
   getVillageByLgd,
@@ -71,6 +76,7 @@ interface AtlasMapProps {
   onSelectVillage: (vilLgd: string | null) => void;
   onSelectFacility: (facilityId: string | null) => void;
   resetSignal: number;
+  showAnganwadisSignal?: number;
 }
 
 const DISTRICT_SOURCE_ID = "nanded-district";
@@ -78,6 +84,12 @@ const MASK_SOURCE_ID = "nanded-outside-mask";
 const TALUKA_SOURCE_ID = "nanded-talukas";
 const VILLAGE_SOURCE_ID = "nanded-villages";
 const FACILITY_SOURCE_ID = "nanded-facilities";
+const ANGANWADI_SOURCE_ID = "nanded-anganwadis";
+const REPAIR_ARC_SOURCE_ID = "nanded-repair-arc";
+
+const AWC_ICON_SRC = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+  buildAnganwadiIconSvg(32)
+)}`;
 
 const EMPTY_FC: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 const GROUP_COUNTS = getGroupCounts();
@@ -111,6 +123,43 @@ const LEGEND_CATEGORIES: FacilityCategory[] = [
 // Smooth cubic ease-out for silky zoom/fly transitions
 const smoothEase = (t: number) => 1 - Math.pow(1 - t, 3);
 
+function buildRepairArcGeoJson(
+  facility: FacilityRecord | null
+): GeoJSON.FeatureCollection {
+  if (!facility || !facility.repaired || !facility.nin_orig_coord_flagged) {
+    return EMPTY_FC;
+  }
+  const [ox, oy] = facility.nin_orig_coord_flagged;
+  const tx = facility.lon;
+  const ty = facility.lat;
+  const mx = (ox + tx) / 2;
+  const my = (oy + ty) / 2 + Math.hypot(tx - ox, ty - oy) * 0.18;
+  const coords: [number, number][] = [];
+  for (let i = 0; i <= 28; i += 1) {
+    const t = i / 28;
+    const inv = 1 - t;
+    coords.push([
+      inv * inv * ox + 2 * inv * t * mx + t * t * tx,
+      inv * inv * oy + 2 * inv * t * my + t * t * ty,
+    ]);
+  }
+  return {
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        properties: { kind: "arc" },
+        geometry: { type: "LineString", coordinates: coords },
+      },
+      {
+        type: "Feature",
+        properties: { kind: "old" },
+        geometry: { type: "Point", coordinates: [ox, oy] },
+      },
+    ],
+  };
+}
+
 function resolveMapStyle(
   basemapMode: BasemapMode,
   showBasemap: boolean,
@@ -119,6 +168,7 @@ function resolveMapStyle(
   if (!showBasemap || basemapMode === "none") {
     return {
       version: 8,
+      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
       sources: {},
       layers: [
         {
@@ -151,6 +201,7 @@ function resolveMapStyle(
 
   return {
     version: 8,
+    glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
     sources: {
       basemap: {
         type: "raster",
@@ -201,6 +252,8 @@ function addAtlasLayers(
   selectedVillageLgd: string | null,
   selectedFacilityId: string | null,
   villageData: BoundaryFeatureCollection<VillageFeatureProperties> | null,
+  anganwadiData: GeoJSON.FeatureCollection<GeoJSON.Point, AnganwadiPointProps> | null,
+  showAnganwadis: boolean,
   activeGroups: Record<FacilityFilterGroup, boolean>,
   highlightDiseaseEvents: boolean,
   choropleth: ChoroplethMode,
@@ -236,11 +289,27 @@ function addAtlasLayers(
       data: buildFacilitiesGeoJson(activeGroups),
     });
   }
+  if (!map.getSource(ANGANWADI_SOURCE_ID)) {
+    map.addSource(ANGANWADI_SOURCE_ID, {
+      type: "geojson",
+      data: (anganwadiData as unknown as GeoJSON.FeatureCollection) ?? EMPTY_FC,
+      cluster: true,
+      clusterMaxZoom: 12,
+      clusterRadius: 48,
+    });
+  }
+  if (!map.getSource(REPAIR_ARC_SOURCE_ID)) {
+    map.addSource(REPAIR_ARC_SOURCE_ID, {
+      type: "geojson",
+      data: buildRepairArcGeoJson(getFacilityById(selectedFacilityId)),
+    });
+  }
 
   const talukaVis = visibility.talukaBoundaries ? "visible" : "none";
   const villageVis = visibility.villages ? "visible" : "none";
   const districtVis = visibility.districtOutline ? "visible" : "none";
   const facVis = visibility.facilities ? "visible" : "none";
+  const awcVis = showAnganwadis ? "visible" : "none";
   const isDark = theme === "dark";
 
   // Soft outside-district focus mask so Nanded stands out cleanly
@@ -423,6 +492,94 @@ function addAtlasLayers(
     });
   }
 
+  // Repair arc (shows where a broken NIN coordinate moved FROM -> TO!)
+  if (!map.getLayer("repair-arc-line")) {
+    map.addLayer({
+      id: "repair-arc-line",
+      type: "line",
+      source: REPAIR_ARC_SOURCE_ID,
+      filter: ["==", ["get", "kind"], "arc"],
+      paint: {
+        "line-color": "#c05737",
+        "line-width": 2.6,
+        "line-dasharray": [2.2, 1.8],
+        "line-opacity": 0.9,
+      },
+    });
+  }
+  if (!map.getLayer("repair-arc-old-dot")) {
+    map.addLayer({
+      id: "repair-arc-old-dot",
+      type: "circle",
+      source: REPAIR_ARC_SOURCE_ID,
+      filter: ["==", ["get", "kind"], "old"],
+      paint: {
+        "circle-radius": 6.5,
+        "circle-color": "#b63426",
+        "circle-stroke-color": "#fff",
+        "circle-stroke-width": 2,
+      },
+    });
+  }
+
+  // Clustered ICDS Anganwadis (4,121 points lazily loaded when toggled ON!)
+  if (!map.getLayer("anganwadi-clusters")) {
+    map.addLayer({
+      id: "anganwadi-clusters",
+      type: "circle",
+      source: ANGANWADI_SOURCE_ID,
+      filter: ["has", "point_count"],
+      layout: { visibility: awcVis },
+      paint: {
+        "circle-color": [
+          "step",
+          ["get", "point_count"],
+          "#e69f55",
+          40,
+          "#d4721f",
+          160,
+          "#b04b12",
+        ],
+        "circle-radius": ["step", ["get", "point_count"], 14, 40, 19, 160, 24],
+        "circle-stroke-color": "#fff",
+        "circle-stroke-width": 2.2,
+        "circle-opacity": 0.92,
+      },
+    });
+  }
+  if (!map.getLayer("anganwadi-cluster-count")) {
+    map.addLayer({
+      id: "anganwadi-cluster-count",
+      type: "symbol",
+      source: ANGANWADI_SOURCE_ID,
+      filter: ["has", "point_count"],
+      layout: {
+        visibility: awcVis,
+        "text-field": ["get", "point_count_abbreviated"],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": 11,
+        "text-allow-overlap": true,
+      },
+      paint: { "text-color": "#ffffff" },
+    });
+  }
+  if (!map.getLayer("anganwadi-points")) {
+    map.addLayer({
+      id: "anganwadi-points",
+      type: "symbol",
+      source: ANGANWADI_SOURCE_ID,
+      filter: ["!", ["has", "point_count"]],
+      layout: {
+        visibility: awcVis,
+        "icon-image": "atlas-icon-anganwadi",
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.36, 12.5, 0.54, 15, 0.78],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+      },
+      paint: { "icon-opacity": 0.95 },
+    });
+  }
+
   // Selected facility ring (under the custom SVG icon!)
   if (!map.getLayer("facilities-selected-ring")) {
     map.addLayer({
@@ -558,6 +715,11 @@ const mapText = {
     invalidatedBadge: "Invalidated in LGD",
     fullscreen: "Fullscreen",
     elegaonPin: "Elegaon · 10 cases",
+    anganwadis: "Anganwadis",
+    loadingAwc: "Loading 4,121 Anganwadis…",
+    awcClusterHint: "Click cluster to zoom in",
+    awcMiniTag: "Mini Anganwadi",
+    awcSector: "Sector",
   },
   mr: {
     badge: "नकाशा",
@@ -601,13 +763,19 @@ const mapText = {
     invalidatedBadge: "LGD मध्ये रद्द नोंद",
     fullscreen: "पूर्ण स्क्रीन",
     elegaonPin: "एलगाव · १० प्रकरणे",
+    anganwadis: "अंगणवाड्या",
+    loadingAwc: "४,१२१ अंगणवाड्या लोड होत आहेत…",
+    awcClusterHint: "झूम करण्यासाठी क्लिक करा",
+    awcMiniTag: "मिनी अंगणवाडी",
+    awcSector: "बीट / क्षेत्र",
   },
 } as const;
 
 type HoverState =
   | { kind: "taluka"; props: TalukaProperties; x: number; y: number }
   | { kind: "village"; props: VillageFeatureProperties; x: number; y: number }
-  | { kind: "facility"; record: FacilityRecord; x: number; y: number };
+  | { kind: "facility"; record: FacilityRecord; x: number; y: number }
+  | { kind: "anganwadi"; props: AnganwadiPointProps; x: number; y: number };
 
 const ELEGAON_COORD: [number, number] = [77.7127, 19.10946];
 
@@ -622,6 +790,7 @@ export function AtlasMap({
   onSelectVillage,
   onSelectFacility,
   resetSignal,
+  showAnganwadisSignal = 0,
 }: AtlasMapProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const mapElRef = useRef<HTMLDivElement>(null);
@@ -637,6 +806,8 @@ export function AtlasMap({
   const selectedVillageRef = useRef<string | null>(null);
   const selectedFacilityRef = useRef<string | null>(null);
   const villageDataRef = useRef<BoundaryFeatureCollection<VillageFeatureProperties> | null>(null);
+  const anganwadiDataRef = useRef<GeoJSON.FeatureCollection<GeoJSON.Point, AnganwadiPointProps> | null>(null);
+  const showAnganwadisRef = useRef(false);
   const viewRef = useRef<View>(view);
   const activeGroupsRef = useRef<Record<FacilityFilterGroup, boolean>>(DEFAULT_ACTIVE_GROUPS);
   const choroplethRef = useRef<ChoroplethMode>("none");
@@ -659,6 +830,8 @@ export function AtlasMap({
   const [activeGroups, setActiveGroups] =
     useState<Record<FacilityFilterGroup, boolean>>(DEFAULT_ACTIVE_GROUPS);
   const [loadingVillages, setLoadingVillages] = useState(false);
+  const [showAnganwadis, setShowAnganwadis] = useState(false);
+  const [loadingAwc, setLoadingAwc] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(8);
   const [hovered, setHovered] = useState<HoverState | null>(null);
   const [styleRevision, setStyleRevision] = useState(0);
@@ -688,6 +861,7 @@ export function AtlasMap({
     choroplethRef.current = choropleth;
     themeRef.current = theme;
     layersRef.current = layers;
+    showAnganwadisRef.current = showAnganwadis;
   }, [
     onSelectTaluka,
     onSelectVillage,
@@ -700,6 +874,7 @@ export function AtlasMap({
     choropleth,
     theme,
     layers,
+    showAnganwadis,
   ]);
 
   // Initialize MapLibre once with keyless OpenFreeMap vector tiles + smooth transitions
@@ -753,6 +928,52 @@ export function AtlasMap({
         });
         map.on("click", layerId, handleFacClick);
       }
+
+      // Anganwadi cluster expansion + individual Anganwadi hover/click
+      map.on("mouseenter", "anganwadi-clusters", () => {
+        map.getCanvas().style.cursor = "pointer";
+      });
+      map.on("mouseleave", "anganwadi-clusters", () => {
+        map.getCanvas().style.cursor = "";
+      });
+      map.on("click", "anganwadi-clusters", (e: MapLayerMouseEvent) => {
+        const feat = e.features?.[0];
+        if (!feat || feat.geometry.type !== "Point") return;
+        const clusterId = feat.properties?.cluster_id;
+        const coords = feat.geometry.coordinates as [number, number];
+        const src = map.getSource(ANGANWADI_SOURCE_ID) as maplibregl.GeoJSONSource | undefined;
+        if (!src || clusterId === undefined) return;
+        src.getClusterExpansionZoom(Number(clusterId)).then((zoom) => {
+          map.easeTo({
+            center: coords,
+            zoom: zoom + 0.4,
+            duration: 650,
+            easing: smoothEase,
+          });
+        }).catch(() => {});
+      });
+
+      map.on("mousemove", "anganwadi-points", (e: MapLayerMouseEvent) => {
+        const feat = e.features?.[0];
+        if (!feat?.properties) return;
+        map.getCanvas().style.cursor = "pointer";
+        setHovered({
+          kind: "anganwadi",
+          props: feat.properties as unknown as AnganwadiPointProps,
+          x: e.point.x,
+          y: e.point.y,
+        });
+      });
+      map.on("mouseleave", "anganwadi-points", () => {
+        map.getCanvas().style.cursor = "";
+        setHovered(null);
+      });
+      map.on("click", "anganwadi-points", (e: MapLayerMouseEvent) => {
+        const feat = e.features?.[0];
+        if (!feat?.properties) return;
+        const vCode = String(feat.properties.v ?? "");
+        if (vCode) onSelectVillageRef.current(vCode);
+      });
 
       map.on("mousemove", "villages-fill", (e: MapLayerMouseEvent) => {
         const facHits = interactiveFacLayers.filter((id) => Boolean(map.getLayer(id)));
@@ -855,6 +1076,8 @@ export function AtlasMap({
           selectedVillageRef.current,
           selectedFacilityRef.current,
           villageDataRef.current,
+          anganwadiDataRef.current,
+          showAnganwadisRef.current,
           activeGroupsRef.current,
           viewRef.current === "disease",
           choroplethRef.current,
@@ -984,14 +1207,54 @@ export function AtlasMap({
     ]) {
       if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", facVis);
     }
+
+    const awcVis = showAnganwadis ? "visible" : "none";
+    for (const id of ["anganwadi-clusters", "anganwadi-cluster-count", "anganwadi-points"]) {
+      if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", awcVis);
+    }
   }, [
     layers.districtOutline,
     layers.talukaBoundaries,
     layers.villages,
     layers.facilities,
+    showAnganwadis,
     view,
     styleRevision,
   ]);
+
+  // Turn on Anganwadis lazily when toggled or triggered by quick-jump chip
+  useEffect(() => {
+    if (showAnganwadisSignal > 0) setShowAnganwadis(true);
+  }, [showAnganwadisSignal]);
+
+  useEffect(() => {
+    if (!showAnganwadis) return;
+    if (anganwadiDataRef.current) {
+      const src = mapRef.current?.getSource(ANGANWADI_SOURCE_ID) as
+        | maplibregl.GeoJSONSource
+        | undefined;
+      src?.setData(anganwadiDataRef.current as unknown as GeoJSON.FeatureCollection);
+      return;
+    }
+    let cancelled = false;
+    setLoadingAwc(true);
+    loadAnganwadiGeoJson()
+      .then((fc) => {
+        if (cancelled) return;
+        anganwadiDataRef.current = fc;
+        const src = mapRef.current?.getSource(ANGANWADI_SOURCE_ID) as
+          | maplibregl.GeoJSONSource
+          | undefined;
+        src?.setData(fc as unknown as GeoJSON.FeatureCollection);
+        setLoadingAwc(false);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadingAwc(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [showAnganwadis]);
 
   // Update facility source when category filter chips change
   useEffect(() => {
@@ -1077,14 +1340,31 @@ export function AtlasMap({
     if (map.getLayer("facilities-selected-ring")) {
       map.setFilter("facilities-selected-ring", ["==", ["get", "id"], selectedFacilityId ?? ""]);
     }
+    const arcSrc = map.getSource(REPAIR_ARC_SOURCE_ID) as maplibregl.GeoJSONSource | undefined;
+    arcSrc?.setData(buildRepairArcGeoJson(selectedFacilityEntry));
+
     if (selectedFacilityEntry) {
-      map.flyTo({
-        center: [selectedFacilityEntry.lon, selectedFacilityEntry.lat],
-        zoom: Math.max(map.getZoom(), 14.0),
-        duration: 900,
-        essential: true,
-        easing: smoothEase,
-      });
+      if (selectedFacilityEntry.repaired && selectedFacilityEntry.nin_orig_coord_flagged) {
+        const [ox, oy] = selectedFacilityEntry.nin_orig_coord_flagged;
+        const bounds = new maplibregl.LngLatBounds(
+          [Math.min(ox, selectedFacilityEntry.lon), Math.min(oy, selectedFacilityEntry.lat)],
+          [Math.max(ox, selectedFacilityEntry.lon), Math.max(oy, selectedFacilityEntry.lat)]
+        );
+        map.fitBounds(bounds, {
+          padding: { top: 96, bottom: 112, left: 84, right: 84 },
+          maxZoom: 13.5,
+          duration: 950,
+          easing: smoothEase,
+        });
+      } else {
+        map.flyTo({
+          center: [selectedFacilityEntry.lon, selectedFacilityEntry.lat],
+          zoom: Math.max(map.getZoom(), 14.0),
+          duration: 900,
+          essential: true,
+          easing: smoothEase,
+        });
+      }
     }
   }, [selectedFacilityId, selectedFacilityEntry]);
 
@@ -1234,10 +1514,10 @@ export function AtlasMap({
         <div className="map-badges">
           <b>{t.badge}</b>
           <span>{subBadge}</span>
-          {loadingVillages && (
+          {(loadingVillages || loadingAwc) && (
             <span className="map-loading-pill">
               <Loader2 size={11} className="spin" />
-              {t.loadingVillages}
+              {loadingAwc ? t.loadingAwc : t.loadingVillages}
             </span>
           )}
         </div>
@@ -1319,6 +1599,10 @@ export function AtlasMap({
                 <span>{CATEGORY_LABELS[cat][lang]}</span>
               </div>
             ))}
+            <div className="icon-key-item">
+              <img src={AWC_ICON_SRC} alt="" width={20} height={20} className="fac-svg-icon" />
+              <span>{t.anganwadis} ({formatInteger(ANGANWADI_DOC.verified_in_nanded_talukas, lang)})</span>
+            </div>
           </div>
         </div>
       )}
@@ -1481,6 +1765,20 @@ export function AtlasMap({
                 {hovered.record.repaired ? " ★" : ""}
               </small>
             </>
+          ) : hovered.kind === "anganwadi" ? (
+            <>
+              <div className="tooltip-head-row">
+                <img src={AWC_ICON_SRC} alt="" width={20} height={20} className="fac-svg-icon" />
+                <div>
+                  <strong>{hovered.props.n || "Anganwadi Centre"}</strong>
+                  <span>{hovered.props.m ? t.awcMiniTag : t.anganwadis}</span>
+                </div>
+              </div>
+              <small>
+                {t.awcSector}: {hovered.props.sec || "—"} · {hovered.props.p || "—"}
+              </small>
+              <small>AWC ID {hovered.props.id} · {t.clickHint}</small>
+            </>
           ) : hovered.kind === "taluka" ? (
             <>
               <strong>{lang === "en" ? hovered.props.name_en : hovered.props.name_mr}</strong>
@@ -1525,7 +1823,7 @@ export function AtlasMap({
         </div>
       )}
 
-      {/* Floating facility icon filter bar — matching exact map icons! */}
+      {/* Floating facility icon filter bar — matching exact map icons + lazy Anganwadis toggle! */}
       <div className="facility-filter-bar" role="group" aria-label="Filter healthcare facility layers">
         {FILTER_GROUP_META.map((g) => (
           <button
@@ -1540,6 +1838,16 @@ export function AtlasMap({
             <b>{GROUP_COUNTS[g.id]}</b>
           </button>
         ))}
+        <button
+          type="button"
+          aria-pressed={showAnganwadis}
+          className={showAnganwadis ? "chip chip-awc active" : "chip chip-awc"}
+          onClick={() => setShowAnganwadis((v) => !v)}
+        >
+          <img src={AWC_ICON_SRC} alt="" width={15} height={15} className="fac-svg-icon" />
+          <span>{t.anganwadis}</span>
+          <b>{formatInteger(ANGANWADI_DOC.verified_in_nanded_talukas, lang)}</b>
+        </button>
       </div>
     </section>
   );

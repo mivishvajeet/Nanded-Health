@@ -135,9 +135,19 @@ function loadSvgAsImage(svg: string): Promise<HTMLImageElement> {
  * Registers all custom facility SVG icons onto a MapLibre map instance.
  * Safe to re-run after map.setStyle() because it skips already-loaded IDs.
  */
+export function buildAnganwadiIconSvg(size = 36): string {
+  const s = `xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 36 36"`;
+  // Warm saffron-amber courtyard house with tiny heart/child circle
+  return `<svg ${s}>
+    <path d="M18 5 L30.5 15 V28.5 C30.5 29.8 29.5 30.8 28.2 30.8 H7.8 C6.5 30.8 5.5 29.8 5.5 28.5 V15 Z" fill="#d4721f" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="18" cy="17.2" r="3.1" fill="#fff"/>
+    <path d="M12.2 26.2 C12.2 22.8 14.8 21 18 21 C21.2 21 23.8 22.8 23.8 26.2 Z" fill="#fff"/>
+  </svg>`;
+}
+
 export async function registerFacilityMapIcons(map: MapLibreMap): Promise<void> {
-  await Promise.all(
-    ALL_FACILITY_CATEGORIES.map(async (cat) => {
+  await Promise.all([
+    ...ALL_FACILITY_CATEGORIES.map(async (cat) => {
       const id = getFacilityIconId(cat);
       if (map.hasImage(id)) return;
       try {
@@ -148,6 +158,18 @@ export async function registerFacilityMapIcons(map: MapLibreMap): Promise<void> 
       } catch {
         // Ignore gracefully if image decoding fails in headless test envs
       }
-    })
-  );
+    }),
+    (async () => {
+      const id = "atlas-icon-anganwadi";
+      if (map.hasImage(id)) return;
+      try {
+        const img = await loadSvgAsImage(buildAnganwadiIconSvg(72));
+        if (!map.hasImage(id)) {
+          map.addImage(id, img, { pixelRatio: 2 });
+        }
+      } catch {
+        // Ignore gracefully
+      }
+    })(),
+  ]);
 }

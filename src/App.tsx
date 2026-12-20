@@ -16,9 +16,12 @@ import {
   Sun,
 } from "lucide-react";
 import { AtlasMap } from "./components/AtlasMap";
+import { CaseStudySection } from "./components/CaseStudySection";
 import { DataCharts } from "./components/DataCharts";
 import { FacilityIcon } from "./components/FacilityIcon";
+import { CountUp } from "./components/MotionPrimitives";
 import { NfhsExplorer } from "./components/NfhsExplorer";
+import { SourcePipelineSection } from "./components/SourcePipelineSection";
 import { CENSUS_2011_DOC, getTalukaCensus2011 } from "./lib/analytics";
 import {
   ANGANWADI_DOC,
@@ -53,7 +56,12 @@ import {
   NANDED_VILLAGES,
   searchVillages,
 } from "./lib/villages";
+import { buildAnganwadiIconSvg } from "./lib/mapIcons";
 import type { FacilityCategory, Lang, View } from "./types/atlas";
+
+const AWC_PILL_SRC = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+  buildAnganwadiIconSvg(26)
+)}`;
 
 const MAJOR_HOSPITALS = getMajorHospitals();
 const RHS_BASELINE = FACILITIES_DOC.official_baseline_rhs_2022_23;
@@ -282,6 +290,7 @@ export default function App() {
   const [selectedFacilityId, setSelectedFacilityId] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [resetSignal, setResetSignal] = useState(0);
+  const [showAwcSignal, setShowAwcSignal] = useState(0);
   const workspaceRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -464,6 +473,35 @@ export default function App() {
             <small>{t.eyebrow}</small>
           </span>
         </button>
+        <nav className="top-jump-nav" aria-label="Atlas sections">
+          <button type="button" onClick={scrollToMap}>
+            {lang === "en" ? "Map" : "नकाशा"}
+          </button>
+          <button
+            type="button"
+            onClick={() => document.getElementById("taluka-compare")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            {lang === "en" ? "Talukas" : "तालुके"}
+          </button>
+          <button
+            type="button"
+            onClick={() => document.getElementById("health-report-card")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            {lang === "en" ? "Health Report" : "आरोग्य अहवाल"}
+          </button>
+          <button
+            type="button"
+            onClick={() => document.getElementById("case-study")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            {lang === "en" ? "Case Study" : "केस स्टडी"}
+          </button>
+          <button
+            type="button"
+            onClick={() => document.getElementById("data-sources")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            {lang === "en" ? "Sources" : "स्रोत"}
+          </button>
+        </nav>
         <div className="actions">
           <button type="button" className="district" onClick={handleSelectDistrict}>
             <MapPin size={14} />
@@ -503,8 +541,69 @@ export default function App() {
           <p className="eyebrow">{t.eyebrow}</p>
           <h1>{t.title}</h1>
           <p>{t.sub}</p>
+          <div className="quick-jump-strip" role="group" aria-label="Quick shortcuts">
+            <button
+              type="button"
+              onClick={() => {
+                setView("care");
+                handleSelectFacility(MAJOR_HOSPITALS.find((h) => h.category === "medical_college")?.id ?? null);
+                scrollToMap();
+              }}
+            >
+              <FacilityIcon category="medical_college" size={13} /> GMC Nanded
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setView("care");
+                handleSelectFacility(MAJOR_HOSPITALS.find((h) => h.category === "blood_bank")?.id ?? null);
+                scrollToMap();
+              }}
+            >
+              <FacilityIcon category="blood_bank" size={13} /> {lang === "en" ? "Blood Banks" : "रक्तपेढ्या"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowAwcSignal((n) => n + 1);
+                scrollToMap();
+              }}
+            >
+              <img src={AWC_PILL_SRC} alt="" width={13} height={13} className="fac-svg-icon" />{" "}
+              {lang === "en" ? "4,121 Anganwadis" : "४,१२१ अंगणवाड्या"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                handleSelectFacility("NIN-41860");
+                scrollToMap();
+              }}
+            >
+              ★ {lang === "en" ? "PHC Moghali Fix Arc" : "PHC मोगळी दुरुस्ती"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setView("disease");
+                handleSelectVillage("544884");
+                scrollToMap();
+              }}
+            >
+              ● {lang === "en" ? "Elegaon Outbreak" : "एलगाव उद्रेक"}
+            </button>
+            <button
+              type="button"
+              onClick={() => document.getElementById("health-report-card")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              {lang === "en" ? "Child Anaemia (76%)" : "बाल अ‍ॅनिमिया (७६%)"}
+            </button>
+          </div>
         </div>
-        <aside>{t.aside}</aside>
+        <aside className="hero-kpis">
+          <div><strong><CountUp value={MAPPED_COUNT} /></strong><span>{lang === "en" ? "Health icons" : "आरोग्य केंद्रे"}</span></div>
+          <div><strong><CountUp value={ANGANWADI_DOC.verified_in_nanded_talukas} /></strong><span>{lang === "en" ? "Anganwadis" : "अंगणवाड्या"}</span></div>
+          <div><strong><CountUp value={NANDED_VILLAGES.length} /></strong><span>{lang === "en" ? "Villages" : "गावे"}</span></div>
+        </aside>
       </section>
 
       <nav className="breadcrumbs" aria-label="Geographic hierarchy">
@@ -701,6 +800,7 @@ export default function App() {
           onSelectVillage={handleSelectVillage}
           onSelectFacility={handleSelectFacility}
           resetSignal={resetSignal}
+          showAnganwadisSignal={showAwcSignal}
         />
 
         <aside className="record" aria-live="polite">
@@ -1287,11 +1387,34 @@ export default function App() {
         </aside>
       </section>
 
-      <DataCharts
+      <div id="taluka-compare">
+        <DataCharts
+          lang={lang}
+          selectedTaluka={talukaFeature?.properties.name_en ?? null}
+          onSelectTaluka={(name) => {
+            handleSelectTaluka(name);
+            scrollToMap();
+          }}
+          onJumpElegaon={() => {
+            setView("disease");
+            handleSelectVillage("544884");
+            scrollToMap();
+          }}
+        />
+      </div>
+
+      <div id="health-report-card">
+        <NfhsExplorer lang={lang} />
+      </div>
+
+      <CaseStudySection
         lang={lang}
-        selectedTaluka={talukaFeature?.properties.name_en ?? null}
-        onSelectTaluka={(name) => {
+        onJumpTaluka={(name) => {
           handleSelectTaluka(name);
+          scrollToMap();
+        }}
+        onJumpFacility={(id) => {
+          handleSelectFacility(id);
           scrollToMap();
         }}
         onJumpElegaon={() => {
@@ -1299,9 +1422,13 @@ export default function App() {
           handleSelectVillage("544884");
           scrollToMap();
         }}
+        onShowAnganwadis={() => {
+          setShowAwcSignal((n) => n + 1);
+          scrollToMap();
+        }}
       />
 
-      <NfhsExplorer lang={lang} />
+      <SourcePipelineSection lang={lang} />
 
       <footer>
         <span>NANDED HEALTHCARE ATLAS</span>

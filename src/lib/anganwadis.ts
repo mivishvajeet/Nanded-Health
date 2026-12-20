@@ -57,3 +57,28 @@ export function getAnganwadisForTaluka(subdtLgd: string): TalukaAnganwadiSummary
 export function getAnganwadiCountForVillage(vilLgd: string): number {
   return ANGANWADI_DOC.by_village_lgd[vilLgd] ?? 0;
 }
+
+export interface AnganwadiPointProps {
+  id: string;
+  n: string;
+  s: string;
+  v: string;
+  sec: string;
+  p: string;
+  m: number;
+}
+
+let cachedAnganwadiFc: GeoJSON.FeatureCollection<GeoJSON.Point, AnganwadiPointProps> | null = null;
+
+/** Lazy-loads the 4,121 verified ICDS Anganwadi points (~82 kB gz) only when toggled ON. */
+export async function loadAnganwadiGeoJson(): Promise<
+  GeoJSON.FeatureCollection<GeoJSON.Point, AnganwadiPointProps>
+> {
+  if (cachedAnganwadiFc) return cachedAnganwadiFc;
+  const mod = await import("../../data/curated/geography/nanded-anganwadis-points.json");
+  cachedAnganwadiFc = mod.default as unknown as GeoJSON.FeatureCollection<
+    GeoJSON.Point,
+    AnganwadiPointProps
+  >;
+  return cachedAnganwadiFc;
+}

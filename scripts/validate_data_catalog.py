@@ -222,6 +222,12 @@ def main() -> int:
         aw_count = sum(r.get("anganwadi_count", 0) for r in t_list)
         require(aw_count == aw_doc.get("verified_in_nanded_talukas"), "nanded-anganwadis-summary.json: total mismatch", errors)
 
+    aw_geo_path = GEOGRAPHY / "nanded-anganwadis-points.json"
+    if aw_geo_path.exists():
+        aw_geo = load_json(aw_geo_path)
+        aw_feats = aw_geo.get("features", [])
+        require(len(aw_feats) == aw_count, f"nanded-anganwadis-points.json: expected {aw_count} features, got {len(aw_feats)}", errors)
+
     edu_path = ROOT / "data/curated/education/nanded-health-colleges.json"
     if edu_path.exists():
         edu_doc = load_json(edu_path)
