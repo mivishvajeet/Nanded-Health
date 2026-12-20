@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { DistrictPointCloud } from "../components/DistrictPointCloud";
 import { FacilityIcon } from "../components/FacilityIcon";
-import { CountUp } from "../components/MotionPrimitives";
 import { CENSUS_2011_DOC, getTalukaCensus2011 } from "../lib/analytics";
 import {
   ANGANWADI_DOC,
@@ -55,8 +54,7 @@ function csvCell(v: string | number | null | undefined): string {
 
 export function HomePage({ lang, theme }: HomePageProps) {
   const [query, setQuery] = useState("");
-  const [odoKey, setOdoKey] = useState(0);
-  const [barReady, setBarReady] = useState(false);
+  const [odoVal, setOdoVal] = useState<number>(0);
   const [awcGeo, setAwcGeo] = useState<GeoJSON.FeatureCollection<
     GeoJSON.Point,
     AnganwadiPointProps
@@ -70,26 +68,17 @@ export function HomePage({ lang, theme }: HomePageProps) {
   const civRefs = useRef<(HTMLDivElement | null)[]>([]);
   const storyRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Lazy-stream the 4,121 verified ICDS Anganwadi points AFTER initial frame so first paint is instant
+  // Load Anganwadi point cloud immediately after mount so all 4,121 points fill the district right away
   useEffect(() => {
     let alive = true;
-    const t = window.setTimeout(() => {
-      loadAnganwadiGeoJson()
-        .then((fc) => {
-          if (alive) setAwcGeo(fc);
-        })
-        .catch(() => {});
-    }, 60);
+    loadAnganwadiGeoJson()
+      .then((fc) => {
+        if (alive) setAwcGeo(fc);
+      })
+      .catch(() => {});
     return () => {
       alive = false;
-      window.clearTimeout(t);
     };
-  }, []);
-
-  // Trigger segmented audit bar fill on mount
-  useEffect(() => {
-    const id = window.requestAnimationFrame(() => setBarReady(true));
-    return () => window.cancelAnimationFrame(id);
   }, []);
 
   // Scroll-spy for Section 2 ("Start here: anatomy of one record")
@@ -111,11 +100,17 @@ export function HomePage({ lang, theme }: HomePageProps) {
     return () => obs.disconnect();
   }, []);
 
-  // Scroll-spy for Section 3 (Sticky 4-Map Story)
+  // Scroll-spy for Section 3 (Sticky 4-Map Story) — waits for actual scroll so initial render starts at Step 0
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
+    let userScrolled = false;
+    const onScroll = () => {
+      userScrolled = true;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true, once: true });
     const obs = new IntersectionObserver(
       (entries) => {
+        if (!userScrolled) return;
         const vis = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -124,10 +119,13 @@ export function HomePage({ lang, theme }: HomePageProps) {
           if (idx >= 0 && idx <= 3) setStoryStep(idx);
         }
       },
-      { threshold: [0.3, 0.6], rootMargin: "-15% 0px -30% 0px" }
+      { threshold: [0.35, 0.7], rootMargin: "-15% 0px -30% 0px" }
     );
     storyRefs.current.forEach((el) => el && obs.observe(el));
-    return () => obs.disconnect();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      obs.disconnect();
+    };
   }, []);
 
   // Exact live repository totals
@@ -142,6 +140,27 @@ export function HomePage({ lang, theme }: HomePageProps) {
     NFHS_DOC.indicator_count +
     mappedColleges +
     curatedDiseaseEvents.length;
+
+  const replayOdometer = () => {
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setOdoVal(totalPublished);
+      return;
+    }
+    const startVal = Math.round(totalPublished * 0.78);
+    const startTime = performance.now();
+    const duration = 560;
+    const tick = (now: number) => {
+      const p = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setOdoVal(Math.round(startVal + (totalPublished - startVal) * eased));
+      if (p < 1) requestAnimationFrame(tick);
+      else setOdoVal(totalPublished);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  // Display exact total immediately on load (never stuck at 821!), replay smoothly on click
+  const displayTotal = odoVal > 0 ? odoVal : totalPublished;
 
   const multiVerified = FACILITIES_DOC.cross_verified_count ?? 0;
   const singleVerified = Math.max(FACILITIES_DOC.mapped_count - multiVerified, 0);
@@ -312,44 +331,38 @@ export function HomePage({ lang, theme }: HomePageProps) {
               : `${SOURCE_COUNT} शासकीय स्रोतांमधील माहिती १६ तालुके आणि ${NANDED_VILLAGES.length.toLocaleString("en-IN")} महसूल गावांवर जोडलेली. कोणतेही बनावट बिंदू नाहीत.`}
           </p>
 
-          {/* Monumental Tabular Odometer (click to replay) */}
+          {/* Monumental Tabular Odometer (exact count immediately; click to replay!) */}
           <button
             type="button"
             className="nh-odo"
-            onClick={() => setOdoKey((k) => k + 1)}
+            onClick={replayOdometer}
             title={lang === "en" ? "Click to replay count" : "पुन्हा मोजा"}
             aria-label={`${totalPublished.toLocaleString("en-IN")} published public health records`}
           >
-            <CountUp key={odoKey} value={totalPublished} durationMs={1150} />
-            <RotateCcw size={15} className="nh-odo-replay" aria-hidden="true" />
+            <span>{displayTotal.toLocaleString("en-IN")}</span>
           </button>
           <p className="nh-odo-cap">
             {lang === "en"
               ? "verified public-health records published"
               : "प्रमाणित सार्वजनिक आरोग्य नोंदी प्रकाशित"}
+            <button type="button" className="nh-odo-mini-btn" onClick={replayOdometer} aria-label="Replay count animation">
+              <RotateCcw size={11} />
+            </button>
           </p>
           <p className="nh-odo-sub">
             {NANDED_VILLAGES.length.toLocaleString("en-IN")} villages ·{" "}
             {FACILITIES_DOC.mapped_count} facilities ·{" "}
-            {ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} Anganwadis ·{" "}
+            {ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} Anganwadis
+            <br />
             {NFHS_DOC.indicator_count} NFHS-5 indicators · {mappedColleges} colleges ·{" "}
             {curatedDiseaseEvents.length} IDSP bulletins
           </p>
 
-          {/* Segmented Audit Bar (ECI-caliber data honesty right above the fold) */}
+          {/* Segmented Audit Bar (exact 100% fill immediately, zero blank tail) */}
           <div className="nh-prog" role="img" aria-label="Facility spatial verification breakdown">
-            <i
-              className="p-multi"
-              style={{ width: barReady ? `${(multiVerified / auditedTotal) * 100}%` : "0%" }}
-            />
-            <i
-              className="p-single"
-              style={{ width: barReady ? `${(singleVerified / auditedTotal) * 100}%` : "0%" }}
-            />
-            <i
-              className="p-quar"
-              style={{ width: barReady ? `${(quarantined / auditedTotal) * 100}%` : "0%" }}
-            />
+            <i className="p-multi" style={{ width: `${(multiVerified / auditedTotal) * 100}%` }} />
+            <i className="p-single" style={{ width: `${(singleVerified / auditedTotal) * 100}%` }} />
+            <i className="p-quar" style={{ width: `${(quarantined / auditedTotal) * 100}%` }} />
           </div>
           <dl className="nh-progkey">
             <div>
@@ -449,20 +462,30 @@ export function HomePage({ lang, theme }: HomePageProps) {
           </p>
         </div>
 
-        <div className="nh-hero-map">
-          <DistrictPointCloud
-            mode="hero"
-            theme={theme}
-            lang={lang}
-            anganwadis={awcGeo}
-            onSelectTaluka={(name) => navigateTo("map", { taluka: name })}
-            onSelectFacility={(id) => navigateTo("map", { facility: id })}
-          />
-          <div className="nh-hero-key" aria-hidden="true">
-            <span><i style={{ background: "#a83226" }} />Hospitals</span>
-            <span><i style={{ background: "#1b593c" }} />PHC / Urban</span>
-            <span><i style={{ background: "#447a5c" }} />Sub-Centres</span>
-            <span><i style={{ background: "#c47a1f" }} />4,121 Anganwadis</span>
+        <div className="nh-hero-map-plate">
+          <div className="nh-plate-head">
+            <span>FIG. 01 · NANDED DISTRICT · WGS84</span>
+            <span>{awcGeo ? "4,626 POINTS LIVE" : "505 FACILITIES"}</span>
+          </div>
+          <div className="nh-hero-map">
+            <DistrictPointCloud
+              mode="hero"
+              theme={theme}
+              lang={lang}
+              anganwadis={awcGeo}
+              onSelectTaluka={(name) => navigateTo("map", { taluka: name })}
+              onSelectFacility={(id) => navigateTo("map", { facility: id })}
+            />
+          </div>
+          <div className="nh-plate-foot">
+            <div className="nh-hero-key" aria-hidden="true">
+              <span><i style={{ background: "#a82a1e" }} />Hospitals</span>
+              <span><i style={{ background: "#135f62" }} />SDH / RH</span>
+              <span><i style={{ background: "#16593a" }} />PHC / Urban</span>
+              <span><i style={{ background: "#2f6e50" }} />Sub-Centres</span>
+              <span><i style={{ background: "#c47218" }} />4,121 Anganwadis</span>
+            </div>
+            <span className="nh-plate-hint">Hover / click to explore</span>
           </div>
         </div>
       </section>
@@ -494,6 +517,10 @@ export function HomePage({ lang, theme }: HomePageProps) {
                 civRefs.current[i] = el;
               }}
               className={civStep === i ? "nh-ln on" : "nh-ln"}
+              onClick={() => setCivStep(i)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setCivStep(i)}
             >
               <p>
                 {i === 0 && line}
@@ -558,6 +585,18 @@ export function HomePage({ lang, theme }: HomePageProps) {
             {civStep === 2 && "13 positive sera > 12 reported cases — proof that lab positivity must never be summed with cases."}
             {civStep === 3 && `${FACILITIES_DOC.cross_repaired_count} broken pins repaired with proof; ${quarantined} uncertain facility rows held off the map.`}
           </p>
+          <div className="nh-step-dots" role="group" aria-label="Inspect record check steps">
+            {["01 Raw", "02 Join", "03 ≠ Cases", "04 Audit"].map((lbl, idx) => (
+              <button
+                key={lbl}
+                type="button"
+                className={civStep === idx ? "active" : ""}
+                onClick={() => setCivStep(idx)}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -578,55 +617,6 @@ export function HomePage({ lang, theme }: HomePageProps) {
       </div>
 
       <section className="nh-story" aria-label="Nanded district in four maps">
-        <div className="nh-stage">
-          <DistrictPointCloud
-            mode="story"
-            step={storyStep}
-            theme={theme}
-            lang={lang}
-            anganwadis={awcGeo}
-          />
-          <div className="nh-stage-label">
-            {storyStep === 0 && "01 / 04 · 16 talukas · 1,588 villages"}
-            {storyStep === 1 && "02 / 04 · 4,626 mapped care points"}
-            {storyStep === 2 && `03 / 04 · ${FACILITIES_DOC.cross_repaired_count} repair vectors`}
-            {storyStep === 3 && "04 / 04 · 8 village-joined IDSP bulletins"}
-          </div>
-          <div className="nh-stage-key" aria-hidden="true">
-            {storyStep === 0 && (
-              <>
-                <span><i style={{ background: "#b44527" }} />Nanded urban hub</span>
-                <span><i style={{ background: "rgba(27,77,56,0.35)" }} />15 rural talukas</span>
-              </>
-            )}
-            {storyStep === 1 && (
-              <>
-                <span><i style={{ background: "#a83226" }} />Hospitals</span>
-                <span><i style={{ background: "#1b593c" }} />PHC / Urban</span>
-                <span><i style={{ background: "#447a5c" }} />Sub-Centres</span>
-                <span><i style={{ background: "#c47a1f" }} />Anganwadis</span>
-              </>
-            )}
-            {storyStep === 2 && (
-              <>
-                <span><i style={{ background: "#b44527" }} />Faulty raw NIN pin</span>
-                <span><i style={{ background: "#1b4d38" }} />Verified campus</span>
-              </>
-            )}
-            {storyStep === 3 && (
-              <>
-                <span><i style={{ background: "#a83226" }} />Ring size = reported cases (2025–26)</span>
-              </>
-            )}
-          </div>
-          <ol className="nh-stage-timeline" aria-label="Story progress">
-            <li className={storyStep === 0 ? "on" : ""}>Boundaries</li>
-            <li className={storyStep === 1 ? "on" : ""}>Care Points</li>
-            <li className={storyStep === 2 ? "on" : ""}>Repairs</li>
-            <li className={storyStep === 3 ? "on" : ""}>Bulletins</li>
-          </ol>
-        </div>
-
         <div className="nh-steps">
           {[
             {
@@ -663,19 +653,85 @@ export function HomePage({ lang, theme }: HomePageProps) {
               }}
               className="nh-step"
             >
-              <div className="nh-card">
+              <article
+                className={storyStep === idx ? "nh-card active" : "nh-card"}
+                onClick={() => setStoryStep(idx as 0 | 1 | 2 | 3)}
+              >
                 <span className="nh-card-k">{s.k}</span>
                 <h3>{s.h}</h3>
                 <p>{s.p}</p>
                 <div className="nh-card-fig">{s.fig}</div>
                 {s.link && (
-                  <button type="button" className="nh-card-link" onClick={() => navigateTo(s.link.route)}>
+                  <button
+                    type="button"
+                    className="nh-card-link"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigateTo(s.link.route);
+                    }}
+                  >
                     {s.link.label}
                   </button>
                 )}
-              </div>
+              </article>
             </div>
           ))}
+        </div>
+
+        <div className="nh-stage">
+          <DistrictPointCloud
+            mode="story"
+            step={storyStep}
+            theme={theme}
+            lang={lang}
+            anganwadis={awcGeo}
+          />
+          <div className="nh-stage-label">
+            {storyStep === 0 && "01 / 04 · 16 talukas · 1,588 villages"}
+            {storyStep === 1 && "02 / 04 · 4,626 mapped care points"}
+            {storyStep === 2 && `03 / 04 · ${FACILITIES_DOC.cross_repaired_count} repair vectors`}
+            {storyStep === 3 && "04 / 04 · 8 village-joined IDSP bulletins"}
+          </div>
+          <div className="nh-stage-key" aria-hidden="true">
+            {storyStep === 0 && (
+              <>
+                <span><i style={{ background: "#b44527" }} />Nanded urban hub</span>
+                <span><i style={{ background: "rgba(27,77,56,0.35)" }} />15 rural talukas</span>
+              </>
+            )}
+            {storyStep === 1 && (
+              <>
+                <span><i style={{ background: "#a82a1e" }} />Hospitals</span>
+                <span><i style={{ background: "#135f62" }} />SDH / RH</span>
+                <span><i style={{ background: "#16593a" }} />PHC / Urban</span>
+                <span><i style={{ background: "#2f6e50" }} />Sub-Centres</span>
+                <span><i style={{ background: "#c47218" }} />Anganwadis</span>
+              </>
+            )}
+            {storyStep === 2 && (
+              <>
+                <span><i style={{ background: "#b44527" }} />Faulty raw NIN pin</span>
+                <span><i style={{ background: "#16593a" }} />Verified campus</span>
+              </>
+            )}
+            {storyStep === 3 && (
+              <>
+                <span><i style={{ background: "#a82a1e" }} />Ring size = reported cases (2025–26)</span>
+              </>
+            )}
+          </div>
+          <div className="nh-stage-timeline" role="group" aria-label="Switch district map layer">
+            {(["Boundaries", "Care Points", "Repairs", "Bulletins"] as const).map((lbl, idx) => (
+              <button
+                key={lbl}
+                type="button"
+                className={storyStep === idx ? "on" : ""}
+                onClick={() => setStoryStep(idx as 0 | 1 | 2 | 3)}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -739,7 +795,9 @@ export function HomePage({ lang, theme }: HomePageProps) {
                       <td><b>{f.name}</b><small>{f.village_name ?? "—"}</small></td>
                       <td>{f.spatial_taluka}</td>
                       <td>{f.coord_status.replace(/_/g, " ")}</td>
-                      <td className="num">{f.beds_reported ?? "null"}</td>
+                      <td className="num">
+                        {f.beds_reported !== null ? f.beds_reported : <span className="nh-null">not reported</span>}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -765,9 +823,20 @@ export function HomePage({ lang, theme }: HomePageProps) {
                       <td>{e.locality.taluka_as_reported}</td>
                       <td className="num">{e.counts.reported_cases}</td>
                       <td className="num">
-                        {e.counts.laboratory_samples_tested !== null
-                          ? `${e.counts.laboratory_samples_positive ?? "—"} / ${e.counts.laboratory_samples_tested}`
-                          : "—"}
+                        {e.counts.laboratory_samples_tested !== null ? (
+                          <span
+                            className={
+                              e.counts.laboratory_samples_positive !== null &&
+                              e.counts.laboratory_samples_positive > e.counts.reported_cases
+                                ? "nh-lab-flag"
+                                : ""
+                            }
+                          >
+                            {e.counts.laboratory_samples_positive ?? "—"} / {e.counts.laboratory_samples_tested}
+                          </span>
+                        ) : (
+                          <span className="nh-null">not reported</span>
+                        )}
                       </td>
                       <td>{e.locality.matched_village_lgd_code ?? "unmapped"}</td>
                     </tr>
@@ -827,6 +896,14 @@ export function HomePage({ lang, theme }: HomePageProps) {
             ? "Click any column header to sort, or click any taluka row to open its villages, facilities, and Anganwadis on the live map."
             : "क्रम बदलण्यासाठी स्तंभावर क्लिक करा किंवा थेट नकाशावर उघडण्यासाठी तालुक्यावर क्लिक करा."}
         </p>
+
+        <div className="nh-reg-kpis">
+          <div><strong>16</strong><span>Talukas</span></div>
+          <div><strong>{NANDED_VILLAGES.length.toLocaleString("en-IN")}</strong><span>LGD Villages</span></div>
+          <div><strong>{FACILITIES_DOC.mapped_count}</strong><span>Facilities</span></div>
+          <div><strong>{ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")}</strong><span>Anganwadis</span></div>
+          <div><strong>{CENSUS_2011_DOC.district_total.toLocaleString("en-IN")}</strong><span>2011 Pop.</span></div>
+        </div>
 
         <div className="nh-scrollx nh-reg-frame">
           <table className="nh-reg">

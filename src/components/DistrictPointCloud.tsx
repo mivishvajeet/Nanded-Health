@@ -24,6 +24,17 @@ interface HoverTip {
   accent: string;
 }
 
+const HERO_REF_TALUKAS = new Set([
+  "4095", // Mahur
+  "4096", // Kinwat
+  "4098", // Hadgaon
+  "4100", // Nanded
+  "4102", // Bhokar
+  "4108", // Kandhar
+  "4109", // Mukhed
+  "4110", // Deglur
+]);
+
 function getRings(geom: BoundaryGeometry): number[][][][] {
   if (geom.type === "Polygon") return [geom.coordinates];
   return geom.coordinates;
@@ -44,8 +55,7 @@ function pointInRing(lon: number, lat: number, ring: number[][]): boolean {
 }
 
 function pointInGeometry(lon: number, lat: number, geom: BoundaryGeometry): boolean {
-  const polys = getRings(geom);
-  for (const poly of polys) {
+  for (const poly of getRings(geom)) {
     if (!poly.length || !pointInRing(lon, lat, poly[0])) continue;
     let inHole = false;
     for (let h = 1; h < poly.length; h++) {
@@ -59,40 +69,37 @@ function pointInGeometry(lon: number, lat: number, geom: BoundaryGeometry): bool
   return false;
 }
 
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || !window.matchMedia) return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 function facRadius(cat: FacilityRecord["category"], isStory: boolean): number {
   const base =
     cat === "medical_college" || cat === "district_hospital" || cat === "women_hospital"
-      ? 5.6
-      : cat === "sdh" || cat === "chc_rh" || cat === "blood_bank"
-        ? 4.4
-        : cat === "phc" || cat === "urban_centre"
-          ? 3.2
-          : cat === "subcentre"
-            ? 2.0
-            : 2.3;
-  return isStory ? base * 1.1 : base;
+      ? 6.2
+      : cat === "sdh" || cat === "chc_rh"
+        ? 4.9
+        : cat === "blood_bank"
+          ? 4.6
+          : cat === "phc" || cat === "urban_centre"
+            ? 3.7
+            : cat === "subcentre"
+              ? 2.25
+              : 2.6;
+  return isStory ? base * 1.08 : base;
 }
 
 function facDotColor(cat: FacilityRecord["category"], dark: boolean): string {
   if (cat === "medical_college" || cat === "district_hospital" || cat === "women_hospital") {
-    return dark ? "#f07c64" : "#a83226";
+    return dark ? "#f27e66" : "#a82a1e";
   }
   if (cat === "sdh" || cat === "chc_rh") {
-    return dark ? "#5fc1be" : "#186464";
+    return dark ? "#5bc7c4" : "#135f62";
   }
   if (cat === "blood_bank") {
     return dark ? "#e589b1" : "#7a1f47";
   }
   if (cat === "phc" || cat === "urban_centre") {
-    return dark ? "#76c99c" : "#1b593c";
+    return dark ? "#72cc9b" : "#16593a";
   }
   if (cat === "subcentre") {
-    return dark ? "#4d8a6c" : "#447a5c";
+    return dark ? "#4f9673" : "#2f6e50";
   }
   return dark ? "#93a7ba" : "#526378";
 }
@@ -108,14 +115,12 @@ export function DistrictPointCloud({
 }: DistrictPointCloudProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [size, setSize] = useState({ w: 620, h: 520 });
-  const [reveal, setReveal] = useState(() => (prefersReducedMotion() ? 1 : 0));
+  const [size, setSize] = useState({ w: 620, h: 540 });
   const [hover, setHover] = useState<HoverTip | null>(null);
   const [hoveredTalukaCode, setHoveredTalukaCode] = useState<string | null>(null);
 
   const dark = theme === "dark";
 
-  // Exact WGS84 bounding box for district vs repair arcs (captures Hingoli/border broken pins cleanly!)
   const districtBbox = useMemo(() => {
     const b = NANDED_DISTRICT_FEATURE.properties.bbox;
     return { minLon: b[0], minLat: b[1], maxLon: b[2], maxLat: b[3] };
@@ -126,15 +131,11 @@ export function DistrictPointCloud({
     []
   );
 
-  // Use a slightly expanded bbox in Story Step 2 so real repair arcs are legible without shrinking Nanded to a speck
+  // Expanded bbox in Story Step 2 to capture true broken-pin origins (Hingoli, Hadgaon, borders)
   const repairBbox = useMemo(() => {
-    let minLon = districtBbox.minLon;
-    let minLat = districtBbox.minLat;
-    let maxLon = districtBbox.maxLon;
-    let maxLat = districtBbox.maxLat;
+    let { minLon, minLat, maxLon, maxLat } = districtBbox;
     for (const f of repairedFacilities) {
       const [ox, oy] = f.nin_orig_coord_flagged!;
-      // Clamp outliers only for viewport framing while preserving true arrow direction
       if (ox >= 76.75 && ox <= 78.6 && oy >= 18.2 && oy <= 19.95) {
         minLon = Math.min(minLon, ox);
         minLat = Math.min(minLat, oy);
@@ -147,7 +148,6 @@ export function DistrictPointCloud({
 
   const activeBbox = mode === "story" && step === 2 ? repairBbox : districtBbox;
 
-  // Compute village-joined IDSP outbreak centroids (all 8 real LGD-joined villages!)
   const joinedEvents = useMemo(
     () =>
       curatedDiseaseEvents
@@ -162,7 +162,27 @@ export function DistrictPointCloud({
     []
   );
 
-  // Track container dimensions responsively
+  // Draw order: Sub-Centres first -> NHP Directory -> PHC/Urban -> Blood Banks -> CHC/RH/SDH -> GMC/DH/WH on top
+  const sortedFacilities = useMemo(
+    () =>
+      [...NANDED_FACILITIES].sort((a, b) => {
+        const rank = (c: FacilityRecord["category"]) =>
+          c === "subcentre"
+            ? 0
+            : c === "directory_hospital"
+              ? 1
+              : c === "phc" || c === "urban_centre"
+                ? 2
+                : c === "blood_bank"
+                  ? 3
+                  : c === "chc_rh" || c === "sdh"
+                    ? 4
+                    : 5;
+        return rank(a.category) - rank(b.category);
+      }),
+    []
+  );
+
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
@@ -179,34 +199,16 @@ export function DistrictPointCloud({
     return () => ro.disconnect();
   }, []);
 
-  // One-shot progressive paint-in on mount (never loops!)
-  useEffect(() => {
-    if (prefersReducedMotion()) {
-      setReveal(1);
-      return;
-    }
-    let raf = 0;
-    const start = performance.now();
-    const duration = mode === "hero" ? 1350 : 650;
-    const tick = (now: number) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setReveal(eased);
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [mode, step]);
-
-  // Helper projection function (equirectangular corrected for Nanded latitude ~19.15°)
   const makeProjector = (w: number, h: number, bbox: typeof districtBbox) => {
-    const pad = mode === "hero" ? 24 : 52;
+    const padX = mode === "hero" ? 38 : 56;
+    const padTop = mode === "hero" ? 34 : 56;
+    const padBottom = mode === "hero" ? 48 : 56;
     const cosLat = Math.cos((19.15 * Math.PI) / 180);
     const spanX = (bbox.maxLon - bbox.minLon) * cosLat;
     const spanY = bbox.maxLat - bbox.minLat;
-    const scale = Math.min((w - pad * 2) / spanX, (h - pad * 2) / spanY);
+    const scale = Math.min((w - padX * 2) / spanX, (h - padTop - padBottom) / spanY);
     const offsetX = (w - spanX * scale) / 2;
-    const offsetY = (h - spanY * scale) / 2;
+    const offsetY = padTop + (h - padTop - padBottom - spanY * scale) / 2;
     const project = (lon: number, lat: number): [number, number] => [
       offsetX + (lon - bbox.minLon) * cosLat * scale,
       offsetY + (bbox.maxLat - lat) * scale,
@@ -215,10 +217,11 @@ export function DistrictPointCloud({
       bbox.minLon + (x - offsetX) / (cosLat * scale),
       bbox.maxLat - (y - offsetY) / scale,
     ];
-    return { project, unproject, scale };
+    // Pixels per km at 19.15 deg N (1 deg lat ~= 110.7 km)
+    const pxPerKm = scale / 110.7;
+    return { project, unproject, pxPerKm };
   };
 
-  // Main HiDPI Canvas Draw
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -234,9 +237,9 @@ export function DistrictPointCloud({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    const { project } = makeProjector(w, h, activeBbox);
+    const { project, pxPerKm } = makeProjector(w, h, activeBbox);
 
-    const strokePoly = (geom: BoundaryGeometry) => {
+    const traceGeometry = (geom: BoundaryGeometry) => {
       ctx.beginPath();
       for (const poly of getRings(geom)) {
         for (const ring of poly) {
@@ -250,78 +253,108 @@ export function DistrictPointCloud({
       }
     };
 
-    // 1. Subtle Taluka Polygons
+    // 1. Subtle Archival Lat/Lon Graticule
+    const latTicks = [18.5, 19.0, 19.5];
+    const lonTicks = [77.0, 77.5, 78.0];
+    ctx.save();
+    ctx.strokeStyle = dark ? "rgba(170, 195, 180, 0.08)" : "rgba(20, 35, 28, 0.075)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 4]);
+    ctx.font = '500 9px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.fillStyle = dark ? "rgba(170, 190, 178, 0.42)" : "rgba(70, 82, 75, 0.48)";
+
+    for (const lat of latTicks) {
+      const [, y] = project(activeBbox.minLon, lat);
+      if (y > 24 && y < h - 34) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+        ctx.fillText(`${lat.toFixed(1)}°N`, 10, y - 4);
+      }
+    }
+    for (const lon of lonTicks) {
+      const [x] = project(lon, activeBbox.minLat);
+      if (x > 36 && x < w - 36) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+        ctx.fillText(`${lon.toFixed(1)}°E`, x + 4, 15);
+      }
+    }
+    ctx.restore();
+
+    // 2. Soft Tactile Relief Silhouette Behind District
+    ctx.save();
+    ctx.shadowColor = dark ? "rgba(0, 0, 0, 0.45)" : "rgba(20, 35, 28, 0.14)";
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetY = 6;
+    traceGeometry(NANDED_DISTRICT_FEATURE.geometry);
+    ctx.fillStyle = dark ? "#18221c" : "#faf8f2";
+    ctx.fill("evenodd");
+    ctx.restore();
+
+    // 3. Individual Taluka Fills & Hairline Borders (All 16!)
     for (const feat of NANDED_TALUKA_FEATURES) {
       const code = feat.properties.subdistrict_lgd_code;
       const isHovered = hoveredTalukaCode === code;
       const isNandedHub = code === "4100";
-      strokePoly(feat.geometry);
+      traceGeometry(feat.geometry);
 
       if (mode === "story" && step === 0) {
         ctx.fillStyle = isNandedHub
           ? dark
-            ? "rgba(214, 118, 86, 0.36)"
-            : "rgba(180, 69, 39, 0.24)"
+            ? "rgba(229, 124, 94, 0.4)"
+            : "rgba(180, 69, 39, 0.25)"
           : dark
-            ? "rgba(77, 138, 108, 0.16)"
-            : "rgba(27, 77, 56, 0.08)";
+            ? "rgba(85, 148, 116, 0.16)"
+            : "rgba(27, 77, 56, 0.085)";
         ctx.fill("evenodd");
       } else if (isHovered) {
-        ctx.fillStyle = dark ? "rgba(118, 201, 156, 0.18)" : "rgba(27, 77, 56, 0.1)";
-        ctx.fill("evenodd");
-      } else if (mode === "hero") {
-        ctx.fillStyle = dark ? "rgba(28, 42, 35, 0.45)" : "rgba(255, 255, 255, 0.45)";
-        ctx.fill("evenodd");
-      } else {
-        ctx.fillStyle = dark ? "rgba(26, 37, 31, 0.55)" : "rgba(251, 250, 246, 0.72)";
+        ctx.fillStyle = dark ? "rgba(114, 204, 155, 0.18)" : "rgba(27, 77, 56, 0.11)";
         ctx.fill("evenodd");
       }
 
-      ctx.strokeStyle =
-        isHovered
-          ? dark
-            ? "rgba(139, 210, 174, 0.85)"
-            : "rgba(27, 77, 56, 0.72)"
-          : dark
-            ? "rgba(130, 150, 138, 0.24)"
-            : "rgba(20, 30, 24, 0.14)";
+      ctx.strokeStyle = isHovered
+        ? dark
+          ? "rgba(139, 210, 174, 0.9)"
+          : "rgba(27, 77, 56, 0.78)"
+        : dark
+          ? "rgba(160, 185, 170, 0.24)"
+          : "rgba(20, 34, 26, 0.19)";
       ctx.lineWidth = isHovered ? 1.5 : 0.85;
       ctx.stroke();
     }
 
-    // 2. Crisp Outer District Boundary
-    strokePoly(NANDED_DISTRICT_FEATURE.geometry);
-    ctx.strokeStyle = dark ? "rgba(220, 232, 224, 0.45)" : "rgba(20, 29, 24, 0.42)";
-    ctx.lineWidth = mode === "hero" ? 1.25 : 1.4;
+    // 4. Crisp Outer District Boundary
+    traceGeometry(NANDED_DISTRICT_FEATURE.geometry);
+    ctx.strokeStyle = dark ? "rgba(228, 236, 230, 0.56)" : "rgba(20, 34, 26, 0.58)";
+    ctx.lineWidth = 1.35;
     ctx.stroke();
 
-    // 3. Anganwadi Point Cloud (4,121 real verified ICDS points)
+    // 5. FULL 4,121 Anganwadi Point Cloud — ALL points rendered simultaneously across all 16 talukas!
     const showAwc = mode === "hero" || (mode === "story" && step === 1);
     if (showAwc && anganwadis) {
       const feats = anganwadis.features;
-      const limit = Math.floor(feats.length * Math.min(reveal * 1.15, 1));
-      ctx.fillStyle = dark ? "rgba(230, 165, 86, 0.48)" : "rgba(196, 122, 31, 0.42)";
-      const r = mode === "hero" ? 1.18 : 1.35;
-      for (let i = 0; i < limit; i++) {
+      ctx.fillStyle = dark ? "rgba(235, 168, 86, 0.62)" : "rgba(196, 114, 24, 0.66)";
+      const r = mode === "hero" ? 1.55 : 1.75;
+      ctx.beginPath();
+      for (let i = 0; i < feats.length; i++) {
         const coords = feats[i].geometry.coordinates;
         const [x, y] = project(coords[0], coords[1]);
-        ctx.fillRect(x - r * 0.5, y - r * 0.5, r, r);
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, Math.PI * 2);
       }
+      ctx.fill();
     }
 
-    // 4. Healthcare Facilities (505 real verified markers)
+    // 6. FULL 505 Healthcare Facility Dots — Crisp Tiered Hierarchy With Halos
     const showFacs = mode === "hero" || (mode === "story" && (step === 1 || step === 3));
     if (showFacs) {
-      const sorted = [...NANDED_FACILITIES].sort((a, b) => {
-        const rank = (c: FacilityRecord["category"]) =>
-          c === "subcentre" ? 0 : c === "directory_hospital" ? 1 : c === "phc" || c === "urban_centre" ? 2 : 3;
-        return rank(a.category) - rank(b.category);
-      });
-      const limit = Math.floor(sorted.length * Math.min(reveal * 1.25, 1));
       const dim = mode === "story" && step === 3;
-      ctx.globalAlpha = dim ? 0.25 : 1;
-      for (let i = 0; i < limit; i++) {
-        const f = sorted[i];
+      ctx.globalAlpha = dim ? 0.24 : 1;
+      for (const f of sortedFacilities) {
         const [x, y] = project(f.lon, f.lat);
         const r = facRadius(f.category, mode === "story");
         ctx.beginPath();
@@ -329,137 +362,170 @@ export function DistrictPointCloud({
         ctx.fillStyle = facDotColor(f.category, dark);
         ctx.fill();
         if (r >= 3.2 && !dim) {
-          ctx.strokeStyle = dark ? "#101713" : "#fbfaf6";
-          ctx.lineWidth = 0.95;
+          ctx.strokeStyle = dark ? "#121a16" : "#fbfaf6";
+          ctx.lineWidth = r >= 5 ? 1.5 : 1.05;
           ctx.stroke();
         }
       }
       ctx.globalAlpha = 1;
     }
 
-    // 5. Story Step 2: 112 Real Coordinate-Repair Vector Arcs
+    // 7. Story Step 2: ALL 112 Real Repair Vector Arcs
     if (mode === "story" && step === 2) {
       ctx.save();
-      ctx.setLineDash([4, 3]);
       for (const f of repairedFacilities) {
         const [ox, oy] = f.nin_orig_coord_flagged!;
         const [sx, sy] = project(ox, oy);
         const [ex, ey] = project(f.lon, f.lat);
-        const px = sx + (ex - sx) * reveal;
-        const py = sy + (ey - sy) * reveal;
+        const isMajor = f.category !== "subcentre";
 
-        // Draw subtle dashed vector from raw faulty point to verified location
+        ctx.setLineDash([4, 3]);
         ctx.beginPath();
         ctx.moveTo(sx, sy);
-        ctx.lineTo(px, py);
-        const isMajor = f.category !== "subcentre";
+        ctx.lineTo(ex, ey);
         ctx.strokeStyle = isMajor
           ? dark
-            ? "rgba(240, 124, 100, 0.85)"
-            : "rgba(180, 69, 39, 0.72)"
+            ? "rgba(242, 126, 102, 0.9)"
+            : "rgba(180, 69, 39, 0.8)"
           : dark
-            ? "rgba(240, 124, 100, 0.34)"
-            : "rgba(180, 69, 39, 0.28)";
-        ctx.lineWidth = isMajor ? 1.55 : 0.8;
+            ? "rgba(242, 126, 102, 0.34)"
+            : "rgba(180, 69, 39, 0.32)";
+        ctx.lineWidth = isMajor ? 1.7 : 0.9;
         ctx.stroke();
 
-        // Origin raw broken dot
         ctx.setLineDash([]);
         ctx.beginPath();
-        ctx.arc(sx, sy, isMajor ? 3.2 : 1.7, 0, Math.PI * 2);
-        ctx.fillStyle = dark ? "#f07c64" : "#b44527";
+        ctx.arc(sx, sy, isMajor ? 3.5 : 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = dark ? "#f27e66" : "#b44527";
         ctx.fill();
 
-        // Verified destination dot
         ctx.beginPath();
-        ctx.arc(ex, ey, isMajor ? 4.1 : 2.1, 0, Math.PI * 2);
-        ctx.fillStyle = dark ? "#76c99c" : "#1b4d38";
+        ctx.arc(ex, ey, isMajor ? 4.4 : 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = dark ? "#72cc9b" : "#16593a";
         ctx.fill();
-        ctx.setLineDash([4, 3]);
       }
       ctx.restore();
 
-      // Callout labels for the two textbook repairs
-      const callouts = ["NIN-41860", "NIN-20673"];
       ctx.font = '600 10.5px "IBM Plex Mono", ui-monospace, monospace';
-      for (const id of callouts) {
+      for (const id of ["NIN-41860", "NIN-20673"]) {
         const f = repairedFacilities.find((r) => r.id === id);
         if (!f) continue;
         const [ex, ey] = project(f.lon, f.lat);
         const tag = id === "NIN-41860" ? "PHC Moghali (repaired)" : "RH Umari (OSM)";
-        ctx.fillStyle = dark ? "rgba(15, 22, 18, 0.88)" : "rgba(251, 250, 246, 0.94)";
-        const tw = ctx.measureText(tag).width + 10;
-        ctx.fillRect(ex + 8, ey - 10, tw, 18);
-        ctx.strokeStyle = dark ? "rgba(139, 210, 174, 0.5)" : "rgba(27, 77, 56, 0.45)";
+        const tw = ctx.measureText(tag).width + 12;
+        ctx.fillStyle = dark ? "rgba(16, 22, 19, 0.92)" : "rgba(251, 250, 246, 0.96)";
+        ctx.fillRect(ex + 9, ey - 10, tw, 19);
+        ctx.strokeStyle = dark ? "rgba(114, 204, 155, 0.65)" : "rgba(22, 89, 58, 0.55)";
         ctx.lineWidth = 1;
-        ctx.strokeRect(ex + 8, ey - 10, tw, 18);
+        ctx.strokeRect(ex + 9, ey - 10, tw, 19);
         ctx.fillStyle = dark ? "#eef2ee" : "#141d18";
-        ctx.fillText(tag, ex + 13, ey + 2.5);
+        ctx.fillText(tag, ex + 15, ey + 3);
       }
     }
 
-    // 6. Story Step 3: 8 Village-Joined IDSP Outbreak Bulletins
+    // 8. Story Step 3: ALL 8 Village-Joined IDSP Outbreak Bulletins
     if (mode === "story" && step === 3) {
       ctx.font = '600 10px "IBM Plex Mono", ui-monospace, monospace';
-      const labelOffsets: Record<string, [number, number]> = {
-        "544745": [-86, 18],
-        "544731": [10, 12],
-        "544884": [10, -4],
-        "544338": [-56, -12],
-        "544324": [10, -4],
-        "544954": [10, 12],
-        "544560": [10, -4],
-        "545418": [-66, 16],
+      const offsets: Record<string, [number, number]> = {
+        "544745": [-106, 20],
+        "544731": [12, 12],
+        "544884": [12, -4],
+        "544338": [-66, -13],
+        "544324": [12, -4],
+        "544954": [12, 12],
+        "544560": [12, -4],
+        "545418": [-78, 17],
       };
       for (const { ev, v } of joinedEvents) {
         const [x, y] = project(v.lon, v.lat);
-        const r = Math.max(6, Math.sqrt(ev.counts.reported_cases) * 2.2) * reveal;
-
-        // Translucent proportional ring
+        const r = Math.max(7, Math.sqrt(ev.counts.reported_cases) * 2.45);
         ctx.beginPath();
         ctx.arc(x, y, r + 4, 0, Math.PI * 2);
-        ctx.fillStyle = dark ? "rgba(229, 111, 82, 0.28)" : "rgba(180, 69, 39, 0.2)";
+        ctx.fillStyle = dark ? "rgba(229, 111, 82, 0.3)" : "rgba(180, 69, 39, 0.22)";
         ctx.fill();
-        ctx.strokeStyle = dark ? "#f07c64" : "#a83226";
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = dark ? "#f27e66" : "#a82a1e";
+        ctx.lineWidth = 1.7;
         ctx.stroke();
 
-        // Crisp center dot
         ctx.beginPath();
-        ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+        ctx.arc(x, y, 3.4, 0, Math.PI * 2);
         ctx.fillStyle = dark ? "#ffd8cc" : "#8c2323";
         ctx.fill();
 
-        const [ox, oy] = labelOffsets[v.vil_lgd] ?? [10, 4];
+        const [ox, oy] = offsets[v.vil_lgd] ?? [10, 4];
         const tag = `${ev.locality.village_as_reported} (${ev.counts.reported_cases})`;
-        ctx.fillStyle = dark ? "#f3f4ef" : "#141d18";
+        const tw = ctx.measureText(tag).width + 6;
+        ctx.fillStyle = dark ? "rgba(16, 22, 19, 0.8)" : "rgba(251, 250, 246, 0.88)";
+        ctx.fillRect(x + ox - 3, y + oy - 10, tw, 13);
+        ctx.fillStyle = dark ? "#f5f4ef" : "#141d18";
         ctx.fillText(tag, x + ox, y + oy);
       }
     }
 
-    // 7. Taluka Labels in Story Step 0
-    if (mode === "story" && step === 0) {
-      ctx.font = '600 10px "IBM Plex Mono", ui-monospace, monospace';
+    // 9. Crisp Reference Taluka Labels (all 16 in Story Step 0; 8 key anchors in Hero!)
+    if (mode === "hero" || (mode === "story" && step === 0)) {
+      ctx.font =
+        mode === "hero"
+          ? '600 9px "IBM Plex Mono", ui-monospace, monospace'
+          : '600 8.5px "IBM Plex Mono", ui-monospace, monospace';
       ctx.textAlign = "center";
       for (const feat of NANDED_TALUKA_FEATURES) {
         const p = feat.properties;
+        if (mode === "hero" && !HERO_REF_TALUKAS.has(p.subdistrict_lgd_code)) continue;
         const [lx, ly] = project(p.label_lon, p.label_lat);
-        const txt = (lang === "en" ? p.name_en.replace(" (Khairgaon)", "") : p.name_mr).toUpperCase();
+        const dx = mode === "hero" && p.subdistrict_lgd_code === "4096" ? -10 : 0;
+        const label = (lang === "en" ? p.name_en.replace(" (Khairgaon)", "") : p.name_mr).toUpperCase();
+        // Faint paper halo so labels stay effortlessly readable over dense Anganwadi clouds
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = dark ? "rgba(18, 26, 22, 0.85)" : "rgba(250, 248, 242, 0.88)";
+        ctx.strokeText(label, lx + dx, ly + 3);
         ctx.fillStyle =
-          p.subdistrict_lgd_code === "4100"
+          mode === "story" && p.subdistrict_lgd_code === "4100"
             ? dark
               ? "#ffcab4"
               : "#8d2f18"
             : dark
-              ? "rgba(226, 234, 229, 0.78)"
-              : "rgba(20, 34, 26, 0.74)";
-        ctx.fillText(txt, lx, ly + 3);
+              ? "rgba(232, 238, 234, 0.88)"
+              : "rgba(20, 34, 26, 0.82)";
+        ctx.fillText(label, lx + dx, ly + 3);
       }
       ctx.textAlign = "left";
     }
-  }, [size, anganwadis, reveal, dark, mode, step, hoveredTalukaCode, activeBbox, repairedFacilities, joinedEvents, lang]);
 
-  // Pointer hit-test (only in hero mode for crisp hover tooltips & click-to-open map)
+    // 10. Hero Cartographic Scale Bar (20 km) & North Tick
+    if (mode === "hero" && w > 260) {
+      const barPx = Math.round(pxPerKm * 20);
+      const bx = 14;
+      const by = h - 18;
+      ctx.strokeStyle = dark ? "rgba(220, 230, 224, 0.65)" : "rgba(20, 34, 26, 0.62)";
+      ctx.fillStyle = dark ? "rgba(220, 230, 224, 0.72)" : "rgba(20, 34, 26, 0.68)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(bx, by - 4);
+      ctx.lineTo(bx, by);
+      ctx.lineTo(bx + barPx, by);
+      ctx.lineTo(bx + barPx, by - 4);
+      ctx.stroke();
+      ctx.font = '600 9px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.fillText("0", bx - 1, by - 7);
+      ctx.fillText("20 km", bx + barPx - 14, by - 7);
+
+      // North arrow top-right
+      const nx = w - 24;
+      const ny = 24;
+      ctx.beginPath();
+      ctx.moveTo(nx, ny - 10);
+      ctx.lineTo(nx, ny + 10);
+      ctx.moveTo(nx - 4, ny - 4);
+      ctx.lineTo(nx, ny - 10);
+      ctx.lineTo(nx + 4, ny - 4);
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillText("N", nx, ny + 20);
+      ctx.textAlign = "left";
+    }
+  }, [size, anganwadis, dark, mode, step, hoveredTalukaCode, activeBbox, repairedFacilities, joinedEvents, sortedFacilities, lang]);
+
   const handlePointerMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
     if (mode !== "hero") return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -467,9 +533,8 @@ export function DistrictPointCloud({
     const my = e.clientY - rect.top;
     const { project, unproject } = makeProjector(size.w, size.h, activeBbox);
 
-    // 1. Check nearby major/PHC facility dot first
     let nearest: { f: FacilityRecord; d: number } | null = null;
-    for (const f of NANDED_FACILITIES) {
+    for (const f of sortedFacilities) {
       const [x, y] = project(f.lon, f.lat);
       const d = Math.hypot(x - mx, y - my);
       const thresh = f.category === "subcentre" ? 6 : 9;
@@ -489,7 +554,6 @@ export function DistrictPointCloud({
       return;
     }
 
-    // 2. Otherwise check taluka polygon containment
     const [lon, lat] = unproject(mx, my);
     for (const feat of NANDED_TALUKA_FEATURES) {
       if (pointInGeometry(lon, lat, feat.geometry)) {
@@ -503,7 +567,7 @@ export function DistrictPointCloud({
           y: my,
           title: lang === "en" ? `${feat.properties.name_en} taluka` : `${feat.properties.name_mr} तालुका`,
           subtitle: `${facCount} facilities · ${awcCount.toLocaleString("en-IN")} Anganwadis · click to open`,
-          accent: dark ? "#76c99c" : "#1b4d38",
+          accent: dark ? "#72cc9b" : "#16593a",
         });
         return;
       }
@@ -520,7 +584,7 @@ export function DistrictPointCloud({
     const my = e.clientY - rect.top;
     const { project, unproject } = makeProjector(size.w, size.h, activeBbox);
 
-    for (const f of NANDED_FACILITIES) {
+    for (const f of sortedFacilities) {
       const [x, y] = project(f.lon, f.lat);
       if (Math.hypot(x - mx, y - my) <= (f.category === "subcentre" ? 6 : 9)) {
         onSelectFacility?.(f.id);
@@ -554,7 +618,7 @@ export function DistrictPointCloud({
         <div
           className="dpc-tip"
           style={{
-            left: Math.min(Math.max(hover.x + 14, 12), size.w - 230),
+            left: Math.min(Math.max(hover.x + 14, 12), size.w - 235),
             top: Math.max(hover.y - 54, 10),
           }}
         >
