@@ -28,6 +28,7 @@ import {
   CATEGORY_LABELS,
   COORD_STATUS_LABELS,
   DEFAULT_ACTIVE_GROUPS,
+  FACILITIES_DOC,
   FILTER_GROUP_META,
   getFacilityById,
   getGroupCounts,
@@ -671,13 +672,15 @@ function addAtlasLayers(
   }
 }
 
+const MAPPED_FAC_COUNT = FACILITIES_DOC.mapped_count;
+
 const mapText = {
   en: {
     badge: "MAP",
-    subBadge: "Vector Map · No API Key · 503 health facilities",
-    subBadgeStreets: "Detailed Streets · 503 health facilities",
-    subBadgeEsri: "Esri Light Gray · 503 health facilities",
-    subBadgeNone: "Boundaries only · 503 health facilities",
+    subBadge: `Vector Map · No API Key · ${MAPPED_FAC_COUNT} health facilities`,
+    subBadgeStreets: `Detailed Streets · ${MAPPED_FAC_COUNT} health facilities`,
+    subBadgeEsri: `Esri Light Gray · ${MAPPED_FAC_COUNT} health facilities`,
+    subBadgeNone: `Boundaries only · ${MAPPED_FAC_COUNT} health facilities`,
     loadingVillages: "Loading villages…",
     reset: "Reset to district view",
     layers: "Map style & layers",
@@ -694,7 +697,7 @@ const mapText = {
     districtLayer: "District outline",
     talukaLayer: "16 talukas",
     villageLayer: "Villages (zoomed in)",
-    facilityLayer: "Health icons (503)",
+    facilityLayer: `Health icons (${MAPPED_FAC_COUNT})`,
     labelLayer: "Taluka names",
     mapKey: "Icons",
     mapKeyTitle: "WHAT EACH ICON MEANS",
@@ -723,10 +726,10 @@ const mapText = {
   },
   mr: {
     badge: "नकाशा",
-    subBadge: "स्वच्छ वेक्टर नकाशा · ५०३ आरोग्य केंद्रे",
-    subBadgeStreets: "सविस्तर रस्ते · ५०३ आरोग्य केंद्रे",
-    subBadgeEsri: "Esri राखाडी नकाशा · ५०३ केंद्रे",
-    subBadgeNone: "फक्त सीमा · ५०३ आरोग्य केंद्रे",
+    subBadge: `स्वच्छ वेक्टर नकाशा · ${MAPPED_FAC_COUNT} आरोग्य केंद्रे`,
+    subBadgeStreets: `सविस्तर रस्ते · ${MAPPED_FAC_COUNT} आरोग्य केंद्रे`,
+    subBadgeEsri: `Esri राखाडी नकाशा · ${MAPPED_FAC_COUNT} केंद्रे`,
+    subBadgeNone: `फक्त सीमा · ${MAPPED_FAC_COUNT} आरोग्य केंद्रे`,
     loadingVillages: "गावे लोड होत आहेत…",
     reset: "जिल्हा दृश्य पूर्ववत करा",
     layers: "नकाशा प्रकार व थर",
@@ -743,7 +746,7 @@ const mapText = {
     districtLayer: "जिल्हा सीमा",
     talukaLayer: "१६ तालुके",
     villageLayer: "गावे (झूम केल्यावर)",
-    facilityLayer: "आरोग्य चिन्हे (५०३)",
+    facilityLayer: `आरोग्य चिन्हे (${MAPPED_FAC_COUNT})`,
     labelLayer: "तालुका नावे",
     mapKey: "चिन्हे",
     mapKeyTitle: "प्रत्येक चिन्हाचा अर्थ",

@@ -25,8 +25,8 @@
 ## 3. What Remains Pending (Honest Open Gaps)
 - Primary IIPS NFHS-5 PDF spot-check and NFHS-6 (when published).
 - Exact weekly bulletin PDF retrieval for **Harbal, Kandhar** fever investigation (currently shown strictly as a *discovery lead* on `#/diseases`, NOT added as a curated event).
-- Authoritative coordinates for the `90` quarantined facility records (incl. `RH Umari`, `RH Naigaon` duplicate, `PHC Kalambar`, `PHC Rahati`), `48` excluded Anganwadi geocodes, and `Government Ayurved College, Nanded`.
+- Authoritative coordinates for the `89` remaining quarantined facility records (after promoting `NIN-7679 NDMC Sangavi` to `943144 Sangvi Kh.` via LivingAtlas; `Kalambar` Loha vs Mukhed and `Rahati` Nanded vs Kandhar remain documented homonym conflicts, `NIN-110352 RH Naigaon` is a corrupted duplicate of mapped `NIN-109488`, and `RH Umari` remains misplaced in Hadgaon across mirrors), `48` excluded Anganwadi geocodes, and `Government Ayurved College, Nanded` (Vazirabad, PIN `431601`).
 - District HMIS monthly OPD/IPD/delivery tables, SHSRC statistical publications, Maharashtra GR annexures, and Marathi press archives verified against primary circulars.
 - `Nanded-Health-Research.zip` row-level diff (absent from workspace).
 - Live headless browser screenshots remain blocked until Chrome remote debugging (`chrome://inspect/#remote-debugging`) is enabled.
-- Legacy single-page components (`src/components/CaseStudySection.tsx`, `SourcePipelineSection.tsx`, `DataCharts.tsx`, `NfhsExplorer.tsx`) remain in `src/components/` unmounted; safe to archive in a follow-up cleanup commit once verified visually.
+- Legacy single-page components (`CaseStudySection.tsx`, `SourcePipelineSection.tsx`, `DataCharts.tsx`, `NfhsExplorer.tsx`) have been removed cleanly.

@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "generated_date": "2026-12-20",
-  "mapped_count_total": 503,
-  "cross_repaired_from_bharatmaps_or_livingatlas": 110,
-  "cross_verified_multi_source": 340,
+  "mapped_count_total": 504,
+  "cross_repaired_from_bharatmaps_or_livingatlas": 111,
+  "cross_verified_multi_source": 341,
   "bharatmaps_duplicates_removed": 17,
   "nin_spelling_duplicates_removed": 1,
   "co_located_phc_sc_pairs": 27,
@@ -13,7 +13,7 @@
     "chc_rh": 11,
     "sdh": 4,
     "phc": 70,
-    "urban_centre": 11,
+    "urban_centre": 12,
     "other": 1,
     "medical_college": 1,
     "district_hospital": 1,
@@ -22,7 +22,7 @@
     "directory_hospital": 25
   },
   "mapped_by_source": {
-    "DATAGOV-NIN-2025": 415,
+    "DATAGOV-NIN-2025": 416,
     "RAMSERAPH-BHARATMAPS-HEALTH": 60,
     "DATAGOV-NHP-BLOODBANKS-2015": 3,
     "DATAGOV-NHP-HOSPITALS-2025": 25
@@ -32,15 +32,15 @@
     "cross_repaired_bharatmaps": 87,
     "co_located_phc_sc": 54,
     "shared_coordinate_in_taluka": 23,
-    "cross_repaired_livingatlas": 2,
+    "cross_repaired_livingatlas": 3,
     "bharatmaps_verified_in_taluka": 54,
     "historical_directory_2015": 3,
     "directory_point_in_district": 5
   },
-  "quarantined_count": 90,
+  "quarantined_count": 89,
   "quarantined_by_reason": {
     "non_nanded_taluka_in_bbox": 28,
-    "taluka_mismatch_flagged": 38,
+    "taluka_mismatch_flagged": 37,
     "outside_district_flagged": 24
   },
   "quarantined_records": [
@@ -933,16 +933,6 @@
       "reason": "taluka_mismatch_flagged",
       "lon": 77.18133,
       "lat": 19.10464
-    },
-    {
-      "id": "NIN-7679",
-      "name": "NDMC Sangavi",
-      "category": "urban_centre",
-      "reported_taluka": "Nanded",
-      "spatial_taluka": "Ardhapur",
-      "reason": "taluka_mismatch_flagged",
-      "lon": 77.34098,
-      "lat": 19.27099
     }
   ],
   "key_fixes_applied": [

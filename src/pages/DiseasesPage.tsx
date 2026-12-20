@@ -48,10 +48,18 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
       </article>
 
       <div className="pending-lead-box">
-        <p className="eyebrow">PENDING PRIMARY BULLETIN CHECK · DISCOVERY LEAD</p>
-        <h3>Fever investigation — Village Harbal, Kandhar taluka</h3>
+        <p className="eyebrow">
+          {lang === "en" ? "PENDING PRIMARY BULLETIN CHECK · DISCOVERY LEAD" : "प्राथमिक अहवाल तपासणी बाकी · शोध नोंद"}
+        </p>
+        <h3>
+          {lang === "en"
+            ? "Fever investigation — Village Harbal (P.K.), Kandhar taluka"
+            : "ताप तपासणी — गाव हरबळ (कंधार तालुका)"}
+        </h3>
         <p>
-          Search records from <code>idsp.mohfw.gov.in</code> reference a District Rapid Response Team investigation in Harbal (Kandhar), with serum samples sent to GMC Nanded testing negative for Dengue IgM ELISA. This entry is NOT yet added to the curated map dataset until the exact weekly bulletin PDF, week number, case count, and page number are read and verified.
+          {lang === "en"
+            ? "IDSP records reference a District Rapid Response Team investigation in Harbal P.K. (Kandhar), affecting patients aged 4–65 years, with 7 serum samples sent to GMC Nanded testing negative for Dengue IgM ELISA. Kept out of the curated map dataset until the exact weekly bulletin PDF, week number, case count, and page number are downloaded and verified."
+            : "IDSP नोंदींमध्ये हरबळ (कंधार) येथील तपासणीचा उल्लेख आहे (वय ४–६५, ७ नमुने GMC नांदेडकडे डेंग्यू ELISA निगेटिव्ह). मूळ आठवडी PDF व पृष्ठ क्रमांक पडताळेपर्यंत ही नोंद मुख्य नकाशावर जोडलेली नाही."}
         </p>
       </div>
     </div>

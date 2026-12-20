@@ -369,7 +369,7 @@
       "geography_level": ["institution"],
       "reuse_status": "review_required",
       "verification_status": "web_checked_pending_coord",
-      "verified_locators": ["100 BAMS seats (up to 125 incl. EWS); 230 IPD beds at attached hospital; MUHS affiliated"],
+      "verified_locators": ["100 BAMS seats (up to 125 incl. EWS); 230 IPD beds at attached hospital; Vazirabad, Nanded 431601; MUHS affiliated"],
       "notes": "Absent from AISHE 2020 mirror; coordinate kept null (unmapped) until verified."
     },
     {
@@ -394,7 +394,7 @@
       "geography_level": ["state", "district"],
       "reuse_status": "review_required",
       "verification_status": "primary_portal_reference",
-      "verified_locators": ["DHS Program Maharashtra NFHS-5 Final Report (FA35) & NFHS official portal"],
+      "verified_locators": ["DHS Program Maharashtra NFHS-5 Final Report (FA35) & NFHS official portal; 53.5% 4+ ANC and 76.1% child anaemia independently corroborated by nhsrcindia.org"],
       "notes": "Primary reference for spot-checking the transcribed NFHS-5 CSV values."
     }
   ]

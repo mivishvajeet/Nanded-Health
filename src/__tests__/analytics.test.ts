@@ -10,10 +10,10 @@ import {
 import { NANDED_DISTRICT_FEATURE } from "../lib/geography";
 
 describe("Atlas analytics and cartographic helpers", () => {
-  it("builds metrics for all 16 talukas summing to 503 mapped facilities and exact Census 2011 totals", () => {
+  it("builds metrics for all 16 talukas summing to 504 mapped facilities and exact Census 2011 totals", () => {
     const rows = buildTalukaMetrics();
     expect(rows).toHaveLength(16);
-    expect(rows.reduce((acc, r) => acc + r.facilities_total, 0)).toBe(503);
+    expect(rows.reduce((acc, r) => acc + r.facilities_total, 0)).toBe(504);
     expect(rows.reduce((acc, r) => acc + r.total_pop_2011, 0)).toBe(3361292);
     expect(rows.reduce((acc, r) => acc + r.rural_pop_2011, 0)).toBe(2447394);
     expect(rows.reduce((acc, r) => acc + r.urban_pop_2011, 0)).toBe(913898);
