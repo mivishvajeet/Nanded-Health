@@ -1,25 +1,25 @@
 {
   "schema_version": 2,
   "generated_date": "2026-12-20",
-  "mapped_count": 507,
-  "cross_repaired_count": 114,
-  "cross_verified_count": 344,
-  "flagged_unmapped_count": 86,
+  "mapped_count": 508,
+  "cross_repaired_count": 116,
+  "cross_verified_count": 345,
+  "flagged_unmapped_count": 85,
   "bharatmaps_duplicates_removed": 17,
   "nin_duplicates_removed": 1,
   "co_located_phc_sc_pairs": 27,
   "category_counts": {
-    "subcentre": 376,
-    "chc_rh": 12,
-    "sdh": 4,
-    "phc": 70,
-    "urban_centre": 13,
-    "other": 1,
-    "medical_college": 1,
-    "district_hospital": 1,
-    "women_hospital": 1,
     "blood_bank": 3,
-    "directory_hospital": 25
+    "chc_rh": 12,
+    "directory_hospital": 25,
+    "district_hospital": 1,
+    "medical_college": 1,
+    "other": 1,
+    "phc": 71,
+    "sdh": 4,
+    "subcentre": 376,
+    "urban_centre": 13,
+    "women_hospital": 1
   },
   "source_counts": {
     "DATAGOV-NIN-2025": 417,
@@ -28,15 +28,16 @@
     "DATAGOV-NHP-HOSPITALS-2025": 25
   },
   "coord_status_counts": {
-    "nin_verified_in_taluka": 275,
-    "cross_repaired_bharatmaps": 87,
-    "co_located_phc_sc": 54,
-    "shared_coordinate_in_taluka": 23,
-    "cross_repaired_livingatlas": 5,
-    "bharatmaps_verified_in_taluka": 54,
     "historical_directory_2015": 3,
+    "nin_verified_in_taluka": 274,
     "directory_point_in_district": 5,
-    "cross_repaired_osm": 1
+    "shared_coordinate_in_taluka": 23,
+    "co_located_phc_sc": 54,
+    "cross_repaired_bharatmaps": 87,
+    "bharatmaps_verified_in_taluka": 54,
+    "cross_repaired_livingatlas_bharatmaps": 1,
+    "cross_repaired_livingatlas": 5,
+    "cross_repaired_osm": 2
   },
   "official_baseline_rhs_2022_23": {
     "source_id": "MOHFW-RHS-2022-23",
@@ -14071,7 +14072,37 @@
       "shared_coord_count": 1,
       "beds_reported": null,
       "edition": "2025"
+    },
+    {
+      "id": "NIN-105162",
+      "name": "PHC Umaribazar",
+      "source_name_raw": "Umaribazar",
+      "category": "phc",
+      "source_type_label": "Primary Health Centre",
+      "source_id": "DATAGOV-NIN-2025",
+      "source_label": "MoHFW NIN 2025 + OpenStreetMap repair",
+      "reported_taluka": "Kinwat",
+      "spatial_taluka": "Kinwat",
+      "subdt_lgd": "4096",
+      "village_lgd": "544215",
+      "village_name": "Umri",
+      "address": "Umaribazar, Kinwat (OSM node 7229312432, Vazra Bk / PIN 431805)",
+      "pincode": "431805",
+      "phone": null,
+      "lon": 78.201988,
+      "lat": 19.841956,
+      "coord_status": "cross_repaired_osm",
+      "cross_verified": true,
+      "repaired": true,
+      "nin_orig_coord_flagged": [
+        78.6185,
+        19.19554
+      ],
+      "map_allowed": true,
+      "shared_coord_count": 1,
+      "beds_reported": null,
+      "edition": "2025"
     }
   ],
-  "repaired_count": 115
+  "repaired_count": 116
 }

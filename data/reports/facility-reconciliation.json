@@ -1,25 +1,25 @@
 {
   "schema_version": 2,
   "generated_date": "2026-12-21",
-  "mapped_count_total": 507,
-  "cross_repaired_from_bharatmaps_or_livingatlas": 115,
-  "cross_verified_multi_source": 344,
+  "mapped_count_total": 508,
+  "cross_repaired_from_bharatmaps_or_livingatlas": 116,
+  "cross_verified_multi_source": 345,
   "bharatmaps_duplicates_removed": 17,
   "nin_spelling_duplicates_removed": 1,
   "co_located_phc_sc_pairs": 27,
   "unrelated_shared_centroid_clusters": 8,
   "mapped_by_category": {
-    "subcentre": 375,
-    "chc_rh": 12,
-    "sdh": 4,
-    "phc": 70,
-    "urban_centre": 12,
-    "other": 1,
-    "medical_college": 1,
-    "district_hospital": 1,
-    "women_hospital": 1,
     "blood_bank": 3,
-    "directory_hospital": 25
+    "chc_rh": 12,
+    "directory_hospital": 25,
+    "district_hospital": 1,
+    "medical_college": 1,
+    "other": 1,
+    "phc": 71,
+    "sdh": 4,
+    "subcentre": 376,
+    "urban_centre": 13,
+    "women_hospital": 1
   },
   "mapped_by_source": {
     "DATAGOV-NIN-2025": 417,
@@ -28,20 +28,21 @@
     "DATAGOV-NHP-HOSPITALS-2025": 25
   },
   "coord_status_breakdown": {
-    "nin_verified_in_taluka": 275,
-    "cross_repaired_bharatmaps": 87,
-    "co_located_phc_sc": 54,
-    "shared_coordinate_in_taluka": 23,
-    "cross_repaired_livingatlas": 3,
-    "bharatmaps_verified_in_taluka": 54,
     "historical_directory_2015": 3,
+    "nin_verified_in_taluka": 274,
     "directory_point_in_district": 5,
-    "cross_repaired_osm": 1
+    "shared_coordinate_in_taluka": 23,
+    "co_located_phc_sc": 54,
+    "cross_repaired_bharatmaps": 87,
+    "bharatmaps_verified_in_taluka": 54,
+    "cross_repaired_livingatlas_bharatmaps": 1,
+    "cross_repaired_livingatlas": 5,
+    "cross_repaired_osm": 2
   },
-  "quarantined_count": 86,
+  "quarantined_count": 85,
   "quarantined_by_reason": {
     "non_nanded_taluka_in_bbox": 28,
-    "outside_district_flagged": 23,
+    "outside_district_flagged": 22,
     "taluka_mismatch_flagged": 35
   },
   "quarantined_records": [
@@ -344,16 +345,6 @@
       "reason": "outside_district_flagged",
       "lon": 76.86633,
       "lat": 19.00693
-    },
-    {
-      "id": "NIN-105162",
-      "name": "Umaribazar",
-      "category": "phc",
-      "reported_taluka": "Kinwat",
-      "spatial_taluka": null,
-      "reason": "outside_district_flagged",
-      "lon": 78.6185,
-      "lat": 19.19554
     },
     {
       "id": "NIN-133819",
@@ -922,6 +913,7 @@
     "Separated legitimate co-located PHC+SC campus coordinates (co_located_phc_sc) from unrelated shared town/street geocodes.",
     "Joined spatial village_lgd for all NHP 2025 & Blood Bank entries (labelling urban NWCMC parcels transparently).",
     "Fixed taluka rate denominator using verified Census 2011 total/rural/urban populations (exact sum = 3,361,292).",
-    "2026-12-21: Repaired NIN-166627 Chikhali bk (Kinwat) ~27 km south error from Dayal Dhanora (544367) to cross-verified LivingAtlas 147488 + BharatMaps 40337 point inside Chikhli Bk (544299); reconciled summary totals (507 mapped, 86 quarantined: 28 non-Nanded + 35 taluka mismatch + 23 outside district) and annotated 6 candidate quarantine checks."
+    "2026-12-21: Repaired NIN-166627 Chikhali bk (Kinwat) ~27 km south error from Dayal Dhanora (544367) to cross-verified LivingAtlas 147488 + BharatMaps 40337 point inside Chikhli Bk (544299); reconciled summary totals (507 mapped, 86 quarantined: 28 non-Nanded + 35 taluka mismatch + 23 outside district) and annotated 6 candidate quarantine checks.",
+    "2026-12-21: Promoted NIN-105162 PHC Umaribazar (Kinwat) from ~72 km SE outside-district error [78.6185, 19.19554] to verified OpenStreetMap node 7229312432 [78.201988, 19.841956] inside Kinwat (4096) / Umri (544215). Totals: 508 mapped, 116 repaired, 85 quarantined."
   ]
 }

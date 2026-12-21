@@ -29,9 +29,9 @@ It is **not** a hospital booking app, live emergency bed tracker, medical advice
 |---|---|
 | Study area | Nanded district, Maharashtra (`LGD 485`, Census 2011 `511`, ~10,532 km²) |
 | Administrative hierarchy | **16 talukas** (`LGD 4095–4110`) → **1,588 revenue villages** |
-| Published records | **6,385** total (`1,588` villages + `507` facilities + `4,121` Anganwadis + `104` NFHS-5 + `5` mapped colleges + `60` IDSP bulletins) |
+| Published records | **6,386** total (`1,588` villages + `508` facilities + `4,121` Anganwadis + `104` NFHS-5 + `5` mapped colleges + `60` IDSP bulletins) |
 | Census 2011 population | **3,361,292** (`2,447,394` rural + `913,898` urban; exact sum verified vs `nanded.gov.in`) |
-| Healthcare facilities | **507 mapped** (`115` cross-repaired, `344` cross-verified, **86 quarantined** rather than guessed) |
+| Healthcare facilities | **508 mapped** (`116` cross-repaired, `345` cross-verified, **85 quarantined** rather than guessed) |
 | ICDS Anganwadis | **4,121 verified** across 16 talukas (**48** foreign-district geocodes audited & excluded) |
 | Outbreak surveillance | **60 verified IDSP bulletins (2010–2026)** from **817 of 820** scanned PDFs (`99.6%`) |
 | Health indicators | **104 NFHS-5 (2019–21) vs NFHS-4 (2015–16)** indicators (`100` MH, `102` India, `4` suppressed `<25` cases) |
@@ -141,14 +141,14 @@ Latest verified output on `feat/product-ux-multipage-and-deep-data`:
 - `tsc -b --pretty`: **0 errors**
 - `vitest run`: **9/9 test files, 30/30 tests passed**
 - `vite build`: **passed** (16 lazy taluka chunks + lazy `83.83 kB` gz Anganwadi chunk)
-- `validate_data_catalog.py`: **`90 sources, 19 datasets, 60 curated event records, 19 geography layers, 507 mapped facilities, 4121 Anganwadis, 104 NFHS-5 indicators`**
+- `validate_data_catalog.py`: **`90 sources, 19 datasets, 60 curated event records, 19 geography layers, 508 mapped facilities, 4121 Anganwadis, 104 NFHS-5 indicators`**
 
 ## Roadmap
 
 - [x] Fix MapLibre rendering, keyless OpenFreeMap basemap & 11 custom SVG facility icons
 - [x] Verified Nanded district, 16 talukas, and 1,588 reconciled lazy-loaded revenue villages
-- [x] Cross-repaired 507 health facilities (`115` repaired, `86` quarantined) + Census 2011 exact totals
-- [x] MoHFW RHS 2022–23 primary tables transcribed from PDF images (Nanded counts p. 104; Maharashtra HR/beds pp. 134, 139, 150, 160)
+- [x] Cross-repaired 508 health facilities (`116` repaired, `85` quarantined) + Census 2011 exact totals
+- [x] MoHFW RHS 2022–23 primary tables transcribed from PDF images (Nanded counts p. 104; 9 MH HR cadres, beds, toilets, AYUSH & coverage pp. 131–189)
 - [x] 4,121 verified ICDS Anganwadis (lazy map layer + 48-row exclusion audit)
 - [x] 104 NFHS-5/4 indicators with Maharashtra & India benchmarks (+ 5 polarity bug fixes)
 - [x] 60 verified IDSP outbreak bulletins spanning 2010–2026 (`817` of `820` PDFs scanned — `99.6%`)

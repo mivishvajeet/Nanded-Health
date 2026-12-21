@@ -244,16 +244,17 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
               ))}
             </div>
           </div>
-          <div style={{ width: "100%", height: 270 }}>
+          <div style={{ width: "100%", height: 340 }}>
             <ResponsiveContainer>
               <BarChart data={byDisease} layout="vertical" margin={{ top: 4, right: 20, left: 10, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" horizontal={false} />
                 <XAxis type="number" tick={{ fill: "var(--ed-muted)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
-                <YAxis dataKey="disease" type="category" width={148} tick={{ fill: "var(--ed-ink)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis dataKey="disease" type="category" width={164} interval={0} tick={{ fill: "var(--ed-ink)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
                 <Tooltip content={<TipBox hint="Click bar to filter disease" />} />
                 <Bar
                   dataKey="cases"
                   name="Reported cases"
+                  isAnimationActive={false}
                   radius={[0, 5, 5, 0]}
                   cursor="pointer"
                   onClick={(_b, idx) => {
@@ -281,7 +282,7 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
               <p>Up to 8 key tested events — notice Islapur (12 cases, 13 positive sera). Samples ≠ extra cases.</p>
             </div>
           </div>
-          <div style={{ width: "100%", height: 270 }}>
+          <div style={{ width: "100%", height: 340 }}>
             <ResponsiveContainer>
               <BarChart data={labComparison} margin={{ top: 8, right: 8, left: -16, bottom: 26 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
@@ -289,9 +290,9 @@ export function DiseasesPage({ lang }: { lang: Lang }) {
                 <YAxis tick={{ fill: "var(--ed-muted)", fontSize: 10.5 }} axisLine={false} tickLine={false} />
                 <Tooltip content={<TipBox hint="Click bar to inspect event" />} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="Cases" fill="#1d4d3a" radius={[3, 3, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = labComparison[idx]; if (r) setSelectedId(r.id); }} />
-                <Bar dataKey="Tested" fill="#2d5f78" radius={[3, 3, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = labComparison[idx]; if (r) setSelectedId(r.id); }} />
-                <Bar dataKey="Positive" fill="#c96f21" radius={[3, 3, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = labComparison[idx]; if (r) setSelectedId(r.id); }} />
+                <Bar dataKey="Cases" isAnimationActive={false} fill="#1d4d3a" radius={[3, 3, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = labComparison[idx]; if (r) setSelectedId(r.id); }} />
+                <Bar dataKey="Tested" isAnimationActive={false} fill="#2d5f78" radius={[3, 3, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = labComparison[idx]; if (r) setSelectedId(r.id); }} />
+                <Bar dataKey="Positive" isAnimationActive={false} fill="#c96f21" radius={[3, 3, 0, 0]} cursor="pointer" onClick={(_b, idx) => { const r = labComparison[idx]; if (r) setSelectedId(r.id); }} />
               </BarChart>
             </ResponsiveContainer>
           </div>

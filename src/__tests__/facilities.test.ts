@@ -11,19 +11,19 @@ import {
 import { isValidNandedCoordinate } from "../lib/geography";
 
 describe("Nanded v2 cross-repaired healthcare facilities", () => {
-  it("contains 507 unique mappable facilities with exact v2 category breakdown", () => {
+  it("contains 508 unique mappable facilities with exact v2 category breakdown", () => {
     expect(FACILITIES_DOC.schema_version).toBe(2);
-    expect(FACILITIES_DOC.mapped_count).toBe(507);
-    expect(NANDED_FACILITIES).toHaveLength(507);
-    expect(FACILITIES_DOC.cross_repaired_count).toBe(114);
-    expect(FACILITIES_DOC.cross_verified_count).toBe(344);
+    expect(FACILITIES_DOC.mapped_count).toBe(508);
+    expect(NANDED_FACILITIES).toHaveLength(508);
+    expect(FACILITIES_DOC.cross_repaired_count).toBe(116);
+    expect(FACILITIES_DOC.cross_verified_count).toBe(345);
     expect(FACILITIES_DOC.category_counts).toMatchObject({
       medical_college: 1,
       district_hospital: 1,
       women_hospital: 1,
       sdh: 4,
       chc_rh: 12,
-      phc: 70,
+      phc: 71,
       urban_centre: 13,
       subcentre: 376,
       blood_bank: 3,
@@ -82,7 +82,17 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
     expect(shahapur?.subdt_lgd).toBe("4110");
     expect(shahapur?.village_lgd).toBe("545626");
     expect(shahapur?.coord_status).toBe("cross_repaired_livingatlas");
-    expect(FACILITIES_DOC.flagged_unmapped_count).toBe(86);
+
+    const chikhli = NANDED_FACILITIES.find((f) => f.id === "NIN-166627");
+    expect(chikhli?.subdt_lgd).toBe("4096");
+    expect(chikhli?.village_lgd).toBe("544299");
+    expect(chikhli?.coord_status).toBe("cross_repaired_livingatlas_bharatmaps");
+
+    const umaribazar = NANDED_FACILITIES.find((f) => f.id === "NIN-105162");
+    expect(umaribazar?.subdt_lgd).toBe("4096");
+    expect(umaribazar?.village_lgd).toBe("544215");
+    expect(umaribazar?.coord_status).toBe("cross_repaired_osm");
+    expect(FACILITIES_DOC.flagged_unmapped_count).toBe(85);
   });
 
   it("keeps the two distinct Kinwat Andhbori village sub-centres separated (>20 km apart)", () => {
@@ -105,7 +115,7 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
 
     const counts = getGroupCounts();
     const all = buildFacilitiesGeoJson(DEFAULT_ACTIVE_GROUPS);
-    expect(all.features).toHaveLength(507);
+    expect(all.features).toHaveLength(508);
 
     const onlyHospitals = buildFacilitiesGeoJson({
       ...DEFAULT_ACTIVE_GROUPS,

@@ -56,7 +56,52 @@
   },
   "maharashtra_hr_benchmarks": [
     {
-      "role": "Rural PHC Doctors / Medical Officers (Allopathic)",
+      "role": "Sub-Centre ANMs (Rural)",
+      "short_label": "SC ANM",
+      "table": "Table 12",
+      "printed_page": 131,
+      "pdf_page": 155,
+      "mh": {
+        "required": 10740,
+        "sanctioned": 15017,
+        "in_position": 11616,
+        "vacant": 3401,
+        "shortfall": 0,
+        "shortfall_note": "* (Surplus vs 1/SC norm; 7,813 Male HW in position)"
+      },
+      "india": {
+        "required": 165639,
+        "sanctioned": 227605,
+        "in_position": 186147,
+        "vacant": 42384,
+        "shortfall": 11538
+      }
+    },
+    {
+      "role": "Sub-Centre CHOs (Rural)",
+      "short_label": "SC CHO",
+      "table": "Table 13",
+      "printed_page": 132,
+      "pdf_page": 156,
+      "mh": {
+        "required": 10673,
+        "sanctioned": 9206,
+        "in_position": 8174,
+        "vacant": 1032,
+        "shortfall": 2499,
+        "shortfall_note": "23.4% shortfall vs required AAM/HWC CHOs"
+      },
+      "india": {
+        "required": 157923,
+        "sanctioned": 146132,
+        "in_position": 118776,
+        "vacant": 28093,
+        "shortfall": 39833
+      }
+    },
+    {
+      "role": "Rural PHC Doctors / MOs (Allopathic)",
+      "short_label": "PHC MO",
       "table": "Table 15",
       "printed_page": 134,
       "pdf_page": 158,
@@ -77,7 +122,8 @@
       }
     },
     {
-      "role": "Rural CHC Specialists (Surgeons, OB/GYN, Physicians, Paediatricians)",
+      "role": "Rural CHC Specialists (4 core)",
+      "short_label": "CHC Spec.",
       "table": "Table 20",
       "printed_page": 139,
       "pdf_page": 163,
@@ -98,7 +144,29 @@
       }
     },
     {
+      "role": "AYUSH Doctors (Rural PHCs & CHCs)",
+      "short_label": "AYUSH Dr.",
+      "table": "Table 30",
+      "printed_page": 149,
+      "pdf_page": 173,
+      "mh": {
+        "required": null,
+        "sanctioned": 413,
+        "in_position": 305,
+        "vacant": 108,
+        "shortfall": null
+      },
+      "india": {
+        "required": null,
+        "sanctioned": 16965,
+        "in_position": 12651,
+        "vacant": 4314,
+        "shortfall": null
+      }
+    },
+    {
       "role": "District Hospital Doctors & Specialists",
+      "short_label": "DH Dr./Spec.",
       "table": "Table 31",
       "printed_page": 150,
       "pdf_page": 174,
@@ -118,7 +186,8 @@
       }
     },
     {
-      "role": "Sub-District / SDH Doctors & Specialists",
+      "role": "SDH Doctors & Specialists",
+      "short_label": "SDH Dr./Spec.",
       "table": "Table 31",
       "printed_page": 150,
       "pdf_page": 174,
@@ -136,6 +205,100 @@
         "vacant": 7684,
         "shortfall": null
       }
+    },
+    {
+      "role": "District Hospital Paramedical Staff",
+      "short_label": "DH Paramed.",
+      "table": "Table 32",
+      "printed_page": 151,
+      "pdf_page": 175,
+      "mh": {
+        "required": null,
+        "sanctioned": 5808,
+        "in_position": 4729,
+        "vacant": 1079,
+        "shortfall": null
+      },
+      "india": {
+        "required": null,
+        "sanctioned": 108332,
+        "in_position": 92884,
+        "vacant": 15448,
+        "shortfall": null
+      }
+    },
+    {
+      "role": "SDH Paramedical Staff",
+      "short_label": "SDH Paramed.",
+      "table": "Table 32",
+      "printed_page": 151,
+      "pdf_page": 175,
+      "mh": {
+        "required": null,
+        "sanctioned": 3359,
+        "in_position": 3694,
+        "vacant": 0,
+        "shortfall": null,
+        "shortfall_note": "In position exceeds sanctioned (+335)"
+      },
+      "india": {
+        "required": null,
+        "sanctioned": 53836,
+        "in_position": 42909,
+        "vacant": 10927,
+        "shortfall": null
+      }
     }
-  ]
+  ],
+  "maharashtra_amenities_and_ayush": {
+    "separate_toilets": {
+      "table": "Table 39",
+      "printed_page": 161,
+      "pdf_page": 185,
+      "sc": {
+        "with_toilets": 7129,
+        "total": 10740
+      },
+      "phc": {
+        "with_toilets": 1744,
+        "total": 1906
+      },
+      "chc": {
+        "with_toilets": 240,
+        "total": 261
+      }
+    },
+    "phcs_with_ayush": {
+      "table": "Table 61",
+      "printed_page": 189,
+      "pdf_page": 213,
+      "rural": {
+        "with_ayush": 1861,
+        "total": 1906
+      },
+      "urban": {
+        "with_ayush": 211,
+        "total": 906
+      }
+    },
+    "rural_coverage_norms": {
+      "table": "Table 60",
+      "printed_page": 188,
+      "pdf_page": 212,
+      "mh": {
+        "villages_per_sc": 4,
+        "villages_per_phc": 23,
+        "villages_per_chc": 171,
+        "scs_per_phc": 6,
+        "phcs_per_chc": 7
+      },
+      "india": {
+        "villages_per_sc": 4,
+        "villages_per_phc": 26,
+        "villages_per_chc": 121,
+        "scs_per_phc": 7,
+        "phcs_per_chc": 5
+      }
+    }
+  }
 }

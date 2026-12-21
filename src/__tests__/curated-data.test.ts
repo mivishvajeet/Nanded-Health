@@ -92,6 +92,8 @@ describe("Curated IDSP disease event invariants", () => {
       medical_colleges: 1,
     });
     expect(rhsCapacity.maharashtra_beds_rural_plus_urban.maharashtra.medical_college).toBe(16998);
-    expect(rhsCapacity.maharashtra_hr_benchmarks[1].mh.shortfall).toBe(707);
+    expect(rhsCapacity.maharashtra_hr_benchmarks).toHaveLength(9);
+    expect(rhsCapacity.maharashtra_hr_benchmarks[3].mh.shortfall).toBe(707);
+    expect(rhsCapacity.maharashtra_amenities_and_ayush.phcs_with_ayush.rural.with_ayush).toBe(1861);
   });
 });
