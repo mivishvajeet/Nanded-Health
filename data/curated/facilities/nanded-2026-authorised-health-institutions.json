@@ -13,7 +13,7 @@
       "facility_id": "DH-NANDED",
       "facility_type": "District Hospital",
       "name": "Nanded",
-      "taluka": "Nanded",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Civil Surgeon",
       "source_row": 197,
@@ -21,13 +21,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "SDH-MUKHED",
       "facility_type": "Sub-District Hospital",
       "name": "Mukhed",
-      "taluka": "Mukhed",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 198,
@@ -35,13 +36,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "SDH-KANDHAR",
       "facility_type": "Sub-District Hospital",
       "name": "Kandhar",
-      "taluka": "Kandhar",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 199,
@@ -49,13 +51,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "SDH-WADI",
       "facility_type": "Sub-District Hospital",
       "name": "Wadi",
-      "taluka": "Kinwat",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 200,
@@ -63,13 +66,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "SDH-DEGLUR",
       "facility_type": "Sub-District Hospital",
       "name": "Deglur",
-      "taluka": "Deglur",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 201,
@@ -77,13 +81,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "SDH-HADGAON",
       "facility_type": "Sub-District Hospital",
       "name": "Hadgaon",
-      "taluka": "Hadgaon",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 202,
@@ -91,13 +96,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "SDH-GOKUNDA",
       "facility_type": "Sub-District Hospital",
       "name": "Gokunda",
-      "taluka": "Kinwat",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 203,
@@ -105,13 +111,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "SDH-BILOLI",
       "facility_type": "Sub-District Hospital",
       "name": "Biloli",
-      "taluka": "Biloli",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 204,
@@ -119,13 +126,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "SDH-LOHA",
       "facility_type": "Sub-District Hospital",
       "name": "Loha",
-      "taluka": "Loha",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 205,
@@ -133,13 +141,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "SDH-HIMAYATNAGAR",
       "facility_type": "Sub-District Hospital",
       "name": "Himayatnagar",
-      "taluka": "Himayatnagar",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 206,
@@ -147,13 +156,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-ARDHAPUR",
       "facility_type": "Rural Hospital",
       "name": "Ardhapur",
-      "taluka": "Ardhapur",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 207,
@@ -161,13 +171,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-BHOKAR",
       "facility_type": "Rural Hospital",
       "name": "Bhokar",
-      "taluka": "Bhokar",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 208,
@@ -175,13 +186,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-DHARMABAD",
       "facility_type": "Rural Hospital",
       "name": "Dharmabad",
-      "taluka": "Dharmabad",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 209,
@@ -189,13 +201,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-MANDAVI",
       "facility_type": "Rural Hospital",
       "name": "Mandavi",
-      "taluka": "Kinwat",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 210,
@@ -203,13 +216,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-MAHUR",
       "facility_type": "Rural Hospital",
       "name": "Mahur",
-      "taluka": "Mahur",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 211,
@@ -217,13 +231,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-BARAD",
       "facility_type": "Rural Hospital",
       "name": "Barad",
-      "taluka": "Mudkhed",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 212,
@@ -231,13 +246,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-MALEGAON",
       "facility_type": "Rural Hospital",
       "name": "Malegaon",
-      "taluka": "Ardhapur",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 213,
@@ -245,13 +261,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-MUDKHED",
       "facility_type": "Rural Hospital",
       "name": "Mudkhed",
-      "taluka": "Mudkhed",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 214,
@@ -259,13 +276,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-NAIGAON",
       "facility_type": "Rural Hospital",
       "name": "Naigaon",
-      "taluka": "Naigaon (Khairgaon)",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 215,
@@ -273,13 +291,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-UMRI",
       "facility_type": "Rural Hospital",
       "name": "Umari",
-      "taluka": "Umri",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 216,
@@ -287,13 +306,14 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     },
     {
       "facility_id": "RH-KUNDALWADI",
       "facility_type": "Rural Hospital",
       "name": "Kundalwadi",
-      "taluka": "Biloli",
+      "taluka": null,
       "district": "Nanded",
       "administrative_role": "Medical Superintendent",
       "source_row": 217,
@@ -301,7 +321,8 @@
       "operational_status": "not_verified",
       "coordinates": null,
       "bed_capacity": null,
-      "map_eligibility": false
+      "map_eligibility": false,
+      "taluka_note": "Not stated in source; do not infer from facility name."
     }
   ]
 }
