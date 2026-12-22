@@ -1,0 +1,834 @@
+{
+  "schema_version": 1,
+  "title": "Nanded Ayushman Arogya Mandir Sub-Centre vacancy locations — NHM Maharashtra CHO counselling list",
+  "publication_date": "2026-11",
+  "extracted_date": "2026-12-22",
+  "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+  "record_count": 39,
+  "geography_grain": "named_subcentre_and_parent_phc",
+  "interpretation": "This is a vacancy list for CHO counselling, not a complete inventory of Sub-Centres and not proof that listed centres are closed or unstaffed in all roles. The word Vacant refers to the advertised CHO vacancy field in the source.",
+  "source_url": "https://cdnbbs.s3waas.gov.in/s3f3ac63c91272f19ce97c7397825cc15f/uploads/2026/11/20261121343976682.pdf",
+  "source_locator": "Printed PDF pages 17–18; Nanded rows",
+  "aggregate_context": {
+    "moHFW_reference": "MOHFW-RHS-2022-23",
+    "reference_date": "2023-03-31",
+    "district_functional_subcentres": 377,
+    "warning": "District aggregate; not comparable to the subset of CHO vacancies."
+  },
+  "comparison_to_2025": {
+    "comparison_file": "subcentre-register-baseline.json",
+    "method": "Exact normalized name + taluka; accents and punctuation ignored. Parent PHC is retained for manual review.",
+    "by_taluka": {
+      "Biloli": {
+        "vacancy_entries": 1,
+        "exact_2025_matches": 0
+      },
+      "Deglur": {
+        "vacancy_entries": 2,
+        "exact_2025_matches": 0
+      },
+      "Kandhar": {
+        "vacancy_entries": 1,
+        "exact_2025_matches": 0
+      },
+      "Kinwat": {
+        "vacancy_entries": 18,
+        "exact_2025_matches": 6
+      },
+      "Mahur": {
+        "vacancy_entries": 17,
+        "exact_2025_matches": 4
+      }
+    },
+    "warning": "Non-match means not found by exact name and taluka in the 2025 67-entry partial vacancy register; not proof of a new facility or a missing/closed centre."
+  },
+  "data_quality_rules": [
+    "Do not map without independently verified coordinates.",
+    "Do not treat a CHO vacancy as facility closure or lack of services.",
+    "Do not infer district-wide vacancy rates from this selected vacancy list.",
+    "Retain source spelling and parent PHC; resolve aliases and PHC name variants separately."
+  ],
+  "records": [
+    {
+      "record_id": "NHM-NAN-SC-2026-001",
+      "district": "Nanded",
+      "taluka": "Biloli",
+      "parent_phc": "Shankarnagar",
+      "name": "Chitmogra",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-002",
+      "district": "Nanded",
+      "taluka": "Deglur",
+      "parent_phc": "Hanegaon",
+      "name": "Yedur",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-003",
+      "district": "Nanded",
+      "taluka": "Deglur",
+      "parent_phc": "Markhel",
+      "name": "Yergi",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-004",
+      "district": "Nanded",
+      "taluka": "Kandhar",
+      "parent_phc": "Barul",
+      "name": "Kavatha",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-005",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Bodhadi",
+      "name": "Chikhali Bodhadi",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-006",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Bodhadi",
+      "name": "Ghogarwadi",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-007",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Bodhadi",
+      "name": "Mandva",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-008",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Bodhadi",
+      "name": "Pradhansangvi",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-009",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Dehalitanda",
+      "name": "Chinchkhed Dehalitanda",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-010",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Dehalitanda",
+      "name": "Dundra",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-041"
+        ],
+        "matched_names": [
+          "Dundra"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-011",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Dehalitanda",
+      "name": "Sarkhani",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-042"
+        ],
+        "matched_names": [
+          "Sarkhani"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-012",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Kothari",
+      "name": "Javarla",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-013",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Kothari",
+      "name": "Kanki Tanda",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-014",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Kothari",
+      "name": "Patoda Kothari",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-015",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Kothari",
+      "name": "Shirpur",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-030"
+        ],
+        "matched_names": [
+          "Shirpur"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-016",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Kothari",
+      "name": "Talaiguda",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-031"
+        ],
+        "matched_names": [
+          "Talaiguda"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-017",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Rajgad",
+      "name": "Malborgaon",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-018",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Rajgad",
+      "name": "Mohapur",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-019",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Shivani",
+      "name": "Dayaldhanora",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-020",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Shivani",
+      "name": "Totmba",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-021",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Umaribazar",
+      "name": "Lingi",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-037"
+        ],
+        "matched_names": [
+          "Lingi"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-022",
+      "district": "Nanded",
+      "taluka": "Kinwat",
+      "parent_phc": "Umaribazar",
+      "name": "Parditanda",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-038"
+        ],
+        "matched_names": [
+          "Parditanda"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-023",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Aashta",
+      "name": "Papalwadi",
+      "reported_status": "Vacant",
+      "source_page": 17,
+      "source_line_start": 911,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-024",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Aashta",
+      "name": "Wadsa",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-025",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Iwaleshwar",
+      "name": "Anamal",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-026",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Iwaleshwar",
+      "name": "Dattamanjari",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-027",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Iwaleshwar",
+      "name": "Hadsani",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-028",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Iwaleshwar",
+      "name": "Rui Iwaleshawar",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-029",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Iwaleshwar",
+      "name": "Tandala",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-030",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Sindkhed",
+      "name": "Bondgavhan",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-052"
+        ],
+        "matched_names": [
+          "Bondgavhan"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-031",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Sindkhed",
+      "name": "Gondwadsa",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-051"
+        ],
+        "matched_names": [
+          "Gondwadsa"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-032",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Sindkhed",
+      "name": "Selu",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-054"
+        ],
+        "matched_names": [
+          "Selu"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-033",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Wai Bazar",
+      "name": "Anjankhed",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-034",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Wai Bazar",
+      "name": "Hardap",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-035",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Wai Bazar",
+      "name": "Rupalatanda",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-036",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Wai Bazar",
+      "name": "Tulshi",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-037",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Wanola",
+      "name": "Pachaunda",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-038",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Wanola",
+      "name": "Panola",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "exact_name_and_taluka",
+        "matched_record_ids": [
+          "SC-NAN-056"
+        ],
+        "matched_names": [
+          "Panola"
+        ]
+      }
+    },
+    {
+      "record_id": "NHM-NAN-SC-2026-039",
+      "district": "Nanded",
+      "taluka": "Mahur",
+      "parent_phc": "Wanola",
+      "name": "Wazara",
+      "reported_status": "Vacant",
+      "source_page": 18,
+      "source_line_start": 936,
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "map_eligibility": false,
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "crosswalk_2025": {
+        "match_type": "no_exact_name_taluka_match",
+        "matched_record_ids": [],
+        "matched_names": []
+      }
+    }
+  ]
+}
