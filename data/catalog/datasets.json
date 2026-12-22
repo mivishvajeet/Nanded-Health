@@ -267,13 +267,14 @@
         "GIPE-NAN-PIP-2018-19",
         "CAG-MH-PUBLIC-HEALTH-AUDIT-2024",
         "MH-PH-STAFFING-POSTS-2023",
-        "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022"
+        "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022",
+        "YATRA-MH-AUTHORISED-HCF-2026"
       ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "facility_candidate",
       "measure_class": "facility_directory",
-      "status": "partial_historical_and_administrative_baseline",
+      "status": "partial_historical_and_2026_official_administrative_directory_corroborated",
       "contains_person_level_data": false,
       "aggregation_policy": "The ten named records are a source-backed subset, not a complete current inventory. Keep aggregate CHC counts separate from named records; null bed values mean not verified, not zero. No map marker until coordinates are independently verified."
     },
