@@ -194,7 +194,7 @@
       "facility_id": "SDH-KANDHAR",
       "facility_type": "Sub-District Hospital",
       "name": "Kandhar",
-      "taluka": "Kandhar",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -205,13 +205,13 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified."
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     },
     {
       "facility_id": "SDH-WADI",
       "facility_type": "Sub-District Hospital",
       "name": "Wadi",
-      "taluka": "Kinwat",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -222,13 +222,13 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified."
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     },
     {
       "facility_id": "SDH-BILOLI",
       "facility_type": "Sub-District Hospital",
       "name": "Biloli",
-      "taluka": "Biloli",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -239,13 +239,13 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified."
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     },
     {
       "facility_id": "SDH-LOHA",
       "facility_type": "Sub-District Hospital",
       "name": "Loha",
-      "taluka": "Loha",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -256,13 +256,13 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Medical Superintendent for this institution. This is the latest official administrative classification located; retain the earlier 2023 classification conflict in the unresolved note.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in the official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. Current operation, coordinates and bed capacity remain unverified."
+      "notes": "Named in the official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. Current operation, coordinates and bed capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     },
     {
       "facility_id": "SDH-HIMAYATNAGAR",
       "facility_type": "Sub-District Hospital",
       "name": "Himayatnagar",
-      "taluka": "Himayatnagar",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -273,13 +273,13 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified."
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     },
     {
       "facility_id": "RH-ARDHAPUR",
       "facility_type": "Rural Hospital",
       "name": "Ardhapur",
-      "taluka": "Ardhapur",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -290,13 +290,13 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified."
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     },
     {
       "facility_id": "RH-DHARMABAD",
       "facility_type": "Rural Hospital",
       "name": "Dharmabad",
-      "taluka": "Dharmabad",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -307,13 +307,13 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified."
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     },
     {
       "facility_id": "RH-MANDAVI",
       "facility_type": "Rural Hospital",
       "name": "Mandavi",
-      "taluka": "Kinwat",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -324,13 +324,13 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified."
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     },
     {
       "facility_id": "RH-MALEGAON",
       "facility_type": "Rural Hospital",
       "name": "Malegaon",
-      "taluka": "Ardhapur",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -341,13 +341,13 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified."
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     },
     {
       "facility_id": "RH-KUNDALWADI",
       "facility_type": "Rural Hospital",
       "name": "Kundalwadi",
-      "taluka": "Biloli",
+      "taluka": null,
       "ownership": "Government",
       "historical_bed_capacity": null,
       "capacity_reference_period": null,
@@ -358,7 +358,7 @@
       "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
       "verification_status": "historical_and_2026_official_directory_corroborated",
       "administrative_role": "Medical Superintendent",
-      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified."
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified. Taluka not stated in the 2026 source; intentionally left blank pending independent geography verification."
     }
   ],
   "unresolved_items": [
