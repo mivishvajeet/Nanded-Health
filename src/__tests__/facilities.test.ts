@@ -43,7 +43,7 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
     }
   });
 
-  it("cross-repairs PHC Moghali, Markhel, NDMC Hyderbagh, Jangamwadi, Sangavi, and RH Umari (OSM) while quarantining 88 remaining rows", () => {
+  it("cross-repairs PHC Moghali, Markhel, NDMC Hyderbagh, Jangamwadi, Sangavi, and RH Umari (OSM) while quarantining 86 remaining rows", () => {
     const moghali = NANDED_FACILITIES.find((f) => f.id === "NIN-41860");
     expect(moghali).toBeDefined();
     expect(moghali?.subdt_lgd).toBe("4102");
