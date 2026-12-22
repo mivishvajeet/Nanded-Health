@@ -15,9 +15,10 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "GIPE 2018-19 facility table and narrative; 2023-24 RHS district count confirms four SDHs but does not name them",
-      "verification_status": "historical_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "GIPE 2018-19 facility table and narrative; 2023-24 RHS district count confirms four SDHs but does not name them; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
     },
     {
       "facility_id": "SDH-DEGLUR",
@@ -31,9 +32,10 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "GIPE 2018-19 facility table and narrative; CMSS NTEP directory lists SDH Degloor",
-      "verification_status": "historical_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "GIPE 2018-19 facility table and narrative; CMSS NTEP directory lists SDH Degloor; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
     },
     {
       "facility_id": "SDH-HADGAON",
@@ -47,9 +49,10 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "GIPE 2018-19 facility table and narrative; CMSS NTEP directory lists SDH Hadgaon",
-      "verification_status": "historical_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "GIPE 2018-19 facility table and narrative; CMSS NTEP directory lists SDH Hadgaon; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
     },
     {
       "facility_id": "SDH-GOKUNDA",
@@ -63,9 +66,10 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "GIPE 2018-19 facility table and narrative; CMSS NTEP directory lists SDH Gokunda",
-      "verification_status": "historical_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "GIPE 2018-19 facility table and narrative; CMSS NTEP directory lists SDH Gokunda; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
     },
     {
       "facility_id": "RH-BHOKAR",
@@ -79,9 +83,10 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "CAG Maharashtra Public Health audit appendix; CMSS NTEP directory identifies Rural Hospital Bhokar",
-      "verification_status": "audit_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "CAG Maharashtra Public Health audit appendix; CMSS NTEP directory identifies Rural Hospital Bhokar; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
     },
     {
       "facility_id": "RH-NAIGAON",
@@ -95,9 +100,10 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "CAG Maharashtra Public Health audit appendix; CMSS NTEP directory identifies Rural Hospital Naigaon",
-      "verification_status": "audit_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "CAG Maharashtra Public Health audit appendix; CMSS NTEP directory identifies Rural Hospital Naigaon; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
     },
     {
       "facility_id": "RH-MAHUR",
@@ -111,9 +117,10 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023; CMSS NTEP directory",
-      "verification_status": "staffing_directory_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023; CMSS NTEP directory; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
     },
     {
       "facility_id": "RH-BARAD",
@@ -127,9 +134,10 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023; 2023 health directory mirror (secondary)",
-      "verification_status": "staffing_directory_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023; 2023 health directory mirror (secondary); Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
     },
     {
       "facility_id": "RH-MUDKHED",
@@ -143,9 +151,10 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023",
-      "verification_status": "staffing_directory_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
     },
     {
       "facility_id": "RH-UMRI",
@@ -159,15 +168,203 @@
       "coordinates": null,
       "address": null,
       "public_phone": null,
-      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023",
-      "verification_status": "staffing_directory_named_facility",
-      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds."
+      "source_basis": "Maharashtra Public Health Department sanctioned/vacant post list dated 25-05-2023; Maharashtra authorised-doctor list for Yatra 2026 also names this institution.",
+      "verification_status": "historical_and_2026_official_directory_corroborated",
+      "notes": "Historical or administrative directory evidence only. Do not display as confirmed currently operational; capacity is not current functional/staffed/available beds. Also named in 2026 authorised-doctor directory; operational status and current capacity remain unverified.",
+      "administrative_role": "Medical Superintendent"
+    },
+    {
+      "facility_id": "DH-NANDED",
+      "facility_type": "District Hospital",
+      "name": "Nanded",
+      "taluka": "Nanded",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Civil Surgeon",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "SDH-KANDHAR",
+      "facility_type": "Sub-District Hospital",
+      "name": "Kandhar",
+      "taluka": "Kandhar",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "SDH-WADI",
+      "facility_type": "Sub-District Hospital",
+      "name": "Wadi",
+      "taluka": "Kinwat",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "SDH-BILOLI",
+      "facility_type": "Sub-District Hospital",
+      "name": "Biloli",
+      "taluka": "Biloli",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "SDH-LOHA",
+      "facility_type": "Sub-District Hospital",
+      "name": "Loha",
+      "taluka": "Loha",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "SDH-HIMAYATNAGAR",
+      "facility_type": "Sub-District Hospital",
+      "name": "Himayatnagar",
+      "taluka": "Himayatnagar",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "RH-ARDHAPUR",
+      "facility_type": "Rural Hospital",
+      "name": "Ardhapur",
+      "taluka": "Ardhapur",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "RH-DHARMABAD",
+      "facility_type": "Rural Hospital",
+      "name": "Dharmabad",
+      "taluka": "Dharmabad",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "RH-MANDAVI",
+      "facility_type": "Rural Hospital",
+      "name": "Mandavi",
+      "taluka": "Kinwat",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "RH-MALEGAON",
+      "facility_type": "Rural Hospital",
+      "name": "Malegaon",
+      "taluka": "Ardhapur",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
+    },
+    {
+      "facility_id": "RH-KUNDALWADI",
+      "facility_type": "Rural Hospital",
+      "name": "Kundalwadi",
+      "taluka": "Biloli",
+      "ownership": "Government",
+      "historical_bed_capacity": null,
+      "capacity_reference_period": null,
+      "current_operational_status": "not_verified",
+      "coordinates": null,
+      "address": null,
+      "public_phone": null,
+      "source_basis": "Maharashtra authorised-doctor list for Yatra 2026; names a responsible Civil Surgeon / Medical Superintendent for this institution.",
+      "verification_status": "official_2026_administrative_directory_candidate",
+      "administrative_role": "Medical Superintendent",
+      "notes": "Named in an official 2026 authorised-doctor directory. This is administrative corroboration, not a facility inspection or complete service/operation verification. No bed capacity or coordinates inferred."
     }
   ],
   "unresolved_items": [
     {
       "item": "Loha hospital classification",
-      "issue": "A 2023 sanctioned-post list identifies Sub District Hospital Loha, while another 2023 administrative directory and earlier records identify Rural Hospital Loha. Keep one unresolved facility identity until an official current establishment order resolves the tier."
+      "issue": "The 2023 administrative evidence conflicted between Rural Hospital and Sub-District Hospital. The official Maharashtra authorised-doctor directory for Yatra 2026 lists Sub-District Hospital, Loha (row 205), supporting SDH as the latest published administrative classification. Retain the 2023 conflict in provenance; current operation, establishment order and capacity remain unverified."
     },
     {
       "item": "CHC facility names",
@@ -180,6 +377,10 @@
     {
       "item": "Beds",
       "issue": "Only the four SDH historical capacities are transcribed from the 2018-19 GIPE report. RH and CHC capacities are intentionally null pending facility-specific official evidence."
+    },
+    {
+      "item": "2026 institution list versus RHS 2022-23 aggregate",
+      "issue": "The Yatra 2026 authorised-doctor directory names nine SDHs and eleven RHs plus the District Hospital, while the 2022-23 RHS district aggregate reports four SDHs and fourteen rural CHCs (plus other tiers). These are different publication dates and classification/coverage frames; do not force the counts to reconcile without a current Health Department establishment master."
     }
   ],
   "publication_policy": {
@@ -193,5 +394,6 @@
       "available_beds"
     ],
     "source_provenance": "Every published value must retain publisher, document edition/date, page/table and extraction date."
-  }
+  },
+  "reviewed_date": "2026-12-22"
 }
