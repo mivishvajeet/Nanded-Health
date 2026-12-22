@@ -299,7 +299,7 @@ export function HomePage({ lang, theme }: HomePageProps) {
   const atlasLinks: { route: AppRoute; en: string; mr: string; meta: string }[] = [
     { route: "map", en: "Interactive Map", mr: "नकाशा", meta: "16 talukas · 1,588 villages" },
     { route: "indicators", en: "Health Indicators", mr: "आरोग्य निर्देशक", meta: "104 NFHS-5 vs MH & India" },
-    { route: "facilities", en: "Infrastructure", mr: "आरोग्य सुविधा", meta: `${FACILITIES_DOC.mapped_count} verified sites` },
+    { route: "facilities", en: "Infrastructure", mr: "आरोग्य सुविधा", meta: `${FACILITIES_DOC.mapped_count} mapped facilities` },
     { route: "diseases", en: "Disease & IDSP", mr: "रोग व निगराणी", meta: `${curatedDiseaseEvents.length} bulletins (2021–26)` },
     { route: "nutrition", en: "Anganwadi & Nutrition", mr: "अंगणवाडी व पोषण", meta: `${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} centres` },
     { route: "education", en: "Medical Education", mr: "वैद्यकीय शिक्षण", meta: "GMC, Ayurved, Dental & more" },
