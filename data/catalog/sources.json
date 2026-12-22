@@ -1073,6 +1073,26 @@
         "Printed pages 132 and 135"
       ],
       "notes": "Historical master list indexed on a third-party document mirror. Use only for reconciliation, not as a current authoritative directory."
+    },
+    {
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "publisher": "National Health Mission, Public Health Department, Government of Maharashtra",
+      "title": "District-wise vacant Ayushman Arogya Mandir (Sub-Centre) positions for CHO counselling",
+      "landing_url": "https://cdnbbs.s3waas.gov.in/s3f3ac63c91272f19ce97c7397825cc15f/uploads/2026/11/20261121343976682.pdf",
+      "source_type": "official_state_staffing_vacancy_roster",
+      "publication_date": "2026-11",
+      "geography_level": [
+        "district",
+        "taluka",
+        "parent_phc",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "39_nanded_vacancy_rows_extracted",
+      "verified_locators": [
+        "PDF pages 17–18"
+      ],
+      "notes": "Lists district, taluka, PHC, Sub-Centre and CHO vacancy status for counselling. Nanded extract has 39 rows. Vacancy status is for CHO counselling and does not establish facility closure, overall staffing or operational status; not a complete Sub-Centre census."
     }
   ]
 }
