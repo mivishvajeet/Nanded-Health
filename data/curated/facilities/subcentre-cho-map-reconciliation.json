@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "title": "NHM CHO roster to mapped sub-centre reconciliation",
+  "generated_from": "subcentre-2025-cho-roster-attributes.json compared with nanded-facilities-map.json",
+  "review_date": "2026-12-22",
+  "method": {
+    "matching": "Exact normalized facility name AND exact normalized taluka name; Unicode accents and punctuation are ignored.",
+    "limitations": [
+      "A non-match is a research candidate, not proof that a facility is absent from the district or closed.",
+      "Name aliases, spelling variants, village/taluka boundary changes and parent-PHC relationships require manual review.",
+      "An exact name-and-taluka match does not independently verify current operation, services, coordinates or CHO staffing.",
+      "Do not add a map marker from this roster alone; it contains no facility coordinates."
+    ]
+  },
+  "source": {
+    "publisher": "National Health Mission / Zilla Parishad Nanded",
+    "title": "CHO seniority/transfer roster facility attributes",
+    "reference_date": "2025-02-28",
+    "url": "https://cdnbbs.s3waas.gov.in/s3f7696a9b362ac5a51c3dc8f098b73923/uploads/2025/06/20250617912899955.pdf",
+    "record_count": 39
+  },
+  "comparison": {
+    "map_file": "data/curated/facilities/nanded-facilities-map.json",
+    "map_generated_date": "2026-12-20",
+    "mapped_subcentre_count": 376,
+    "roster_count": 39,
+    "exact_matches": 17,
+    "manual_review_candidates": 22,
+    "by_taluka": {
+      "Bhokar": {
+        "roster_records": 2,
+        "exact_matches": 0,
+        "review_candidates": 2
+      },
+      "Biloli": {
+        "roster_records": 1,
+        "exact_matches": 1,
+        "review_candidates": 0
+      },
+      "Deglur": {
+        "roster_records": 4,
+        "exact_matches": 4,
+        "review_candidates": 0
+      },
+      "Dharmabad": {
+        "roster_records": 1,
+        "exact_matches": 1,
+        "review_candidates": 0
+      },
+      "Hadgaon": {
+        "roster_records": 7,
+        "exact_matches": 4,
+        "review_candidates": 3
+      },
+      "Himayatnagar": {
+        "roster_records": 1,
+        "exact_matches": 1,
+        "review_candidates": 0
+      },
+      "Kandhar": {
+        "roster_records": 5,
+        "exact_matches": 3,
+        "review_candidates": 2
+      },
+      "Kinwat": {
+        "roster_records": 8,
+        "exact_matches": 2,
+        "review_candidates": 6
+      },
+      "Loha": {
+        "roster_records": 9,
+        "exact_matches": 1,
+        "review_candidates": 8
+      },
+      "Mahur": {
+        "roster_records": 1,
+        "exact_matches": 0,
+        "review_candidates": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "record_id": "NAN-SC-CHO-2025-01",
+      "taluka": "Bhokar",
+      "parent_phc": "Moghali",
+      "name": "Raikhod",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-02",
+      "taluka": "Bhokar",
+      "parent_phc": "Kini",
+      "name": "Kolgaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-03",
+      "taluka": "Biloli",
+      "parent_phc": "Lohgaon",
+      "name": "Belkoni",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-161728"
+        ],
+        "matched_names": [
+          "Belkoni"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-04",
+      "taluka": "Deglur",
+      "parent_phc": "Hanegaon",
+      "name": "Loni",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-110670"
+        ],
+        "matched_names": [
+          "Loni"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-05",
+      "taluka": "Deglur",
+      "parent_phc": "Hanegaon",
+      "name": "Bembra",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-97147"
+        ],
+        "matched_names": [
+          "Bembra"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-06",
+      "taluka": "Deglur",
+      "parent_phc": "Markhel",
+      "name": "Karadkhed",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-172027"
+        ],
+        "matched_names": [
+          "Karadkhed"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-07",
+      "taluka": "Deglur",
+      "parent_phc": "Khanapur",
+      "name": "Sugaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-182683"
+        ],
+        "matched_names": [
+          "Sugaon"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-08",
+      "taluka": "Dharmabad",
+      "parent_phc": "Karkheli",
+      "name": "Bellur Bk.",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-181177"
+        ],
+        "matched_names": [
+          "Bellur bk"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-09",
+      "taluka": "Hadgaon",
+      "parent_phc": "Baradshewala",
+      "name": "Gorlegaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-33721"
+        ],
+        "matched_names": [
+          "Gorlegaon"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-10",
+      "taluka": "Hadgaon",
+      "parent_phc": "Koli",
+      "name": "Bhategaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-56946"
+        ],
+        "matched_names": [
+          "Bhategaon"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-11",
+      "taluka": "Hadgaon",
+      "parent_phc": "Koli",
+      "name": "Newri",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-12",
+      "taluka": "Hadgaon",
+      "parent_phc": "Koli",
+      "name": "Sapti",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-160431"
+        ],
+        "matched_names": [
+          "Sapti"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-13",
+      "taluka": "Hadgaon",
+      "parent_phc": "Koli",
+      "name": "Shirad",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-184469"
+        ],
+        "matched_names": [
+          "Shirad"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-14",
+      "taluka": "Hadgaon",
+      "parent_phc": "Koli",
+      "name": "Talni",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-15",
+      "taluka": "Hadgaon",
+      "parent_phc": "Tamsa",
+      "name": "Talegaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-16",
+      "taluka": "Himayatnagar",
+      "parent_phc": "Sarsam",
+      "name": "Virsani",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-28023"
+        ],
+        "matched_names": [
+          "Virsani"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-17",
+      "taluka": "Kandhar",
+      "parent_phc": "Kurula",
+      "name": "Hadoli Brahma",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-18",
+      "taluka": "Kandhar",
+      "parent_phc": "Kurula",
+      "name": "Umaraj",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-19",
+      "taluka": "Kandhar",
+      "parent_phc": "Kurula",
+      "name": "Bolka",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-107025"
+        ],
+        "matched_names": [
+          "Bolka"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-20",
+      "taluka": "Kandhar",
+      "parent_phc": "Pethwadaj",
+      "name": "Rui",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-55670"
+        ],
+        "matched_names": [
+          "Rui"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-21",
+      "taluka": "Kandhar",
+      "parent_phc": "Barul",
+      "name": "Kautha",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-33049"
+        ],
+        "matched_names": [
+          "Kautha"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-22",
+      "taluka": "Kinwat",
+      "parent_phc": "Islapur",
+      "name": "Kosmet",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-23",
+      "taluka": "Kinwat",
+      "parent_phc": "Islapur",
+      "name": "Nandgaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-24",
+      "taluka": "Kinwat",
+      "parent_phc": "Bodhadi Bk",
+      "name": "Mandava",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-25",
+      "taluka": "Kinwat",
+      "parent_phc": "Bodhadi Bk",
+      "name": "Ghogarwadi",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-66238"
+        ],
+        "matched_names": [
+          "Ghogarwadi"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-26",
+      "taluka": "Kinwat",
+      "parent_phc": "Dahelitanda",
+      "name": "Salaiguda",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-27",
+      "taluka": "Kinwat",
+      "parent_phc": "Jaldhara",
+      "name": "Dhanora Bellori",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-28",
+      "taluka": "Kinwat",
+      "parent_phc": "Jaldhara",
+      "name": "Thara",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-29",
+      "taluka": "Kinwat",
+      "parent_phc": "Jaldhara",
+      "name": "Ritha tanda",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-128703"
+        ],
+        "matched_names": [
+          "Ritha Tanda"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-30",
+      "taluka": "Loha",
+      "parent_phc": "Malakoli",
+      "name": "Malegaon Yatra",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-31",
+      "taluka": "Loha",
+      "parent_phc": "Malakoli",
+      "name": "Hadoli",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-32",
+      "taluka": "Loha",
+      "parent_phc": "Malakoli",
+      "name": "Ashtur",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-33",
+      "taluka": "Loha",
+      "parent_phc": "Malakoli",
+      "name": "Risangaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "exact_name_and_taluka_match",
+        "matched_facility_ids": [
+          "NIN-45244"
+        ],
+        "matched_names": [
+          "Risangaon"
+        ],
+        "matched_count": 1
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-34",
+      "taluka": "Loha",
+      "parent_phc": "Penur",
+      "name": "Sunegaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-35",
+      "taluka": "Loha",
+      "parent_phc": "Penur",
+      "name": "Dhanora",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-36",
+      "taluka": "Loha",
+      "parent_phc": "Penur",
+      "name": "Golegaon P K",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-37",
+      "taluka": "Loha",
+      "parent_phc": "Sonkhed",
+      "name": "Dagadgaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-38",
+      "taluka": "Loha",
+      "parent_phc": "Sonkhed",
+      "name": "Karegaon",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Non Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    },
+    {
+      "record_id": "NAN-SC-CHO-2025-39",
+      "taluka": "Mahur",
+      "parent_phc": "Ashta",
+      "name": "Vadasa",
+      "co_location": "Non Colocated",
+      "building_status": "Own Building",
+      "area_type": "Tribal",
+      "cho_post_occupied": "Yes",
+      "interpretation": "Administrative CHO roster attributes as reported through 2025-02-28; not a current facility inspection.",
+      "map_reconciliation": {
+        "status": "candidate_requires_manual_review",
+        "matched_facility_ids": [],
+        "matched_names": [],
+        "matched_count": 0
+      }
+    }
+  ]
+}
