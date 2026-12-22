@@ -267,13 +267,14 @@
         "GIPE-NAN-PIP-2018-19",
         "CAG-MH-PUBLIC-HEALTH-AUDIT-2024",
         "MH-PH-STAFFING-POSTS-2023",
-        "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022"
+        "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022",
+        "YATRA-MH-AUTHORISED-HCF-2026"
       ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "facility_candidate",
       "measure_class": "facility_directory",
-      "status": "partial_historical_and_administrative_baseline",
+      "status": "partial_historical_and_2026_official_administrative_directory_corroborated",
       "contains_person_level_data": false,
       "aggregation_policy": "The ten named records are a source-backed subset, not a complete current inventory. Keep aggregate CHC counts separate from named records; null bed values mean not verified, not zero. No map marker until coordinates are independently verified."
     },
@@ -293,6 +294,22 @@
       "status": "partial_named_roster_not_complete_inventory",
       "contains_person_level_data": false,
       "aggregation_policy": "Do not interpret CHO roster as proof of current facility operation. Keep 377 district aggregate separate from partial named list. No coordinates or map markers until independently verified."
+    },
+    {
+      "dataset_id": "nanded-subcentre-cho-vacancy-2026",
+      "title": "Nanded Ayushman Arogya Mandir Sub-Centre CHO vacancy locations (November 2026)",
+      "source_ids": [
+        "NHM-MH-AAM-SC-VACANCY-2026",
+        "NHM-NANDED-CHO-VACANCY-SC-2025",
+        "MOHFW-RHS-2022-23"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility_candidate",
+      "measure_class": "staffing_vacancy_roster",
+      "status": "39_nanded_rows_extracted_and_crosswalked_to_2025_partial_register",
+      "contains_person_level_data": false,
+      "aggregation_policy": "The 39 entries are CHO vacancies for counselling, not a complete Sub-Centre census or facility closure list. Keep separate from the 377 district functional Sub-Centre count (2023-03-31). No coordinates or map markers without independent location verification."
     }
   ]
 }

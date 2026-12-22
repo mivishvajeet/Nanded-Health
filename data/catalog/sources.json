@@ -1073,6 +1073,44 @@
         "Printed pages 132 and 135"
       ],
       "notes": "Historical master list indexed on a third-party document mirror. Use only for reconciliation, not as a current authoritative directory."
+    },
+    {
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "publisher": "National Health Mission, Public Health Department, Government of Maharashtra",
+      "title": "District-wise vacant Ayushman Arogya Mandir (Sub-Centre) positions for CHO counselling",
+      "landing_url": "https://cdnbbs.s3waas.gov.in/s3f3ac63c91272f19ce97c7397825cc15f/uploads/2026/11/20261121343976682.pdf",
+      "source_type": "official_state_staffing_vacancy_roster",
+      "publication_date": "2026-11",
+      "geography_level": [
+        "district",
+        "taluka",
+        "parent_phc",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "39_nanded_vacancy_rows_extracted",
+      "verified_locators": [
+        "PDF pages 17–18"
+      ],
+      "notes": "Lists district, taluka, PHC, Sub-Centre and CHO vacancy status for counselling. Nanded extract has 39 rows. Vacancy status is for CHO counselling and does not establish facility closure, overall staffing or operational status; not a complete Sub-Centre census."
+    },
+    {
+      "source_id": "YATRA-MH-AUTHORISED-HCF-2026",
+      "publisher": "Jammu and Kashmir Shri Amarnathji Shrine Board (Maharashtra State authorised-doctor annexure)",
+      "title": "List of authorised doctors and designated health institutions for Yatra 2026 — Maharashtra",
+      "landing_url": "https://jksasb.nic.in/Yatra%202026/Doctors_List/maharashtra.pdf",
+      "source_type": "official_state_health_institution_directory",
+      "publication_date": "2026-04",
+      "geography_level": [
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "21_nanded_hospital_institutions_extracted",
+      "verified_locators": [
+        "PDF rows 197–217; printed annexure page 9"
+      ],
+      "notes": "The Maharashtra annexure names a District Hospital, nine Sub-District Hospitals and eleven Rural Hospitals in Nanded and designates responsible medical-superintendent/civil-surgeon roles. This is an authorised-doctor directory, not a comprehensive facility census or facility inspection. Use as current administrative corroboration only; do not infer services, beds, coordinates or current operation."
     }
   ]
 }
