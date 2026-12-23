@@ -300,7 +300,7 @@ export function HomePage({ lang, theme }: HomePageProps) {
     { route: "map", en: "Interactive Map", mr: "नकाशा", meta: "16 talukas · 1,588 villages" },
     { route: "indicators", en: "Health Indicators", mr: "आरोग्य निर्देशक", meta: "104 NFHS-5 vs MH & India" },
     { route: "facilities", en: "Infrastructure", mr: "आरोग्य सुविधा", meta: `${FACILITIES_DOC.mapped_count} mapped facilities` },
-    { route: "diseases", en: "Disease & IDSP", mr: "रोग व निगराणी", meta: `${curatedDiseaseEvents.length} bulletins (2021–26)` },
+    { route: "diseases", en: "Disease & IDSP", mr: "रोग व निगराणी", meta: `${curatedDiseaseEvents.length} bulletins (2010–26)` },
     { route: "nutrition", en: "Anganwadi & Nutrition", mr: "अंगणवाडी व पोषण", meta: `${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} centres` },
     { route: "education", en: "Medical Education", mr: "वैद्यकीय शिक्षण", meta: "GMC, Ayurved, Dental & more" },
     { route: "case-studies", en: "Flagship Case Study", mr: "केस स्टडी", meta: "7 interactive chapters" },
@@ -460,7 +460,7 @@ export function HomePage({ lang, theme }: HomePageProps) {
           <p className="nh-dateline">
             <span>{FACILITIES_DOC.cross_repaired_count} broken pins repaired</span>
             <span>·</span>
-            <span>{curatedDiseaseEvents.length} IDSP PDFs read (2021–26)</span>
+            <span>{curatedDiseaseEvents.length} IDSP PDFs read (2010–26)</span>
             <span>·</span>
             <span>{awcGeo ? "4,121 Anganwadi points live" : "streaming 4,121 Anganwadis…"}</span>
           </p>
@@ -469,7 +469,11 @@ export function HomePage({ lang, theme }: HomePageProps) {
         <div className="nh-hero-map-plate">
           <div className="nh-plate-head">
             <span>FIG. 01 · NANDED DISTRICT · WGS84</span>
-            <span>{awcGeo ? "4,626 POINTS LIVE" : "505 FACILITIES"}</span>
+            <span>
+              {awcGeo
+                ? `${(FACILITIES_DOC.mapped_count + ANGANWADI_DOC.verified_in_nanded_talukas).toLocaleString("en-IN")} POINTS LIVE`
+                : `${FACILITIES_DOC.mapped_count} FACILITIES`}
+            </span>
           </div>
           <div className="nh-hero-map">
             <DistrictPointCloud
@@ -605,8 +609,8 @@ export function HomePage({ lang, theme }: HomePageProps) {
       </section>
 
       {/* =================================================================
-          3. FOUR-MAP STICKY STORY: Real Boundaries → 4,626 Points →
-             112 Repair Arcs → 8 Village-Joined Outbreaks
+          3. FOUR-MAP STICKY STORY: Real Boundaries → Care Footprint →
+             Repair Arcs → Village-Joined Outbreaks
          ================================================================= */}
       <div className="nh-why">
         <p className="nh-eyebrow-mono">{lang === "en" ? "SCROLL TO EXPLORE · REAL WGS84 GEOMETRY" : "स्क्रोल करा · मूळ WGS84 नकाशा"}</p>
@@ -631,8 +635,8 @@ export function HomePage({ lang, theme }: HomePageProps) {
             },
             {
               k: "STEP 02 · FULL CARE FOOTPRINT",
-              h: "4,626 real points on one canvas",
-              p: "505 healthcare facilities (hospitals, PHCs, Sub-Centres, Urban Centres, blood banks) layered over 4,121 verified ICDS Anganwadi nutrition centres.",
+              h: `${(FACILITIES_DOC.mapped_count + ANGANWADI_DOC.verified_in_nanded_talukas).toLocaleString("en-IN")} real points on one canvas`,
+              p: `${FACILITIES_DOC.mapped_count} healthcare facilities (hospitals, PHCs, Sub-Centres, Urban Centres, blood banks) layered over ${ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")} verified ICDS Anganwadi nutrition centres.`,
               fig: "48 out-of-district Anganwadi geocodes excluded",
             },
             {
@@ -643,7 +647,7 @@ export function HomePage({ lang, theme }: HomePageProps) {
             },
             {
               k: "STEP 04 · DISEASE SURVEILLANCE",
-              h: `${joinedEventCount} village-joined IDSP bulletins (2021–26)`,
+              h: `${joinedEventCount} village-joined IDSP bulletins (2010–26)`,
               p: "Proportional rings mark reported episode counts across 12 talukas — from Digras Kh. (250) and Shimpala (121) to Harbal P.K. (15) and Elegaon (10). Unresolved records stay unmapped.",
               fig: "Episodes ≠ annual incidence · lab positives kept separate",
               link: { label: `Inspect all ${curatedDiseaseEvents.length} IDSP records →`, route: "diseases" as AppRoute },
@@ -692,7 +696,7 @@ export function HomePage({ lang, theme }: HomePageProps) {
           />
           <div className="nh-stage-label">
             {storyStep === 0 && "01 / 04 · 16 talukas · 1,588 villages"}
-            {storyStep === 1 && "02 / 04 · 4,626 mapped care points"}
+            {storyStep === 1 && `02 / 04 · ${(FACILITIES_DOC.mapped_count + ANGANWADI_DOC.verified_in_nanded_talukas).toLocaleString("en-IN")} mapped care points`}
             {storyStep === 2 && `03 / 04 · ${FACILITIES_DOC.cross_repaired_count} repair vectors`}
             {storyStep === 3 && `04 / 04 · ${joinedEventCount} village-joined IDSP bulletins`}
           </div>

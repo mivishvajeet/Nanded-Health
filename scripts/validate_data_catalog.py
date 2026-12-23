@@ -310,6 +310,31 @@ def main() -> int:
                 require(forbidden not in p, f"support point #{idx}: privacy-sensitive field {forbidden} leaked", errors)
         support_count = len(pts)
 
+    yatra_path = FACILITIES / "nanded-2026-authorised-health-institutions.json"
+    if yatra_path.exists():
+        y_doc = load_json(yatra_path)
+        require(y_doc.get("source_id") in source_id_set, "nanded-2026-authorised-health-institutions.json: unknown source_id", errors)
+        y_recs = y_doc.get("records", [])
+        require(len(y_recs) == y_doc.get("record_count") == 21, f"nanded-2026-authorised-health-institutions.json: expected 21 records, got {len(y_recs)}", errors)
+        for r in y_recs:
+            require(r.get("taluka") is None, f"yatra {r.get('facility_id')}: unstated taluka must stay null", errors)
+            require(r.get("map_eligibility") is False and r.get("coordinates") is None, f"yatra {r.get('facility_id')}: must not map without verified coords", errors)
+
+    cho26_path = FACILITIES / "nanded-subcentre-cho-vacancy-2026.json"
+    if cho26_path.exists():
+        c_doc = load_json(cho26_path)
+        require(c_doc.get("source_id") in source_id_set, "nanded-subcentre-cho-vacancy-2026.json: unknown source_id", errors)
+        c_recs = c_doc.get("records", [])
+        require(len(c_recs) == c_doc.get("record_count") == 39, f"nanded-subcentre-cho-vacancy-2026.json: expected 39 records, got {len(c_recs)}", errors)
+        for r in c_recs:
+            require(r.get("map_eligibility") is False and r.get("coordinates") is None, f"cho26 {r.get('record_id')}: must not map without verified coords", errors)
+
+    recon25_path = FACILITIES / "subcentre-cho-map-reconciliation.json"
+    if recon25_path.exists():
+        r_doc = load_json(recon25_path)
+        r_recs = r_doc.get("records", [])
+        require(len(r_recs) == r_doc.get("comparison", {}).get("roster_count") == 39, f"subcentre-cho-map-reconciliation.json: expected 39 records, got {len(r_recs)}", errors)
+
     if errors:
         print("DATA CATALOG VALIDATION FAILED")
         for error in errors:
