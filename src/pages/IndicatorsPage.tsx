@@ -4,6 +4,8 @@ import {
   BarChart,
   CartesianGrid,
   Legend,
+  Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -11,7 +13,50 @@ import {
 } from "recharts";
 import { AlertCircle, ArrowUpRight, ChevronDown, Search } from "lucide-react";
 import { getDeltaTone, NFHS_DOC, NFHS_INDICATORS } from "../lib/indicators";
+import nfhs6Raw from "../../data/curated/indicators/nfhs6-nanded-provisional.json";
 import type { Lang, NfhsGroup, NfhsIndicator } from "../types/atlas";
+
+interface Nfhs6IndicatorRow {
+  num: number;
+  category: string;
+  label: string;
+  polarity: string;
+  nfhs6_2023_24: number | null;
+  nfhs6_raw: string;
+  nfhs5_in_nfhs6_sheet: number | null;
+  nfhs5_raw: string;
+  delta_pts: number | null;
+  small_sample_flag: boolean;
+  boundary_change_single_round: boolean;
+  discrepancy_note: string | null;
+}
+
+interface FourRoundRow {
+  indicator: string;
+  section: string;
+  mh: Record<string, number | null | undefined>;
+  india: Record<string, number | null | undefined>;
+}
+
+const NFHS6_ROWS = nfhs6Raw.indicators as Nfhs6IndicatorRow[];
+const FOUR_ROUND_ROWS = nfhs6Raw.state_india_four_round_benchmarks as FourRoundRow[];
+const NFHS6_KEY_NUMS = [30, 33, 35, 36, 44, 68, 69, 70, 71, 77, 80, 83, 86];
+const NFHS6_SHORT_LABELS: Record<number, string> = {
+  30: "4+ ANC visits",
+  33: "IFA 180+ days",
+  35: "Inst. births",
+  36: "Govt. births",
+  44: "Full vacc.",
+  68: "Stunting (<5)",
+  69: "Wasting (<5)",
+  70: "Sev. wasting",
+  71: "Underweight",
+  77: "Sugar >140 (W)",
+  80: "Sugar >140 (M)",
+  83: "High BP (W)",
+  86: "High BP (M)",
+};
+const NFHS6_DEFAULT_TREND = "Children under 5 stunted (%)";
 
 interface IndicatorsPageProps {
   lang: Lang;
@@ -108,6 +153,62 @@ export function IndicatorsPage({ lang }: IndicatorsPageProps) {
   const [yearMode, setYearMode] = useState<YearMode>("2019-21");
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState<number | null>(81);
+  const [nfhs6Query, setNfhs6Query] = useState("");
+  const [showAllNfhs6, setShowAllNfhs6] = useState(false);
+  const [trendIndicator, setTrendIndicator] = useState<string>(
+    FOUR_ROUND_ROWS.some((r) => r.indicator === NFHS6_DEFAULT_TREND)
+      ? NFHS6_DEFAULT_TREND
+      : (FOUR_ROUND_ROWS[0]?.indicator ?? "")
+  );
+
+  const nfhs6ChartData = useMemo(
+    () =>
+      NFHS6_KEY_NUMS.map((num) => NFHS6_ROWS.find((r) => r.num === num))
+        .filter((r): r is Nfhs6IndicatorRow => Boolean(r))
+        .map((r) => ({
+          num: r.num,
+          short: NFHS6_SHORT_LABELS[r.num] ?? r.label.slice(0, 14),
+          full: r.label,
+          "NFHS-5 (2019–21)": r.nfhs5_in_nfhs6_sheet,
+          "NFHS-6 (2023–24)": r.nfhs6_2023_24,
+          delta: r.delta_pts,
+        })),
+    []
+  );
+
+  const nfhs6FilteredRows = useMemo(() => {
+    const q = nfhs6Query.trim().toLowerCase();
+    const list = NFHS6_ROWS.filter((r) => {
+      if (!q) return true;
+      return `${r.label} ${r.category} ${r.discrepancy_note ?? ""}`.toLowerCase().includes(q);
+    });
+    return showAllNfhs6 || q ? list : list.slice(0, 20);
+  }, [nfhs6Query, showAllNfhs6]);
+
+  const activeTrendRow = useMemo(
+    () => FOUR_ROUND_ROWS.find((r) => r.indicator === trendIndicator) ?? FOUR_ROUND_ROWS[0],
+    [trendIndicator]
+  );
+
+  const trendSeries = useMemo(() => {
+    if (!activeTrendRow) return [];
+    const rounds: ("NFHS-3" | "NFHS-4" | "NFHS-5" | "NFHS-6")[] = [
+      "NFHS-3",
+      "NFHS-4",
+      "NFHS-5",
+      "NFHS-6",
+    ];
+    return rounds.map((round) => ({
+      round,
+      Maharashtra: activeTrendRow.mh[round] ?? null,
+      India: activeTrendRow.india[round] ?? null,
+    }));
+  }, [activeTrendRow]);
+
+  const insuranceDiscrepancy = useMemo(
+    () => NFHS6_ROWS.find((r) => r.discrepancy_note),
+    []
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -282,9 +383,9 @@ export function IndicatorsPage({ lang }: IndicatorsPageProps) {
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="Nanded" fill="#1d4d3a" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = chartRows[idx]; if (r) setExpanded(r.num); }} />
-                <Bar dataKey="Maharashtra" fill="#2d5f78" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = chartRows[idx]; if (r) setExpanded(r.num); }} />
-                <Bar dataKey="India" fill="#b8844c" radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = chartRows[idx]; if (r) setExpanded(r.num); }} />
+                <Bar dataKey="Nanded" fill="#1d4d3a" isAnimationActive={false} radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = chartRows[idx]; if (r) setExpanded(r.num); }} />
+                <Bar dataKey="Maharashtra" fill="#2d5f78" isAnimationActive={false} radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = chartRows[idx]; if (r) setExpanded(r.num); }} />
+                <Bar dataKey="India" fill="#b8844c" isAnimationActive={false} radius={[4, 4, 0, 0]} cursor="pointer" onClick={(_bar, idx) => { const r = chartRows[idx]; if (r) setExpanded(r.num); }} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -313,29 +414,7 @@ export function IndicatorsPage({ lang }: IndicatorsPageProps) {
                 : `१०० पैकी सुमारे ${Math.round(vals.nanded)}`
               : null;
 
-          const chartRows = useMemo(
-    () =>
-      filtered
-        .filter((ind) => !ind.suppressed && ind.unit === "%" && getVals(ind).nanded !== null)
-        .slice(0, 8)
-        .map((ind) => {
-          const vals = getVals(ind);
-          const rawShort = (EXPLANATIONS[ind.num]?.plainEn ?? ind.label)
-            .replace(/\s*\([^)]*\)/g, "")
-            .slice(0, 22);
-          return {
-            num: ind.num,
-            short: rawShort.length >= 22 ? `${rawShort}…` : rawShort,
-            full: EXPLANATIONS[ind.num]?.plainEn ?? ind.label,
-            Nanded: vals.nanded,
-            Maharashtra: vals.mh,
-            India: vals.india,
-          };
-        }),
-    [filtered, yearMode]
-  );
-
-  return (
+          return (
             <div key={ind.num} className={isOpen ? "ind-item open" : "ind-item"}>
               <button
                 type="button"
@@ -436,6 +515,235 @@ export function IndicatorsPage({ lang }: IndicatorsPageProps) {
           );
         })}
       </div>
+
+      {/* NFHS-6 (2023–24) Provisional Nanded Section */}
+      <section style={{ marginTop: "36px" }} aria-labelledby="nfhs6-heading">
+        <div className="page-header" style={{ marginBottom: "14px" }}>
+          <p className="eyebrow">
+            {lang === "en"
+              ? "PROVISIONAL UPDATE · NFHS-6 (2023–24) · SECONDARY COMPILATION"
+              : "तात्पुरते अद्यतन · NFHS-6 (२०२३–२४) · दुय्यम संकलन"}
+          </p>
+          <h2 id="nfhs6-heading" style={{ fontSize: "1.45rem", margin: "4px 0 8px" }}>
+            {lang === "en"
+              ? "NFHS-6 (2023–24) vs NFHS-5 shifts in Nanded (93 indicators)"
+              : "नांदेडमधील NFHS-6 (२०२३–२४) विरुद्ध NFHS-5 बदल (९३ निर्देशक)"}
+          </h2>
+          <p className="page-lead">
+            {lang === "en"
+              ? "Extracted from nabinpatra007/nfhs6-district-data-india — an independent compilation of IIPS PDFs. Not an official primary IIPS release. Rows are matched by indicator definition (never by row number, as NFHS-6 renumbered items and omitted anaemia modules)."
+              : "ही स्वतंत्र दुय्यम संकलन फाइल असून अधिकृत IIPS PDF पडताळणी बाकी आहे. NFHS-6 मध्ये अ‍ॅनिमियाचे निर्देशक वगळले आहेत व अनुक्रमांक बदलले आहेत."}
+          </p>
+        </div>
+
+        <div className="warn-banner" style={{ marginBottom: "14px" }}>
+          <AlertCircle size={15} style={{ flexShrink: 0, marginTop: "2px" }} />
+          <div>
+            <strong>Provisional secondary compilation:</strong> {nfhs6Raw.warning}{" "}
+            {insuranceDiscrepancy && (
+              <>
+                <strong>Discrepancy preserved verbatim (#7 Health Insurance):</strong>{" "}
+                {insuranceDiscrepancy.discrepancy_note}
+              </>
+            )}{" "}
+            <a href="https://github.com/nabinpatra007/nfhs6-district-data-india" target="_blank" rel="noreferrer" className="inline-link">
+              Source repository <ArrowUpRight size={12} />
+            </a>
+          </div>
+        </div>
+
+        <div className="viz-card">
+          <div className="viz-card-head">
+            <div>
+              <h3>
+                {lang === "en"
+                  ? "Key Nanded shifts: NFHS-5 (2019–21) → NFHS-6 (2023–24)"
+                  : "नांदेडमधील प्रमुख बदल: NFHS-5 → NFHS-6"}
+              </h3>
+              <p>
+                {lang === "en"
+                  ? "13 matched percentage indicators from the provisional sheet (4+ ANC jumped +22.2 pts; IFA 180d +24.0 pts; full vaccination fell −6.2 pts; adult sugar & BP rose across both sexes)."
+                  : "निवक १३ टक्केवारी निर्देशकांची तुलना (प्राथमिक PDF पडताळणी बाकी)."}
+              </p>
+            </div>
+          </div>
+          <div style={{ width: "100%", height: 310 }}>
+            <ResponsiveContainer>
+              <BarChart data={nfhs6ChartData} margin={{ top: 8, right: 16, left: -8, bottom: 48 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
+                <XAxis
+                  dataKey="short"
+                  tick={{ fill: "var(--ed-ink-soft)", fontSize: 10.5 }}
+                  interval={0}
+                  angle={-28}
+                  textAnchor="end"
+                  height={64}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis domain={[0, 100]} unit="%" tick={{ fill: "var(--ed-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <Tooltip
+                  content={({ active, payload }) => {
+                    if (!active || !payload?.length) return null;
+                    const row = payload[0].payload as {
+                      full: string;
+                      delta: number | null;
+                      "NFHS-5 (2019–21)": number | null;
+                      "NFHS-6 (2023–24)": number | null;
+                    };
+                    return (
+                      <div className="recharts-custom-tip">
+                        <strong>{row.full}</strong>
+                        <div className="tip-row"><span><i style={{ background: "#2d5f78" }} />NFHS-5 (in sheet)</span><b>{row["NFHS-5 (2019–21)"] ?? "—"}%</b></div>
+                        <div className="tip-row"><span><i style={{ background: "#b44527" }} />NFHS-6 (provisional)</span><b>{row["NFHS-6 (2023–24)"] ?? "—"}%</b></div>
+                        {row.delta !== null && (
+                          <div className="tip-hint">Change: {row.delta > 0 ? `+${row.delta}` : row.delta} pct pts</div>
+                        )}
+                      </div>
+                    );
+                  }}
+                />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Bar dataKey="NFHS-5 (2019–21)" fill="#2d5f78" isAnimationActive={false} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="NFHS-6 (2023–24)" fill="#b44527" isAnimationActive={false} radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* 4-Round Maharashtra & India Trend Picker */}
+        <div className="viz-card" style={{ marginTop: "16px" }}>
+          <div className="viz-card-head" style={{ flexWrap: "wrap", gap: "10px" }}>
+            <div>
+              <h3>
+                {lang === "en"
+                  ? "Maharashtra & India 4-Round Trend (NFHS-3 → NFHS-6)"
+                  : "महाराष्ट्र व भारत ४-फेरी कल (NFHS-3 ते NFHS-6)"}
+              </h3>
+              <p>
+                {lang === "en"
+                  ? `Harmonized state/national series (74 indicators · Pakhare et al., Zenodo DOI 10.5281/zenodo.20460014). State/India only — not Nanded district.`
+                  : "फक्त महाराष्ट्र व भारत पातळीवरील सुसंगत मालिका (नांदेड जिल्हा नाही)."}
+              </p>
+            </div>
+            <select
+              className="cat-select"
+              aria-label="Select 4-round benchmark indicator"
+              value={trendIndicator}
+              onChange={(e) => setTrendIndicator(e.target.value)}
+              style={{ maxWidth: "360px" }}
+            >
+              {FOUR_ROUND_ROWS.map((r) => (
+                <option key={r.indicator} value={r.indicator}>
+                  {r.indicator}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div style={{ width: "100%", height: 240 }}>
+            <ResponsiveContainer>
+              <LineChart data={trendSeries} margin={{ top: 8, right: 24, left: -4, bottom: 8 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
+                <XAxis dataKey="round" tick={{ fill: "var(--ed-ink-soft)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fill: "var(--ed-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <Tooltip
+                  content={({ active, payload, label }) => {
+                    if (!active || !payload?.length) return null;
+                    return (
+                      <div className="recharts-custom-tip">
+                        <strong>{label} — {activeTrendRow?.indicator}</strong>
+                        {payload.map((p, i) => (
+                          <div key={i} className="tip-row">
+                            <span><i style={{ background: p.color ?? "#1d4d3a" }} />{p.name}</span>
+                            <b>{p.value ?? "—"}</b>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  }}
+                />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <Line type="monotone" dataKey="Maharashtra" stroke="#1d4d3a" strokeWidth={2.5} dot={{ r: 4 }} isAnimationActive={false} connectNulls />
+                <Line type="monotone" dataKey="India" stroke="#b8844c" strokeWidth={2.5} strokeDasharray="5 4" dot={{ r: 4 }} isAnimationActive={false} connectNulls />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="micro-note" style={{ marginTop: "6px", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "8px" }}>
+            <span>Section: {activeTrendRow?.section} · Null rounds indicate indicator was not collected in that survey round.</span>
+            <a href="https://doi.org/10.5281/zenodo.20460014" target="_blank" rel="noreferrer" className="inline-link">
+              Zenodo DOI 10.5281/zenodo.20460014 <ArrowUpRight size={12} />
+            </a>
+          </div>
+        </div>
+
+        {/* Searchable Provisional 93-Row Table */}
+        <div className="table-card" style={{ marginTop: "16px", padding: "14px 16px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap", marginBottom: "10px" }}>
+            <strong style={{ fontSize: "0.95rem" }}>
+              {lang === "en"
+                ? `Provisional Nanded NFHS-6 register (${NFHS6_ROWS.length} rows)`
+                : `तात्पुरती नांदेड NFHS-6 यादी (${NFHS6_ROWS.length} ओळी)`}
+            </strong>
+            <label className="nfhs-search" style={{ maxWidth: "300px" }}>
+              <Search size={14} />
+              <input
+                value={nfhs6Query}
+                onChange={(e) => setNfhs6Query(e.target.value)}
+                placeholder={lang === "en" ? "Filter NFHS-6 rows…" : "ओळी शोधा…"}
+              />
+            </label>
+          </div>
+          <div style={{ overflowX: "auto" }}>
+            <table className="clean-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Indicator (provisional sheet wording)</th>
+                  <th>NFHS-5 (sheet)</th>
+                  <th>NFHS-6 (2023–24)</th>
+                  <th>Δ pts</th>
+                </tr>
+              </thead>
+              <tbody>
+                {nfhs6FilteredRows.map((r) => (
+                  <tr key={r.num}>
+                    <td><code>{r.num}</code></td>
+                    <td>
+                      <div>{r.label}</div>
+                      {r.discrepancy_note && (
+                        <small className="nfhs-warn" style={{ display: "inline-flex", marginTop: "3px" }}>
+                          <AlertCircle size={11} /> {r.discrepancy_note}
+                        </small>
+                      )}
+                      {r.small_sample_flag && (
+                        <small className="muted-cell" style={{ display: "block" }}>Small-sample / suppressed raw cell (* or —)</small>
+                      )}
+                    </td>
+                    <td>{r.nfhs5_in_nfhs6_sheet ?? r.nfhs5_raw}</td>
+                    <td><strong>{r.nfhs6_2023_24 ?? r.nfhs6_raw}</strong></td>
+                    <td>
+                      {r.delta_pts !== null ? (
+                        <span className={`verdict-chip ${r.polarity === "higher_better" ? (r.delta_pts >= 0 ? "good" : "bad") : r.polarity === "lower_better" ? (r.delta_pts <= 0 ? "good" : "bad") : "neutral"}`}>
+                          {r.delta_pts > 0 ? `+${r.delta_pts}` : r.delta_pts}
+                        </span>
+                      ) : "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {!nfhs6Query.trim() && (
+            <div style={{ marginTop: "10px", textAlign: "center" }}>
+              <div className="ed-toggle-pair" style={{ display: "inline-flex" }}>
+                <button type="button" className={showAllNfhs6 ? "active" : ""} onClick={() => setShowAllNfhs6((v) => !v)}>
+                  {showAllNfhs6 ? "Show first 20 rows" : `Expand all ${NFHS6_ROWS.length} rows`}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

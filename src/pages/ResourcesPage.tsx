@@ -81,11 +81,12 @@ function categorise(src: SourceRecord): Exclude<ResourceCat, "all"> {
   const id = src.source_id.toUpperCase();
   const txt = `${src.source_id} ${src.title} ${src.publisher}`.toLowerCase();
   if (id.includes("IDSP")) return "disease";
+  if (id.includes("PUBMED")) return "research";
   if (id.includes("ANGANWADI") || id.includes("ICDS")) return "nutrition";
   if (id.includes("IFPRI")) return "research";
   if (id.includes("GMC") || id.includes("GAC") || id.includes("AISHE") || id.includes("COLLEGES")) return "education";
   if (id.includes("OPENFREEMAP")) return "basemap";
-  if (id.includes("CENSUS") || id.includes("LGD") || id.includes("DATAMEET") || id.includes("BOUNDAR") || id.includes("SOI")) return "census";
+  if (id.includes("CENSUS") || id.includes("LGD") || id.includes("DATAMEET") || id.includes("BOUNDAR") || (id.includes("SOI") && !id.includes("VET"))) return "census";
   if (id.includes("NFHS") || id.includes("RHS") || id.includes("HMIS") || txt.includes("survey")) return "statistics";
   if (id.includes("NANDED-GOV") || txt.includes("collector") || txt.includes("district administration")) return "admin";
   return "infrastructure";
@@ -221,6 +222,7 @@ export function ResourcesPage({ lang }: { lang: Lang }) {
                 />
                 <Bar
                   dataKey="count"
+                  isAnimationActive={false}
                   radius={[5, 5, 0, 0]}
                   cursor="pointer"
                   onClick={(_bar, idx) => {

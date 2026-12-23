@@ -307,6 +307,66 @@
       "status": "verified_primary_pdf_transcribed",
       "contains_person_level_data": false,
       "aggregation_policy": "Nanded counts come strictly from printed p. 104 (as on 31 Mar 2023). HR and bed tables (pp. 134, 139, 150, 160) are Maharashtra state & India totals only and must never be distributed to Nanded talukas or villages."
+    },
+    {
+      "dataset_id": "nfhs6-nanded-provisional-2023-24",
+      "title": "NFHS-6 (2023–24) Provisional Nanded District + 4-Round MH/India Trends",
+      "source_ids": [
+        "NFHS6-PATRA-DISTRICT-CSV-2026",
+        "NFHS3TO6-PAKHARE-AIIMS-2026"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "district_and_state",
+      "measure_class": "survey_indicators",
+      "status": "provisional_secondary_compilation",
+      "contains_person_level_data": false
+    },
+    {
+      "dataset_id": "nanded-hmis-fy2017-19-provisional",
+      "title": "Nanded Historical HMIS Activity Indicators (FY 2017–18 & 2018–19 Apr–Dec)",
+      "source_ids": [
+        "DHAVALPOTDAR-MH-HMIS-2018-19"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "district",
+      "measure_class": "hospital_and_rch_activity",
+      "status": "historical_provisional",
+      "contains_person_level_data": false
+    },
+    {
+      "dataset_id": "gmc-nanded-rti-and-bloodbank-2025-26",
+      "title": "Dr. S.C. GMC Nanded — RTI Budget (FY23–25), Citizen Charter & Blood Bank License (2026–31)",
+      "source_ids": [
+        "GMC-NANDED-BLOODBANK-LICENSE-2026-31",
+        "GMC-NANDED-RTI-COLLEGE-2025",
+        "GMC-NANDED-RTI-HOSPITAL-2025",
+        "GMC-NANDED-CITIZEN-CHARTER"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility",
+      "measure_class": "governance_budget_and_licensing",
+      "status": "verified_primary_pdf_transcribed",
+      "contains_person_level_data": false
+    },
+    {
+      "dataset_id": "nanded-support-wash-context-layers",
+      "title": "Nanded WASH, Waste, Veterinary, Tribal School & Child-Care Context Layers",
+      "source_ids": [
+        "RAMSERAPH-SOI-VET-HOSPITALS",
+        "RAMSERAPH-SBM-TOILETS",
+        "RAMSERAPH-SBM-WASTE",
+        "RAMSERAPH-TRIBAL-SCHOOLS",
+        "RAMSERAPH-GATISHAKTI-CCI"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "point_verified_in_taluka",
+      "measure_class": "wash_one_health_and_context",
+      "status": "spatially_verified_in_taluka",
+      "contains_person_level_data": false
     }
   ]
 }

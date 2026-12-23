@@ -1624,6 +1624,321 @@
         "PDF page 6"
       ],
       "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "NFHS6-PATRA-DISTRICT-CSV-2026",
+      "publisher": "N. K. Patra (GitHub secondary compilation from IIPS PDFs)",
+      "title": "NFHS-6 (2023–24) Provisional District-Level Data — Maharashtra (Nanded)",
+      "landing_url": "https://github.com/nabinpatra007/nfhs6-district-data-india",
+      "source_type": "secondary_transcribed_survey_table",
+      "publication_date": "2026-09",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "open_github_compilation",
+      "verification_status": "provisional_secondary_compilation",
+      "notes": "93 Nanded indicators parsed from IIPS NFHS-6 PDFs. Health insurance NFHS-5 shows 18.8% vs 15.7% in our primary NFHS-5 file; flagged verbatim pending IIPS primary PDF verification."
+    },
+    {
+      "source_id": "NFHS3TO6-PAKHARE-AIIMS-2026",
+      "publisher": "A. Pakhare & A. Joshi (AIIMS Bhopal) · Zenodo CC-BY-4.0",
+      "title": "NFHS India Explorer — Harmonised NFHS-3 to NFHS-6 State & India Database",
+      "landing_url": "https://doi.org/10.5281/zenodo.20460014",
+      "source_type": "secondary_harmonized_database",
+      "publication_date": "2026-08",
+      "geography_level": [
+        "state",
+        "national"
+      ],
+      "reuse_status": "cc_by_4_0",
+      "verification_status": "verified_secondary_harmonized",
+      "notes": "74 Maharashtra & India Total/Urban/Rural indicators across 2005–06, 2015–16, 2019–21, and 2023–24. State/India level only."
+    },
+    {
+      "source_id": "GMC-NANDED-BLOODBANK-LICENSE-2026-31",
+      "publisher": "CDSCO & Maharashtra FDA (Form 26G)",
+      "title": "Dr. S.C. GMC Nanded Blood Centre Licence Renewal (BBF28C2025MH000072, 2026–2031)",
+      "landing_url": "https://drscgmcnanded.in/storage/uploads/pdf/licence-renewal-26-31-495fef3d061db2b94d7baa3b8c761d57.pdf",
+      "source_type": "official_regulatory_license_pdf",
+      "publication_date": "2026-07-07",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "notes": "Valid 22 Jan 2026 to 21 Jan 2031. Authorizes Whole Blood, PRBC, FFP, Platelet Concentrate, SDP & Plasma Apheresis. 16 technical staff (aggregate only; personal names omitted)."
+    },
+    {
+      "source_id": "GMC-NANDED-RTI-COLLEGE-2025",
+      "publisher": "Dr. Shankarrao Chavan GMC, Vishnupuri, Nanded",
+      "title": "Section 4(1)(b) 17-Point RTI Manual — College Side (Mar 2025)",
+      "landing_url": "https://drscgmcnanded.in/storage/uploads/pdf/17-babi-mahiti-college-side-new-e4d2d9b11cae1dbfbfbdf157b8f7e845.pdf",
+      "source_type": "official_rti_disclosure_pdf",
+      "publication_date": "2025-03",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "notes": "143-page Marathi manual; pp. 129–132 visually transcribed for FY 2023–24 full-year & FY 2024–25 Apr–Nov budget/expenditure (₹87.62 cr / ₹81.04 cr; ₹81.56L to Haffkine; ₹0 Sickle Cell spend)."
+    },
+    {
+      "source_id": "GMC-NANDED-RTI-HOSPITAL-2025",
+      "publisher": "Dr. Shankarrao Chavan GMC & Hospital, Vishnupuri, Nanded",
+      "title": "Section 4(1)(b) 17-Point RTI Manual — Hospital Side (Apr 2025)",
+      "landing_url": "https://drscgmcnanded.in/storage/uploads/pdf/17-babi-hospital-ace06631cc01f19f1e58ae2d451a5b25.pdf",
+      "source_type": "official_rti_disclosure_pdf",
+      "publication_date": "2025-04",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "notes": "205-page Marathi manual; personal staff & salary rows excluded for privacy."
+    },
+    {
+      "source_id": "GMC-NANDED-CITIZEN-CHARTER",
+      "publisher": "Dr. Shankarrao Chavan GMC & Hospital, Nanded",
+      "title": "24x7 Citizen Charter (Services & Contacts)",
+      "landing_url": "https://drscgmcnanded.in/storage/uploads/pdf/citizen-charter-24-7-fd23ee215eb3525b88db9db739be012d.pdf",
+      "source_type": "official_citizen_charter_pdf",
+      "publication_date": "2025",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "notes": "100-page charter; pp. 1–2 disclose Dean (02462-229274), Emergency (02462-235712/13), 24x7 lab/radiology/blood bank, generator/UPS."
+    },
+    {
+      "source_id": "DHAVALPOTDAR-MH-HMIS-2018-19",
+      "publisher": "Secondary GitHub mirror of Maharashtra HMIS",
+      "title": "Performance of Key HMIS Indicators for Maharashtra (FY 2018–19 Apr–Dec provisional)",
+      "landing_url": "https://github.com/dhavalpotdar/Analyzing-HMIS-Data-Maharashtra",
+      "source_type": "secondary_hmis_workbook",
+      "publication_date": "2019",
+      "geography_level": [
+        "state",
+        "district"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "historical_provisional_workbook",
+      "notes": "54 Nanded vs Maharashtra indicators extracted (OPD 2.20M, IPD 164k, deliveries 48.4k, surgeries, infant/maternal deaths). Flagged: FBMDR=0 & hysterectomy 26.3% -> 0.1% shift."
+    },
+    {
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS",
+      "publisher": "NCOG / Survey of India (via ramSeraph GeoParquet)",
+      "title": "Veterinary Hospitals clipped to Nanded LGD talukas",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "55 veterinary hospitals clipped strictly inside Nanded 16 LGD talukas (One Health / zoonotic context)."
+    },
+    {
+      "source_id": "RAMSERAPH-SBM-TOILETS",
+      "publisher": "Swachh Bharat Mission (via ramSeraph GeoParquet)",
+      "title": "Community & Public Toilets clipped to Nanded LGD talukas",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/urban-sanitation",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "87 SBM public/community toilets clipped strictly inside Nanded 16 LGD talukas."
+    },
+    {
+      "source_id": "RAMSERAPH-SBM-WASTE",
+      "publisher": "Swachh Bharat Mission (via ramSeraph GeoParquet)",
+      "title": "Dumpsites, Landfills & Waste Processing Plants — Nanded",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/urban-sanitation",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "16 dumpsites, 15 landfills & 95 waste processing plants clipped strictly inside Nanded LGD talukas."
+    },
+    {
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS",
+      "publisher": "Bharatmaps (via ramSeraph GeoParquet)",
+      "title": "Tribal Welfare Schools clipped to Nanded LGD talukas",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/education",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "16 tribal welfare schools inside Nanded LGD talukas (residential-school outbreak surveillance context)."
+    },
+    {
+      "source_id": "RAMSERAPH-GATISHAKTI-CCI",
+      "publisher": "PM GatiShakti / WCD (via ramSeraph GeoParquet)",
+      "title": "Child Care Institutes clipped to Nanded LGD talukas",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "1 Child Care Institute inside Nanded LGD talukas (no personal or contact data published)."
+    },
+    {
+      "source_id": "PUBMED-37636191",
+      "publisher": "J Family Med Prim Care (via PubMed / NCBI)",
+      "title": "Nutritional status of reproductive age group women: A community-based study",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/37636191/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2023",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Sahu PC, Ali Inamdar IFA, Purohit L et al.. DOI: 10.4103/jfmpc.jfmpc_1571_22"
+    },
+    {
+      "source_id": "PUBMED-37323752",
+      "publisher": "Indian J Community Med (via PubMed / NCBI)",
+      "title": "Predictors of Mortality among COVID-19 Patients - A Case Control Study at Tertiary Care Center, Nanded (Maharashtra)",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/37323752/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2023",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Gattani PL, Nakel MP, Inamdar IF et al.. DOI: 10.4103/ijcm.ijcm_1495_21"
+    },
+    {
+      "source_id": "PUBMED-30539897",
+      "publisher": "Indian J Public Health (via PubMed / NCBI)",
+      "title": "Depression, anxiety, stress, and stressors among rural adolescents studying in Pune and a rural block of Nanded district of Maharashtra, India",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/30539897/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2018",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Shaikh BM, Doke PP, Gothankar JS. DOI: 10.4103/ijph.IJPH_174_17"
+    },
+    {
+      "source_id": "PUBMED-28770429",
+      "publisher": "Environ Monit Assess (via PubMed / NCBI)",
+      "title": "Impact of urbanization coupled with drought situations on groundwater quality in shallow (basalt) and deeper (granite) aquifers with special reference to fluoride in Nanded-Waghala Municipal Corporation, Nanded District, Maharashtra (India)",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/28770429/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2017",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Pandith M, Kaplay RD, Potdar SS et al.. DOI: 10.1007/s10661-017-6098-9"
+    },
+    {
+      "source_id": "PUBMED-27185977",
+      "publisher": "Niger Med J (via PubMed / NCBI)",
+      "title": "Assessment of maternal risk factors associated with low birth weight neonates at a tertiary hospital, Nanded, Maharashtra",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/27185977/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2016",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Domple VK, Doibale MK, Nair A et al.. DOI: 10.4103/0300-1652.180564"
+    },
+    {
+      "source_id": "PUBMED-26591951",
+      "publisher": "Trop Gastroenterol (via PubMed / NCBI)",
+      "title": "Non-alcoholic fatty liver disease prevalence and associated risk factors--A study from rural sector of Maharashtra",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/26591951/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2015",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Anurag L, Aniket S, Shalik J et al.. DOI: 10.7869/tg.241"
+    },
+    {
+      "source_id": "PUBMED-21528792",
+      "publisher": "J Health Popul Nutr (via PubMed / NCBI)",
+      "title": "Trends in choosing place of delivery and assistance during delivery in Nanded district, Maharashtra, India",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/21528792/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2011",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Pardeshi GS, Dalvi SS, Pergulwar CR et al.. DOI: 10.3329/jhpn.v29i1.7568"
+    },
+    {
+      "source_id": "PUBMED-21727682",
+      "publisher": "Indian J Public Health (via PubMed / NCBI)",
+      "title": "Structural and qualitative evaluation of microscopy and directly observed treatment centers under revised national tuberculosis control programme in Nanded city of Maharashtra",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/21727682/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2011",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Bhagat VM, Gattani PL. DOI: 10.4103/0019-557X.82553"
+    },
+    {
+      "source_id": "PUBMED-21073036",
+      "publisher": "Southeast Asian J Trop Med Public Health (via PubMed / NCBI)",
+      "title": "Factors affecting tuberculosis retreatment defaults in Nanded, India",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/21073036/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2010",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Bhagat VM, Gattani PL."
+    },
+    {
+      "source_id": "PUBMED-15981441",
+      "publisher": "Natl Med J India (via PubMed / NCBI)",
+      "title": "Management of snake-bite in rural Maharashtra: a 10-year experience",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/15981441/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2005",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Punde DP."
     }
   ]
 }

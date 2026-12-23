@@ -17,6 +17,8 @@ import { CATEGORY_LABELS, FACILITIES_DOC, NANDED_FACILITIES } from "../lib/facil
 import { NANDED_TALUKA_FEATURES } from "../lib/geography";
 import { navigateTo } from "../lib/router";
 import rhsCapacity from "../../data/curated/indicators/rhs-2022-23-capacity.json";
+import hmisRaw from "../../data/curated/activity/nanded-hmis-2017-19.json";
+import supportRaw from "../../data/curated/context/nanded-support-layers.json";
 import type { FacilityCategory, Lang } from "../types/atlas";
 
 const CATEGORIES: ("all" | FacilityCategory)[] = [
@@ -70,6 +72,47 @@ export function FacilitiesPage({ lang }: { lang: Lang }) {
   const [taluka, setTaluka] = useState("all");
   const [hrMode, setHrMode] = useState<"counts" | "vacancy">("counts");
   const [bedScope, setBedScope] = useState<"maharashtra" | "india">("maharashtra");
+  const [hmisMode, setHmisMode] = useState<"utilization" | "maternal">("utilization");
+
+  const hmisByNum = useMemo(
+    () => new Map(hmisRaw.indicators.map((i) => [i.num, i])),
+    []
+  );
+
+  const hmisChartData = useMemo(() => {
+    if (hmisMode === "utilization") {
+      return [
+        { label: "Allopathic OPD", "2017–18": hmisByNum.get(170)?.nanded_2017_18 ?? 0, "2018–19 (p)": hmisByNum.get(170)?.nanded_2018_19 ?? 0 },
+        { label: "AYUSH OPD", "2017–18": hmisByNum.get(171)?.nanded_2017_18 ?? 0, "2018–19 (p)": hmisByNum.get(171)?.nanded_2018_19 ?? 0 },
+        { label: "IPD Admissions", "2017–18": hmisByNum.get(169)?.nanded_2017_18 ?? 0, "2018–19 (p)": hmisByNum.get(169)?.nanded_2018_19 ?? 0 },
+        { label: "Dental OPD", "2017–18": hmisByNum.get(180)?.nanded_2017_18 ?? 0, "2018–19 (p)": hmisByNum.get(180)?.nanded_2018_19 ?? 0 },
+      ];
+    }
+    return [
+      { label: "Public deliv.", "2017–18": hmisByNum.get(19)?.nanded_2017_18 ?? 0, "2018–19 (p)": hmisByNum.get(19)?.nanded_2018_19 ?? 0 },
+      { label: "Private deliv.", "2017–18": hmisByNum.get(22)?.nanded_2017_18 ?? 0, "2018–19 (p)": hmisByNum.get(22)?.nanded_2018_19 ?? 0 },
+      { label: "Fully imm. 9–11m", "2017–18": hmisByNum.get(138)?.nanded_2017_18 ?? 0, "2018–19 (p)": hmisByNum.get(138)?.nanded_2018_19 ?? 0 },
+      { label: "Minor ops", "2017–18": hmisByNum.get(175)?.nanded_2017_18 ?? 0, "2018–19 (p)": hmisByNum.get(175)?.nanded_2018_19 ?? 0 },
+      { label: "Major ops", "2017–18": hmisByNum.get(174)?.nanded_2017_18 ?? 0, "2018–19 (p)": hmisByNum.get(174)?.nanded_2018_19 ?? 0 },
+    ];
+  }, [hmisMode, hmisByNum]);
+
+  const supportChartData = useMemo(
+    () =>
+      supportRaw.talukas.map((t) => ({
+        name: t.taluka.replace(" (Khairgaon)", ""),
+        toilets: (t as { public_toilet?: number }).public_toilet ?? 0,
+        waste:
+          ((t as { waste_processing_plant?: number }).waste_processing_plant ?? 0) +
+          ((t as { dumpsite?: number }).dumpsite ?? 0) +
+          ((t as { landfill?: number }).landfill ?? 0),
+        vet: (t as { veterinary_hospital?: number }).veterinary_hospital ?? 0,
+        tribal_cci:
+          ((t as { tribal_welfare_school?: number }).tribal_welfare_school ?? 0) +
+          ((t as { child_care_institute?: number }).child_care_institute ?? 0),
+      })),
+    []
+  );
 
   const baseline = useMemo(() => buildBaselineComparison(), []);
 
@@ -423,6 +466,111 @@ export function FacilitiesPage({ lang }: { lang: Lang }) {
             {amenities.rural_coverage_norms.india.villages_per_chc}).
           </p>
         </div>
+      </div>
+
+      {/* Historical HMIS FY 2017–18 & 2018–19 Apr–Dec Provisional Activity */}
+      <div className="table-card" style={{ marginTop: "18px", padding: "14px 16px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", flexWrap: "wrap", marginBottom: "8px" }}>
+          <div>
+            <p className="eyebrow" style={{ margin: 0 }}>
+              {lang === "en"
+                ? "HISTORICAL ACTIVITY · HMIS FY 2017–18 & 2018–19 (APR–DEC PROVISIONAL)"
+                : "ऐतिहासिक कामगिरी · HMIS २०१७–१८ व २०१८–१९ (एप्रिल–डिसेंबर तात्पुरते)"}
+            </p>
+            <h2 style={{ fontSize: "1.08rem", margin: "4px 0 0" }}>
+              {lang === "en"
+                ? "Nanded District OPD, IPD, Surgeries & Deliveries (54 paired indicators)"
+                : "नांदेड जिल्हा OPD, IPD, शस्त्रक्रिया आणि प्रसूती"}
+            </h2>
+          </div>
+          <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+            <div className="ed-toggle-pair" role="group" aria-label="HMIS chart view">
+              <button type="button" className={hmisMode === "utilization" ? "active" : ""} onClick={() => setHmisMode("utilization")}>
+                OPD &amp; IPD
+              </button>
+              <button type="button" className={hmisMode === "maternal" ? "active" : ""} onClick={() => setHmisMode("maternal")}>
+                Deliveries, Imm. &amp; Ops
+              </button>
+            </div>
+            <a href="https://github.com/dhavalpotdar/Analyzing-HMIS-Data-Maharashtra" target="_blank" rel="noreferrer" style={{ fontSize: "0.78rem", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+              HMIS Mirror <ArrowUpRight size={13} />
+            </a>
+          </div>
+        </div>
+        <div className="warn-banner" style={{ marginBottom: "10px" }}>
+          <strong>Historical snapshot only — NOT current 2025–26 activity.</strong> {hmisRaw.warning}{" "}
+          Data-quality flags preserved verbatim: <strong>FBMDR = 0</strong> despite 16–21 reported maternal deaths;{" "}
+          <strong>hysterectomy % of major ops dropped 26.3% → 0.1%</strong> (reporting shift).
+        </div>
+        <div className="cs-nums-grid" style={{ marginBottom: "12px", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>
+          <div><strong>{((hmisByNum.get(172)?.nanded_2018_19 ?? 0) / 1e6).toFixed(2)}M</strong><span>Total OPD (2018–19 p.)</span></div>
+          <div><strong>{(hmisByNum.get(169)?.nanded_2018_19 ?? 0).toLocaleString("en-IN")}</strong><span>IPD Admissions</span></div>
+          <div><strong>{(hmisByNum.get(27)?.nanded_2018_19 ?? 0).toLocaleString("en-IN")}</strong><span>Reported Deliveries (85 home)</span></div>
+          <div><strong>{(hmisByNum.get(174)?.nanded_2018_19 ?? 0).toLocaleString("en-IN")} / {(hmisByNum.get(175)?.nanded_2018_19 ?? 0).toLocaleString("en-IN")}</strong><span>Major / Minor Ops</span></div>
+          <div><strong>{hmisByNum.get(34)?.nanded_2018_19 ?? 0}% / {hmisByNum.get(35)?.nanded_2018_19 ?? 0}%</strong><span>C-section (Pub / Pvt)</span></div>
+        </div>
+        <div style={{ width: "100%", height: 260 }}>
+          <ResponsiveContainer>
+            <BarChart data={hmisChartData} margin={{ top: 8, right: 16, left: 8, bottom: 16 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.08)" />
+              <XAxis dataKey="label" tick={{ fontSize: 11 }} />
+              <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))} />
+              <Tooltip content={<ChartTip />} />
+              <Legend wrapperStyle={{ fontSize: "12px" }} />
+              <Bar dataKey="2017–18" fill="#5e6e82" isAnimationActive={false} radius={[4, 4, 0, 0]} />
+              <Bar dataKey="2018–19 (p)" fill="#1d4d3a" isAnimationActive={false} radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <p className="micro-note" style={{ marginTop: "6px", marginBottom: 0 }}>
+          FY 2018–19 Apr–Dec provisional Nanded vs Maharashtra: Maternal deaths {hmisByNum.get(68)?.nanded_2018_19} (FBMDR: {hmisByNum.get(69)?.nanded_2018_19} vs MH {hmisByNum.get(69)?.mh_2018_19}) · Infant deaths {hmisByNum.get(189)?.nanded_2018_19} (fever {hmisByNum.get(194)?.nanded_2018_19}%, asphyxia {hmisByNum.get(191)?.nanded_2018_19}%, pneumonia {hmisByNum.get(192)?.nanded_2018_19}%, sepsis {hmisByNum.get(190)?.nanded_2018_19}%, diarrhoea {hmisByNum.get(193)?.nanded_2018_19}%).
+        </p>
+      </div>
+
+      {/* WASH, Waste, Veterinary & Tribal-School Context Layers */}
+      <div className="table-card" style={{ marginTop: "18px", padding: "14px 16px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "8px", marginBottom: "8px" }}>
+          <div>
+            <p className="eyebrow" style={{ margin: 0 }}>
+              {lang === "en"
+                ? "ONE HEALTH, WASH & CONTEXT · DUCKDB ST_WITHIN CLIPPED"
+                : "पाणी, स्वच्छता, पशुवैद्यकीय आणि आदिवासी शाळा संदर्भ"}
+            </p>
+            <h2 style={{ fontSize: "1.08rem", margin: "4px 0 0" }}>
+              {lang === "en"
+                ? `${supportRaw.total_count} spatially verified support points across 16 talukas`
+                : `१६ तालुक्यांमधील ${supportRaw.total_count} पडताळलेली पूरक केंद्रे`}
+            </h2>
+          </div>
+          <span className="micro-note">
+            Separate from the {FACILITIES_DOC.mapped_count} core human-health facilities
+          </span>
+        </div>
+        <div className="cs-nums-grid" style={{ marginBottom: "10px", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>
+          <div><strong>{supportRaw.counts_by_layer.waste_processing_plant}</strong><span>SBM Waste Plants</span></div>
+          <div><strong>{supportRaw.counts_by_layer.public_toilet}</strong><span>SBM Public Toilets</span></div>
+          <div><strong>{supportRaw.counts_by_layer.veterinary_hospital}</strong><span>Veterinary Hospitals</span></div>
+          <div><strong>{supportRaw.counts_by_layer.dumpsite + supportRaw.counts_by_layer.landfill}</strong><span>Dumpsites / Landfills ({supportRaw.counts_by_layer.dumpsite}+{supportRaw.counts_by_layer.landfill})</span></div>
+          <div><strong>{supportRaw.counts_by_layer.tribal_welfare_school} / {supportRaw.counts_by_layer.child_care_institute}</strong><span>Tribal Schools / CCI</span></div>
+        </div>
+        <div style={{ width: "100%", height: 290 }}>
+          <ResponsiveContainer>
+            <BarChart data={supportChartData} margin={{ top: 4, right: 12, left: 0, bottom: 8 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.08)" />
+              <XAxis dataKey="name" angle={-35} textAnchor="end" interval={0} height={64} tick={{ fontSize: 11 }} />
+              <YAxis tick={{ fontSize: 11 }} />
+              <Tooltip content={<ChartTip />} />
+              <Legend verticalAlign="top" height={32} wrapperStyle={{ fontSize: "12px" }} />
+              <Bar dataKey="waste" name="Waste / Dumpsites / Landfills" stackId="s" fill="#8c6239" isAnimationActive={false} />
+              <Bar dataKey="toilets" name="SBM Public Toilets" stackId="s" fill="#2d5f78" isAnimationActive={false} />
+              <Bar dataKey="vet" name="Veterinary Hospitals" stackId="s" fill="#1d4d3a" isAnimationActive={false} />
+              <Bar dataKey="tribal_cci" name="Tribal Schools & CCI" stackId="s" fill="#b44527" isAnimationActive={false} radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <p className="micro-note" style={{ marginTop: "6px", marginBottom: 0 }}>
+          Zero-coverage national layers checked (not missing bugs): <code>Bhuvan_SISDP_Anganwadis = 0</code> and <code>GatiShakti_Palna_Creches = 0</code> inside Nanded (we use our verified 4,121-point ICDS Anganwadi register instead). The 1 Child Care Institute record omits personal/contact details.
+        </p>
       </div>
 
       {/* Directory Filters */}

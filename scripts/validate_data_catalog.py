@@ -259,13 +259,69 @@ def main() -> int:
             if col.get("coord_status") == "outside_district_flagged":
                 require(col.get("map_allowed") is False, f"college {col.get('aishe_code')}: flagged college must not be mapped", errors)
 
+    nfhs6_path = ROOT / "data/curated/indicators/nfhs6-nanded-provisional.json"
+    nfhs6_count = 0
+    if nfhs6_path.exists():
+        nfhs6_doc = load_json(nfhs6_path)
+        require(nfhs6_doc.get("source_id") in source_id_set, "nfhs6-nanded-provisional.json: unknown source_id", errors)
+        require(nfhs6_doc.get("state_benchmark_source_id") in source_id_set, "nfhs6-nanded-provisional.json: unknown state_benchmark_source_id", errors)
+        require(nfhs6_doc.get("verification_status") == "provisional_secondary_compilation", "nfhs6-nanded-provisional.json: must remain flagged provisional_secondary_compilation", errors)
+        inds6 = nfhs6_doc.get("indicators", [])
+        require(len(inds6) == nfhs6_doc.get("indicator_count") == 93, f"nfhs6-nanded-provisional.json: expected 93 indicators, got {len(inds6)}", errors)
+        require(any(r.get("num") == 7 and r.get("discrepancy_note") for r in inds6), "nfhs6-nanded-provisional.json: #7 health insurance discrepancy note missing", errors)
+        nfhs6_count = len(inds6)
+
+    hmis_path = ROOT / "data/curated/activity/nanded-hmis-2017-19.json"
+    hmis_count = 0
+    if hmis_path.exists():
+        hmis_doc = load_json(hmis_path)
+        require(hmis_doc.get("source_id") in source_id_set, "nanded-hmis-2017-19.json: unknown source_id", errors)
+        hmis_rows = hmis_doc.get("indicators", [])
+        require(len(hmis_rows) == hmis_doc.get("indicator_count") == 54, f"nanded-hmis-2017-19.json: expected 54 indicators, got {len(hmis_rows)}", errors)
+        require(any(r.get("num") == 69 and r.get("dq_note") for r in hmis_rows), "nanded-hmis-2017-19.json: #69 FBMDR DQ note missing", errors)
+        require(any(r.get("num") == 178 and r.get("dq_note") for r in hmis_rows), "nanded-hmis-2017-19.json: #178 hysterectomy DQ note missing", errors)
+        hmis_count = len(hmis_rows)
+
+    gmc_rti_path = FACILITIES / "gmc-nanded-rti-2025-26.json"
+    if gmc_rti_path.exists():
+        gmc_doc = load_json(gmc_rti_path)
+        for sid in gmc_doc.get("source_ids", []):
+            require(sid in source_id_set, f"gmc-nanded-rti-2025-26.json: unknown source_id {sid}", errors)
+        bb = gmc_doc.get("blood_centre_license", {})
+        require(bb.get("licence_no") == "BBF28C2025MH000072", "gmc-nanded-rti-2025-26.json: unexpected blood bank licence_no", errors)
+        require(len(bb.get("authorized_components", [])) == 6, "gmc-nanded-rti-2025-26.json: expected 6 blood components", errors)
+
+    support_path = ROOT / "data/curated/context/nanded-support-layers.json"
+    support_count = 0
+    if support_path.exists():
+        sup_doc = load_json(support_path)
+        pts = sup_doc.get("points", [])
+        require(len(pts) == sup_doc.get("total_count") == 285, f"nanded-support-layers.json: expected 285 points, got {len(pts)}", errors)
+        for idx, p in enumerate(pts):
+            require(p.get("source_id") in source_id_set, f"support point #{idx}: unknown source_id {p.get('source_id')}", errors)
+            require(str(p.get("subdt_lgd", "")) in EXPECTED_TALUKA_LGD_CODES, f"support point #{idx}: invalid subdt_lgd {p.get('subdt_lgd')}", errors)
+            lon, lat = p.get("lon"), p.get("lat")
+            require(
+                isinstance(lon, (int, float)) and isinstance(lat, (int, float)) and 76.8 <= lon <= 78.5 and 18.2 <= lat <= 20.0,
+                f"support point #{idx}: coordinate out of Nanded WGS84 extent ({lon}, {lat})",
+                errors,
+            )
+            for forbidden in ("contact_number", "postal_address1", "phone", "mobile"):
+                require(forbidden not in p, f"support point #{idx}: privacy-sensitive field {forbidden} leaked", errors)
+        support_count = len(pts)
+
     if errors:
         print("DATA CATALOG VALIDATION FAILED")
         for error in errors:
             print(f"- {error}")
         return 1
 
-    print(f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, {len(list(EVENTS.glob('*.json')))} curated event records, {geo_count} geography layers, {fac_count} mapped facilities, {aw_count} Anganwadis, {ind_count} NFHS-5 indicators")
+    print(
+        f"Data catalog valid: {len(sources)} sources, {len(dataset_ids)} datasets, "
+        f"{len(list(EVENTS.glob('*.json')))} curated event records, {geo_count} geography layers, "
+        f"{fac_count} mapped facilities, {aw_count} Anganwadis, {ind_count} NFHS-5 indicators, "
+        f"{nfhs6_count} NFHS-6 provisional, {hmis_count} HMIS rows, {support_count} support/context points"
+    )
     return 0
 
 

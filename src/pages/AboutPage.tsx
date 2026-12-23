@@ -37,11 +37,11 @@ export function AboutPage({ lang }: { lang: Lang }) {
       <section className="about-block">
         <h2>Current coverage at a glance</h2>
         <div className="cs-nums-grid">
-          <div><strong>{SOURCE_COUNT}</strong><span>Registered sources</span></div>
+          <div><strong>{SOURCE_COUNT}</strong><span>Registered sources (incl. 10 PubMed)</span></div>
           <div><strong>{FACILITIES_DOC.mapped_count}</strong><span>Mapped facilities ({FACILITIES_DOC.cross_repaired_count} repaired)</span></div>
-          <div><strong>{curatedDiseaseEvents.length}</strong><span>Verified IDSP events (2021–26)</span></div>
+          <div><strong>{curatedDiseaseEvents.length}</strong><span>Verified IDSP events (2010–26)</span></div>
           <div><strong>{ANGANWADI_DOC.verified_in_nanded_talukas.toLocaleString("en-IN")}</strong><span>Verified Anganwadis</span></div>
-          <div><strong>{NFHS_DOC.indicator_count}</strong><span>NFHS-5 indicators ({NFHS_DOC.with_india_benchmark ?? 0} w/ India)</span></div>
+          <div><strong>{NFHS_DOC.indicator_count} + 93</strong><span>NFHS-5 + provisional NFHS-6</span></div>
         </div>
         <button type="button" className="text-cta" onClick={() => navigateTo("resources")}>
           Browse full Sources &amp; Resources library <ArrowRight size={14} />
@@ -51,10 +51,12 @@ export function AboutPage({ lang }: { lang: Lang }) {
       <section className="about-block">
         <h2>What still needs deeper verification</h2>
         <ul className="about-list">
-          <li>NFHS-6 (2023–24) Maharashtra District Compendium released 21 August 2026 on <code>nfhsiips.in</code> (guest login required; primary NFHS-5 PDF spot-check still queued).</li>
+          <li>NFHS-6 (2023–24) Nanded provisional CSV (93 rows; anaemia omitted) added alongside primary NFHS-5; official IIPS Maharashtra District Compendium remains behind guest login on <code>nfhsiips.in</code> (primary PDF spot-check queued).</li>
+          <li>Dr. S.C. GMC Nanded Blood Centre Form 26G licence (2026–2031), Citizen Charter, and Marathi RTI budget <code>2210 2481</code> transcribed from 2025–26 PDFs; ~750 vs ~1,080 bed count conflict remains open.</li>
+          <li>Historical Maharashtra HMIS FY 2017–18 &amp; 2018–19 (Apr–Dec provisional) 54 paired indicators added; current 2024–26 monthly HMIS OPD/IPD tables and SHSRC reports remain pending.</li>
+          <li>285 WASH, waste, veterinary, tribal-school, and child-care context points clipped via DuckDB <code>ST_Within</code> (separate from the {FACILITIES_DOC.mapped_count} core facilities).</li>
           <li>Complete 2009–2026 IDSP scan: 817 of 820 weekly PDFs checked (99.6%; 3 unreachable 2009/2020 URLs remain); 60 verified Nanded records extracted (excluding Shahdol MP typo <code>MH/NAN/2025/27/1208</code>, Pune/Bhandara &lsquo;Nanded&rsquo; villages, and Parbhani/Latur GMC-lab mentions).</li>
           <li>Authoritative coordinates for the {FACILITIES_DOC.flagged_unmapped_count} quarantined facilities (incl. 28 non-Nanded border points, duplicate RH Naigaon in Mukhed, Kalambar &amp; Rahati homonyms) and Government Ayurved College Nanded.</li>
-          <li>District HMIS monthly OPD/IPD/delivery tables, SHSRC publications, and local Marathi press archives verified against primary circulars.</li>
           <li>Row-level diff against <code>Nanded-Health-Research.zip</code> (not present in workspace).</li>
         </ul>
       </section>

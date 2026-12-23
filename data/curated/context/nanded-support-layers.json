@@ -1,0 +1,3025 @@
+{
+  "schema_version": 1,
+  "dataset_id": "nanded-support-wash-context-layers",
+  "generated_date": "2026-12-23",
+  "note": "Clipped strictly inside Nanded 16 LGD talukas using DuckDB ST_Within. Bhuvan_SISDP_Anganwadis and GatiShakti_Palna_Creches returned 0 features inside Nanded (national release coverage gaps). Child Care Institute record omits personal/contact fields.",
+  "zero_coverage_checked": {
+    "Bhuvan_SISDP_Anganwadis": 0,
+    "GatiShakti_Palna_Creches": 0
+  },
+  "total_count": 285,
+  "counts_by_layer": {
+    "veterinary_hospital": 55,
+    "public_toilet": 87,
+    "dumpsite": 16,
+    "landfill": 15,
+    "waste_processing_plant": 95,
+    "tribal_welfare_school": 16,
+    "child_care_institute": 1
+  },
+  "talukas": [
+    {
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "total": 35,
+      "veterinary_hospital": 14,
+      "public_toilet": 3,
+      "dumpsite": 1,
+      "landfill": 1,
+      "waste_processing_plant": 5,
+      "tribal_welfare_school": 11
+    },
+    {
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "total": 33,
+      "veterinary_hospital": 3,
+      "public_toilet": 19,
+      "dumpsite": 1,
+      "landfill": 1,
+      "waste_processing_plant": 8,
+      "child_care_institute": 1
+    },
+    {
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "total": 27,
+      "veterinary_hospital": 10,
+      "public_toilet": 6,
+      "dumpsite": 1,
+      "landfill": 1,
+      "waste_processing_plant": 9
+    },
+    {
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "total": 25,
+      "veterinary_hospital": 1,
+      "public_toilet": 9,
+      "dumpsite": 2,
+      "landfill": 3,
+      "waste_processing_plant": 10
+    },
+    {
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "total": 23,
+      "veterinary_hospital": 7,
+      "public_toilet": 7,
+      "dumpsite": 1,
+      "landfill": 1,
+      "waste_processing_plant": 6,
+      "tribal_welfare_school": 1
+    },
+    {
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "total": 18,
+      "veterinary_hospital": 2,
+      "public_toilet": 6,
+      "dumpsite": 3,
+      "landfill": 1,
+      "waste_processing_plant": 6
+    },
+    {
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "total": 17,
+      "veterinary_hospital": 2,
+      "public_toilet": 11,
+      "waste_processing_plant": 4
+    },
+    {
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "total": 17,
+      "public_toilet": 3,
+      "dumpsite": 1,
+      "landfill": 1,
+      "waste_processing_plant": 10,
+      "tribal_welfare_school": 2
+    },
+    {
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "total": 16,
+      "veterinary_hospital": 5,
+      "public_toilet": 4,
+      "dumpsite": 1,
+      "waste_processing_plant": 6
+    },
+    {
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "total": 15,
+      "veterinary_hospital": 1,
+      "public_toilet": 5,
+      "dumpsite": 2,
+      "landfill": 1,
+      "waste_processing_plant": 6
+    },
+    {
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "total": 13,
+      "veterinary_hospital": 4,
+      "public_toilet": 3,
+      "landfill": 1,
+      "waste_processing_plant": 5
+    },
+    {
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "total": 13,
+      "public_toilet": 3,
+      "dumpsite": 1,
+      "landfill": 3,
+      "waste_processing_plant": 6
+    },
+    {
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "total": 11,
+      "public_toilet": 5,
+      "dumpsite": 1,
+      "waste_processing_plant": 5
+    },
+    {
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "total": 10,
+      "veterinary_hospital": 3,
+      "public_toilet": 1,
+      "dumpsite": 1,
+      "waste_processing_plant": 5
+    },
+    {
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "total": 8,
+      "veterinary_hospital": 1,
+      "landfill": 1,
+      "waste_processing_plant": 4,
+      "tribal_welfare_school": 2
+    },
+    {
+      "subdt_lgd": "4104",
+      "taluka": "Dharmabad",
+      "total": 4,
+      "veterinary_hospital": 2,
+      "public_toilet": 2
+    }
+  ],
+  "points": [
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.534445,
+      "lat": 19.64119,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.566379,
+      "lat": 19.582204,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "lon": 78.122172,
+      "lat": 19.871859,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.279006,
+      "lat": 19.7937,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.283294,
+      "lat": 19.79127,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.194932,
+      "lat": 19.627766,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.529821,
+      "lat": 18.412462,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.519222,
+      "lat": 18.442137,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.481666,
+      "lat": 18.94248,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.54652,
+      "lat": 18.948821,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.781007,
+      "lat": 19.070865,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4104",
+      "taluka": "Dharmabad",
+      "lon": 77.734408,
+      "lat": 18.891759,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.718906,
+      "lat": 18.776389,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4104",
+      "taluka": "Dharmabad",
+      "lon": 77.896661,
+      "lat": 18.845981,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.066895,
+      "lat": 19.295305,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.124795,
+      "lat": 19.274265,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.109686,
+      "lat": 19.32504,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.180542,
+      "lat": 19.443407,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.194427,
+      "lat": 19.49905,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.127462,
+      "lat": 19.465257,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.030322,
+      "lat": 19.463891,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.096974,
+      "lat": 19.403687,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.043676,
+      "lat": 19.361069,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.01167,
+      "lat": 19.377387,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.011713,
+      "lat": 19.415167,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.686453,
+      "lat": 19.397281,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.711443,
+      "lat": 19.372743,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.806605,
+      "lat": 19.247442,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.689324,
+      "lat": 19.269137,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.587962,
+      "lat": 19.30873,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.614172,
+      "lat": 19.374996,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.524211,
+      "lat": 19.522833,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.226512,
+      "lat": 19.250668,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.238401,
+      "lat": 19.159717,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.205609,
+      "lat": 19.177489,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.009219,
+      "lat": 18.819529,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.132101,
+      "lat": 18.756557,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.226606,
+      "lat": 18.795632,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.239854,
+      "lat": 18.814123,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.184867,
+      "lat": 18.871067,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.261587,
+      "lat": 18.974007,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.295968,
+      "lat": 18.966859,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.389975,
+      "lat": 18.952874,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.414637,
+      "lat": 18.884449,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.32667,
+      "lat": 18.850302,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.319444,
+      "lat": 18.783011,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.359921,
+      "lat": 18.782329,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.381692,
+      "lat": 18.809437,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.45902,
+      "lat": 18.812035,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.368272,
+      "lat": 18.698834,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.450012,
+      "lat": 18.59858,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.408819,
+      "lat": 18.620336,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.332996,
+      "lat": 18.560878,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.201226,
+      "lat": 18.715785,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "veterinary_hospital",
+      "name": "Veterinary Hospital",
+      "subtype": "Veterinary",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.181482,
+      "lat": 18.653005,
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "Sathe Nagar",
+      "subtype": "KINWAT",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.199579,
+      "lat": 19.625441,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "Sathe Nagar",
+      "subtype": "KINWAT",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.200685,
+      "lat": 19.627702,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "Sathe Nagar",
+      "subtype": "KINWAT",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.201117,
+      "lat": 19.626393,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "PETH UMRI_N",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.650937,
+      "lat": 19.03607,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "PETH UMRI_N",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.649315,
+      "lat": 19.039148,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "PETH UMRI_N",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.644464,
+      "lat": 19.039746,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "PETH UMRI_N",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.642316,
+      "lat": 19.038014,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "PETH UMRI_N",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.643245,
+      "lat": 19.040083,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "MUDKHED",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.51417,
+      "lat": 19.140265,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "MUDKHED",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.51124,
+      "lat": 19.151229,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "MUDKHED",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.50638,
+      "lat": 19.151551,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "MUDKHED",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.520558,
+      "lat": 19.142742,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.667782,
+      "lat": 19.210635,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.674877,
+      "lat": 19.216064,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.671796,
+      "lat": 19.214541,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.669347,
+      "lat": 19.216679,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.6693,
+      "lat": 19.216652,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.669174,
+      "lat": 19.216574,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.669898,
+      "lat": 19.221586,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.669948,
+      "lat": 19.221231,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.670091,
+      "lat": 19.222536,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "BILAL NAGAR",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.658932,
+      "lat": 19.222405,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BHOKAR",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.666804,
+      "lat": 19.221648,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "MUDKHED",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.50013,
+      "lat": 19.154847,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "AMBEDKAR NAGAR SHRI BALAJI TEMPLA AREA",
+      "subtype": "LOHA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.320944,
+      "lat": 19.184963,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "Vinayak Nagar",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.320735,
+      "lat": 19.169072,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.331751,
+      "lat": 19.14602,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.318714,
+      "lat": 19.145909,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.319314,
+      "lat": 19.148549,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.319451,
+      "lat": 19.148132,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.331139,
+      "lat": 19.152183,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.323166,
+      "lat": 19.157722,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "Nandigram Market",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.31278,
+      "lat": 19.15303,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.310811,
+      "lat": 19.158392,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.305955,
+      "lat": 19.157619,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.309409,
+      "lat": 19.153158,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.31337,
+      "lat": 19.15086,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.3059,
+      "lat": 19.159631,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.305356,
+      "lat": 19.16579,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.310329,
+      "lat": 19.162145,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.316438,
+      "lat": 19.164242,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.304627,
+      "lat": 19.181808,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NANDED WAGHALA",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.302438,
+      "lat": 19.183996,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "Durga Nagar Area",
+      "subtype": "ARDHARPUR",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.38107,
+      "lat": 19.287869,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "ARDHARPUR",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.38003,
+      "lat": 19.286861,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "Vaidu Galli Area",
+      "subtype": "ARDHARPUR",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.373563,
+      "lat": 19.280307,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "LOHA",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.111301,
+      "lat": 18.94254,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NAIGAON",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.481647,
+      "lat": 18.946265,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "Fulenagar",
+      "subtype": "MUKHED",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.368124,
+      "lat": 18.711974,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "KANDHAR",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.190171,
+      "lat": 18.87298,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "KANDHAR",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.191401,
+      "lat": 18.870894,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "khatik galli chambharves, priydarshani nagar khalcha bhag",
+      "subtype": "KANDHAR",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.193208,
+      "lat": 18.870574,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "KANDHAR",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.194344,
+      "lat": 18.868957,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "KANDHAR",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.195788,
+      "lat": 18.869293,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "KANDHAR",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.193942,
+      "lat": 18.870887,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "MUKHED",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.363356,
+      "lat": 18.7006,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "MUKHED",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.364519,
+      "lat": 18.700776,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "MUKHED",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.366172,
+      "lat": 18.709449,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "DEGLUR",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.581106,
+      "lat": 18.550016,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "DEGLUR",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.574912,
+      "lat": 18.542904,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "DEGLUR",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.578437,
+      "lat": 18.546403,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "DEGLUR",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.575953,
+      "lat": 18.548341,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "DEGLUR",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.57411,
+      "lat": 18.548624,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "DEGLUR",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.569293,
+      "lat": 18.548329,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NAIGAON",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.537758,
+      "lat": 18.850878,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "NAIGAON",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.528657,
+      "lat": 18.848491,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BILOLI",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.713214,
+      "lat": 18.783753,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "kunbhar galli, ram mandir parisar",
+      "subtype": "KUNDALWADI",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.777895,
+      "lat": 18.805386,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "sathenagar,ambedkar",
+      "subtype": "KUNDALWADI",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.773833,
+      "lat": 18.813598,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "dastgir galli,pochhamma galli",
+      "subtype": "KUNDALWADI",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.77339,
+      "lat": 18.807946,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "athvadi bazar, kotlawar galli",
+      "subtype": "KUNDALWADI",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.771085,
+      "lat": 18.807038,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "dastgir galli,pochhamma galli",
+      "subtype": "KUNDALWADI",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.771128,
+      "lat": 18.80724,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "sharanj galli, bagvan galli, dhobigalli",
+      "subtype": "KUNDALWADI",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.767488,
+      "lat": 18.808117,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "bhoigalli, naragalli",
+      "subtype": "KUNDALWADI",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.76786,
+      "lat": 18.811273,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "BILOLI",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.72095,
+      "lat": 18.77512,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "DHARMABAD",
+      "subdt_lgd": "4104",
+      "taluka": "Dharmabad",
+      "lon": 77.85378,
+      "lat": 18.890502,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "DHARMABAD",
+      "subdt_lgd": "4104",
+      "taluka": "Dharmabad",
+      "lon": 77.847151,
+      "lat": 18.889804,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HADGAON",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.65527,
+      "lat": 19.490168,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HADGAON",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.661696,
+      "lat": 19.500647,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HADGAON",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.657505,
+      "lat": 19.498683,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HADGAON",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.65745,
+      "lat": 19.498698,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HADGAON",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.654167,
+      "lat": 19.498897,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HADGAON",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.654257,
+      "lat": 19.49873,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HADGAON",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.655162,
+      "lat": 19.498324,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HIMAYATNAGAR",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.871153,
+      "lat": 19.42628,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HIMAYATNAGAR",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.872902,
+      "lat": 19.430115,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "public_toilet",
+      "name": "null",
+      "subtype": "HIMAYATNAGAR",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.87857,
+      "lat": 19.428979,
+      "source_id": "RAMSERAPH-SBM-TOILETS"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Kinwat Dump Site",
+      "subtype": "Kinwat",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.201571,
+      "lat": 19.628327,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Kundalwadi Ghankachara Prakriya Kendra",
+      "subtype": "Kundalwadi",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.756472,
+      "lat": 18.824586,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Old Dumpsite Kundalwadi",
+      "subtype": "Kundalwadi",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.756475,
+      "lat": 18.824564,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Degloor Dumpsite Remediation Plan",
+      "subtype": "Deglur",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.586834,
+      "lat": 18.536533,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Degloor Dumpsite Remediation Plan",
+      "subtype": "Deglur",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.589,
+      "lat": 18.541114,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Dumpsite",
+      "subtype": "Deglur",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.577595,
+      "lat": 18.519804,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Near Govt Iti Barhali Road Mukhed",
+      "subtype": "Mukhed",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.360981,
+      "lat": 18.666265,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Dumping Site",
+      "subtype": "Ardharpur",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.353489,
+      "lat": 19.272621,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Dumping",
+      "subtype": "Nanded Waghala",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.338501,
+      "lat": 19.11123,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Dumping Ground",
+      "subtype": "",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.525133,
+      "lat": 19.15466,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Dumpsite Umri",
+      "subtype": "Peth Umri",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.657315,
+      "lat": 19.042488,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Dumpsite",
+      "subtype": "Peth Umri_N",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.657514,
+      "lat": 19.042115,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Himayatnagar",
+      "subtype": "Himayatnagar",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.871758,
+      "lat": 19.421996,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Hadgaon Dumpsite",
+      "subtype": "Hadgaon",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.648976,
+      "lat": 19.482519,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Swm Site , Haldav , Loha Nanded",
+      "subtype": "Loha",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.100676,
+      "lat": 18.941042,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "dumpsite",
+      "name": "Gulabvadi Loha Road Kandhar",
+      "subtype": "Kandhar",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.166513,
+      "lat": 18.886141,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Mahur (M Cl)",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "lon": 77.902176,
+      "lat": 19.851236,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Kundalwadi (M Cl)",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.756397,
+      "lat": 18.82509,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Kundalwadi (M Cl)",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.756342,
+      "lat": 18.825037,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Biloli (M Cl)",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.739626,
+      "lat": 18.779308,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Peth Umri_N",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.657033,
+      "lat": 19.042956,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Kinwat (M Cl)",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.201559,
+      "lat": 19.628561,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Himayatnagar",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.871712,
+      "lat": 19.398721,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Hadgaon",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.651288,
+      "lat": 19.484321,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Kandhar (M Cl)",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.16709,
+      "lat": 18.887045,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Ardharpur",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.352959,
+      "lat": 19.272289,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Ardharpur",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.352959,
+      "lat": 19.272289,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Ardharpur",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.352959,
+      "lat": 19.272289,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Nanded Waghala (M Corp.)",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.339947,
+      "lat": 19.112772,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Naigaon",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.523542,
+      "lat": 18.846817,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "landfill",
+      "name": "Deglur (M Cl)",
+      "subtype": "SBM Landfill",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.576292,
+      "lat": 18.519239,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mahur (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "lon": 77.89568,
+      "lat": 19.857495,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mahur (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "lon": 77.902138,
+      "lat": 19.851238,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mahur",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "lon": 77.902117,
+      "lat": 19.851233,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mahur (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "lon": 77.902122,
+      "lat": 19.851227,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kinwat",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.200412,
+      "lat": 19.624759,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kinwat (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.199817,
+      "lat": 19.627863,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kinwat (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.201551,
+      "lat": 19.628744,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kinwat",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.201667,
+      "lat": 19.628712,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kinwat",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.201667,
+      "lat": 19.628712,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kundalwadi",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.767449,
+      "lat": 18.808152,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kundalwadi",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.76458,
+      "lat": 18.809762,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kundalwadi",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.766134,
+      "lat": 18.807759,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Biloli",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.739411,
+      "lat": 18.779056,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Biloli",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.739515,
+      "lat": 18.7792,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Biloli (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.738862,
+      "lat": 18.778616,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Biloli (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.738423,
+      "lat": 18.778433,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Deglur (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.576352,
+      "lat": 18.518915,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Deglur",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.576427,
+      "lat": 18.518929,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Deglur (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.576186,
+      "lat": 18.518853,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Deglur (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.576273,
+      "lat": 18.518984,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Deglur (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.584376,
+      "lat": 18.558461,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Deglur (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4110",
+      "taluka": "Deglur",
+      "lon": 77.583555,
+      "lat": 18.558072,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mukhed",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.368429,
+      "lat": 18.712211,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mukhed (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.360768,
+      "lat": 18.666541,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mukhed (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.360656,
+      "lat": 18.666531,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mukhed",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.360636,
+      "lat": 18.666306,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mukhed (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.36128,
+      "lat": 18.665935,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mukhed (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4109",
+      "taluka": "Mukhed",
+      "lon": 77.361291,
+      "lat": 18.665924,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mudkhed",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.334142,
+      "lat": 19.193,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Nanded Waghala (M Corp.)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.316521,
+      "lat": 19.148909,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Nanded Waghala (M Corp.)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.360087,
+      "lat": 19.144067,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Nanded Waghala (M Corp.)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.354962,
+      "lat": 19.139225,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Nanded Waghala (M Corp.)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.360087,
+      "lat": 19.187639,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Nanded Waghala (M Corp.)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.340193,
+      "lat": 19.11355,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Nanded Waghala (M Corp.)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.338934,
+      "lat": 19.112956,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Nanded Waghala",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.360201,
+      "lat": 19.090017,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mudkhed",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.524629,
+      "lat": 19.154418,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mudkhed",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.524728,
+      "lat": 19.154376,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mudkhed (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.5246,
+      "lat": 19.154439,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mudkhed (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.524606,
+      "lat": 19.154625,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Mudkhed",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4101",
+      "taluka": "Mudkhed",
+      "lon": 77.5252,
+      "lat": 19.154464,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Naigaon (Np)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.5236,
+      "lat": 18.84693,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Naigaon (Np)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.523505,
+      "lat": 18.847012,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Naigaon (Np)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.523694,
+      "lat": 18.846997,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Naigaon (Np)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.523765,
+      "lat": 18.847042,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Naigaon",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4106",
+      "taluka": "Naigaon (Khairgaon)",
+      "lon": 77.523867,
+      "lat": 18.84699,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kundalwadi",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.756727,
+      "lat": 18.824508,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kundalwadi",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.756549,
+      "lat": 18.824795,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kundalwadi",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4105",
+      "taluka": "Biloli",
+      "lon": 77.756564,
+      "lat": 18.82506,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Peth Umri_N",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.657335,
+      "lat": 19.042445,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Peth Umri (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.65789,
+      "lat": 19.04247,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Peth Umri_N",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.656976,
+      "lat": 19.04237,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Peth Umri (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.657046,
+      "lat": 19.042411,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Peth Umri_N",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.657185,
+      "lat": 19.042691,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Peth Umri (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4103",
+      "taluka": "Umri",
+      "lon": 77.657131,
+      "lat": 19.042424,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Bhokar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.665522,
+      "lat": 19.201607,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Bhokar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.662226,
+      "lat": 19.218905,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Bhokar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.66051,
+      "lat": 19.220329,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Bhokar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4102",
+      "taluka": "Bhokar",
+      "lon": 77.659819,
+      "lat": 19.221802,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.87325,
+      "lat": 19.399062,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.872273,
+      "lat": 19.399049,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.872273,
+      "lat": 19.399049,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.872273,
+      "lat": 19.399049,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.872273,
+      "lat": 19.399049,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.872273,
+      "lat": 19.399049,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.872273,
+      "lat": 19.399049,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.872273,
+      "lat": 19.399049,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar (Np)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.871544,
+      "lat": 19.398498,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Himayatnagar (Np)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.880242,
+      "lat": 19.427936,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Hadgaon",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.650012,
+      "lat": 19.483712,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Hadgaon (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.650464,
+      "lat": 19.483985,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Hadgaon (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.649645,
+      "lat": 19.487441,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Hadgaon",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.648309,
+      "lat": 19.484577,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Hadgaon",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.64909,
+      "lat": 19.4842,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Hadgaon",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.650886,
+      "lat": 19.487649,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Ardharpur",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.353036,
+      "lat": 19.27329,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Ardhapur(M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.353182,
+      "lat": 19.271938,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Ardharpur",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.353198,
+      "lat": 19.272161,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Ardhapur(M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.352809,
+      "lat": 19.272627,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Ardharpur",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.352646,
+      "lat": 19.273704,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Ardharpur",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4099",
+      "taluka": "Ardhapur",
+      "lon": 77.352512,
+      "lat": 19.273511,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Loha",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.100746,
+      "lat": 18.940896,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Loha",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.10077,
+      "lat": 18.940998,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Loha",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.100732,
+      "lat": 18.940899,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Loha (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.100492,
+      "lat": 18.940878,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Loha",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4107",
+      "taluka": "Loha",
+      "lon": 77.100542,
+      "lat": 18.940896,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kandhar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.16689,
+      "lat": 18.886838,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kandhar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.16689,
+      "lat": 18.886838,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kandhar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.166965,
+      "lat": 18.886911,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kandhar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.16689,
+      "lat": 18.886838,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kandhar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.16681,
+      "lat": 18.886723,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kandhar (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.166394,
+      "lat": 18.885844,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kandhar",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.166195,
+      "lat": 18.885824,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kandhar (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.166291,
+      "lat": 18.885854,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "waste_processing_plant",
+      "name": "Kandhar (M Cl)",
+      "subtype": "SBM Processing Plant",
+      "subdt_lgd": "4108",
+      "taluka": "Kandhar",
+      "lon": 77.155658,
+      "lat": 18.8868,
+      "source_id": "RAMSERAPH-SBM-WASTE"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT. ASHRAM H.S.",
+      "subtype": "Pr. Up Pr. and Secondary Only",
+      "subdt_lgd": "4098",
+      "taluka": "Hadgaon",
+      "lon": 77.549715,
+      "lat": 19.420665,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT ASHRAM SCHOOL PATODA (KD)",
+      "subtype": "Pr. with Up.Pr. Sec. and H.Sec.",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.258387,
+      "lat": 19.472023,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT SEC ASHRAM SCH TALAIGUDA",
+      "subtype": "Pr. Up Pr. and Secondary Only",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.312626,
+      "lat": 19.724674,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT.SEC. ASHRAM SCHOOL  KINWAT",
+      "subtype": "Pr. Up Pr. and Secondary Only",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.215992,
+      "lat": 19.602481,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "AIDD.SEC.ASHRAM MOHAPR",
+      "subtype": "Pr. Up Pr. and Secondary Only",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.0072,
+      "lat": 19.688053,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT SEC ASHRAM SCH SHAHASTRAKUND",
+      "subtype": "Pr. with Up.Pr. Sec. and H.Sec.",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.011095,
+      "lat": 19.416468,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT ASRAM HS BODHADI (BK)",
+      "subtype": "Pr. with Up.Pr. Sec. and H.Sec.",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.22364,
+      "lat": 19.517203,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT.SEC.ASHRAM KUPTI (BK)",
+      "subtype": "Pr. Up Pr. and Secondary Only",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.043917,
+      "lat": 19.359893,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT ASHRAM HS JALDHARA",
+      "subtype": "Pr. with Up.Pr. Sec. and H.Sec.",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.100673,
+      "lat": 19.408462,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT ASHRAM SEC. SCH EKDHARI",
+      "subtype": "Pr. Up Pr. and Secondary Only",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.916912,
+      "lat": 19.364463,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT SEC ASHRAM SCH DUDHAD",
+      "subtype": "Pr. with Up.Pr. Sec. and H.Sec.",
+      "subdt_lgd": "4097",
+      "taluka": "Himayatnagar",
+      "lon": 77.827467,
+      "lat": 19.336737,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "SHASKIY ASHRAM SHALA MAHOOR",
+      "subtype": "Primary with Upper Primary",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "lon": 77.892911,
+      "lat": 19.859858,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "SHASKIY ASHRAM SHALA TULSHI",
+      "subtype": "Pr. Up Pr. and Secondary Only",
+      "subdt_lgd": "4095",
+      "taluka": "Mahur",
+      "lon": 78.018836,
+      "lat": 19.823124,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT SEC ASHRAM SCH SARKHANI",
+      "subtype": "Pr. with Up.Pr. Sec. and H.Sec.",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.113475,
+      "lat": 19.793575,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT SEC ASHRAM SCH",
+      "subtype": "Pr. Up Pr. and Secondary Only",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.204788,
+      "lat": 19.834977,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "tribal_welfare_school",
+      "name": "GOVT ASHRAM HS JAWARALA",
+      "subtype": "Pr. Up Pr. and Secondary Only",
+      "subdt_lgd": "4096",
+      "taluka": "Kinwat",
+      "lon": 78.251966,
+      "lat": 19.767189,
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS"
+    },
+    {
+      "layer": "child_care_institute",
+      "name": "Specialized Adoption Agency",
+      "subtype": "Both",
+      "subdt_lgd": "4100",
+      "taluka": "Nanded",
+      "lon": 77.3169,
+      "lat": 19.1756,
+      "source_id": "RAMSERAPH-GATISHAKTI-CCI"
+    }
+  ]
+}
