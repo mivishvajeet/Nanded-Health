@@ -10,7 +10,7 @@
 ![Status](https://img.shields.io/badge/status-active%20development-1b4d38)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Marathi-285970)
 ![Map](https://img.shields.io/badge/map-MapLibre%20GL%20%2B%20OpenFreeMap-1b4d38)
-![Data](https://img.shields.io/badge/sources-112%20catalogued-b44527)
+![Data](https://img.shields.io/badge/sources-114%20catalogued-b44527)
 ![Tests](https://img.shields.io/badge/tests-34%2F34%20passing-1b4d38)
 
 </div>
@@ -110,7 +110,7 @@ All screenshots below are captured directly from the live React + Vite applicati
 | ICDS Anganwadis | **4,121 verified** across 16 talukas (**48** foreign-district geocodes audited & excluded) |
 | Outbreak surveillance | **60 verified IDSP bulletins (2010–2026)** from **817 of 820** scanned PDFs (`99.6%`) |
 | Health indicators | **104 NFHS-5 (2019–21) vs NFHS-4 (2015–16)** indicators + **93 provisional NFHS-6 (2023–24)** & **74 4-round MH/India** series (`NFHS-3 → 6`) |
-| Catalogued sources | **112** primary, mirror & peer-reviewed (incl. **10 PubMed PMIDs**) across **23** datasets |
+| Catalogued sources | **114** primary, mirror & peer-reviewed (incl. **10 PubMed PMIDs**, **2026 NHM CHO vacancy**, **2026 authorised hospital list**) across **24** datasets |
 | Languages & themes | English & Marathi · Light (paper) & Dark (night atlas) |
 | Basemap & stack | React 19, TypeScript, Vite, MapLibre GL JS (**keyless OpenFreeMap** vector tiles + Esri fallback), Recharts |
 
@@ -209,7 +209,7 @@ flowchart TD
 | `src/components/` | `AtlasMap`, `DistrictPointCloud`, `StoryMap`, `FacilityIcon`, `SiteHeader`, `MotionPrimitives` |
 | `src/lib/` | Typed data loaders, lazy village & Anganwadi importers, search, analytics, SVG icon generator, router |
 | `src/__tests__/` | 10 Vitest suites (`34` assertions) covering geography, villages, facilities, icons, Anganwadis, NFHS-5/6, RHS 2022–23, HMIS, GMC RTI, support layers, IDSP, router & CSS |
-| `data/catalog/` | Machine-readable `sources.json` (`112` entries) & `datasets.json` (`23` entries) |
+| `data/catalog/` | Machine-readable `sources.json` (`114` entries) & `datasets.json` (`24` entries) |
 | `data/curated/` | Reconciled geography, facilities, GMC 2025–26 RTI/licence, 60 IDSP events (2010–2026), NFHS-5 & provisional NFHS-6 indicators, HMIS 2017–19 activity, RHS 2022–23 benchmarks, 285 support/context points, Anganwadis, and education register |
 | `data/reports/` | `village-reconciliation.json`, `facility-reconciliation.json`, `anganwadi-exclusion-audit.json` |
 | `scripts/validate_data_catalog.py` | Automated catalog, geometry, coordinate-extent, privacy, and invariant validator |
@@ -237,7 +237,7 @@ Latest verified output on `feat/nfhs6-gmc2026-wash-and-pubmed` (`cba01b0`):
 - `tsc -b --pretty`: **0 errors**
 - `vitest run`: **10/10 test files, 34/34 tests passed**
 - `vite build`: **passed** (default `/` and `VITE_BASE_PATH=/Nanded-Health/` builds both clean; 16 lazy taluka chunks + lazy `83.83 kB` gz Anganwadi chunk)
-- `validate_data_catalog.py`: **`112 sources, 23 datasets, 60 curated event records, 19 geography layers, 508 mapped facilities, 4121 Anganwadis, 104 NFHS-5 indicators, 93 NFHS-6 provisional, 54 HMIS rows, 285 support/context points`**
+- `validate_data_catalog.py`: **`114 sources, 24 datasets, 60 curated event records, 19 geography layers, 508 mapped facilities, 4121 Anganwadis, 104 NFHS-5 indicators, 93 NFHS-6 provisional, 54 HMIS rows, 285 support/context points`**
 
 ## Roadmap
 
@@ -252,7 +252,7 @@ Latest verified output on `feat/nfhs6-gmc2026-wash-and-pubmed` (`cba01b0`):
 - [x] Automated validation & **34-test** Vitest suite
 - [x] Batch 1 expansion: provisional NFHS-6 (`93` Nanded rows + `74` MH/India 4-round series), GMC Nanded 2025–26 PDFs (Form 26G Blood Centre licence `2026–31` & Marathi RTI budget `2210 2481`), historical HMIS `FY 2017–19` (`54` indicators), `285` DuckDB-clipped WASH/waste/veterinary/tribal-school points, and `10` PubMed PMIDs
 - [x] GitHub Pages deployment workflow added (`.github/workflows/deploy.yml`, `VITE_BASE_PATH` in `vite.config.ts`) — enable **Settings → Pages → GitHub Actions** on GitHub to go live
-- [ ] Reconcile `origin/main` (`bd242c3`, PR #10 & PR #13 adding 2026 NHM Sub-Centre CHO vacancy & authorised-institution records) into this branch: 2 additive JSON conflicts (`sources.json`, `datasets.json`) + `DATAGOV-NIN-2025` count `419 → 420` / `86 → 85` quarantined
+- [x] Merged `origin/main` PR #10 & PR #13 (`39` 2026 NHM Sub-Centre CHO vacancy rows & `21` 2026 authorised health institution records) with `DATAGOV-NIN-2025` count aligned to `420` (`508` mapped / `85` quarantined)
 - [ ] Primary IIPS NFHS-6 & NFHS-5 PDF spot-check (guest login on `nfhsiips.in`) + GMC Nanded `~750 vs ~1,080` bed count primary confirmation
 - [ ] Retry 3 unreachable pre-2021 IDSP PDFs (2009/2020)
 - [ ] Verify campus coordinate for Government Ayurved College Nanded & remaining 57 Nanded quarantined facility rows

@@ -201,8 +201,8 @@ export function FacilitiesPage({ lang }: { lang: Lang }) {
         <p className="eyebrow">{lang === "en" ? "HEALTHCARE INFRASTRUCTURE & CAPACITY" : "आरोग्य पायाभूत सुविधा व क्षमता"}</p>
         <h1>
           {lang === "en"
-            ? `${FACILITIES_DOC.mapped_count} verified facilities across 16 talukas`
-            : `१६ तालुक्यांमधील ${FACILITIES_DOC.mapped_count} पडताळलेली केंद्रे`}
+            ? `${FACILITIES_DOC.mapped_count} mapped facilities across 16 talukas`
+            : `१६ तालुक्यांमधील ${FACILITIES_DOC.mapped_count} नकाशावर दाखवलेली केंद्रे`}
         </h1>
         <p className="page-lead">
           {lang === "en"
