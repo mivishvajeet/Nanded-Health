@@ -19,6 +19,9 @@ import { navigateTo } from "../lib/router";
 import rhsCapacity from "../../data/curated/indicators/rhs-2022-23-capacity.json";
 import hmisRaw from "../../data/curated/activity/nanded-hmis-2017-19.json";
 import supportRaw from "../../data/curated/context/nanded-support-layers.json";
+import yatra2026Raw from "../../data/curated/facilities/nanded-2026-authorised-health-institutions.json";
+import choVacancy2026Raw from "../../data/curated/facilities/nanded-subcentre-cho-vacancy-2026.json";
+import choRecon2025Raw from "../../data/curated/facilities/subcentre-cho-map-reconciliation.json";
 import type { FacilityCategory, Lang } from "../types/atlas";
 
 const CATEGORIES: ("all" | FacilityCategory)[] = [
@@ -73,6 +76,34 @@ export function FacilitiesPage({ lang }: { lang: Lang }) {
   const [hrMode, setHrMode] = useState<"counts" | "vacancy">("counts");
   const [bedScope, setBedScope] = useState<"maharashtra" | "india">("maharashtra");
   const [hmisMode, setHmisMode] = useState<"utilization" | "maternal">("utilization");
+  const [choTab, setChoTab] = useState<"vac2026" | "recon2025">("vac2026");
+  const [showAllYatra, setShowAllYatra] = useState(false);
+
+  const tierCompareData = useMemo(
+    () => [
+      { tier: "District Hosp.", "RHS 2022–23": 1, "Yatra Apr 2026": 1 },
+      { tier: "Sub-District Hosp.", "RHS 2022–23": 4, "Yatra Apr 2026": 9 },
+      { tier: "Rural Hosp. / CHC (R)", "RHS 2022–23": 14, "Yatra Apr 2026": 11 },
+    ],
+    []
+  );
+
+  const yatraRows = useMemo(
+    () => (showAllYatra ? yatra2026Raw.records : yatra2026Raw.records.slice(0, 10)),
+    [showAllYatra]
+  );
+
+  const choVacChartData = useMemo(
+    () =>
+      Object.entries(choVacancy2026Raw.comparison_to_2025.by_taluka)
+        .map(([name, vals]) => ({
+          taluka: name,
+          vacancies: vals.vacancy_entries,
+          matched2025: vals.exact_2025_matches,
+        }))
+        .sort((a, b) => b.vacancies - a.vacancies),
+    []
+  );
 
   const hmisByNum = useMemo(
     () => new Map(hmisRaw.indicators.map((i) => [i.num, i])),
@@ -570,6 +601,188 @@ export function FacilitiesPage({ lang }: { lang: Lang }) {
         </div>
         <p className="micro-note" style={{ marginTop: "6px", marginBottom: 0 }}>
           Zero-coverage national layers checked (not missing bugs): <code>Bhuvan_SISDP_Anganwadis = 0</code> and <code>GatiShakti_Palna_Creches = 0</code> inside Nanded (we use our verified 4,121-point ICDS Anganwadi register instead). The 1 Child Care Institute record omits personal/contact details.
+        </p>
+      </div>
+
+      {/* 2026 Secondary/Tertiary Hospital Classification Comparison (Yatra Apr 2026 vs RHS 2022–23) */}
+      <div className="table-card" style={{ marginTop: "18px", padding: "14px 16px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", flexWrap: "wrap", marginBottom: "8px" }}>
+          <div>
+            <p className="eyebrow" style={{ margin: 0 }}>
+              {lang === "en"
+                ? "ADMINISTRATIVE CORROBORATION · APRIL 2026 vs RHS 2022–23"
+                : "प्रशासकीय पडताळणी · एप्रिल २०२६ विरुद्ध RHS २०२२–२३"}
+            </p>
+            <h2 style={{ fontSize: "1.08rem", margin: "4px 0 0" }}>
+              {lang === "en"
+                ? "2026 Authorised Hospitals: 1 DH, 9 SDHs & 11 RHs (21 named institutions)"
+                : "२०२६ अधिकृत रुग्णालये: १ DH, ९ SDH आणि ११ RH (२१ संस्था)"}
+            </h2>
+          </div>
+          <a href={yatra2026Raw.source_url} target="_blank" rel="noreferrer" style={{ fontSize: "0.78rem", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+            Maharashtra Yatra 2026 PDF <ArrowUpRight size={13} />
+          </a>
+        </div>
+        <div className="warn-banner" style={{ marginBottom: "12px" }}>
+          <strong>Authorised-doctor annexure only — NOT a bed/service inspection or GR.</strong> Talukas stay blank where unstated in the source PDF. Compared against MoHFW RHS 2022–23 / NIN 2025, <strong>4 Rural Hospitals appear as SDHs</strong> (Biloli, Himayatnagar, Kandhar, Loha), <strong>3 PHCs appear as RHs</strong> (Ardhapur, Malegaon, Kundalwadi), and a new <strong>SDH Wadi</strong> appears (pending primary GR confirmation before changing map icons).
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "16px", alignItems: "start" }}>
+          <div style={{ width: "100%", height: 220 }}>
+            <ResponsiveContainer>
+              <BarChart data={tierCompareData} margin={{ top: 8, right: 12, left: -12, bottom: 8 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.08)" />
+                <XAxis dataKey="tier" tick={{ fontSize: 11 }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
+                <Tooltip content={<ChartTip />} />
+                <Legend verticalAlign="top" height={28} wrapperStyle={{ fontSize: "12px" }} />
+                <Bar dataKey="RHS 2022–23" fill="#5e6e82" isAnimationActive={false} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Yatra Apr 2026" fill="#b44527" isAnimationActive={false} radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          <div style={{ overflowX: "auto" }}>
+            <table className="clean-table">
+              <thead>
+                <tr>
+                  <th>Institution (source name)</th>
+                  <th>2026 Type</th>
+                  <th>NIN 2025 cross-note</th>
+                  <th>Row</th>
+                </tr>
+              </thead>
+              <tbody>
+                {yatraRows.map((rec) => {
+                  const noteMap: Record<string, string> = {
+                    "SDH-BILOLI": "RH in NIN 2025",
+                    "SDH-HIMAYATNAGAR": "RH in NIN 2025",
+                    "SDH-KANDHAR": "RH in NIN 2025",
+                    "SDH-LOHA": "RH in NIN 2025",
+                    "SDH-WADI": "Not in NIN 2025",
+                    "RH-ARDHAPUR": "PHC in NIN 2025",
+                    "RH-MALEGAON": "PHC in NIN 2025",
+                    "RH-KUNDALWADI": "PHC in NIN 2025",
+                  };
+                  return (
+                    <tr key={rec.facility_id}>
+                      <td><strong>{rec.name}</strong></td>
+                      <td>{rec.facility_type}</td>
+                      <td className="muted-cell">{noteMap[rec.facility_id] ?? "Matches tier"}</td>
+                      <td><code>p.9 #{rec.source_row}</code></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <div style={{ marginTop: "8px", textAlign: "right" }}>
+              <div className="ed-toggle-pair" style={{ display: "inline-flex" }}>
+                <button type="button" className={showAllYatra ? "active" : ""} onClick={() => setShowAllYatra((v) => !v)}>
+                  {showAllYatra ? "Show top 10 (DH + 9 SDHs)" : "Show all 21 institutions"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Nov 2026 Ayushman Arogya Mandir Sub-Centre CHO Vacancies & Feb 2025 Building Audit */}
+      <div className="table-card" style={{ marginTop: "18px", padding: "14px 16px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", flexWrap: "wrap", marginBottom: "8px" }}>
+          <div>
+            <p className="eyebrow" style={{ margin: 0 }}>
+              {lang === "en"
+                ? "SUB-CENTRE STAFFING · NHM MAHARASHTRA (NOV 2026) & ZP ROSTER (FEB 2025)"
+                : "उपकेंद्र कर्मचारी · NHM महाराष्ट्र (नोव्हेंबर २०२६) व जिल्हा परिषद यादी"}
+            </p>
+            <h2 style={{ fontSize: "1.08rem", margin: "4px 0 0" }}>
+              {lang === "en"
+                ? "35 of 39 advertised CHO vacancies (89.7%) sit in Kinwat & Mahur"
+                : "३९ पैकी ३५ CHO रिक्त पदे (८९.७%) किनवट आणि माहूरमध्ये"}
+            </h2>
+          </div>
+          <div className="ed-toggle-pair" role="group" aria-label="CHO dataset view">
+            <button type="button" className={choTab === "vac2026" ? "active" : ""} onClick={() => setChoTab("vac2026")}>
+              Nov 2026 Vacancies (39)
+            </button>
+            <button type="button" className={choTab === "recon2025" ? "active" : ""} onClick={() => setChoTab("recon2025")}>
+              Feb 2025 Map Audit (39)
+            </button>
+          </div>
+        </div>
+        <div className="warn-banner" style={{ marginBottom: "12px" }}>
+          <strong>Not a facility-closure list or district vacancy rate.</strong> {choVacancy2026Raw.interpretation} Keep strictly separate from the <strong>377 functional Sub-Centres</strong> (MoHFW RHS 2022–23). Coordinates are <code>null</code> (unmapped until independently verified).
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "16px", alignItems: "start" }}>
+          <div style={{ width: "100%", height: 230 }}>
+            <ResponsiveContainer>
+              <BarChart data={choVacChartData} layout="vertical" margin={{ top: 4, right: 18, left: 10, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.08)" />
+                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
+                <YAxis type="category" dataKey="taluka" width={72} tick={{ fontSize: 11 }} />
+                <Tooltip content={<ChartTip />} />
+                <Legend verticalAlign="top" height={28} wrapperStyle={{ fontSize: "12px" }} />
+                <Bar dataKey="vacancies" name="Nov 2026 CHO vacancies" fill="#b44527" isAnimationActive={false} radius={[0, 4, 4, 0]} />
+                <Bar dataKey="matched2025" name="Exact 2025 match" fill="#1d4d3a" isAnimationActive={false} radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          <div style={{ maxHeight: "235px", overflowY: "auto", overflowX: "auto" }}>
+            {choTab === "vac2026" ? (
+              <table className="clean-table">
+                <thead>
+                  <tr>
+                    <th>Sub-Centre</th>
+                    <th>Taluka</th>
+                    <th>Parent PHC</th>
+                    <th>2025 match</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {choVacancy2026Raw.records.map((r) => (
+                    <tr key={r.record_id}>
+                      <td><strong>{r.name}</strong></td>
+                      <td>{r.taluka}</td>
+                      <td className="muted-cell">{r.parent_phc}</td>
+                      <td>
+                        <span className={r.crosswalk_2025.match_type === "exact_name_and_taluka" ? "pill ok" : "pill miss"}>
+                          {r.crosswalk_2025.match_type === "exact_name_and_taluka" ? "Match" : "Review"}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <table className="clean-table">
+                <thead>
+                  <tr>
+                    <th>Sub-Centre</th>
+                    <th>Taluka</th>
+                    <th>Area / Bldg</th>
+                    <th>Map join</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {choRecon2025Raw.records.map((r) => (
+                    <tr key={r.record_id}>
+                      <td><strong>{r.name}</strong></td>
+                      <td>{r.taluka}</td>
+                      <td className="muted-cell">{r.area_type} · {r.building_status}</td>
+                      <td>
+                        <span className={r.map_reconciliation.status === "exact_name_and_taluka_match" ? "pill ok" : "pill miss"}>
+                          {r.map_reconciliation.status === "exact_name_and_taluka_match" ? "Exact" : "Review"}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+        <p className="micro-note" style={{ marginTop: "8px", marginBottom: 0 }}>
+          Feb 2025 NHM ZP Nanded CHO roster reconciliation: <strong>{choRecon2025Raw.comparison.exact_matches} exact matches</strong> and <strong>{choRecon2025Raw.comparison.manual_review_candidates} manual-review candidates</strong> across 376 mapped Sub-Centres (39/39 own building; 10 tribal, 29 non-tribal).{" "}
+          <a href={choVacancy2026Raw.source_url} target="_blank" rel="noreferrer" className="inline-link">Nov 2026 PDF <ArrowUpRight size={12} /></a> ·{" "}
+          <a href={choRecon2025Raw.source.url} target="_blank" rel="noreferrer" className="inline-link">Feb 2025 PDF <ArrowUpRight size={12} /></a>
         </p>
       </div>
 

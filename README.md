@@ -11,7 +11,7 @@
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Marathi-285970)
 ![Map](https://img.shields.io/badge/map-MapLibre%20GL%20%2B%20OpenFreeMap-1b4d38)
 ![Data](https://img.shields.io/badge/sources-114%20catalogued-b44527)
-![Tests](https://img.shields.io/badge/tests-34%2F34%20passing-1b4d38)
+![Tests](https://img.shields.io/badge/tests-37%2F37%20passing-1b4d38)
 
 </div>
 
@@ -131,6 +131,7 @@ A milestone-by-milestone record of engineering, geographic reconciliation, and p
 | **M8–M9 — RH Umari & IDSP 2021–26** | Repaired `RH Umari` (`NIN-20673`, OSM), caught Shahdol (MP) official IDSP mislabel `MH/NAN/2025/27/1208`, built 2021–26 outbreak register | [milestone-8](docs/milestone-8-rh-umri-and-idsp-2025-2026.md) · [milestone-9](docs/milestone-9-deep-audit-and-idsp-2021-2026.md) |
 | **M10 — Full 2009–26 IDSP Scan & Deploy** | Scanned **817 of 820** weekly PDFs (`99.6%`) → **60 verified bulletins (2010–2026)**; repaired `NIN-166627 Chikhali bk` (~27 km); added GitHub Pages workflow (`.github/workflows/deploy.yml`) | [milestone-10](docs/milestone-10-pre2021-idsp-rhs2022-23-and-deploy.md) |
 | **M11 — Umaribazar Rescue & RHS 2022–23** | Rescued `NIN-105162 PHC Umaribazar` (OSM node `7229312432`, ~84.7 km) → **508 mapped / 116 repaired / 85 quarantined**; transcribed MoHFW RHS 2022–23 PDF (Nanded counts p. 104 + 9 MH HR cadres, beds, toilets, AYUSH); `8/8` NFHS-5 spot-check | [milestone-11](docs/milestone-11-umaribazar-rhs-capacity-and-nfhs5-check.md) |
+| **M13 — 2026 Hospitals, CHO Vacancies & Sync** | Surfaced PR #13 datasets on `#/facilities`: **21 Yatra 2026 hospitals** (`1 DH · 9 SDH · 11 RH`, flagging `4` RH→SDH, `3` PHC→RH & `SDH Wadi`), **39 Nov 2026 CHO vacancies** (`35/39` in Kinwat & Mahur), and **Feb 2025 roster reconciliation** (`17` exact / `22` review); synced dynamic `HomePage` counts (`4,629` points, `2010–26`) | [milestone-13](docs/milestone-13-2026-cho-sdh-reconciliation.md) |
 | **M12 — Batch 1: NFHS-6, GMC 2026, HMIS & WASH** | Added **93 provisional NFHS-6** rows + **74 4-round MH/India** series, **GMC Nanded Form 26G licence (`2026–31`) & Marathi RTI budget `2210 2481`**, **54 historical HMIS FY 2017–19** rows, **285 DuckDB-clipped WASH/waste/vet/tribal-school points**, and **10 PubMed PMIDs**; fixed `IndicatorsPage` duplicate `useMemo` hook & 3 chart layout bugs verified by headless Chrome QA | [milestone-12](docs/milestone-12-nfhs6-gmc2026-hmis-and-wash.md) |
 
 ---
@@ -208,7 +209,7 @@ flowchart TD
 | `src/pages/` | 10 editorial pages (`HomePage`, `MapPage`, `IndicatorsPage`, `FacilitiesPage`, `DiseasesPage`, `CaseStudiesPage`, `NutritionPage`, `EducationPage`, `ResourcesPage`, `AboutPage`) |
 | `src/components/` | `AtlasMap`, `DistrictPointCloud`, `StoryMap`, `FacilityIcon`, `SiteHeader`, `MotionPrimitives` |
 | `src/lib/` | Typed data loaders, lazy village & Anganwadi importers, search, analytics, SVG icon generator, router |
-| `src/__tests__/` | 10 Vitest suites (`34` assertions) covering geography, villages, facilities, icons, Anganwadis, NFHS-5/6, RHS 2022–23, HMIS, GMC RTI, support layers, IDSP, router & CSS |
+| `src/__tests__/` | 11 Vitest suites (`37` assertions) covering geography, villages, facilities, icons, Anganwadis, NFHS-5/6, RHS 2022–23, HMIS, GMC RTI, support layers, PR #13 2026 updates, IDSP, router & CSS |
 | `data/catalog/` | Machine-readable `sources.json` (`114` entries) & `datasets.json` (`24` entries) |
 | `data/curated/` | Reconciled geography, facilities, GMC 2025–26 RTI/licence, 60 IDSP events (2010–2026), NFHS-5 & provisional NFHS-6 indicators, HMIS 2017–19 activity, RHS 2022–23 benchmarks, 285 support/context points, Anganwadis, and education register |
 | `data/reports/` | `village-reconciliation.json`, `facility-reconciliation.json`, `anganwadi-exclusion-audit.json` |
@@ -257,7 +258,8 @@ Latest verified output on `feat/nfhs6-gmc2026-wash-and-pubmed` (`cba01b0`):
 - [ ] Retry 3 unreachable pre-2021 IDSP PDFs (2009/2020)
 - [ ] Verify campus coordinate for Government Ayurved College Nanded & remaining 57 Nanded quarantined facility rows
 - [ ] Ingest current `2024–26` monthly HMIS OPD/IPD/delivery tables, SHSRC reports, NWCMC PDFs, and verified Marathi press reports
-- [ ] Sync two minor static copy labels on `HomePage.tsx` (`4,626 POINTS LIVE` → dynamic `4,629`, `2021–26` → `2010–26`)
+- [x] Sync two minor static copy labels on `HomePage.tsx` (`4,626 POINTS LIVE` → dynamic `4,629`, `2021–26` → `2010–26`)
+- [x] Wire PR #13 2026 hospital classification shifts (`1 DH · 9 SDH · 11 RH`) & Nov 2026 CHO vacancies (`35/39` in Kinwat & Mahur) into `#/facilities` (see `docs/milestone-13-2026-cho-sdh-reconciliation.md`)
 - [ ] Diff against `Nanded-Health-Research.zip` (when supplied)
 
 ## Contributing
