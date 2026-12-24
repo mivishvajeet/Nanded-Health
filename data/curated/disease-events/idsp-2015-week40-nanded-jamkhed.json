@@ -1,0 +1,72 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2015-W40-NAN-JAMKHED",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Jamkhed",
+    "subcentre_as_reported": "Eklara, Hotala",
+    "taluka_as_reported": "Mukhed",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "545508",
+    "matched_village_census_2011_code": "545508",
+    "matched_village_name_lgd": "Jamkhed",
+    "matched_village_name_soi": "Jamkhed",
+    "matched_gp_name": "DHANAJ",
+    "join_basis": "Exact match 'Jamkhed' in Mukhed taluka (4109); bulletin also lists Naigaon taluka (PHC Manjram, SC Hotala)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 40,
+    "year": 2015,
+    "bulletin_period": "IDSP 2015 Week 40",
+    "event_id": "IDSP-2015-W40-NAN-JAMKHED",
+    "reported_start_date": "2015-09-14",
+    "reported_end_date": "2015-09-14",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 38,
+    "reported_deaths": 1,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "water_samples_note": "Water samples collected before and after outbreak; results awaited.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Multi-village outbreak (results awaited)",
+  "narrative_summary": "38 ADD cases and 1 death reported across Village Jamkhed (Taluka Mukhed / Naigaon; PHCs Betmogra, Manjram; SCs Eklara, Hotala).",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "water_chlorination",
+    "water_quality_testing",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W40-2015",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2015/40th_wk15.pdf",
+      "locator": "PDF page 5",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Multi-taluka cluster (Mukhed and Naigaon) mapped only to primary named village Jamkhed (545508); case split across talukas not published."
+    ]
+  }
+}

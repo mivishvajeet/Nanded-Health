@@ -44,9 +44,11 @@ describe("Nanded revenue-village register and progressive loader", () => {
       "MH/NAN/2025/33/1525",
     ]);
 
-    // Homonyms in other talukas must NOT be joined to the Bhokar outbreak
+    // Homonyms in other talukas must NOT be joined to the Bhokar 2025 Chikungunya outbreak
     expect(getVillageByLgd("544664")?.taluka).toBe("Ardhapur");
-    expect(getEventsForVillage("544664")).toEqual([]);
+    expect(getEventsForVillage("544664").map((e) => e.record_id)).toEqual([
+      "MH/NAN/2023/42/1484",
+    ]);
     expect(getVillageByLgd("544967")?.taluka).toBe("Dharmabad");
     expect(getEventsForVillage("544967")).toEqual([]);
   });

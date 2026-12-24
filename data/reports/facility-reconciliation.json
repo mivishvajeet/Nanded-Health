@@ -1,47 +1,49 @@
 {
   "schema_version": 2,
-  "generated_date": "2026-12-20",
-  "mapped_count_total": 503,
-  "cross_repaired_from_bharatmaps_or_livingatlas": 110,
-  "cross_verified_multi_source": 340,
+  "generated_date": "2026-12-21",
+  "mapped_count_total": 508,
+  "cross_repaired_from_bharatmaps_or_livingatlas": 116,
+  "cross_verified_multi_source": 345,
   "bharatmaps_duplicates_removed": 17,
   "nin_spelling_duplicates_removed": 1,
   "co_located_phc_sc_pairs": 27,
   "unrelated_shared_centroid_clusters": 8,
   "mapped_by_category": {
-    "subcentre": 375,
-    "chc_rh": 11,
-    "sdh": 4,
-    "phc": 70,
-    "urban_centre": 11,
-    "other": 1,
-    "medical_college": 1,
-    "district_hospital": 1,
-    "women_hospital": 1,
     "blood_bank": 3,
-    "directory_hospital": 25
+    "chc_rh": 12,
+    "directory_hospital": 25,
+    "district_hospital": 1,
+    "medical_college": 1,
+    "other": 1,
+    "phc": 71,
+    "sdh": 4,
+    "subcentre": 376,
+    "urban_centre": 13,
+    "women_hospital": 1
   },
   "mapped_by_source": {
-    "DATAGOV-NIN-2025": 415,
+    "DATAGOV-NIN-2025": 417,
     "RAMSERAPH-BHARATMAPS-HEALTH": 60,
     "DATAGOV-NHP-BLOODBANKS-2015": 3,
     "DATAGOV-NHP-HOSPITALS-2025": 25
   },
   "coord_status_breakdown": {
-    "nin_verified_in_taluka": 275,
-    "cross_repaired_bharatmaps": 87,
-    "co_located_phc_sc": 54,
-    "shared_coordinate_in_taluka": 23,
-    "cross_repaired_livingatlas": 2,
-    "bharatmaps_verified_in_taluka": 54,
     "historical_directory_2015": 3,
-    "directory_point_in_district": 5
+    "nin_verified_in_taluka": 274,
+    "directory_point_in_district": 5,
+    "shared_coordinate_in_taluka": 23,
+    "co_located_phc_sc": 54,
+    "cross_repaired_bharatmaps": 87,
+    "bharatmaps_verified_in_taluka": 54,
+    "cross_repaired_livingatlas_bharatmaps": 1,
+    "cross_repaired_livingatlas": 5,
+    "cross_repaired_osm": 2
   },
-  "quarantined_count": 90,
+  "quarantined_count": 85,
   "quarantined_by_reason": {
     "non_nanded_taluka_in_bbox": 28,
-    "taluka_mismatch_flagged": 38,
-    "outside_district_flagged": 24
+    "outside_district_flagged": 22,
+    "taluka_mismatch_flagged": 35
   },
   "quarantined_records": [
     {
@@ -345,16 +347,6 @@
       "lat": 19.00693
     },
     {
-      "id": "NIN-105162",
-      "name": "Umaribazar",
-      "category": "phc",
-      "reported_taluka": "Kinwat",
-      "spatial_taluka": null,
-      "reason": "outside_district_flagged",
-      "lon": 78.6185,
-      "lat": 19.19554
-    },
-    {
       "id": "NIN-133819",
       "name": "Belli",
       "category": "subcentre",
@@ -362,7 +354,8 @@
       "spatial_taluka": null,
       "reason": "outside_district_flagged",
       "lon": 77.23191,
-      "lat": 18.4334
+      "lat": 18.4334,
+      "audit_note": "BharatMaps 36866 falls in Betmogra (545496), 0.0 km from Betmogra PHC (likely fallback coord); retain quarantined."
     },
     {
       "id": "NIN-87952",
@@ -372,7 +365,8 @@
       "spatial_taluka": null,
       "reason": "outside_district_flagged",
       "lon": 78.4088,
-      "lat": 19.17348
+      "lat": 19.17348,
+      "audit_note": "Chikhali SC (Kinwat, PIN 431810) lacks Bk/Kh/I qualifier; cannot distinguish from mapped NIN-166627 Chikhali bk (544299) or Chikhli (I.) / Choti Chikhli; retain quarantined."
     },
     {
       "id": "NIN-28267",
@@ -382,7 +376,8 @@
       "spatial_taluka": null,
       "reason": "outside_district_flagged",
       "lon": 77.29841,
-      "lat": 18.17347
+      "lat": 18.17347,
+      "audit_note": "BharatMaps 38350 sits 0.001 km from mapped NIN-162674 Dagad sangvi SC; retain quarantined to avoid conflating two SC records."
     },
     {
       "id": "NIN-136602",
@@ -402,7 +397,8 @@
       "spatial_taluka": null,
       "reason": "outside_district_flagged",
       "lon": 77.96815,
-      "lat": 19.60937
+      "lat": 19.60937,
+      "audit_note": "Nearest LA/BM match in Mukhed is a PHC (0.0 km from mapped PHC), not a distinct Sub-Centre coord; retain quarantined."
     },
     {
       "id": "NIN-88458",
@@ -472,7 +468,8 @@
       "spatial_taluka": null,
       "reason": "outside_district_flagged",
       "lon": 77.95388,
-      "lat": 19.23682
+      "lat": 19.23682,
+      "audit_note": "Nearest LA/BM match in Mukhed is a PHC (0.0 km from mapped PHC), not a distinct Sub-Centre coord; retain quarantined."
     },
     {
       "id": "NIN-108421",
@@ -503,16 +500,6 @@
       "reason": "outside_district_flagged",
       "lon": 76.94788,
       "lat": 18.60196
-    },
-    {
-      "id": "NIN-120343",
-      "name": "Shahapur",
-      "category": "subcentre",
-      "reported_taluka": "Deglur",
-      "spatial_taluka": null,
-      "reason": "outside_district_flagged",
-      "lon": 77.37559,
-      "lat": 18.36167
     },
     {
       "id": "NIN-188710",
@@ -572,17 +559,8 @@
       "spatial_taluka": "Mukhed",
       "reason": "taluka_mismatch_flagged",
       "lon": 77.31595,
-      "lat": 18.50568
-    },
-    {
-      "id": "NIN-20673",
-      "name": "RH Umari",
-      "category": "chc_rh",
-      "reported_taluka": "Umri",
-      "spatial_taluka": "Hadgaon",
-      "reason": "taluka_mismatch_flagged",
-      "lon": 77.64729,
-      "lat": 19.36552
+      "lat": 18.50568,
+      "audit_note": "Confirmed duplicate of mapped NIN-109488 (RH Naigaon, 0.001 km apart in 545151 Naigaon); retain quarantined."
     },
     {
       "id": "NIN-85128",
@@ -923,26 +901,6 @@
       "reason": "taluka_mismatch_flagged",
       "lon": 77.52921,
       "lat": 18.84784
-    },
-    {
-      "id": "NIN-56917",
-      "name": "NDMC Arabgalli",
-      "category": "urban_centre",
-      "reported_taluka": "Nanded",
-      "spatial_taluka": "Loha",
-      "reason": "taluka_mismatch_flagged",
-      "lon": 77.18133,
-      "lat": 19.10464
-    },
-    {
-      "id": "NIN-7679",
-      "name": "NDMC Sangavi",
-      "category": "urban_centre",
-      "reported_taluka": "Nanded",
-      "spatial_taluka": "Ardhapur",
-      "reason": "taluka_mismatch_flagged",
-      "lon": 77.34098,
-      "lat": 19.27099
     }
   ],
   "key_fixes_applied": [
@@ -954,6 +912,8 @@
     "Cleaned truncated/misspelled display names (GMC Nanded, DMO, CIDCO, Kautha, Deglur) while retaining raw source names in source_name_raw.",
     "Separated legitimate co-located PHC+SC campus coordinates (co_located_phc_sc) from unrelated shared town/street geocodes.",
     "Joined spatial village_lgd for all NHP 2025 & Blood Bank entries (labelling urban NWCMC parcels transparently).",
-    "Fixed taluka rate denominator using verified Census 2011 total/rural/urban populations (exact sum = 3,361,292)."
+    "Fixed taluka rate denominator using verified Census 2011 total/rural/urban populations (exact sum = 3,361,292).",
+    "2026-12-21: Repaired NIN-166627 Chikhali bk (Kinwat) ~27 km south error from Dayal Dhanora (544367) to cross-verified LivingAtlas 147488 + BharatMaps 40337 point inside Chikhli Bk (544299); reconciled summary totals (507 mapped, 86 quarantined: 28 non-Nanded + 35 taluka mismatch + 23 outside district) and annotated 6 candidate quarantine checks.",
+    "2026-12-21: Promoted NIN-105162 PHC Umaribazar (Kinwat) from ~72 km SE outside-district error [78.6185, 19.19554] to verified OpenStreetMap node 7229312432 [78.201988, 19.841956] inside Kinwat (4096) / Umri (544215). Totals: 508 mapped, 116 repaired, 85 quarantined."
   ]
 }

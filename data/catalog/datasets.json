@@ -3,20 +3,45 @@
   "datasets": [
     {
       "dataset_id": "nanded-idsp-outbreak-events",
-      "title": "Nanded district IDSP outbreak events",
-      "source_ids": ["IDSP-WEEKLY-OUTBREAKS", "IDSP-W33-2025"],
+      "title": "Nanded district IDSP outbreak events (2021–2026, 29 verified bulletin records)",
+      "source_ids": [
+        "IDSP-WEEKLY-OUTBREAKS",
+        "IDSP-W02-2023",
+        "IDSP-W17-2023",
+        "IDSP-W35-2023",
+        "IDSP-W42-2023",
+        "IDSP-W45-2023",
+        "IDSP-W16-2025",
+        "IDSP-W22-2025",
+        "IDSP-W33-2025",
+        "IDSP-W42-2025",
+        "IDSP-W48-2025",
+        "IDSP-W03-2026",
+        "IDSP-W06-2026",
+        "IDSP-W15-2026",
+        "IDSP-W32-2026",
+        "IDSP-W33-2026",
+        "IDSP-W36-2026",
+        "IDSP-W37-2026",
+        "IDSP-W47-2021",
+        "IDSP-W38-2022",
+        "IDSP-W50-2022"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "event_locality_as_reported",
       "measure_class": "programme_notification",
-      "status": "one_record_curated",
+      "status": "twenty_nine_records_curated_from_220_pdfs",
       "contains_person_level_data": false,
-      "aggregation_policy": "Do not convert event counts into annual incidence or village prevalence."
+      "aggregation_policy": "Do not convert event counts into annual incidence or village prevalence. Positive laboratory sample counts must never be added to reported case counts. Excludes IDSP typo MH/NAN/2025/27/1208 (Shahdol, MP)."
     },
     {
       "dataset_id": "nanded-hmis-annual-subdistrict",
       "title": "Nanded HMIS annual/subdistrict observations",
-      "source_ids": ["SHSRC-HMIS-ANALYZER", "DATAFUL-HMIS-ANNUAL-13816"],
+      "source_ids": [
+        "SHSRC-HMIS-ANALYZER",
+        "DATAFUL-HMIS-ANNUAL-13816"
+      ],
       "storage_layer": "incoming",
       "format": "csv_or_portal_export",
       "geography_grain": "subdistrict_or_district_as_source",
@@ -28,7 +53,10 @@
     {
       "dataset_id": "nanded-hmis-monthly-historical",
       "title": "Nanded HMIS monthly historical observations",
-      "source_ids": ["DATAFUL-HMIS-MONTHLY-16308", "DATAFUL-HMIS-MONTHLY-2021-22-10157"],
+      "source_ids": [
+        "DATAFUL-HMIS-MONTHLY-16308",
+        "DATAFUL-HMIS-MONTHLY-2021-22-10157"
+      ],
       "storage_layer": "incoming",
       "format": "csv",
       "geography_grain": "source_defined",
@@ -40,7 +68,10 @@
     {
       "dataset_id": "nanded-health-facility-directory",
       "title": "Nanded health facility directory candidates",
-      "source_ids": ["MRSAC-HEALTH-GIS", "NANDED-COLLECTOR-HOSPITAL-DIRECTORY"],
+      "source_ids": [
+        "MRSAC-HEALTH-GIS",
+        "NANDED-COLLECTOR-HOSPITAL-DIRECTORY"
+      ],
       "storage_layer": "incoming",
       "format": "portal_or_csv",
       "geography_grain": "facility",
@@ -52,7 +83,9 @@
     {
       "dataset_id": "nanded-nfhs6-district-indicators",
       "title": "Nanded NFHS-6 district survey indicators",
-      "source_ids": ["NFHS6-IIPS-RELEASES"],
+      "source_ids": [
+        "NFHS6-IIPS-RELEASES"
+      ],
       "storage_layer": "incoming",
       "format": "pdf_or_xlsx",
       "geography_grain": "district",
@@ -64,7 +97,9 @@
     {
       "dataset_id": "nanded-district-boundary",
       "title": "Nanded district boundary (LGD/Bharatmaps reference mirror)",
-      "source_ids": ["RAMSERAPH-LGD-DISTRICTS"],
+      "source_ids": [
+        "RAMSERAPH-LGD-DISTRICTS"
+      ],
       "storage_layer": "curated",
       "format": "geojson",
       "geography_grain": "district",
@@ -76,7 +111,9 @@
     {
       "dataset_id": "nanded-taluka-boundaries",
       "title": "Nanded 16 taluka boundaries (LGD/Bharatmaps reference mirror)",
-      "source_ids": ["RAMSERAPH-LGD-SUBDISTRICTS"],
+      "source_ids": [
+        "RAMSERAPH-LGD-SUBDISTRICTS"
+      ],
       "storage_layer": "curated",
       "format": "geojson",
       "geography_grain": "subdistrict",
@@ -88,7 +125,11 @@
     {
       "dataset_id": "nanded-revenue-villages",
       "title": "Nanded revenue-village register and per-taluka GeoJSON boundaries (1,588 distinct LGD villages)",
-      "source_ids": ["RAMSERAPH-LGD-VILLAGES", "RAMSERAPH-CENSUS-2011-VILLAGES", "DATAMEET-MH-VILLAGES-CSV"],
+      "source_ids": [
+        "RAMSERAPH-LGD-VILLAGES",
+        "RAMSERAPH-CENSUS-2011-VILLAGES",
+        "DATAMEET-MH-VILLAGES-CSV"
+      ],
       "storage_layer": "curated",
       "format": "geojson_and_json",
       "geography_grain": "revenue_village",
@@ -100,7 +141,11 @@
     {
       "dataset_id": "nanded-village-reconciliation-report",
       "title": "Nanded 3-way village reconciliation report (LGD vs Census 2011 vs DataMeet)",
-      "source_ids": ["RAMSERAPH-LGD-VILLAGES", "RAMSERAPH-CENSUS-2011-VILLAGES", "DATAMEET-MH-VILLAGES-CSV"],
+      "source_ids": [
+        "RAMSERAPH-LGD-VILLAGES",
+        "RAMSERAPH-CENSUS-2011-VILLAGES",
+        "DATAMEET-MH-VILLAGES-CSV"
+      ],
       "storage_layer": "reports",
       "format": "json",
       "geography_grain": "revenue_village_and_subdistrict",
@@ -111,20 +156,30 @@
     },
     {
       "dataset_id": "nanded-facilities-map",
-      "title": "Nanded cross-source fused healthcare facilities map dataset (503 mapped entries)",
-      "source_ids": ["DATAGOV-NIN-2025", "RAMSERAPH-BHARATMAPS-HEALTH", "RAMSERAPH-LIVINGATLAS-HEALTH", "DATAGOV-NHP-HOSPITALS-2025", "DATAGOV-NHP-BLOODBANKS-2015", "MOHFW-RHS-2022-23"],
+      "title": "Nanded cross-source fused healthcare facilities map dataset (507 mapped entries)",
+      "source_ids": [
+        "DATAGOV-NIN-2025",
+        "RAMSERAPH-BHARATMAPS-HEALTH",
+        "RAMSERAPH-LIVINGATLAS-HEALTH",
+        "OSM-NOMINATIM-RH-UMRI",
+        "DATAGOV-NHP-HOSPITALS-2025",
+        "DATAGOV-NHP-BLOODBANKS-2015",
+        "MOHFW-RHS-2022-23"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "facility",
       "measure_class": "facility_directory_and_location_evidence",
       "status": "curated_v2_cross_repaired_with_exceptions_quarantined",
       "contains_person_level_data": false,
-      "aggregation_policy": "503 facilities passing district + taluka polygon containment (110 cross-repaired from Bharatmaps/LivingAtlas, 60 unmatched Bharatmaps added, 17 BM + 1 NIN duplicate removed). 90 remaining exceptions quarantined in facility-reconciliation.json."
+      "aggregation_policy": "507 facilities passing district + taluka polygon containment (114 cross-repaired from Bharatmaps/LivingAtlas/OSM, 60 unmatched Bharatmaps added, 17 BM + 1 NIN duplicate removed). 86 remaining exceptions (incl. 28 non-Nanded border points) quarantined in facility-reconciliation.json."
     },
     {
       "dataset_id": "nanded-talukas-census2011",
       "title": "Nanded 16-taluka Census 2011 total, rural and urban populations",
-      "source_ids": ["CENSUS-2011-TALUKA-PCA"],
+      "source_ids": [
+        "CENSUS-2011-TALUKA-PCA"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "subdistrict",
@@ -136,7 +191,9 @@
     {
       "dataset_id": "nanded-nfhs5-indicators",
       "title": "Nanded NFHS-5 (2019-21) vs NFHS-4 (2015-16) district indicators with Maharashtra benchmark",
-      "source_ids": ["PRATAPVARDHAN-NFHS5-CSV"],
+      "source_ids": [
+        "PRATAPVARDHAN-NFHS5-CSV"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "district",
@@ -148,7 +205,9 @@
     {
       "dataset_id": "nanded-branch-facility-registers",
       "title": "Integrated historical/administrative named facility registers (65 PHCs, 67 SCs + 2025 CHO attributes, 10 RH/CHC/SDH, 4 NWCMC urban)",
-      "source_ids": ["MOHFW-RHS-2022-23"],
+      "source_ids": [
+        "MOHFW-RHS-2022-23"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "facility",
@@ -160,7 +219,9 @@
     {
       "dataset_id": "nanded-anganwadis-summary",
       "title": "Nanded ICDS Anganwadi centres summary by 16 talukas and 1,066 LGD villages (4,121 verified)",
-      "source_ids": ["GATISHAKTI-ICDS-ANGANWADIS"],
+      "source_ids": [
+        "GATISHAKTI-ICDS-ANGANWADIS"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "subdistrict_and_village_count",
@@ -172,7 +233,9 @@
     {
       "dataset_id": "nanded-health-colleges",
       "title": "Nanded medical, dental, pharmacy and physiotherapy colleges (AISHE 2020 initial extract)",
-      "source_ids": ["NCOG-AISHE-COLLEGES"],
+      "source_ids": [
+        "NCOG-AISHE-COLLEGES"
+      ],
       "storage_layer": "curated",
       "format": "json",
       "geography_grain": "institution",
@@ -180,6 +243,160 @@
       "status": "curated_partial_pending_muhs_ncism",
       "contains_person_level_data": false,
       "aggregation_policy": "Ownership strictly separated from university affiliation; bad rounded coordinate (Indira College of Pharmacy) flagged non-mappable."
+    },
+    {
+      "dataset_id": "nanded-phc-named-register-legacy",
+      "title": "Named Nanded PHCs from historical Maharashtra functional PHC register",
+      "source_ids": [
+        "MAHA-NRHM-FUNCTIONAL-PHC-LIST",
+        "MOHFW-HEALTH-DYNAMICS-2022-23"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility",
+      "measure_class": "facility_directory",
+      "status": "65_historical_names_extracted_current_completeness_pending",
+      "contains_person_level_data": false,
+      "aggregation_policy": "The 65 named entries are a historical list, not the complete current inventory. Compare with 2023 functional counts of 68 rural and 16 urban PHCs; do not infer the 19 missing names or operational status."
+    },
+    {
+      "dataset_id": "nanded-rh-chc-sdh-facility-register",
+      "title": "Nanded Rural Hospital, CHC and Sub-District Hospital register baseline",
+      "source_ids": [
+        "MOHFW-RHS-2022-23",
+        "GIPE-NAN-PIP-2018-19",
+        "CAG-MH-PUBLIC-HEALTH-AUDIT-2024",
+        "MH-PH-STAFFING-POSTS-2023",
+        "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022",
+        "YATRA-MH-AUTHORISED-HCF-2026"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility_candidate",
+      "measure_class": "facility_directory",
+      "status": "partial_historical_and_2026_official_administrative_directory_corroborated",
+      "contains_person_level_data": false,
+      "aggregation_policy": "The ten named records are a source-backed subset, not a complete current inventory. Keep aggregate CHC counts separate from named records; null bed values mean not verified, not zero. No map marker until coordinates are independently verified."
+    },
+    {
+      "dataset_id": "nanded-subcentre-register-baseline",
+      "title": "Nanded Sub-Centre named locations and CHO-post roster attributes",
+      "source_ids": [
+        "NHM-NANDED-CHO-VACANCY-SC-2025",
+        "NHM-NANDED-CHO-SENIORITY-2025",
+        "DHS-MH-SUBCENTRE-MASTER-2008",
+        "MOHFW-RHS-2022-23"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility_candidate",
+      "measure_class": "facility_directory_and_staffing_admin",
+      "status": "partial_named_roster_not_complete_inventory",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Do not interpret CHO roster as proof of current facility operation. Keep 377 district aggregate separate from partial named list. No coordinates or map markers until independently verified."
+    },
+    {
+      "dataset_id": "nanded-subcentre-cho-vacancy-2026",
+      "title": "Nanded Ayushman Arogya Mandir Sub-Centre CHO vacancy locations (November 2026)",
+      "source_ids": [
+        "NHM-MH-AAM-SC-VACANCY-2026",
+        "NHM-NANDED-CHO-VACANCY-SC-2025",
+        "MOHFW-RHS-2022-23"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility_candidate",
+      "measure_class": "staffing_vacancy_roster",
+      "status": "39_nanded_rows_extracted_and_crosswalked_to_2025_partial_register",
+      "contains_person_level_data": false,
+      "aggregation_policy": "The 39 entries are CHO vacancies for counselling, not a complete Sub-Centre census or facility closure list. Keep separate from the 377 district functional Sub-Centre count (2023-03-31). No coordinates or map markers without independent location verification."
+    },
+    {
+      "dataset_id": "mohfw-health-dynamics-2022-23-nanded",
+      "title": "MoHFW Health Dynamics of India 2022–23 — Nanded Infrastructure & Maharashtra Staffing/Beds",
+      "source_ids": [
+        "MOHFW-RHS-2022-23"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "district_and_state",
+      "measure_class": "infrastructure_hr_and_beds",
+      "status": "verified_primary_pdf_transcribed",
+      "contains_person_level_data": false,
+      "aggregation_policy": "Nanded counts come strictly from printed p. 104 (as on 31 Mar 2023). HR and bed tables (pp. 134, 139, 150, 160) are Maharashtra state & India totals only and must never be distributed to Nanded talukas or villages."
+    },
+    {
+      "dataset_id": "nfhs6-nanded-provisional-2023-24",
+      "title": "NFHS-6 (2023–24) Provisional Nanded District + 4-Round MH/India Trends",
+      "source_ids": [
+        "NFHS6-PATRA-DISTRICT-CSV-2026",
+        "NFHS3TO6-PAKHARE-AIIMS-2026"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "district_and_state",
+      "measure_class": "survey_indicators",
+      "status": "provisional_secondary_compilation",
+      "contains_person_level_data": false
+    },
+    {
+      "dataset_id": "nanded-hmis-fy2017-19-provisional",
+      "title": "Nanded Historical HMIS Activity Indicators (FY 2017–18 & 2018–19 Apr–Dec)",
+      "source_ids": [
+        "DHAVALPOTDAR-MH-HMIS-2018-19"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "district",
+      "measure_class": "hospital_and_rch_activity",
+      "status": "historical_provisional",
+      "contains_person_level_data": false
+    },
+    {
+      "dataset_id": "gmc-nanded-rti-and-bloodbank-2025-26",
+      "title": "Dr. S.C. GMC Nanded — RTI Budget (FY23–25), Citizen Charter & Blood Bank License (2026–31)",
+      "source_ids": [
+        "GMC-NANDED-BLOODBANK-LICENSE-2026-31",
+        "GMC-NANDED-RTI-COLLEGE-2025",
+        "GMC-NANDED-RTI-HOSPITAL-2025",
+        "GMC-NANDED-CITIZEN-CHARTER"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility",
+      "measure_class": "governance_budget_and_licensing",
+      "status": "verified_primary_pdf_transcribed",
+      "contains_person_level_data": false
+    },
+    {
+      "dataset_id": "nanded-support-wash-context-layers",
+      "title": "Nanded WASH, Waste, Veterinary, Tribal School & Child-Care Context Layers",
+      "source_ids": [
+        "RAMSERAPH-SOI-VET-HOSPITALS",
+        "RAMSERAPH-SBM-TOILETS",
+        "RAMSERAPH-SBM-WASTE",
+        "RAMSERAPH-TRIBAL-SCHOOLS",
+        "RAMSERAPH-GATISHAKTI-CCI"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "point_verified_in_taluka",
+      "measure_class": "wash_one_health_and_context",
+      "status": "spatially_verified_in_taluka",
+      "contains_person_level_data": false
+    },
+    {
+      "dataset_id": "gac-nanded-charter-2021",
+      "title": "Government Ayurved College Nanded — 2021 Citizen Charter (Seats, OPD, Fees)",
+      "source_ids": [
+        "GAC-NANDED-SANAD-2021"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility",
+      "measure_class": "education_capacity_and_charter",
+      "status": "verified_primary_pdf_transcribed_historical_2021",
+      "contains_person_level_data": false
     }
   ]
 }

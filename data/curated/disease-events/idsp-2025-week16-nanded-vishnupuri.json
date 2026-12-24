@@ -1,0 +1,80 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2025/16/692",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Food Poisoning",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Vishnupuri",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Nanded",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "544745",
+    "matched_village_census_2011_code": "544745",
+    "matched_village_name_lgd": "Vishnupuri",
+    "matched_village_name_soi": "Vishnupuri",
+    "matched_gp_name": "VISHNUPURI",
+    "join_basis": "Unique exact match in Nanded taluka (4100) and district-wide: LGD name, SOI name and GP match Vishnupuri (544745)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 16,
+    "year": 2025,
+    "bulletin_period": "14 April 2025 to 20 April 2025",
+    "event_id": "MH/NAN/2025/16/692",
+    "reported_start_date": "2025-04-17",
+    "reported_end_date": "2025-04-18",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 52,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 2,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "Two vomitus samples sent to GMC Nanded for testing; food samples collected by FDI. Laboratory results not reported in Week 16 bulletin.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "age_group_as_reported": "18 to 35 years",
+  "probable_source": "Food consumed from a common place (as reported in bulletin)",
+  "narrative_summary": "Cases presented with vomiting, abdominal pain, and loose motion after consuming food from a common place in Vishnupuri. Food samples collected by FDI; two vomitus samples sent to GMC Nanded. District RRT investigated with hygiene and sanitation awareness.",
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "laboratory_testing"
+    }
+  ],
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "GMC Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "food_and_vomitus_sampling",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W16-2025",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/16111524191749201952.pdf",
+      "locator": "PDF page 14",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "This is a reported outbreak episode, not annual incidence or village prevalence.",
+      "FDI food sample count and laboratory test results are not published in the Week 16 bulletin and remain null (not zero).",
+      "Village polygon represents revenue village Vishnupuri (LGD 544745), not an exact dining site or household location."
+    ]
+  }
+}

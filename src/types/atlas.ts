@@ -142,6 +142,8 @@ export interface NfhsIndicator {
   mh_nfhs5_rural: number | null;
   mh_nfhs5_urban: number | null;
   mh_nfhs4_total: number | null;
+  india_nfhs5_total?: number | null;
+  india_nfhs4_total?: number | null;
   note_nfhs5: string | null;
   note_nfhs4: string | null;
   suppressed: boolean;
@@ -156,6 +158,7 @@ export interface NfhsDocument {
   indicator_count: number;
   with_nfhs5_value: number;
   with_mh_benchmark: number;
+  with_india_benchmark?: number;
   suppressed_count: number;
   note: string;
   indicators: NfhsIndicator[];
@@ -310,7 +313,7 @@ export interface DiseaseEventRecord {
   };
   locality: {
     village_as_reported: string;
-    subcentre_as_reported: string;
+    subcentre_as_reported: string | null;
     taluka_as_reported: string;
     district_as_reported: string;
     geography_resolution: string;
@@ -326,6 +329,7 @@ export interface DiseaseEventRecord {
     programme: string;
     bulletin_week: number;
     year: number;
+    bulletin_period?: string;
     event_id: string;
     reported_start_date: string;
     reported_end_date: string;
@@ -334,11 +338,17 @@ export interface DiseaseEventRecord {
   counts: {
     reported_cases: number;
     reported_deaths: number;
-    laboratory_samples_tested: number;
-    laboratory_samples_positive: number;
+    laboratory_samples_tested: number | null;
+    laboratory_samples_positive: number | null;
+    laboratory_note?: string;
+    water_samples_note?: string;
     case_count_basis: string;
     sample_counts_are_not_case_counts: boolean;
   };
+  age_group_as_reported?: string;
+  probable_source?: string;
+  narrative_summary?: string;
+  linked_facility_ids?: { facility_id: string; label: string; role: string }[];
   facility_roles: FacilityRole[];
   response_actions: string[];
   source_evidence: SourceEvidence[];

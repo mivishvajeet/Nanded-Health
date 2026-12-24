@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "dataset_id": "gmc-nanded-rti-and-bloodbank-2025-26",
+  "institution_name": "Dr. Shankarrao Chavan Government Medical College & Hospital, Vishnupuri, Nanded",
+  "aishe_code": "C-13985",
+  "source_ids": [
+    "GMC-NANDED-BLOODBANK-LICENSE-2026-31",
+    "GMC-NANDED-RTI-COLLEGE-2025",
+    "GMC-NANDED-RTI-HOSPITAL-2025",
+    "GMC-NANDED-CITIZEN-CHARTER"
+  ],
+  "blood_centre_license": {
+    "licence_no": "BBF28C2025MH000072",
+    "old_licence_no": "AD/BB/039",
+    "site_id": "MH0001167",
+    "ondls_file_no": "MH/BB/F27C/2025/00170",
+    "valid_from": "2026-01-22",
+    "valid_to": "2031-01-21",
+    "signed_date": "2026-07-07",
+    "issuing_authority": "CDSCO (Central Licence Approving Authority) & Maharashtra FDA",
+    "authorized_components": [
+      "Whole Human Blood I.P.",
+      "Packed Red Blood Cells (PRBC) I.P.",
+      "Fresh Frozen Plasma (FFP) B.P.",
+      "Platelet Concentrate I.P.",
+      "Platelet Apheresis (Single Donor Platelet) I.P.",
+      "Plasma Apheresis (Single Donor Plasma)"
+    ],
+    "competent_staff_counts": {
+      "total": 16,
+      "medical_officers": 7,
+      "blood_centre_technicians": 5,
+      "technical_supervisors": 2,
+      "registered_nurses": 2
+    },
+    "privacy_note": "Individual staff names in the Form 26G certificate are intentionally omitted; aggregate counts only."
+  },
+  "citizen_charter": {
+    "dean_phone": "02462-229274",
+    "emergency_phones": [
+      "02462-235712",
+      "02462-235713"
+    ],
+    "round_the_clock_services": [
+      "Casualty & Emergency",
+      "Laboratory sample collection (24x7)",
+      "Radiology (24x7)",
+      "Blood Bank (24x7)",
+      "Standby generator & online UPS"
+    ],
+    "general_opd_departments_named": [
+      "Medicine",
+      "Surgery",
+      "Obstetrics & Gynaecology",
+      "Paediatrics",
+      "Ophthalmology",
+      "ENT"
+    ]
+  },
+  "budget_inr_thousands": {
+    "budget_head": "2210 2481 — Dr. Shankarrao Chavan GMC, Nanded (Section 4(1)(b)(xi) RTI Manual, Mar 2025)",
+    "unit": "INR thousands (₹1,000 = 1 unit; divide by 100 for ₹ lakh, by 10,000 for ₹ crore)",
+    "fy_2023_24_full_year": {
+      "total_sanctioned": 876242,
+      "total_spent": 810371,
+      "total_unspent_surrendered": 65871,
+      "selected_heads": [
+        {
+          "code": "01",
+          "head": "Salaries (वेतन)",
+          "sanctioned": 530864,
+          "spent": 472344,
+          "unspent": 58520
+        },
+        {
+          "code": "06",
+          "head": "Phone, Electricity & Water",
+          "sanctioned": 6300,
+          "spent": 6300,
+          "unspent": 0
+        },
+        {
+          "code": "10",
+          "head": "Contractual Services",
+          "sanctioned": 39210,
+          "spent": 34504,
+          "unspent": 4706
+        },
+        {
+          "code": "13",
+          "head": "Office Expenses",
+          "sanctioned": 11653,
+          "spent": 11649,
+          "unspent": 4
+        },
+        {
+          "code": "21",
+          "head": "Materials & Supplies",
+          "sanctioned": 3496,
+          "spent": 3496,
+          "unspent": 0
+        },
+        {
+          "code": "27",
+          "head": "Minor Works",
+          "sanctioned": 4346,
+          "spent": 4346,
+          "unspent": 0
+        },
+        {
+          "code": "34",
+          "head": "Stipends & Scholarships",
+          "sanctioned": 274573,
+          "spent": 273446,
+          "unspent": 1127
+        },
+        {
+          "code": "52",
+          "head": "Machinery & Equipment",
+          "sanctioned": 894,
+          "spent": 887,
+          "unspent": 7
+        },
+        {
+          "code": "72",
+          "head": "Equipment Maintenance",
+          "sanctioned": 2182,
+          "spent": 2169,
+          "unspent": 13
+        }
+      ],
+      "capital_4210_1629_machinery": {
+        "sanctioned": 0,
+        "spent": 0
+      }
+    },
+    "fy_2024_25_apr_to_nov": {
+      "note": "Partial-year actuals (1 Apr 2024 – Nov 2024) vs full-year FY 2024–25 sanctioned grant.",
+      "selected_heads": [
+        {
+          "code": "01",
+          "head": "Salaries (वेतन)",
+          "sanctioned": 588920,
+          "spent": 374536,
+          "balance": 214384
+        },
+        {
+          "code": "06",
+          "head": "Phone, Electricity & Water",
+          "sanctioned": 7000,
+          "spent": 2318,
+          "balance": 4682
+        },
+        {
+          "code": "10",
+          "head": "Contractual Services",
+          "sanctioned": 38410,
+          "spent": 21912,
+          "balance": 16498
+        },
+        {
+          "code": "13",
+          "head": "Office Expenses",
+          "sanctioned": 13595,
+          "spent": 2265,
+          "balance": 11330
+        },
+        {
+          "code": "21",
+          "head": "Materials & Supplies",
+          "sanctioned": 11652,
+          "spent": 3487,
+          "balance": 8165,
+          "remark": "₹8,156 thousand (₹81.56 lakh) transferred to Haffkine."
+        },
+        {
+          "code": "27",
+          "head": "Minor Works",
+          "sanctioned": 6270,
+          "spent": 2091,
+          "balance": 4179,
+          "remark": "Grant marked locked (लॉक आहे)."
+        },
+        {
+          "code": "34",
+          "head": "Stipends & Scholarships",
+          "sanctioned": 391442,
+          "spent": 235960,
+          "balance": 155482
+        },
+        {
+          "code": "52",
+          "head": "Machinery & Equipment (top row p. 131)",
+          "sanctioned": 24000,
+          "spent": 0,
+          "balance": 24000,
+          "remark": "Printed 'निरंक' (Nil spent as of Nov 2024)."
+        }
+      ],
+      "sickle_cell_unit_2210_e016": {
+        "office_expenses": 0,
+        "materials_supplies": 0,
+        "note": "Printed '0' sanctioned / '0' spent as of Nov 2024."
+      }
+    }
+  }
+}

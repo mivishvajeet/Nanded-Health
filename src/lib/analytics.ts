@@ -205,7 +205,7 @@ export function buildBaselineComparison(): BaselineComparisonRow[] {
       rhs: b.chcs_total,
       mapped: c.chc_rh ?? 0,
       branch: 6,
-      noteEn: "RH Umri & 2nd RH Naigaon still quarantined",
+      noteEn: "RH Umari mapped (OSM); 2nd RH Naigaon (NIN-110352) confirmed dup of NIN-109488",
     },
     {
       id: "phc",
@@ -214,7 +214,7 @@ export function buildBaselineComparison(): BaselineComparisonRow[] {
       rhs: b.phcs_rural,
       mapped: c.phc ?? 0,
       branch: br.phcs_legacy_named,
-      noteEn: "PHC Moghali & 18+ repaired via Bharatmaps (vs 68 in RHS 22-23)",
+      noteEn: "Moghali (Bharatmaps), Umaribazar (OSM) & 18+ repaired (vs 68 in RHS 22-23)",
     },
     {
       id: "urban",
@@ -223,7 +223,7 @@ export function buildBaselineComparison(): BaselineComparisonRow[] {
       rhs: b.phcs_urban + b.chcs_urban,
       mapped: c.urban_centre ?? 0,
       branch: br.urban_nwcmc_named,
-      noteEn: "Hyderbagh & Jangamwadi repaired via LivingAtlas",
+      noteEn: "Hyderbagh, Jangamwadi, Sangavi & Arabgalli repaired via LivingAtlas",
     },
     {
       id: "sc",

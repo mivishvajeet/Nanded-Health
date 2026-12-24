@@ -1,0 +1,82 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2025/48/2149",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Cholera",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Hyderbagh Ward, Millat Nagar, Galli No. 13",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Nanded",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_urban_body_polygon",
+    "join_basis": "Hyderbagh Ward / Millat Nagar lies within Nanded Waghala Municipal Corporation (LGD 802737, Nanded 4100).",
+    "matched_village_lgd_code": "802737",
+    "matched_village_census_2011_code": "802737",
+    "matched_village_name_lgd": "Nanded Waghala (M Corp.)"
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 48,
+    "year": 2025,
+    "bulletin_period": "24 November 2025 to 30 November 2025",
+    "event_id": "MH/NAN/2025/48/2149",
+    "reported_start_date": "2025-11-28",
+    "reported_end_date": "2025-11-30",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 10,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 4,
+    "laboratory_samples_positive": 2,
+    "laboratory_note": "4 stool samples sent to GMC Nanded; 2 positive for cholera by culture.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "narrative_summary": "10 cases of loose motion and vomiting in Hyderbagh Ward, Millat Nagar (Galli No. 13), Nanded. 2 of 4 stool samples positive for cholera by culture at GMC Nanded. ORS distribution and water chlorination completed.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "GMC Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "ors_distribution",
+    "water_chlorination",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W48-2025",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/89531768051768972281.pdf",
+      "locator": "PDF page 16",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Two positive cholera culture samples are not additional cases beyond the 10 reported cases.",
+      "Joined to city-level NWCMC polygon (802737), not a household or street-level pin."
+    ]
+  },
+  "age_group_as_reported": "5–45 years",
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-42443",
+      "label": "NDMC Hyderbagh (repaired)",
+      "role": "nearby_urban_clinic"
+    },
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "laboratory_testing"
+    }
+  ]
+}

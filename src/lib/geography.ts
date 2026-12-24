@@ -70,7 +70,7 @@ export function searchTalukas(query: string): TalukaSearchResult[] {
         (event.locality.village_as_reported.toLowerCase().includes(q) ||
           event.record_id.toLowerCase().includes(q) ||
           event.disease.name.toLowerCase().includes(q) ||
-          event.locality.subcentre_as_reported.toLowerCase().includes(q))
+          (event.locality.subcentre_as_reported?.toLowerCase().includes(q) ?? false))
     );
 
     if (directMatch || matchedEvent) {

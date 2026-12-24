@@ -1,0 +1,90 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2026/32/1326",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Dengue",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Kopra",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Kinwat",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_spelling_variant",
+    "matched_village_lgd_code": "544324",
+    "matched_village_census_2011_code": "544324",
+    "matched_village_name_lgd": "Kopara",
+    "matched_village_name_soi": "Kopara",
+    "matched_gp_name": "KOPARA",
+    "join_basis": "Unique spelling-variant match ('Kopra' -> 'Kopara', GP KOPARA) inside Kinwat taluka (4096), ~11.6 km north of Jaldhara (544343). Kopra homonyms in Hadgaon (544598) and Naigaon (545177) excluded."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 32,
+    "year": 2026,
+    "bulletin_period": "3 August 2026 to 9 August 2026",
+    "event_id": "MH/NAN/2026/32/1326",
+    "reported_start_date": "2026-08-03",
+    "reported_end_date": "2026-08-05",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 20,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 6,
+    "laboratory_samples_positive": 6,
+    "laboratory_note": "6 serum samples collected and sent to GMC Nanded tested positive for Dengue (IgM ELISA).",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "age_group_as_reported": "19–42 years",
+  "narrative_summary": "Cases of fever with myalgia and body ache reported from Village Kopra, Kinwat. House-to-house fever survey carried out; cases treated at PHC Jaldhara TR. Six serum samples tested positive for Dengue IgM ELISA at GMC Nanded. Anti-larval activities, fogging, and awareness completed.",
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-87403",
+      "label": "PHC Jaldhara",
+      "role": "treatment"
+    },
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "laboratory_testing"
+    }
+  ],
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "PHC Jaldhara TR",
+      "role": "treatment",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    },
+    {
+      "facility_name_as_reported": "GMC Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "house_to_house_fever_survey",
+    "anti_larval_activities",
+    "fogging",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W32-2026",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/8178881601796639955.pdf",
+      "locator": "PDF pages 17–18",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "The 6 positive Dengue IgM ELISA samples are not 6 additional cases beyond the 20 reported cases.",
+      "Matched to Kopara (544324) in Kinwat via spelling normalization ('Kopra' -> 'Kopara'); confirm catchment under PHC Jaldhara TR against local ZP PHC lists."
+    ]
+  }
+}

@@ -1,6 +1,5 @@
 import districtRaw from "../../data/curated/geography/nanded-district.geojson?raw";
 import talukasRaw from "../../data/curated/geography/nanded-talukas.geojson?raw";
-import idspEvent from "../../data/curated/disease-events/idsp-2025-week33-nanded.json";
 import type {
   BoundaryFeatureCollection,
   DiseaseEventRecord,
@@ -16,6 +15,14 @@ export const nandedTalukasGeoJson = JSON.parse(
   talukasRaw
 ) as BoundaryFeatureCollection<TalukaProperties>;
 
-export const curatedDiseaseEvents: DiseaseEventRecord[] = [
-  idspEvent as DiseaseEventRecord,
-];
+const eventModules = import.meta.glob<DiseaseEventRecord>(
+  "../../data/curated/disease-events/*.json",
+  { eager: true, import: "default" }
+);
+
+export const curatedDiseaseEvents: DiseaseEventRecord[] = Object.values(eventModules).sort(
+  (a, b) =>
+    b.reporting.year - a.reporting.year ||
+    b.reporting.bulletin_week - a.reporting.bulletin_week ||
+    a.record_id.localeCompare(b.record_id)
+);

@@ -1,0 +1,72 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2018/20/686",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Umra Tanda",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Mahur",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_spelling_variant",
+    "matched_village_lgd_code": "544127",
+    "matched_village_census_2011_code": "544127",
+    "matched_village_name_lgd": "Umra",
+    "matched_village_name_soi": "Umra",
+    "matched_gp_name": "UMRA",
+    "join_basis": "Matched hamlet 'Umra Tanda' under revenue village 'Umra' (544127) in Mahur taluka (4095); separate habitation boundary not published."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 20,
+    "year": 2018,
+    "bulletin_period": "IDSP 2018 Week 20",
+    "event_id": "MH/NAN/2018/20/686",
+    "reported_start_date": "2018-04-26",
+    "reported_end_date": "2018-04-26",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 56,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "water_samples_note": "2 draw-well and 1 borewell water samples collected; results awaited.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Water supply samples (draw well & borewell) collected; results awaited",
+  "narrative_summary": "56 cases of loose stools with vomiting reported from Village Umra Tanda, PHC Ashta, Taluka Mahur. Health camp organized at the school; chlorination advised.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "medical_camp",
+    "water_chlorination",
+    "water_quality_testing"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W20-2018",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/202018.pdf",
+      "locator": "PDF page 12",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Joined to parent revenue village Umra (544127); separate tanda boundary unavailable."
+    ]
+  }
+}

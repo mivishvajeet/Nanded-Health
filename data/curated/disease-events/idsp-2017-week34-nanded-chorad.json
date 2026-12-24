@@ -1,0 +1,71 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2017/34/1248",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Gastroenteritis",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Chorad",
+    "subcentre_as_reported": "Chorad",
+    "taluka_as_reported": "Mahur",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "544192",
+    "matched_village_census_2011_code": "544192",
+    "matched_village_name_lgd": "Chorad",
+    "matched_village_name_soi": "Chorad",
+    "matched_gp_name": "CHORAD",
+    "join_basis": "Exact match 'Chorad' in Mahur taluka (4095)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 34,
+    "year": 2017,
+    "bulletin_period": "IDSP 2017 Week 34",
+    "event_id": "MH/NAN/2017/34/1248",
+    "reported_start_date": "2017-04-14",
+    "reported_end_date": "2017-04-14",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 27,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "water_samples_note": "All 15 water samples tested at District Hospital Public Health Lab, Nanded were non-potable.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Non-potable drinking water (15/15 water samples non-potable at DPHL Nanded)",
+  "narrative_summary": "27 AGE cases reported from SC Chorad, PHC Sindhkhed, Taluka Mahur. Note delayed reporting: onset 14 April 2017 appeared in Week 34 bulletin.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "water_quality_testing",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W34-2017",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/342017.pdf",
+      "locator": "PDF page 7",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Bulletin PDF wraps event ID across lines as 'MH/NAN/2017/34/124' + '8'."
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2025/42/1905",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Chainapur Tanda",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Ardhapur",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "taluka_verified_village_unresolved",
+    "join_basis": "No Chainapur Tanda appears in Ardhapur (4099) LGD revenue villages (possibly a tanda/hamlet). Left unmapped rather than guessed."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 42,
+    "year": 2025,
+    "bulletin_period": "13 October 2025 to 19 October 2025",
+    "event_id": "MH/NAN/2025/42/1905",
+    "reported_start_date": "2025-10-17",
+    "reported_end_date": "2025-10-18",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 97,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "No stool/blood sample counts reported; 6 water samples collected and sent to DPHL Lab (1 non-potable).",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true,
+    "water_samples_note": "Out of 6 water samples sent to DPHL Lab, 1 sample was non-potable."
+  },
+  "narrative_summary": "97 cases of loose motion, vomiting, and abdominal pain in Chainapur Tanda, Ardhapur — largest single Nanded episode extracted so far. 22 patients treated at RH Ardhapur; 1 of 6 water samples non-potable; chlorination and house-to-house survey completed.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "RH Ardhapur",
+      "role": "treatment",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "water_quality_testing",
+    "water_chlorination",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W42-2025",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/72841139511764924759.pdf",
+      "locator": "PDF page 30",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Chainapur Tanda is absent from the Ardhapur LGD revenue-village polygon dataset; kept unmapped.",
+      "Reported episode count, not annual incidence or taluka prevalence."
+    ]
+  },
+  "age_group_as_reported": "16–60 years"
+}

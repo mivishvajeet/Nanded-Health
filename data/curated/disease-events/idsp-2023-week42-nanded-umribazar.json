@@ -1,0 +1,83 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2023/42/1507",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Dengue",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Umri bazaar",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Kinwat",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "join_basis": "Matches Umri (544215, GP UMRI (B)) in Kinwat (4096) — distinct from Umri taluka (4103).",
+    "matched_village_lgd_code": "544215",
+    "matched_village_census_2011_code": "544215",
+    "matched_village_name_lgd": "Umri",
+    "matched_gp_name": "UMRI (B)"
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 42,
+    "year": 2023,
+    "bulletin_period": "16 October 2023 to 22 October 2023",
+    "event_id": "MH/NAN/2023/42/1507",
+    "reported_start_date": "2023-10-10",
+    "reported_end_date": "2023-10-10",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 11,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 11,
+    "laboratory_samples_positive": 3,
+    "laboratory_note": "11 samples sent to GMC Nanded; 3 positive for Dengue IgM ELISA (reported late in Week 42).",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "narrative_summary": "11 Dengue cases in Umri bazaar, Kinwat (PHC Umribazar). 3 of 11 samples positive at GMC Nanded. Fogging and entomological surveys done.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "PHC Umribazar",
+      "role": "reporting_phc",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    },
+    {
+      "facility_name_as_reported": "GMC Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "entomological_survey",
+    "fogging",
+    "source_reduction",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W42-2023",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/17113853891702917780.pdf",
+      "locator": "PDF page 27",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Late-reported historical October 2023 episode in Kinwat taluka (not Umri taluka)."
+    ]
+  },
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "laboratory_testing"
+    }
+  ]
+}

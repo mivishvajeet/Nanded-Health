@@ -28,6 +28,7 @@ import {
   CATEGORY_LABELS,
   COORD_STATUS_LABELS,
   DEFAULT_ACTIVE_GROUPS,
+  FACILITIES_DOC,
   FILTER_GROUP_META,
   getFacilityById,
   getGroupCounts,
@@ -45,6 +46,7 @@ import {
   type AnganwadiPointProps,
 } from "../lib/anganwadis";
 import { buildAnganwadiIconSvg, registerFacilityMapIcons } from "../lib/mapIcons";
+import supportRaw from "../../data/curated/context/nanded-support-layers.json";
 import {
   formatInteger,
   getVillageByLgd,
@@ -77,6 +79,7 @@ interface AtlasMapProps {
   onSelectFacility: (facilityId: string | null) => void;
   resetSignal: number;
   showAnganwadisSignal?: number;
+  compact?: boolean;
 }
 
 const DISTRICT_SOURCE_ID = "nanded-district";
@@ -85,7 +88,33 @@ const TALUKA_SOURCE_ID = "nanded-talukas";
 const VILLAGE_SOURCE_ID = "nanded-villages";
 const FACILITY_SOURCE_ID = "nanded-facilities";
 const ANGANWADI_SOURCE_ID = "nanded-anganwadis";
+const SUPPORT_SOURCE_ID = "nanded-support-wash";
 const REPAIR_ARC_SOURCE_ID = "nanded-repair-arc";
+
+const SUPPORT_LABELS: Record<string, string> = {
+  waste_processing_plant: "SBM Waste Processing Plant",
+  public_toilet: "SBM Public / Community Toilet",
+  veterinary_hospital: "Veterinary Hospital (One Health)",
+  dumpsite: "SBM Dumpsite",
+  landfill: "SBM Landfill",
+  tribal_welfare_school: "Tribal Welfare School",
+  child_care_institute: "Child Care Institute",
+};
+
+const SUPPORT_GEOJSON: GeoJSON.FeatureCollection = {
+  type: "FeatureCollection",
+  features: supportRaw.points.map((p) => ({
+    type: "Feature",
+    geometry: { type: "Point", coordinates: [p.lon, p.lat] },
+    properties: {
+      layer: p.layer,
+      name: p.name,
+      subtype: p.subtype ?? "",
+      taluka: p.taluka,
+      source_id: p.source_id,
+    },
+  })),
+};
 
 const AWC_ICON_SRC = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
   buildAnganwadiIconSvg(32)
@@ -254,6 +283,7 @@ function addAtlasLayers(
   villageData: BoundaryFeatureCollection<VillageFeatureProperties> | null,
   anganwadiData: GeoJSON.FeatureCollection<GeoJSON.Point, AnganwadiPointProps> | null,
   showAnganwadis: boolean,
+  showSupport: boolean,
   activeGroups: Record<FacilityFilterGroup, boolean>,
   highlightDiseaseEvents: boolean,
   choropleth: ChoroplethMode,
@@ -298,6 +328,12 @@ function addAtlasLayers(
       clusterRadius: 48,
     });
   }
+  if (!map.getSource(SUPPORT_SOURCE_ID)) {
+    map.addSource(SUPPORT_SOURCE_ID, {
+      type: "geojson",
+      data: SUPPORT_GEOJSON,
+    });
+  }
   if (!map.getSource(REPAIR_ARC_SOURCE_ID)) {
     map.addSource(REPAIR_ARC_SOURCE_ID, {
       type: "geojson",
@@ -310,6 +346,7 @@ function addAtlasLayers(
   const districtVis = visibility.districtOutline ? "visible" : "none";
   const facVis = visibility.facilities ? "visible" : "none";
   const awcVis = showAnganwadis ? "visible" : "none";
+  const supVis = showSupport ? "visible" : "none";
   const isDark = theme === "dark";
 
   // Soft outside-district focus mask so Nanded stands out cleanly
@@ -580,6 +617,35 @@ function addAtlasLayers(
     });
   }
 
+  // Toggleable WASH, Waste, Veterinary & Tribal-School Context Points (285 ST_Within-clipped)
+  if (!map.getLayer("support-wash-points")) {
+    map.addLayer({
+      id: "support-wash-points",
+      type: "circle",
+      source: SUPPORT_SOURCE_ID,
+      layout: { visibility: supVis },
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 4, 12, 6.5, 15, 8.5],
+        "circle-color": [
+          "match",
+          ["get", "layer"],
+          "public_toilet",
+          "#2d5f78",
+          "veterinary_hospital",
+          "#4d7c3f",
+          "tribal_welfare_school",
+          "#b44527",
+          "child_care_institute",
+          "#8d3f5b",
+          "#8c6239",
+        ],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 1.6,
+        "circle-opacity": 0.92,
+      },
+    });
+  }
+
   // Selected facility ring (under the custom SVG icon!)
   if (!map.getLayer("facilities-selected-ring")) {
     map.addLayer({
@@ -671,13 +737,15 @@ function addAtlasLayers(
   }
 }
 
+const MAPPED_FAC_COUNT = FACILITIES_DOC.mapped_count;
+
 const mapText = {
   en: {
     badge: "MAP",
-    subBadge: "Vector Map · No API Key · 503 health facilities",
-    subBadgeStreets: "Detailed Streets · 503 health facilities",
-    subBadgeEsri: "Esri Light Gray · 503 health facilities",
-    subBadgeNone: "Boundaries only · 503 health facilities",
+    subBadge: `Vector Map · No API Key · ${MAPPED_FAC_COUNT} health facilities`,
+    subBadgeStreets: `Detailed Streets · ${MAPPED_FAC_COUNT} health facilities`,
+    subBadgeEsri: `Esri Light Gray · ${MAPPED_FAC_COUNT} health facilities`,
+    subBadgeNone: `Boundaries only · ${MAPPED_FAC_COUNT} health facilities`,
     loadingVillages: "Loading villages…",
     reset: "Reset to district view",
     layers: "Map style & layers",
@@ -694,7 +762,7 @@ const mapText = {
     districtLayer: "District outline",
     talukaLayer: "16 talukas",
     villageLayer: "Villages (zoomed in)",
-    facilityLayer: "Health icons (503)",
+    facilityLayer: `Health icons (${MAPPED_FAC_COUNT})`,
     labelLayer: "Taluka names",
     mapKey: "Icons",
     mapKeyTitle: "WHAT EACH ICON MEANS",
@@ -723,10 +791,10 @@ const mapText = {
   },
   mr: {
     badge: "नकाशा",
-    subBadge: "स्वच्छ वेक्टर नकाशा · ५०३ आरोग्य केंद्रे",
-    subBadgeStreets: "सविस्तर रस्ते · ५०३ आरोग्य केंद्रे",
-    subBadgeEsri: "Esri राखाडी नकाशा · ५०३ केंद्रे",
-    subBadgeNone: "फक्त सीमा · ५०३ आरोग्य केंद्रे",
+    subBadge: `स्वच्छ वेक्टर नकाशा · ${MAPPED_FAC_COUNT} आरोग्य केंद्रे`,
+    subBadgeStreets: `सविस्तर रस्ते · ${MAPPED_FAC_COUNT} आरोग्य केंद्रे`,
+    subBadgeEsri: `Esri राखाडी नकाशा · ${MAPPED_FAC_COUNT} केंद्रे`,
+    subBadgeNone: `फक्त सीमा · ${MAPPED_FAC_COUNT} आरोग्य केंद्रे`,
     loadingVillages: "गावे लोड होत आहेत…",
     reset: "जिल्हा दृश्य पूर्ववत करा",
     layers: "नकाशा प्रकार व थर",
@@ -743,7 +811,7 @@ const mapText = {
     districtLayer: "जिल्हा सीमा",
     talukaLayer: "१६ तालुके",
     villageLayer: "गावे (झूम केल्यावर)",
-    facilityLayer: "आरोग्य चिन्हे (५०३)",
+    facilityLayer: `आरोग्य चिन्हे (${MAPPED_FAC_COUNT})`,
     labelLayer: "तालुका नावे",
     mapKey: "चिन्हे",
     mapKeyTitle: "प्रत्येक चिन्हाचा अर्थ",
@@ -775,7 +843,8 @@ type HoverState =
   | { kind: "taluka"; props: TalukaProperties; x: number; y: number }
   | { kind: "village"; props: VillageFeatureProperties; x: number; y: number }
   | { kind: "facility"; record: FacilityRecord; x: number; y: number }
-  | { kind: "anganwadi"; props: AnganwadiPointProps; x: number; y: number };
+  | { kind: "anganwadi"; props: AnganwadiPointProps; x: number; y: number }
+  | { kind: "support"; props: { layer: string; name: string; subtype: string; taluka: string; source_id: string }; x: number; y: number };
 
 const ELEGAON_COORD: [number, number] = [77.7127, 19.10946];
 
@@ -791,6 +860,7 @@ export function AtlasMap({
   onSelectFacility,
   resetSignal,
   showAnganwadisSignal = 0,
+  compact = false,
 }: AtlasMapProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const mapElRef = useRef<HTMLDivElement>(null);
@@ -808,6 +878,7 @@ export function AtlasMap({
   const villageDataRef = useRef<BoundaryFeatureCollection<VillageFeatureProperties> | null>(null);
   const anganwadiDataRef = useRef<GeoJSON.FeatureCollection<GeoJSON.Point, AnganwadiPointProps> | null>(null);
   const showAnganwadisRef = useRef(false);
+  const showSupportRef = useRef(false);
   const viewRef = useRef<View>(view);
   const activeGroupsRef = useRef<Record<FacilityFilterGroup, boolean>>(DEFAULT_ACTIVE_GROUPS);
   const choroplethRef = useRef<ChoroplethMode>("none");
@@ -831,6 +902,7 @@ export function AtlasMap({
     useState<Record<FacilityFilterGroup, boolean>>(DEFAULT_ACTIVE_GROUPS);
   const [loadingVillages, setLoadingVillages] = useState(false);
   const [showAnganwadis, setShowAnganwadis] = useState(false);
+  const [showSupport, setShowSupport] = useState(false);
   const [loadingAwc, setLoadingAwc] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(8);
   const [hovered, setHovered] = useState<HoverState | null>(null);
@@ -862,6 +934,7 @@ export function AtlasMap({
     themeRef.current = theme;
     layersRef.current = layers;
     showAnganwadisRef.current = showAnganwadis;
+    showSupportRef.current = showSupport;
   }, [
     onSelectTaluka,
     onSelectVillage,
@@ -875,6 +948,7 @@ export function AtlasMap({
     theme,
     layers,
     showAnganwadis,
+    showSupport,
   ]);
 
   // Initialize MapLibre once with keyless OpenFreeMap vector tiles + smooth transitions
@@ -973,6 +1047,28 @@ export function AtlasMap({
         if (!feat?.properties) return;
         const vCode = String(feat.properties.v ?? "");
         if (vCode) onSelectVillageRef.current(vCode);
+      });
+
+      map.on("mousemove", "support-wash-points", (e: MapLayerMouseEvent) => {
+        const feat = e.features?.[0];
+        if (!feat?.properties) return;
+        map.getCanvas().style.cursor = "pointer";
+        setHovered({
+          kind: "support",
+          props: {
+            layer: String(feat.properties.layer ?? ""),
+            name: String(feat.properties.name ?? "Context site"),
+            subtype: String(feat.properties.subtype ?? ""),
+            taluka: String(feat.properties.taluka ?? ""),
+            source_id: String(feat.properties.source_id ?? ""),
+          },
+          x: e.point.x,
+          y: e.point.y,
+        });
+      });
+      map.on("mouseleave", "support-wash-points", () => {
+        map.getCanvas().style.cursor = "";
+        setHovered(null);
       });
 
       map.on("mousemove", "villages-fill", (e: MapLayerMouseEvent) => {
@@ -1078,6 +1174,7 @@ export function AtlasMap({
           villageDataRef.current,
           anganwadiDataRef.current,
           showAnganwadisRef.current,
+          showSupportRef.current,
           activeGroupsRef.current,
           viewRef.current === "disease",
           choroplethRef.current,
@@ -1212,12 +1309,17 @@ export function AtlasMap({
     for (const id of ["anganwadi-clusters", "anganwadi-cluster-count", "anganwadi-points"]) {
       if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", awcVis);
     }
+
+    if (map.getLayer("support-wash-points")) {
+      map.setLayoutProperty("support-wash-points", "visibility", showSupport ? "visible" : "none");
+    }
   }, [
     layers.districtOutline,
     layers.talukaBoundaries,
     layers.villages,
     layers.facilities,
     showAnganwadis,
+    showSupport,
     view,
     styleRevision,
   ]);
@@ -1513,15 +1615,16 @@ export function AtlasMap({
       <div className="map-top">
         <div className="map-badges">
           <b>{t.badge}</b>
-          <span>{subBadge}</span>
-          {(loadingVillages || loadingAwc) && (
+          <span>{compact ? `${MAPPED_FAC_COUNT} health facilities · 16 talukas` : subBadge}</span>
+          {loadingVillages || loadingAwc ? (
             <span className="map-loading-pill">
               <Loader2 size={11} className="spin" />
               {loadingAwc ? t.loadingAwc : t.loadingVillages}
             </span>
-          )}
+          ) : null}
         </div>
-        <div className="map-toolbar">
+        {!compact && (
+          <div className="map-toolbar">
           <div className="shade-pills" role="group" aria-label={t.shading}>
             {(
               [
@@ -1586,7 +1689,8 @@ export function AtlasMap({
           >
             <Maximize2 size={14} />
           </button>
-        </div>
+          </div>
+        )}
       </div>
 
       {keyOpen && (
@@ -1779,6 +1883,13 @@ export function AtlasMap({
               </small>
               <small>AWC ID {hovered.props.id} · {t.clickHint}</small>
             </>
+          ) : hovered.kind === "support" ? (
+            <>
+              <strong>{hovered.props.name}</strong>
+              <span>{SUPPORT_LABELS[hovered.props.layer] ?? hovered.props.layer}</span>
+              <small>{hovered.props.taluka} · {hovered.props.source_id}</small>
+              <small>Separate from 508 core human-health facilities</small>
+            </>
           ) : hovered.kind === "taluka" ? (
             <>
               <strong>{lang === "en" ? hovered.props.name_en : hovered.props.name_mr}</strong>
@@ -1823,8 +1934,17 @@ export function AtlasMap({
         </div>
       )}
 
-      {/* Floating facility icon filter bar — matching exact map icons + lazy Anganwadis toggle! */}
-      <div className="facility-filter-bar" role="group" aria-label="Filter healthcare facility layers">
+      {/* Floating facility icon filter bar — hidden on compact Home preview */}
+      {!compact ? (
+        <>
+          <div className="zoom-context-pill" aria-live="polite">
+            {zoomLevel >= 12.2
+              ? lang === "en" ? "Village detail" : "गाव पातळी"
+              : zoomLevel >= 9.6
+                ? lang === "en" ? "Taluka view" : "तालुका पातळी"
+                : lang === "en" ? "District view" : "जिल्हा पातळी"}
+          </div>
+          <div className="facility-filter-bar" role="group" aria-label="Filter healthcare facility layers">
         {FILTER_GROUP_META.map((g) => (
           <button
             key={g.id}
@@ -1848,7 +1968,34 @@ export function AtlasMap({
           <span>{t.anganwadis}</span>
           <b>{formatInteger(ANGANWADI_DOC.verified_in_nanded_talukas, lang)}</b>
         </button>
+        <button
+          type="button"
+          aria-pressed={showSupport}
+          className={showSupport ? "chip active" : "chip"}
+          onClick={() => setShowSupport((v) => !v)}
+          title="SBM waste plants, toilets, dumpsites, landfills, veterinary hospitals, tribal welfare schools & CCI"
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: "999px",
+              background: showSupport ? "#ffffff" : "#8c6239",
+              border: "1.5px solid #2d5f78",
+              display: "inline-block",
+            }}
+          />
+          <span>{lang === "en" ? "WASH & Context" : "स्वच्छता व पूरक"}</span>
+          <b>{supportRaw.total_count}</b>
+        </button>
       </div>
+        </>
+      ) : (
+        <div className="map-preview-hint">
+          {lang === "en" ? "Click any taluka or facility icon to open the full map →" : "संपूर्ण नकाशासाठी कोणत्याही तालुक्यावर किंवा चिन्हावर क्लिक करा →"}
+        </div>
+      )}
     </section>
   );
 }

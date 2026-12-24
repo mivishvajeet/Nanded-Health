@@ -11,21 +11,21 @@ import {
 import { isValidNandedCoordinate } from "../lib/geography";
 
 describe("Nanded v2 cross-repaired healthcare facilities", () => {
-  it("contains 503 unique mappable facilities with exact v2 category breakdown", () => {
+  it("contains 508 unique mappable facilities with exact v2 category breakdown", () => {
     expect(FACILITIES_DOC.schema_version).toBe(2);
-    expect(FACILITIES_DOC.mapped_count).toBe(503);
-    expect(NANDED_FACILITIES).toHaveLength(503);
-    expect(FACILITIES_DOC.cross_repaired_count).toBe(110);
-    expect(FACILITIES_DOC.cross_verified_count).toBe(340);
+    expect(FACILITIES_DOC.mapped_count).toBe(508);
+    expect(NANDED_FACILITIES).toHaveLength(508);
+    expect(FACILITIES_DOC.cross_repaired_count).toBe(116);
+    expect(FACILITIES_DOC.cross_verified_count).toBe(345);
     expect(FACILITIES_DOC.category_counts).toMatchObject({
       medical_college: 1,
       district_hospital: 1,
       women_hospital: 1,
       sdh: 4,
-      chc_rh: 11,
-      phc: 70,
-      urban_centre: 11,
-      subcentre: 375,
+      chc_rh: 12,
+      phc: 71,
+      urban_centre: 13,
+      subcentre: 376,
       blood_bank: 3,
       directory_hospital: 25,
       other: 1,
@@ -43,7 +43,7 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
     }
   });
 
-  it("cross-repairs PHC Moghali, Markhel, NDMC Hyderbagh, and NDMC Jangamwadi while keeping RH Umari quarantined", () => {
+  it("cross-repairs PHC Moghali, Markhel, NDMC Hyderbagh, Jangamwadi, Sangavi, and RH Umari (OSM) while quarantining 85 remaining rows", () => {
     const moghali = NANDED_FACILITIES.find((f) => f.id === "NIN-41860");
     expect(moghali).toBeDefined();
     expect(moghali?.subdt_lgd).toBe("4102");
@@ -59,13 +59,40 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
 
     const hyderbagh = NANDED_FACILITIES.find((f) => f.id === "NIN-42443");
     const jangamwadi = NANDED_FACILITIES.find((f) => f.id === "NIN-168254");
+    const sangavi = NANDED_FACILITIES.find((f) => f.id === "NIN-7679");
     expect(hyderbagh?.subdt_lgd).toBe("4100");
     expect(hyderbagh?.coord_status).toBe("cross_repaired_livingatlas");
     expect(jangamwadi?.subdt_lgd).toBe("4100");
     expect(jangamwadi?.coord_status).toBe("cross_repaired_livingatlas");
+    expect(sangavi?.subdt_lgd).toBe("4100");
+    expect(sangavi?.village_lgd).toBe("943144");
+    expect(sangavi?.coord_status).toBe("cross_repaired_livingatlas");
 
-    expect(NANDED_FACILITIES.some((f) => f.name.toLowerCase().includes("rh umari"))).toBe(false);
-    expect(FACILITIES_DOC.flagged_unmapped_count).toBe(90);
+    const umari = NANDED_FACILITIES.find((f) => f.id === "NIN-20673");
+    expect(umari?.subdt_lgd).toBe("4103");
+    expect(umari?.village_lgd).toBe("802740");
+    expect(umari?.coord_status).toBe("cross_repaired_osm");
+
+    const arabgalli = NANDED_FACILITIES.find((f) => f.id === "NIN-56917");
+    expect(arabgalli?.subdt_lgd).toBe("4100");
+    expect(arabgalli?.village_lgd).toBe("802737");
+    expect(arabgalli?.coord_status).toBe("cross_repaired_livingatlas");
+
+    const shahapur = NANDED_FACILITIES.find((f) => f.id === "NIN-120343");
+    expect(shahapur?.subdt_lgd).toBe("4110");
+    expect(shahapur?.village_lgd).toBe("545626");
+    expect(shahapur?.coord_status).toBe("cross_repaired_livingatlas");
+
+    const chikhli = NANDED_FACILITIES.find((f) => f.id === "NIN-166627");
+    expect(chikhli?.subdt_lgd).toBe("4096");
+    expect(chikhli?.village_lgd).toBe("544299");
+    expect(chikhli?.coord_status).toBe("cross_repaired_livingatlas_bharatmaps");
+
+    const umaribazar = NANDED_FACILITIES.find((f) => f.id === "NIN-105162");
+    expect(umaribazar?.subdt_lgd).toBe("4096");
+    expect(umaribazar?.village_lgd).toBe("544215");
+    expect(umaribazar?.coord_status).toBe("cross_repaired_osm");
+    expect(FACILITIES_DOC.flagged_unmapped_count).toBe(85);
   });
 
   it("keeps the two distinct Kinwat Andhbori village sub-centres separated (>20 km apart)", () => {
@@ -84,11 +111,11 @@ describe("Nanded v2 cross-repaired healthcare facilities", () => {
     expect(searchFacilities("GMC").some((f) => f.category === "medical_college")).toBe(true);
     expect(searchFacilities("Blood Bank").length).toBeGreaterThanOrEqual(3);
     expect(searchFacilities("Moghali").some((f) => f.id === "NIN-41860")).toBe(true);
-    expect(getMajorHospitals().length).toBe(21);
+    expect(getMajorHospitals().length).toBe(22);
 
     const counts = getGroupCounts();
     const all = buildFacilitiesGeoJson(DEFAULT_ACTIVE_GROUPS);
-    expect(all.features).toHaveLength(503);
+    expect(all.features).toHaveLength(508);
 
     const onlyHospitals = buildFacilitiesGeoJson({
       ...DEFAULT_ACTIVE_GROUPS,

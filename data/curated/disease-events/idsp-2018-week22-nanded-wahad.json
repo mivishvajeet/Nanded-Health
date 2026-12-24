@@ -1,0 +1,72 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2018/22/747",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Acute Diarrhoeal Disease",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Wahad",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Kandhar",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "545425",
+    "matched_village_census_2011_code": "545425",
+    "matched_village_name_lgd": "Wahad",
+    "matched_village_name_soi": "Wahad",
+    "matched_gp_name": "WAHAD",
+    "join_basis": "Exact match 'Wahad' in Kandhar taluka (4108)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 22,
+    "year": 2018,
+    "bulletin_period": "IDSP 2018 Week 22",
+    "event_id": "MH/NAN/2018/22/747",
+    "reported_start_date": "2018-05-25",
+    "reported_end_date": "2018-05-30",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 34,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "water_samples_note": "03 water samples sent to GSDL, Kandhar were reported non-potable.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Lake water pumped into village well without chlorination during water scarcity",
+  "narrative_summary": "34 cases of vomiting with loose stools in Village Wahad, PHC Kurula, Taluka Kandhar. All 3 water samples sent to GSDL Kandhar were non-potable.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "medical_camp",
+    "water_quality_testing",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W22-2018",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/222018.pdf",
+      "locator": "PDF page 8",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "No clinical stool testing count published."
+    ]
+  }
+}

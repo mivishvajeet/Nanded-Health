@@ -1,0 +1,73 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2026/33/1355",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Suspected Food Poisoning",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Amraabad",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Deglur",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "taluka_verified_village_unresolved",
+    "join_basis": "No 'Amraabad' or 'Amrabad' appears in Deglur (4110) LGD revenue village index (distinct from Ardhapur 4099 Amarabad Tanda 544651 / Amrabad 544656). Kept unjoined to any village polygon until primary revenue confirmation."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 33,
+    "year": 2026,
+    "bulletin_period": "10 August 2026 to 16 August 2026",
+    "event_id": "MH/NAN/2026/33/1355",
+    "reported_start_date": "2026-08-10",
+    "reported_end_date": "2026-08-10",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 32,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": null,
+    "laboratory_samples_positive": null,
+    "laboratory_note": "No laboratory samples reported in Week 33 (2026) bulletin.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "age_group_as_reported": "9–16 years",
+  "probable_source": "Food served at Vasantrao Naik Ashram Primary School (as reported)",
+  "narrative_summary": "32 students/residents (mostly aged 9–16 years) developed loose motion, vomiting, and abdominal pain after eating food served at Vasantrao Naik Ashram Primary School. Treated at SDH Degloor; all cases recovered.",
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-123195",
+      "label": "SDH Deglur (SDH Degloor)",
+      "role": "treatment"
+    }
+  ],
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "SDH Degloor",
+      "role": "treatment",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W33-2026",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/90042901721796639986.pdf",
+      "locator": "PDF page 12",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Village 'Amraabad' does not appear in our Deglur (4110) LGD revenue village list — possibly a hamlet/spelling variant or bulletin locality typo; not mapped to Ardhapur's Amrabad.",
+      "This is a reported school food-poisoning episode, not annual incidence or taluka prevalence."
+    ]
+  }
+}

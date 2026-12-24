@@ -1,0 +1,82 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2026/6/191",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Hepatitis A",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Islapur",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Kinwat",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "matched_village_lgd_code": "544338",
+    "matched_village_census_2011_code": "544338",
+    "matched_village_name_lgd": "Islapur",
+    "matched_village_name_soi": "Islapur",
+    "matched_gp_name": "ISLAPUR",
+    "join_basis": "Exact match for village 'Islapur', SOI 'Islapur', GP 'ISLAPUR' in Kinwat taluka (4096)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 6,
+    "year": 2026,
+    "bulletin_period": "2 February 2026 to 8 February 2026",
+    "event_id": "MH/NAN/2026/6/191",
+    "reported_start_date": "2026-02-03",
+    "reported_end_date": "2026-02-03",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 12,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 20,
+    "laboratory_samples_positive": 13,
+    "laboratory_note": "Out of 20 serum samples sent to GMC Nanded, 13 tested positive for Hepatitis A (IgM ELISA) — note 13 positive samples exceeds the 12 reported cases, underscoring that lab samples must never be added to case counts.",
+    "water_samples_note": "3 water samples collected; all 3 reported non-potable.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Contaminated drinking water (probable source reported in bulletin; 3 water samples non-potable)",
+  "narrative_summary": "Cases of nausea, abdominal pain, dark-coloured urine, and fever reported from Eklavya Modern residential school and Watoni Modern residential school in Islapur, Kinwat. District RRT conducted house-to-house survey, set up a medical camp, chlorinated water sources, and sent 20 serum samples to GMC Nanded (13 positive Hepatitis A IgM ELISA).",
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "laboratory_testing"
+    }
+  ],
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "GMC Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "house_to_house_survey",
+    "medical_camp",
+    "water_chlorination",
+    "water_quality_testing",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W06-2026",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/8630356681773634091.pdf",
+      "locator": "PDF pages 15–16",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "13 serum samples tested positive vs 12 reported clinical cases in the bulletin table — likely reflecting broader sampling or delayed line-list reconciliation. Both source figures are preserved verbatim without reconciling silently.",
+      "Do not treat this residential-school episode as village-wide Hepatitis A prevalence."
+    ]
+  }
+}

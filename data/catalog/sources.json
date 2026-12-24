@@ -1,6 +1,6 @@
 {
   "catalog_version": 1,
-  "last_reviewed": "2026-12-18",
+  "last_reviewed": "2026-12-21",
   "sources": [
     {
       "source_id": "IDSP-WEEKLY-OUTBREAKS",
@@ -8,7 +8,12 @@
       "title": "Weekly outbreak reports archive",
       "landing_url": "https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&lid=3689&linkid=406",
       "source_type": "official_bulletin_archive",
-      "geography_level": ["state", "district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "state",
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "coverage_start": "2025",
       "coverage_end": "2026",
       "reuse_status": "review_required",
@@ -22,10 +27,16 @@
       "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/59012980081759128805.pdf",
       "source_type": "official_bulletin_pdf",
       "publication_date": "2025-08",
-      "geography_level": ["district", "subdistrict", "village_when_reported"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified",
-      "verified_locators": ["PDF page 25"],
+      "verified_locators": [
+        "PDF page 25"
+      ],
       "notes": "Contains Nanded Elegaon chikungunya event MH/NAN/2025/33/1525. Preserve the PDF and page locator in any later archival release."
     },
     {
@@ -34,7 +45,11 @@
       "title": "HMIS Data Analytics / Analyzer",
       "landing_url": "https://www.shsrcmaharashtra.in/data-analytics.php",
       "source_type": "official_analytics_portal",
-      "geography_level": ["state", "district", "subdistrict_if_available"],
+      "geography_level": [
+        "state",
+        "district",
+        "subdistrict_if_available"
+      ],
       "reuse_status": "review_required",
       "verification_status": "portal_discovered",
       "notes": "Inspect public export, data dictionary, indicator definitions and reporting coverage before ingestion."
@@ -47,10 +62,13 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2013-14",
       "coverage_end": "2021-22",
-      "geography_level": ["district", "subdistrict"],
-      "reuse_status": "review_required",
+      "geography_level": [
+        "district",
+        "subdistrict"
+      ],
+      "reuse_status": "commercial_paywall_not_free",
       "verification_status": "discovered_not_reconciled",
-      "notes": "Use as a discovery and QA mirror only until reconciled against the original MoHFW HMIS export."
+      "notes": "Use as a discovery and QA mirror only until reconciled against the original MoHFW HMIS export. Verified 2026-12-21 via page JSON-LD: isAccessibleForFree=false (paid/gated; not scraped or bypassed)."
     },
     {
       "source_id": "DATAFUL-HMIS-MONTHLY-16308",
@@ -60,10 +78,13 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2008-09",
       "coverage_end": "2021-22",
-      "geography_level": ["district", "subdistrict_if_present"],
-      "reuse_status": "review_required",
+      "geography_level": [
+        "district",
+        "subdistrict_if_present"
+      ],
+      "reuse_status": "commercial_paywall_not_free",
       "verification_status": "discovered_not_reconciled",
-      "notes": "Monthly rows are not automatically additive. Validate indicator flow/stock semantics and missing/provisional flags."
+      "notes": "Monthly rows are not automatically additive. Validate indicator flow/stock semantics and missing/provisional flags. Verified 2026-12-21 via page JSON-LD: isAccessibleForFree=false (paid/gated; not scraped or bypassed)."
     },
     {
       "source_id": "DATAFUL-HMIS-MONTHLY-2021-22-10157",
@@ -73,10 +94,13 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2021-22",
       "coverage_end": "2021-22",
-      "geography_level": ["district", "subdistrict"],
-      "reuse_status": "review_required",
+      "geography_level": [
+        "district",
+        "subdistrict"
+      ],
+      "reuse_status": "commercial_paywall_not_free",
       "verification_status": "discovered_not_reconciled",
-      "notes": "Keep as a separate extract/edition until compared with the broad monthly series."
+      "notes": "Keep as a separate extract/edition until compared with the broad monthly series. Verified 2026-12-21 via page JSON-LD: isAccessibleForFree=false (paid/gated; not scraped or bypassed)."
     },
     {
       "source_id": "DATAFUL-HMIS-SUBDISTRICT-16982",
@@ -86,10 +110,12 @@
       "source_type": "secondary_dataset",
       "coverage_start": "2014-15",
       "coverage_end": "2019-20",
-      "geography_level": ["subdistrict"],
-      "reuse_status": "review_required",
+      "geography_level": [
+        "subdistrict"
+      ],
+      "reuse_status": "commercial_paywall_not_free",
       "verification_status": "discovered_not_reconciled",
-      "notes": "Older schema and indicator set; do not merge into newer extracts without a documented crosswalk."
+      "notes": "Older schema and indicator set; do not merge into newer extracts without a documented crosswalk. Verified 2026-12-21 via page JSON-LD: isAccessibleForFree=false (paid/gated; not scraped or bypassed)."
     },
     {
       "source_id": "MRSAC-HEALTH-GIS",
@@ -97,7 +123,10 @@
       "title": "Health GIS project",
       "landing_url": "https://mrsac.gov.in/MRSAC/flipbook/project/health-gis",
       "source_type": "official_gis_project",
-      "geography_level": ["district", "facility"],
+      "geography_level": [
+        "district",
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "project_confirmed_bulk_layers_unverified",
       "notes": "Project description confirms health-facility GIS objectives, not a downloadable dataset. Verify layer metadata, CRS, update date and reuse terms."
@@ -108,7 +137,9 @@
       "title": "Hospital directory",
       "landing_url": "https://nanded.gov.in/en/public-utility-category/hospitals/",
       "source_type": "official_directory",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "directory_discovered",
       "notes": "Directory presence does not prove current operation, service availability or coordinate accuracy. Exclude veterinary facilities from human healthcare listings."
@@ -119,10 +150,17 @@
       "title": "NFHS-6 factsheet release portal",
       "landing_url": "https://www.nfhsiips.in/nfhsuser/release-details.php",
       "source_type": "official_survey_portal",
-      "geography_level": ["state", "district"],
+      "geography_level": [
+        "state",
+        "district"
+      ],
       "reuse_status": "review_required",
-      "verification_status": "portal_discovered_district_sheet_pending",
-      "notes": "Import Nanded district factsheet only; preserve survey design, denominators and uncertainty. State estimates are not district estimates."
+      "verification_status": "released_guest_login_required",
+      "notes": "Official IIPS PDF confirms NFHS-6 (2023-24) fieldwork May 2023–Dec 2024 (715 districts); India/State compendium released 29 May 2026; Maharashtra District Fact Sheet Compendium released 21 August 2026 behind guest login on publication.php (no login bypass performed).",
+      "publication_date": "2026-08-21",
+      "verified_locators": [
+        "assets/pdf/nfhs6 fact sheet compendiums release writeup for website FINAL 21aug26.pdf"
+      ]
     },
     {
       "source_id": "GMC-NANDED-CLINICAL-MATERIAL",
@@ -130,7 +168,9 @@
       "title": "Clinical material disclosures",
       "landing_url": "https://www.drscgmcnanded.in/public/index.php/nmcclinicalmaterial%28l%29",
       "source_type": "official_facility_disclosure",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "portal_discovered_specific_edition_review_pending",
       "notes": "Preserve edition and reporting period. Hospital workload is not district disease prevalence."
@@ -141,10 +181,14 @@
       "title": "LGD_Districts GeoParquet (Nanded extract: dist_lgd 485, dtcode11 511)",
       "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/districts",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["district"],
+      "geography_level": [
+        "district"
+      ],
       "reuse_status": "review_required",
       "verification_status": "geometry_and_codes_checked_not_cadastral",
-      "verified_locators": ["LGD_Districts.parquet filtered by dtcode11='511' (dist_lgd=485, state_lgd=27)"],
+      "verified_locators": [
+        "LGD_Districts.parquet filtered by dtcode11='511' (dist_lgd=485, state_lgd=27)"
+      ],
       "notes": "Extracted in WGS84 (OGC:CRS84), ST_IsValid=true, spheroidal area 10,532.4 sq km (Census 2011 reference 10,528 sq km). Simplified with ST_SimplifyPreserveTopology(0.0005 deg) for web display. Administrative reference mirror, not a cadastral survey; cross-check against Survey of India / revenue records in Milestone 2."
     },
     {
@@ -153,10 +197,14 @@
       "title": "LGD_Subdistricts GeoParquet (Nanded 16 talukas extract: subdt_lgd 4095-4110)",
       "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/subdistricts",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["subdistrict"],
+      "geography_level": [
+        "subdistrict"
+      ],
       "reuse_status": "review_required",
       "verification_status": "geometry_and_codes_checked_not_cadastral",
-      "verified_locators": ["LGD_Subdistricts.parquet filtered by dtcode11='511' (16 rows: sdtcode11 04095-04110)"],
+      "verified_locators": [
+        "LGD_Subdistricts.parquet filtered by dtcode11='511' (16 rows: sdtcode11 04095-04110)"
+      ],
       "notes": "All 16 Nanded talukas present in WGS84 (OGC:CRS84), all ST_IsValid=true, sum of unsimplified spheroidal areas = 10,532.35 sq km. MultiPolygons preserved for Hadgaon, Nanded and Mudkhed. Simplified with ST_SimplifyPreserveTopology(0.0005 deg) for responsive web rendering; not a cadastral survey."
     },
     {
@@ -165,10 +213,14 @@
       "title": "LGD_Villages GeoParquet (Nanded extract: 1,588 distinct villages)",
       "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/villages",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["revenue_village"],
+      "geography_level": [
+        "revenue_village"
+      ],
       "reuse_status": "review_required",
       "verification_status": "reconciled_with_census_and_datameet_exceptions_logged",
-      "verified_locators": ["LGD_Villages.parquet filtered by dtcode11='511' OR dist_lgd=485 (1,660 raw rows -> 1,588 dissolved distinct non-zero vil_lgd + 21 unassigned parcels logged)"],
+      "verified_locators": [
+        "LGD_Villages.parquet filtered by dtcode11='511' OR dist_lgd=485 (1,660 raw rows -> 1,588 dissolved distinct non-zero vil_lgd + 21 unassigned parcels logged)"
+      ],
       "notes": "Split MultiPolygon fragments (51 rows) dissolved by vil_lgd via ST_Union_Agg; 1 invalid geometry (544256 Ambadi Tanda, Kinwat) repaired with ST_Buffer(0) preserving 3.1072 sq km; 15 invalidated villages flagged explicitly; 21 null/zero vil_lgd parcels (including 10 NWCMC urban parcels) preserved in data/reports/village-reconciliation.json. Simplified at 0.0002 deg; not cadastral."
     },
     {
@@ -178,10 +230,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/census-2011",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2011",
-      "geography_level": ["revenue_village"],
+      "geography_level": [
+        "revenue_village"
+      ],
       "reuse_status": "review_required",
       "verification_status": "joined_on_vilcode11_historical_2011",
-      "verified_locators": ["Census_Villages.parquet filtered by dtcode11='511' OR DT_LGD=485 (1,609 rows, all with t_pop2011)"],
+      "verified_locators": [
+        "Census_Villages.parquet filtered by dtcode11='511' OR DT_LGD=485 (1,609 rows, all with t_pop2011)"
+      ],
       "notes": "Provides historical Census 2011 total village population (t_pop2011). 1,560 of 1,588 LGD villages match on vilcode11; 49 Census-only entries (including urbanizing Himayatnagar and Mugat, plus uninhabited villages) are logged in data/reports/village-reconciliation.json. Historical 2011 data is not current population."
     },
     {
@@ -190,10 +246,14 @@
       "title": "Maharashtra village crosswalk CSV (mh.csv, Nanded district_code_2011=511)",
       "landing_url": "https://github.com/datameet/indian_village_boundaries/tree/master/mh",
       "source_type": "open_community_crosswalk",
-      "geography_level": ["revenue_village"],
+      "geography_level": [
+        "revenue_village"
+      ],
       "reuse_status": "review_required",
       "verification_status": "cross_checked_against_lgd_and_census",
-      "verified_locators": ["mh/mh.csv filtered by district_code_2011='511' (1,723 rows across subdistricts 4095-4110)"],
+      "verified_locators": [
+        "mh/mh.csv filtered by district_code_2011='511' (1,723 rows across subdistricts 4095-4110)"
+      ],
       "notes": "Used strictly as a cross-check table for reconciliation (1,560 codes match LGD; 42 codes absent from LGD logged). Source license documented by Data{Meet} as ODbL / CC BY where applicable."
     },
     {
@@ -203,10 +263,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2025",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "spatially_audited_with_exceptions_quarantined",
-      "verified_locators": ["Datagov_NIN_Health_Facilties_2025.parquet spatially audited against LGD district/talukas"],
+      "verified_locators": [
+        "Datagov_NIN_Health_Facilties_2025.parquet spatially audited against LGD district/talukas"
+      ],
       "notes": "307 rows pass district & reported-taluka polygon containment (277 unique coords + 30 shared coords flagged). 124 taluka-mismatch rows (including RH Umari) and 75 outside-district rows (including PHC Moghali in Hingoli coords) are quarantined in data/reports/facility-reconciliation.json."
     },
     {
@@ -216,10 +280,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2025",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "directory_points_in_district_personal_fields_removed",
-      "verified_locators": ["NHP_Hospital_Directory_2025.parquet clipped inside Nanded polygon"],
+      "verified_locators": [
+        "NHP_Hospital_Directory_2025.parquet clipped inside Nanded polygon"
+      ],
       "notes": "Mostly private/clinic hospitals. Personal nodal-person fields excluded. Source Total_Num_Beds='0' normalized to null (not reported) rather than zero beds. Several entries share street-level geocodes."
     },
     {
@@ -229,10 +297,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2015",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "historical_directory_2015",
-      "verified_locators": ["Datagov_NHP_Blood_Banks_2015.parquet clipped inside Nanded polygon"],
+      "verified_locators": [
+        "Datagov_NHP_Blood_Banks_2015.parquet clipped inside Nanded polygon"
+      ],
       "notes": "Historical 2015 edition; current licensing, operating hours and blood availability require fresh verification."
     },
     {
@@ -241,10 +313,14 @@
       "title": "Bharatmaps Health Centers (Nanded cross-check: 430 entries)",
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "cross_check_summary_only",
-      "verified_locators": ["Bharatmaps_Health_Centers.parquet clipped inside Nanded polygon (356 SC, 67 PHC, 4 CHC, 2 SDH, 1 DH)"],
+      "verified_locators": [
+        "Bharatmaps_Health_Centers.parquet clipped inside Nanded polygon (356 SC, 67 PHC, 4 CHC, 2 SDH, 1 DH)"
+      ],
       "notes": "Used as a cross-check count against MoHFW RHS 2022-23 and NIN 2025."
     },
     {
@@ -254,10 +330,14 @@
       "landing_url": "https://nhm.tn.gov.in/wp-content/uploads/2026/Key_Statistics/RHS/RHS%202022-23.pdf",
       "source_type": "official_statistical_report",
       "publication_date": "2023-03-31",
-      "geography_level": ["district"],
+      "geography_level": [
+        "district"
+      ],
       "reuse_status": "review_required",
       "verification_status": "record_page_verified_from_branch_audit",
-      "verified_locators": ["Printed page 104, Nanded district row as of 31 March 2023"],
+      "verified_locators": [
+        "Printed page 104, Nanded district row as of 31 March 2023"
+      ],
       "notes": "Aggregate counts only (377 SC, 68 rural + 16 urban PHC, 14 rural + 1 urban CHC, 4 SDH, 1 DH, 1 Medical College). Integrated from unmerged research branches."
     },
     {
@@ -266,10 +346,14 @@
       "title": "LivingAtlas Health Facilities (Nanded extract: 733 points used for NDMC city coordinate repair)",
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
-      "geography_level": ["facility"],
+      "geography_level": [
+        "facility"
+      ],
       "reuse_status": "review_required",
       "verification_status": "used_selectively_for_city_coord_repair",
-      "verified_locators": ["LivingAtlas_Health_Facilities.parquet clipped inside Nanded polygon"],
+      "verified_locators": [
+        "LivingAtlas_Health_Facilities.parquet clipped inside Nanded polygon"
+      ],
       "notes": "Used selectively to repair NIN 2025 broken Loha coordinates for NDMC Hyderbagh (77.33357, 19.15530) and NDMC Jangamwadi Municipal Hospital (77.30318, 19.17922)."
     },
     {
@@ -279,10 +363,16 @@
       "landing_url": "https://nanded.gov.in/demography/",
       "source_type": "secondary_republished_census",
       "publication_date": "2011",
-      "geography_level": ["district", "subdistrict", "town"],
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "town"
+      ],
       "reuse_status": "review_required",
       "verification_status": "exact_district_sum_verified_3361292",
-      "verified_locators": ["16 taluka subdistrict pages 4095-4110; sums equal 3,361,292 total (2,447,394 rural + 913,898 urban)"],
+      "verified_locators": [
+        "16 taluka subdistrict pages 4095-4110; sums equal 3,361,292 total (2,447,394 rural + 913,898 urban)"
+      ],
       "notes": "Historical 2011 Census counts; post-2011 urban/Nagar Panchayat reclassifications are not reflected."
     },
     {
@@ -292,10 +382,15 @@
       "landing_url": "https://github.com/pratapvardhan/NFHS-5",
       "source_type": "secondary_transcribed_survey_table",
       "publication_date": "2021",
-      "geography_level": ["state", "district"],
+      "geography_level": [
+        "state",
+        "district"
+      ],
       "reuse_status": "review_required",
       "verification_status": "secondary_csv_pending_primary_pdf_spotcheck",
-      "verified_locators": ["NFHS-5-Districts.csv District='Nanded' (104 rows) joined to NFHS-5-States.csv state='Maharashtra' (100 matched)"],
+      "verified_locators": [
+        "NFHS-5-Districts.csv District='Nanded' (104 rows) joined to NFHS-5-States.csv state='Maharashtra' (100 matched)"
+      ],
       "notes": "Household survey estimates apply to Nanded district as a whole; NEVER downscale to talukas or villages. Suppressed (<25 unweighted cases) rows stored as null; 25-49 unweighted case notes preserved. NFHS-6 district PDF retrieval still pending."
     },
     {
@@ -305,10 +400,15 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2024",
-      "geography_level": ["subdistrict", "village"],
+      "geography_level": [
+        "subdistrict",
+        "village"
+      ],
       "reuse_status": "review_required",
       "verification_status": "filtered_to_lgd_talukas_with_bad_geocodes_excluded",
-      "verified_locators": ["GatiShakti_ICDS_Anganvadis.parquet filtered to sdtcode_lg 4095-4110 (3,995 AWCs joined to 1,066 LGD villages)"],
+      "verified_locators": [
+        "GatiShakti_ICDS_Anganvadis.parquet filtered to sdtcode_lg 4095-4110 (3,995 AWCs joined to 1,066 LGD villages)"
+      ],
       "notes": "Aggregated cleanly to taluka and LGD village counts to keep the atlas responsive and uncluttered; 48 rows with other-district LGD codes (bad geocodes) are excluded."
     },
     {
@@ -318,10 +418,14 @@
       "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/education",
       "source_type": "official_derived_gis_mirror",
       "publication_date": "2020",
-      "geography_level": ["institution"],
+      "geography_level": [
+        "institution"
+      ],
       "reuse_status": "review_required",
       "verification_status": "clipped_to_nanded_with_ownership_separated",
-      "verified_locators": ["NCOG_Colleges.parquet clipped to Nanded LGD talukas (5 inside + 1 bad-coord flagged)"],
+      "verified_locators": [
+        "NCOG_Colleges.parquet clipped to Nanded LGD talukas (5 inside + 1 bad-coord flagged)"
+      ],
       "notes": "Ownership kept separate from MUHS/SRTMU affiliation. Incomplete relative to live MUHS/NCISM/DMER lists (e.g., Govt Ayurved College Nanded pending primary citation)."
     },
     {
@@ -330,11 +434,1580 @@
       "title": "OpenFreeMap keyless vector basemap styles (Positron / Fiord / Liberty)",
       "landing_url": "https://openfreemap.org/",
       "source_type": "open_basemap_tiles",
-      "geography_level": ["world"],
+      "geography_level": [
+        "world"
+      ],
       "reuse_status": "approved_open_attribution",
       "verification_status": "live_http_200_keyless_verified",
-      "verified_locators": ["https://tiles.openfreemap.org/styles/positron", "https://tiles.openfreemap.org/styles/fiord", "https://tiles.openfreemap.org/styles/liberty"],
+      "verified_locators": [
+        "https://tiles.openfreemap.org/styles/positron",
+        "https://tiles.openfreemap.org/styles/fiord",
+        "https://tiles.openfreemap.org/styles/liberty"
+      ],
       "notes": "Replaced CARTO raster tiles after CARTO began injecting 'API KEY REQUIRED' watermarks on unauthenticated requests."
+    },
+    {
+      "source_id": "NANDED-GOV-HOSPITALS",
+      "publisher": "Nanded District Administration (nanded.gov.in)",
+      "title": "Official District Hospitals & Major Health Facilities Directory",
+      "landing_url": "https://nanded.gov.in/public-utility-category/hospitals/",
+      "source_type": "official_directory",
+      "geography_level": [
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "verified_public_directory",
+      "verified_locators": [
+        "Dr. Shankarrao Chavan Govt Hospital (Vishnupuri), Government Women's Hospital (Shyam Nagar), S.G.G.S. Memorial Govt Hospital (Vazirabad)"
+      ],
+      "notes": "Provides addresses and institutional contacts for major government hospitals."
+    },
+    {
+      "source_id": "GMC-NANDED-OFFICIAL",
+      "publisher": "Dr. Shankarrao Chavan Government Medical College, Nanded",
+      "title": "SCGMC Nanded Official Institutional Disclosures (MBBS Intake & Departments)",
+      "landing_url": "https://drscgmcnanded.in/",
+      "source_type": "official_facility_disclosure",
+      "geography_level": [
+        "institution"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "web_checked_bed_conflict_flagged",
+      "verified_locators": [
+        "150 MBBS seats/year (15% AIQ, 84% State Merit, 1 Central seat); 21 departments"
+      ],
+      "notes": "Hospital bed disclosures vary (~750 vs ~1,080 across sources); conflict preserved transparently pending primary inspection."
+    },
+    {
+      "source_id": "GAC-NANDED-OFFICIAL",
+      "publisher": "Government Ayurved College, Nanded",
+      "title": "Government Ayurved College & Hospital Official Website (est. 1956)",
+      "landing_url": "https://gacnanded.com/",
+      "source_type": "official_facility_disclosure",
+      "geography_level": [
+        "institution"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "web_checked_pending_coord",
+      "verified_locators": [
+        "100 BAMS seats (up to 125 incl. EWS); 230 IPD beds at attached hospital; Vazirabad, Nanded 431601; MUHS affiliated"
+      ],
+      "notes": "Absent from AISHE 2020 mirror; coordinate kept null (unmapped) until verified."
+    },
+    {
+      "source_id": "IFPRI-NANDED-DNP-NFHS5",
+      "publisher": "IFPRI / NITI Aayog (CGSpace Repository)",
+      "title": "Nanded District Nutrition Profile (NFHS-5, 2019–21)",
+      "landing_url": "https://hdl.handle.net/10568/119934",
+      "source_type": "official_statistical_report",
+      "publication_date": "2022",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "discovered_pending_pdf_extraction",
+      "verified_locators": [
+        "CGSpace handle 10568/119934"
+      ],
+      "notes": "Secondary analytical synthesis of NFHS-5 nutrition and intervention indicators for Nanded."
+    },
+    {
+      "source_id": "NFHS-OFFICIAL-PORTAL",
+      "publisher": "International Institute for Population Sciences (IIPS) / MoHFW",
+      "title": "National Family Health Survey (NFHS) Official Portal & DHS Maharashtra Report",
+      "landing_url": "https://www.nfhsiips.in",
+      "source_type": "official_survey_portal",
+      "geography_level": [
+        "state",
+        "district"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "primary_portal_reference",
+      "verified_locators": [
+        "DHS Program Maharashtra NFHS-5 Final Report (FA35) & NFHS official portal; 53.5% 4+ ANC and 76.1% child anaemia independently corroborated by nhsrcindia.org"
+      ],
+      "notes": "Primary reference for spot-checking the transcribed NFHS-5 CSV values."
+    },
+    {
+      "source_id": "OSM-NOMINATIM-RH-UMRI",
+      "publisher": "OpenStreetMap contributors (ODbL 1.0)",
+      "title": "OpenStreetMap node 7225067235 — Rural Hospital, Umri (SH44, 431807)",
+      "landing_url": "https://www.openstreetmap.org/node/7225067235",
+      "source_type": "open_community_crosswalk",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "approved_open_attribution",
+      "verification_status": "verified_inside_reported_taluka_polygon",
+      "verified_locators": [
+        "19.0364910, 77.6413900 verified inside LGD Umri (4103) / Peth Umri (M Cl) 802740"
+      ],
+      "notes": "Used to cross-repair NIN-20673 RH Umari from its faulty Hadgaon coordinate (19.36552, 77.64729)."
+    },
+    {
+      "source_id": "IDSP-W16-2025",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 16 of 2025 (14–20 Apr 2025)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/16111524191749201952.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2025-04",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 14"
+      ],
+      "notes": "Contains Nanded Vishnupuri food poisoning event MH/NAN/2025/16/692 (52 cases, 0 deaths)."
+    },
+    {
+      "source_id": "IDSP-W22-2025",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 22 of 2025 (26 May–1 Jun 2025)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/63053630001754370208.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2025-06",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 12"
+      ],
+      "notes": "Contains Nanded Amarabad Tanda (N.V.), Ardhapur suspected food poisoning event MH/NAN/2025/22/941 (9 cases, 0 deaths)."
+    },
+    {
+      "source_id": "IDSP-W03-2026",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 3 of 2026 (12–18 Jan 2026)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/24052485791772688905.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2026-01",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 11"
+      ],
+      "notes": "Contains Nanded Wadgaon (Nanded taluka) ADD event MH/NAN/2026/3/71 (17 cases, 0 deaths)."
+    },
+    {
+      "source_id": "IDSP-W06-2026",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 6 of 2026 (2–8 Feb 2026)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/8630356681773634091.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2026-02",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF pages 15–16"
+      ],
+      "notes": "Contains Nanded Islapur (Kinwat) Hepatitis A event MH/NAN/2026/6/191 (12 reported cases, 0 deaths; 20 serum samples tested, 13 positive IgM ELISA — sample counts kept separate from cases)."
+    },
+    {
+      "source_id": "IDSP-W15-2026",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 15 of 2026 (6–12 Apr 2026)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/97194154481779188517.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2026-04",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 20"
+      ],
+      "notes": "Contains Nanded Kawalguda (Bk.), Umri suspected food poisoning event MH/NAN/2026/15/603 (65 cases, 0 deaths; treated at PHC Umri, RH Umri & GMC Nanded)."
+    },
+    {
+      "source_id": "IDSP-W32-2026",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 32 of 2026 (3–9 Aug 2026)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/8178881601796639955.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2026-08",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF pages 17–18"
+      ],
+      "notes": "Contains Nanded Kopra (Kinwat) Dengue event MH/NAN/2026/32/1326 (20 cases, 0 deaths, 6 positive IgM ELISA)."
+    },
+    {
+      "source_id": "IDSP-W33-2026",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 33 of 2026 (10–16 Aug 2026)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/90042901721796639986.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2026-08",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 12"
+      ],
+      "notes": "Contains Nanded Amraabad (Deglur) suspected food poisoning event MH/NAN/2026/33/1355 (32 cases, 0 deaths; treated at SDH Degloor)."
+    },
+    {
+      "source_id": "IDSP-W36-2026",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 36 of 2026 (31 Aug–6 Sep 2026)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/72062735331796640075.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2026-09",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF pages 15–16"
+      ],
+      "notes": "Contains Nanded Wadgaon (Hadgaon) ashram shala fever event MH/NAN/2026/36/1473 (18 cases, 0 deaths; 13 Dengue IgM ELISA negative)."
+    },
+    {
+      "source_id": "IDSP-W37-2026",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 37 of 2026 (7–13 Sep 2026)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/35485102151796640105.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2026-09",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 15"
+      ],
+      "notes": "Contains Nanded Harbal (Kandhar) fever event MH/NAN/2026/37/1519 (15 cases, 0 deaths; 7 Dengue IgM ELISA negative). Resolves earlier discovery lead."
+    },
+    {
+      "source_id": "IDSP-W42-2025",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 42 of 2025 (13–19 Oct 2025)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/72841139511764924759.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2025-10",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 30"
+      ],
+      "notes": "Contains Nanded Chainapur Tanda (Ardhapur) ADD event MH/NAN/2025/42/1905 (97 cases, 0 deaths)."
+    },
+    {
+      "source_id": "IDSP-W48-2025",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 48 of 2025 (24–30 Nov 2025)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/89531768051768972281.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2025-11",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 16"
+      ],
+      "notes": "Contains Nanded Hyderbagh Cholera event MH/NAN/2025/48/2149 (10 cases, 0 deaths, 2/4 stool culture positive)."
+    },
+    {
+      "source_id": "IDSP-W02-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 2 of 2023 (9–15 Jan 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/5598982481677737839.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-01",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF pages 7–8"
+      ],
+      "notes": "Contains 3 Nanded Measles events: Hyderbagh, Kinwat Islampura, and PO-Rahati."
+    },
+    {
+      "source_id": "IDSP-W17-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 17 of 2023 (24–30 Apr 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/48854385361688450498.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-04",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 6"
+      ],
+      "notes": "Contains Walki Bk (Hadgaon) Dengue event MH/NAN/2023/17/338 (13 cases, 4/13 positive)."
+    },
+    {
+      "source_id": "IDSP-W35-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 35 of 2023 (28 Aug–3 Sep 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/6334518031698667764.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-09",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 19"
+      ],
+      "notes": "Contains Himayatnagar AES event MH/NAN/2023/35/1115 (21 cases, 1 death, 0/21 JE negative)."
+    },
+    {
+      "source_id": "IDSP-W42-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 42 of 2023 (16–22 Oct 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/17113853891702917780.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-10",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF pages 19, 27"
+      ],
+      "notes": "Contains 5 Nanded events: Yelegaon, Osmannagar, Umribazar, Chandola (Dengue) & Bhumpur/Dundra (Scrub Typhus, 1 death)."
+    },
+    {
+      "source_id": "IDSP-W45-2023",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 45 of 2023 (6–12 Nov 2023)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/58496833651705032329.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2023-11",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF pages 12, 17"
+      ],
+      "notes": "Contains 3 Nanded Dengue events: Dhamangaon, Manatha (1 death; internal lab-note conflict preserved), and Dhamandari."
+    },
+    {
+      "source_id": "IDSP-W38-2022",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 38 of 2022 (19–25 Sep 2022)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/78391596911671087086.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2022-09",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Contains Jaldhara (Kinwat) ashram school ADD event MH/NAN/2022/38/769 (56 cases; 11/56 food samples positive)."
+    },
+    {
+      "source_id": "IDSP-W50-2022",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 50 of 2022 (12–18 Dec 2022)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/2882454301676010303.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2022-12",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 5"
+      ],
+      "notes": "Contains Shimpala (Biloli) Salmonella ADD event MH/KAJ/2022/50/995 (121 cases; official PDF typo prefix KAJ)."
+    },
+    {
+      "source_id": "IDSP-W47-2021",
+      "publisher": "Integrated Disease Surveillance Programme, NCDC / MoHFW",
+      "title": "Weekly outbreak report, week 47 of 2021 (22–28 Nov 2021)",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/99070210871642594974.pdf",
+      "source_type": "official_bulletin_pdf",
+      "publication_date": "2021-11",
+      "geography_level": [
+        "district",
+        "subdistrict",
+        "village_when_reported"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "record_page_verified",
+      "verified_locators": [
+        "PDF page 4"
+      ],
+      "notes": "Contains Digras(K) (Kandhar) 250-case Food Poisoning and Nagral (Deglur) 9-case Chikungunya events."
+    },
+    {
+      "source_id": "MAHA-NRHM-FUNCTIONAL-PHC-LIST",
+      "publisher": "Government of Maharashtra, National Rural Health Mission",
+      "title": "List of Functional PHCs",
+      "landing_url": "https://nrhmconstructiontracker.maharashtra.gov.in/PHC1.pdf",
+      "source_type": "official_state_facility_register",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "historical_named_records_extracted_not_currently_reconciled",
+      "notes": "65 Nanded PHC names extracted from serial numbers 869–933. Document is undated; do not treat as current complete inventory. Reconcile against Health Dynamics of India 2022-23 and current ZP/NHM facility master."
+    },
+    {
+      "source_id": "MOHFW-HEALTH-DYNAMICS-2022-23",
+      "publisher": "Ministry of Health and Family Welfare, Statistics Division, Government of India",
+      "title": "Health Dynamics of India (Infrastructure & Human Resources) 2022-23",
+      "landing_url": "https://nhm.tn.gov.in/wp-content/uploads/2026/Key_Statistics/RHS/RHS%202022-23.pdf",
+      "source_type": "official_national_statistics_report",
+      "publication_date": "2023",
+      "geography_level": [
+        "state",
+        "district"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "Nanded_district_functional_facility_totals_verified_as_of_2023-03-31",
+      "verified_locators": [
+        "PDF printed page 104"
+      ],
+      "notes": "Nanded row: 377 rural Sub-Centres, 0 urban Sub-Centres, 68 rural PHCs, 16 urban PHCs, 14 rural CHCs, 1 urban CHC, 4 Sub-Divisional Hospitals, 1 District Hospital, 1 Medical College. These are functional facility counts as of 2023-03-31, not facility names."
+    },
+    {
+      "source_id": "CAG-MH-PUBLIC-HEALTH-AUDIT-2024",
+      "publisher": "Comptroller and Auditor General of India",
+      "title": "Performance Audit Report on Public Health Infrastructure and Management of Health Services in Maharashtra, Report No. 2 of 2024",
+      "landing_url": "https://saiindia.gov.in/webroot/uploads/download_audit_report/2024/Report-No.-2-of-2024_PA-on-PHIMHS_Mumbai_Marathi%2BEnglish-0676d2f97745df0.99240443.pdf",
+      "source_type": "official_performance_audit",
+      "publication_date": "2024",
+      "geography_level": [
+        "state",
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "Nanded_facility_names_and_audit_observations_verified",
+      "verified_locators": [
+        "Appendix facility list, printed page 109",
+        "Appendix facility list, printed page 110",
+        "Nanded-specific audit references"
+      ],
+      "notes": "Lists selected Nanded facilities including GMC, DH, SDHs, RHs, PHCs, UPHCs and UCHC. Sampled facilities only; not a complete district inventory."
+    },
+    {
+      "source_id": "GIPE-NAN-PIP-2018-19",
+      "publisher": "Gokhale Institute of Politics and Economics / National Health Mission",
+      "title": "Monitoring and Evaluation of Programme Implementation Plan, 2018-19: Nanded",
+      "landing_url": "https://gipe.ac.in/wp-content/uploads/2024/03/PIP-Nanded-2018-19.pdf",
+      "source_type": "historical_district_monitoring_report",
+      "publication_date": "2018",
+      "reference_period": "2018-19",
+      "geography_level": [
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "historical_facility_names_and_beds_verified",
+      "verified_locators": [
+        "Health Infrastructure section",
+        "PDF page 10"
+      ],
+      "notes": "Names four SDHs and historical bed capacities. Contains inconsistent RH count (12 vs 13); do not use as a current directory."
+    },
+    {
+      "source_id": "MH-PH-STAFFING-POSTS-2023",
+      "publisher": "Public Health Department, Government of Maharashtra",
+      "title": "Post-cadre sanctioned, vacant and likely vacant posts",
+      "landing_url": "https://officertransfer.maha-arogya.com/published_list/mo_a_vacancy_240323.pdf",
+      "source_type": "official_staffing_posting_pdf",
+      "publication_date": "2023-05-25",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "facility_names_and_classification_conflict_flagged",
+      "verified_locators": [
+        "PDF page 106"
+      ],
+      "notes": "Names RH Mahur, RH Barad, RH Mudkhed, RH Umri and a Loha facility labelled SDH. Another directory labels Loha RH; classification unresolved."
+    },
+    {
+      "source_id": "CMSS-NTEP-MH-FACILITY-DIRECTORY-2022",
+      "publisher": "Central Medical Services Society",
+      "title": "NTEP tender directory of district TB units and linked health facilities",
+      "landing_url": "https://www.cmss.gov.in/wp-content/uploads/2022/10/TED-3.pdf",
+      "source_type": "official_administrative_directory",
+      "publication_date": "2022",
+      "geography_level": [
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "nanded_entries_verified",
+      "verified_locators": [
+        "PDF page 68",
+        "Nanded entries 491-497"
+      ],
+      "notes": "Administrative address directory names several Nanded hospitals. Not evidence of current operation or service availability."
+    },
+    {
+      "source_id": "NHM-NANDED-CHO-VACANCY-SC-2025",
+      "publisher": "National Health Mission, Health Department, Zilla Parishad Nanded",
+      "title": "Vacancy Sub Center for CHO",
+      "landing_url": "https://cdnbbs.s3waas.gov.in/s3f7696a9b362ac5a51c3dc8f098b73923/uploads/2025/06/20250617543371666.pdf",
+      "source_type": "official_district_staffing_roster",
+      "publication_date": "2025-06",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "67_named_subcentre_locations_extracted",
+      "verified_locators": [
+        "PDF pages 1-2"
+      ],
+      "notes": "Lists taluka, parent PHC and approved Sub-Centre name for CHO vacancy locations. Not a full operational facility census."
+    },
+    {
+      "source_id": "NHM-NANDED-CHO-SENIORITY-2025",
+      "publisher": "National Health Mission, Health Department, Zilla Parishad Nanded",
+      "title": "Inter-district transfer eligible-candidate seniority list with Sub-Centre details",
+      "landing_url": "https://cdnbbs.s3waas.gov.in/s3f7696a9b362ac5a51c3dc8f098b73923/uploads/2025/06/20250617912899955.pdf",
+      "source_type": "official_district_staffing_roster",
+      "publication_date": "2025-06",
+      "reference_date": "2025-02-28",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "39_nanded_facility_attribute_rows_extracted",
+      "verified_locators": [
+        "PDF pages 1-2"
+      ],
+      "notes": "Contains co-location, building status, area type and CHO-post occupancy for selected Sub-Centres. Individual staff names excluded."
+    },
+    {
+      "source_id": "DHS-MH-SUBCENTRE-MASTER-2008",
+      "publisher": "Directorate of Health Services, Government of Maharashtra",
+      "title": "District-wise locations of Subcentres",
+      "landing_url": "https://www.yumpu.com/xx/document/view/12310254/district-wise-locations-of-subcentres-government-of-maharashtra-",
+      "source_type": "historical_official_directory_mirror",
+      "publication_date": "2008-08-25",
+      "geography_level": [
+        "district",
+        "taluka",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "historical_indexed_mirror_only",
+      "verified_locators": [
+        "Printed pages 132 and 135"
+      ],
+      "notes": "Historical master list indexed on a third-party document mirror. Use only for reconciliation, not as a current authoritative directory."
+    },
+    {
+      "source_id": "IDSP-W12-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 12",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/12th_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W35-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 35",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/35th_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7 & 11"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W03-2018",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2018 Week 03",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/032018.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2018",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W20-2018",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2018 Week 20",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/202018.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2018",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 12"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W22-2018",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2018 Week 22",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/222018.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2018",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W24-2018",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2018 Week 24",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/242018.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2018",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 12"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W34-2017",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2017 Week 34",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/342017.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2017",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W03-2016",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2016 Week 03",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/2609129231465987381.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2016",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 10"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W07-2016",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2016 Week 07",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/1544826741465987503.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2016",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 13"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W30-2015",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2015 Week 30",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2015/30th_wk15.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2015",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W40-2015",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2015 Week 40",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2015/40th_wk15.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2015",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 5"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W41-2015",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2015 Week 41",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2015/41st_wk15.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2015",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W19-2014",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2014 Week 19",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/19th_wk14.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2014",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 3"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W24-2014",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2014 Week 24",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/24th_wk14.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2014",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W35-2014",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2014 Week 35",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/35th_wk14.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2014",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W39-2014",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2014 Week 39",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2014/39th_wk14.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2014",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 6"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W19-2013",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2013 Week 19",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2013/19th_wk13.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2013",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 5"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W31-2013",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2013 Week 31",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2013/31st_wk13.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2013",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 9"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W46-2013",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2013 Week 46",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2013/46th_wk13.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2013",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 4"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W13-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 13",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/13th_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W21-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 21",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/21st_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 12"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W31-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 31",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/31st_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 3"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W33-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 33",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/33rd_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W37-2012",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2012 Week 37",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/37th_wk12.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2012",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 8"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W36-2011",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2011 Week 36",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2011/36th_wk11.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2011",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 9"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W39-2011",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2011 Week 39",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2011/39th_wk11.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2011",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 10"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W44-2011",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2011 Week 44",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2011/44th_wk11.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2011",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 7"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W10-2010",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2010 Week 10",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2010/10th_wk10.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2010",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 3"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "IDSP-W19-2010",
+      "publisher": "National Centre for Disease Control (IDSP), MoHFW, Government of India",
+      "title": "IDSP Weekly Outbreak Bulletin 2010 Week 19",
+      "landing_url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2010/19th_wk10.pdf",
+      "source_type": "official_surveillance_bulletin",
+      "publication_date": "2010",
+      "geography_level": [
+        "district",
+        "taluka",
+        "village"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF page 6"
+      ],
+      "notes": "Verified from official IDSP weekly outbreak PDF scanned in 2009–2026 archive pass (817/820 PDFs). Laboratory sample counts are preserved separately from reported clinical cases."
+    },
+    {
+      "source_id": "NFHS6-PATRA-DISTRICT-CSV-2026",
+      "publisher": "N. K. Patra (GitHub secondary compilation from IIPS PDFs)",
+      "title": "NFHS-6 (2023–24) Provisional District-Level Data — Maharashtra (Nanded)",
+      "landing_url": "https://github.com/nabinpatra007/nfhs6-district-data-india",
+      "source_type": "secondary_transcribed_survey_table",
+      "publication_date": "2026-09",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "open_github_compilation",
+      "verification_status": "provisional_secondary_compilation",
+      "notes": "93 Nanded indicators parsed from IIPS NFHS-6 PDFs. Health insurance NFHS-5 shows 18.8% vs 15.7% in our primary NFHS-5 file; flagged verbatim pending IIPS primary PDF verification."
+    },
+    {
+      "source_id": "NFHS3TO6-PAKHARE-AIIMS-2026",
+      "publisher": "A. Pakhare & A. Joshi (AIIMS Bhopal) · Zenodo CC-BY-4.0",
+      "title": "NFHS India Explorer — Harmonised NFHS-3 to NFHS-6 State & India Database",
+      "landing_url": "https://doi.org/10.5281/zenodo.20460014",
+      "source_type": "secondary_harmonized_database",
+      "publication_date": "2026-08",
+      "geography_level": [
+        "state",
+        "national"
+      ],
+      "reuse_status": "cc_by_4_0",
+      "verification_status": "verified_secondary_harmonized",
+      "notes": "74 Maharashtra & India Total/Urban/Rural indicators across 2005–06, 2015–16, 2019–21, and 2023–24. State/India level only."
+    },
+    {
+      "source_id": "GMC-NANDED-BLOODBANK-LICENSE-2026-31",
+      "publisher": "CDSCO & Maharashtra FDA (Form 26G)",
+      "title": "Dr. S.C. GMC Nanded Blood Centre Licence Renewal (BBF28C2025MH000072, 2026–2031)",
+      "landing_url": "https://drscgmcnanded.in/storage/uploads/pdf/licence-renewal-26-31-495fef3d061db2b94d7baa3b8c761d57.pdf",
+      "source_type": "official_regulatory_license_pdf",
+      "publication_date": "2026-07-07",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "notes": "Valid 22 Jan 2026 to 21 Jan 2031. Authorizes Whole Blood, PRBC, FFP, Platelet Concentrate, SDP & Plasma Apheresis. 16 technical staff (aggregate only; personal names omitted)."
+    },
+    {
+      "source_id": "GMC-NANDED-RTI-COLLEGE-2025",
+      "publisher": "Dr. Shankarrao Chavan GMC, Vishnupuri, Nanded",
+      "title": "Section 4(1)(b) 17-Point RTI Manual — College Side (Mar 2025)",
+      "landing_url": "https://drscgmcnanded.in/storage/uploads/pdf/17-babi-mahiti-college-side-new-e4d2d9b11cae1dbfbfbdf157b8f7e845.pdf",
+      "source_type": "official_rti_disclosure_pdf",
+      "publication_date": "2025-03",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "notes": "143-page Marathi manual; pp. 129–132 visually transcribed for FY 2023–24 full-year & FY 2024–25 Apr–Nov budget/expenditure (₹87.62 cr / ₹81.04 cr; ₹81.56L to Haffkine; ₹0 Sickle Cell spend)."
+    },
+    {
+      "source_id": "GMC-NANDED-RTI-HOSPITAL-2025",
+      "publisher": "Dr. Shankarrao Chavan GMC & Hospital, Vishnupuri, Nanded",
+      "title": "Section 4(1)(b) 17-Point RTI Manual — Hospital Side (Apr 2025)",
+      "landing_url": "https://drscgmcnanded.in/storage/uploads/pdf/17-babi-hospital-ace06631cc01f19f1e58ae2d451a5b25.pdf",
+      "source_type": "official_rti_disclosure_pdf",
+      "publication_date": "2025-04",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "notes": "205-page Marathi manual; personal staff & salary rows excluded for privacy."
+    },
+    {
+      "source_id": "GMC-NANDED-CITIZEN-CHARTER",
+      "publisher": "Dr. Shankarrao Chavan GMC & Hospital, Nanded",
+      "title": "24x7 Citizen Charter (Services & Contacts)",
+      "landing_url": "https://drscgmcnanded.in/storage/uploads/pdf/citizen-charter-24-7-fd23ee215eb3525b88db9db739be012d.pdf",
+      "source_type": "official_citizen_charter_pdf",
+      "publication_date": "2025",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_document",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "notes": "100-page charter; pp. 1–2 disclose Dean (02462-229274), Emergency (02462-235712/13), 24x7 lab/radiology/blood bank, generator/UPS."
+    },
+    {
+      "source_id": "DHAVALPOTDAR-MH-HMIS-2018-19",
+      "publisher": "Secondary GitHub mirror of Maharashtra HMIS",
+      "title": "Performance of Key HMIS Indicators for Maharashtra (FY 2018–19 Apr–Dec provisional)",
+      "landing_url": "https://github.com/dhavalpotdar/Analyzing-HMIS-Data-Maharashtra",
+      "source_type": "secondary_hmis_workbook",
+      "publication_date": "2019",
+      "geography_level": [
+        "state",
+        "district"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "historical_provisional_workbook",
+      "notes": "54 Nanded vs Maharashtra indicators extracted (OPD 2.20M, IPD 164k, deliveries 48.4k, surgeries, infant/maternal deaths). Flagged: FBMDR=0 & hysterectomy 26.3% -> 0.1% shift."
+    },
+    {
+      "source_id": "RAMSERAPH-SOI-VET-HOSPITALS",
+      "publisher": "NCOG / Survey of India (via ramSeraph GeoParquet)",
+      "title": "Veterinary Hospitals clipped to Nanded LGD talukas",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "55 veterinary hospitals clipped strictly inside Nanded 16 LGD talukas (One Health / zoonotic context)."
+    },
+    {
+      "source_id": "RAMSERAPH-SBM-TOILETS",
+      "publisher": "Swachh Bharat Mission (via ramSeraph GeoParquet)",
+      "title": "Community & Public Toilets clipped to Nanded LGD talukas",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/urban-sanitation",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "87 SBM public/community toilets clipped strictly inside Nanded 16 LGD talukas."
+    },
+    {
+      "source_id": "RAMSERAPH-SBM-WASTE",
+      "publisher": "Swachh Bharat Mission (via ramSeraph GeoParquet)",
+      "title": "Dumpsites, Landfills & Waste Processing Plants — Nanded",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/urban-sanitation",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "16 dumpsites, 15 landfills & 95 waste processing plants clipped strictly inside Nanded LGD talukas."
+    },
+    {
+      "source_id": "RAMSERAPH-TRIBAL-SCHOOLS",
+      "publisher": "Bharatmaps (via ramSeraph GeoParquet)",
+      "title": "Tribal Welfare Schools clipped to Nanded LGD talukas",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/education",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "16 tribal welfare schools inside Nanded LGD talukas (residential-school outbreak surveillance context)."
+    },
+    {
+      "source_id": "RAMSERAPH-GATISHAKTI-CCI",
+      "publisher": "PM GatiShakti / WCD (via ramSeraph GeoParquet)",
+      "title": "Child Care Institutes clipped to Nanded LGD talukas",
+      "landing_url": "https://github.com/ramSeraph/indian_facilities/releases/tag/health",
+      "source_type": "official_derived_gis_mirror",
+      "publication_date": "2026-03",
+      "geography_level": [
+        "district",
+        "taluka"
+      ],
+      "reuse_status": "open_derived_mirror",
+      "verification_status": "spatially_verified_in_taluka",
+      "notes": "1 Child Care Institute inside Nanded LGD talukas (no personal or contact data published)."
+    },
+    {
+      "source_id": "PUBMED-37636191",
+      "publisher": "J Family Med Prim Care (via PubMed / NCBI)",
+      "title": "Nutritional status of reproductive age group women: A community-based study",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/37636191/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2023",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Sahu PC, Ali Inamdar IFA, Purohit L et al.. DOI: 10.4103/jfmpc.jfmpc_1571_22"
+    },
+    {
+      "source_id": "PUBMED-37323752",
+      "publisher": "Indian J Community Med (via PubMed / NCBI)",
+      "title": "Predictors of Mortality among COVID-19 Patients - A Case Control Study at Tertiary Care Center, Nanded (Maharashtra)",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/37323752/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2023",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Gattani PL, Nakel MP, Inamdar IF et al.. DOI: 10.4103/ijcm.ijcm_1495_21"
+    },
+    {
+      "source_id": "PUBMED-30539897",
+      "publisher": "Indian J Public Health (via PubMed / NCBI)",
+      "title": "Depression, anxiety, stress, and stressors among rural adolescents studying in Pune and a rural block of Nanded district of Maharashtra, India",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/30539897/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2018",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Shaikh BM, Doke PP, Gothankar JS. DOI: 10.4103/ijph.IJPH_174_17"
+    },
+    {
+      "source_id": "PUBMED-28770429",
+      "publisher": "Environ Monit Assess (via PubMed / NCBI)",
+      "title": "Impact of urbanization coupled with drought situations on groundwater quality in shallow (basalt) and deeper (granite) aquifers with special reference to fluoride in Nanded-Waghala Municipal Corporation, Nanded District, Maharashtra (India)",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/28770429/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2017",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Pandith M, Kaplay RD, Potdar SS et al.. DOI: 10.1007/s10661-017-6098-9"
+    },
+    {
+      "source_id": "PUBMED-27185977",
+      "publisher": "Niger Med J (via PubMed / NCBI)",
+      "title": "Assessment of maternal risk factors associated with low birth weight neonates at a tertiary hospital, Nanded, Maharashtra",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/27185977/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2016",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Domple VK, Doibale MK, Nair A et al.. DOI: 10.4103/0300-1652.180564"
+    },
+    {
+      "source_id": "PUBMED-26591951",
+      "publisher": "Trop Gastroenterol (via PubMed / NCBI)",
+      "title": "Non-alcoholic fatty liver disease prevalence and associated risk factors--A study from rural sector of Maharashtra",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/26591951/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2015",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Anurag L, Aniket S, Shalik J et al.. DOI: 10.7869/tg.241"
+    },
+    {
+      "source_id": "PUBMED-21528792",
+      "publisher": "J Health Popul Nutr (via PubMed / NCBI)",
+      "title": "Trends in choosing place of delivery and assistance during delivery in Nanded district, Maharashtra, India",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/21528792/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2011",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Pardeshi GS, Dalvi SS, Pergulwar CR et al.. DOI: 10.3329/jhpn.v29i1.7568"
+    },
+    {
+      "source_id": "PUBMED-21727682",
+      "publisher": "Indian J Public Health (via PubMed / NCBI)",
+      "title": "Structural and qualitative evaluation of microscopy and directly observed treatment centers under revised national tuberculosis control programme in Nanded city of Maharashtra",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/21727682/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2011",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Bhagat VM, Gattani PL. DOI: 10.4103/0019-557X.82553"
+    },
+    {
+      "source_id": "PUBMED-21073036",
+      "publisher": "Southeast Asian J Trop Med Public Health (via PubMed / NCBI)",
+      "title": "Factors affecting tuberculosis retreatment defaults in Nanded, India",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/21073036/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2010",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Bhagat VM, Gattani PL."
+    },
+    {
+      "source_id": "PUBMED-15981441",
+      "publisher": "Natl Med J India (via PubMed / NCBI)",
+      "title": "Management of snake-bite in rural Maharashtra: a 10-year experience",
+      "landing_url": "https://pubmed.ncbi.nlm.nih.gov/15981441/",
+      "source_type": "peer_reviewed_study",
+      "publication_date": "2005",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "citation_metadata_only",
+      "verification_status": "pmid_api_verified",
+      "notes": "Authors: Punde DP."
+    },
+    {
+      "source_id": "NHM-MH-AAM-SC-VACANCY-2026",
+      "publisher": "National Health Mission, Public Health Department, Government of Maharashtra",
+      "title": "District-wise vacant Ayushman Arogya Mandir (Sub-Centre) positions for CHO counselling",
+      "landing_url": "https://cdnbbs.s3waas.gov.in/s3f3ac63c91272f19ce97c7397825cc15f/uploads/2026/11/20261121343976682.pdf",
+      "source_type": "official_state_staffing_vacancy_roster",
+      "publication_date": "2026-11",
+      "geography_level": [
+        "district",
+        "taluka",
+        "parent_phc",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "39_nanded_vacancy_rows_extracted",
+      "verified_locators": [
+        "PDF pages 17–18"
+      ],
+      "notes": "Lists district, taluka, PHC, Sub-Centre and CHO vacancy status for counselling. Nanded extract has 39 rows. Vacancy status is for CHO counselling and does not establish facility closure, overall staffing or operational status; not a complete Sub-Centre census."
+    },
+    {
+      "source_id": "YATRA-MH-AUTHORISED-HCF-2026",
+      "publisher": "Jammu and Kashmir Shri Amarnathji Shrine Board (Maharashtra State authorised-doctor annexure)",
+      "title": "List of authorised doctors and designated health institutions for Yatra 2026 — Maharashtra",
+      "landing_url": "https://jksasb.nic.in/Yatra%202026/Doctors_List/maharashtra.pdf",
+      "source_type": "official_state_health_institution_directory",
+      "publication_date": "2026-04",
+      "geography_level": [
+        "district",
+        "facility"
+      ],
+      "reuse_status": "review_required",
+      "verification_status": "21_nanded_hospital_institutions_extracted",
+      "verified_locators": [
+        "PDF rows 197–217; printed annexure page 9"
+      ],
+      "notes": "The Maharashtra annexure names a District Hospital, nine Sub-District Hospitals and eleven Rural Hospitals in Nanded and designates responsible medical-superintendent/civil-surgeon roles. This is an authorised-doctor directory, not a comprehensive facility census or facility inspection. Use as current administrative corroboration only; do not infer services, beds, coordinates or current operation."
+    },
+    {
+      "source_id": "GAC-NANDED-SANAD-2021",
+      "publisher": "Government Ayurved College & Hospital, Nanded (Directorate of AYUSH, Maharashtra)",
+      "title": "Citizen Charter (नागरिकांची सनद २०२१) — Direct PDF",
+      "landing_url": "https://gacnanded.com/Sanad/nagarikaanchee_Sanad2021.pdf",
+      "source_type": "official_citizen_charter_pdf",
+      "publication_date": "2021",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_disclosure",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF pp. 1–2 (intake/affiliation), pp. 8–9 (services/fees)"
+      ],
+      "notes": "Direct PDF behind gacnanded.com/viewPDF.aspx iframe. Confirms 125 UG (BAMS), 57 PG (12 subjects), 54 PhD seats, OPD timings, institutional desk phones (02462-234026 / 232867), and 2021 fee schedule. Individual doctor names/mobiles omitted."
+    },
+    {
+      "source_id": "NWCMC-OFFICIAL-PORTAL",
+      "publisher": "Nanded-Waghala City Municipal Corporation (NWCMC)",
+      "title": "NWCMC Official Municipal Portal & Officer Directory (EPBAX)",
+      "landing_url": "https://nwcmc.gov.in/",
+      "source_type": "municipal_portal",
+      "publication_date": "2026",
+      "geography_level": [
+        "urban_local_body"
+      ],
+      "reuse_status": "public_government_portal",
+      "verification_status": "reviewed_no_public_uphc_roster_pdf",
+      "notes": "Reviewed NWCMC.pdf (officer mobile directory; EPBAX 02462-234710 / 234404 / 234577) and sss.pdf (corporator ward list). Personal mobile numbers intentionally omitted; no public UPHC/ward dengue PDF linked on homepage."
     }
   ]
 }

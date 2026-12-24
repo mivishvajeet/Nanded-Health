@@ -1,0 +1,76 @@
+{
+  "record_schema_version": 1,
+  "record_id": "IDSP-2012-W13-NAN-HADGAON",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Hepatitis A",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Hadgaon",
+    "subcentre_as_reported": "Hadgaon",
+    "taluka_as_reported": "Hadgaon",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_urban_body_exact_match",
+    "matched_village_lgd_code": "802736",
+    "matched_village_census_2011_code": "802736",
+    "matched_village_name_lgd": "Hadgaon (M Cl)",
+    "matched_village_name_soi": "Hadgaon (Rural)",
+    "join_basis": "Exact match 'Hadgaon' town (ULB 802736, Hadgaon M Cl) in Hadgaon taluka (4098)."
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 13,
+    "year": 2012,
+    "bulletin_period": "IDSP 2012 Weeks 12–13 (reclassified follow-up)",
+    "event_id": "IDSP-2012-W13-NAN-HADGAON",
+    "reported_start_date": "2012-02-18",
+    "reported_end_date": "2012-02-18",
+    "status": "under_surveillance"
+  },
+  "counts": {
+    "reported_cases": 23,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 14,
+    "laboratory_samples_positive": 2,
+    "laboratory_note": "Follow-up W13: 14 samples sent to NIV Pune; 2 positive for Hepatitis A (non-reactive for Hep E & Hep B). Initial W12 reported 7 stool samples pending.",
+    "water_samples_note": "Water leakages closed; drinking water contamination suspected.",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "probable_source": "Contaminated drinking water (cases distributed across wards)",
+  "narrative_summary": "23 cases initially reported in Week 12 as Acute Diarrhoeal Disease (Hadgaon, PHC Ashti, 18 Feb 2012) and reclassified in Week 13 as Hepatitis A after 2/14 NIV Pune samples tested positive. Deduplicated as one event.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "IDSP District Surveillance / PHC / Lab",
+      "role": "investigation_and_surveillance",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "water_pipeline_repair",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W13-2012",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/13th_wk12.pdf",
+      "locator": "PDF page 7",
+      "evidence_status": "page_reviewed"
+    },
+    {
+      "source_id": "IDSP-W12-2012",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/DOB2012/12th_wk12.pdf",
+      "locator": "PDF page 7 (initial ADD classification)",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Initial W12 bulletin classified this same 23-case outbreak as 'Acute Diarrhoeal Disease'; W13 reclassified it as 'Hepatitis - A'."
+    ]
+  }
+}

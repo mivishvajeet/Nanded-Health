@@ -1,0 +1,83 @@
+{
+  "record_schema_version": 1,
+  "record_id": "MH/NAN/2023/45/1615",
+  "event_type": "disease_outbreak",
+  "disease": {
+    "name": "Dengue",
+    "classification": "IDSP_reported_outbreak"
+  },
+  "locality": {
+    "village_as_reported": "Dhamangaon",
+    "subcentre_as_reported": null,
+    "taluka_as_reported": "Mukhed",
+    "district_as_reported": "Nanded",
+    "geography_resolution": "joined_to_lgd_village_polygon_exact_match",
+    "join_basis": "Exact match in Mukhed (4109): Dhamangaon (545495, adjacent to Betmogra 545496).",
+    "matched_village_lgd_code": "545495",
+    "matched_village_census_2011_code": "545495",
+    "matched_village_name_lgd": "Dhamangaon",
+    "matched_gp_name": "DHAMANAON"
+  },
+  "reporting": {
+    "programme": "IDSP",
+    "bulletin_week": 45,
+    "year": 2023,
+    "bulletin_period": "6 November 2023 to 12 November 2023",
+    "event_id": "MH/NAN/2023/45/1615",
+    "reported_start_date": "2023-09-22",
+    "reported_end_date": "2023-11-10",
+    "status": "under_control"
+  },
+  "counts": {
+    "reported_cases": 10,
+    "reported_deaths": 0,
+    "laboratory_samples_tested": 14,
+    "laboratory_samples_positive": 10,
+    "laboratory_note": "14 samples sent to GMC Nanded; 10 positive for Dengue IgM ELISA (exceeds 10? Equals 10 cases, 14 samples tested).",
+    "case_count_basis": "bulletin_reported_cases",
+    "sample_counts_are_not_case_counts": true
+  },
+  "narrative_summary": "10 Dengue cases in Dhamangaon, PHC Betmogra, Mukhed. 10 of 14 samples positive at GMC Nanded. Fogging and source reduction completed.",
+  "facility_roles": [
+    {
+      "facility_name_as_reported": "PHC Betmogra",
+      "role": "reporting_phc",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    },
+    {
+      "facility_name_as_reported": "GMC Nanded",
+      "role": "laboratory_testing",
+      "coordinate_status": "unverified",
+      "map_point_allowed": false
+    }
+  ],
+  "response_actions": [
+    "rrt_investigation",
+    "entomological_survey",
+    "fogging",
+    "source_reduction",
+    "community_awareness"
+  ],
+  "source_evidence": [
+    {
+      "source_id": "IDSP-W45-2023",
+      "url": "https://idsp.mohfw.gov.in/WriteReadData/l892s/58496833651705032329.pdf",
+      "locator": "PDF page 12",
+      "evidence_status": "page_reviewed"
+    }
+  ],
+  "publication": {
+    "status": "curated_with_source_locator",
+    "limitations": [
+      "Historical September–November 2023 episode. 10 positive samples are not extra cases."
+    ]
+  },
+  "linked_facility_ids": [
+    {
+      "facility_id": "NIN-165342",
+      "label": "GMC Nanded (Vishnupuri)",
+      "role": "laboratory_testing"
+    }
+  ]
+}

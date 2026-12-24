@@ -1,0 +1,2457 @@
+{
+  "schema_version": 1,
+  "dataset_id": "nfhs6-nanded-provisional-2023-24",
+  "source_id": "NFHS6-PATRA-DISTRICT-CSV-2026",
+  "state_benchmark_source_id": "NFHS3TO6-PAKHARE-AIIMS-2026",
+  "verification_status": "provisional_secondary_compilation",
+  "warning": "Provisional district-level NFHS-6 (2023–24) compilation parsed from IIPS PDFs by an independent researcher (nabinpatra007/nfhs6-district-data-india). NOT an official IIPS primary PDF. Notice NFHS-6 has 93 indicators (vs 104 in NFHS-5) and omits anaemia rows. Always cross-check against IIPS primary fact sheets when unlocked.",
+  "indicator_count": 93,
+  "indicators": [
+    {
+      "num": 1,
+      "category": "Population and Household Profile",
+      "label": "Population below age 5 years (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 6.8,
+      "nfhs6_raw": "6.8",
+      "nfhs5_in_nfhs6_sheet": 8.0,
+      "nfhs5_raw": "8.0",
+      "delta_pts": -1.2,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 2,
+      "category": "Population and Household Profile",
+      "label": "Population below age 15 years (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 23.6,
+      "nfhs6_raw": "23.6",
+      "nfhs5_in_nfhs6_sheet": 24.8,
+      "nfhs5_raw": "24.8",
+      "delta_pts": -1.2,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 3,
+      "category": "Population and Household Profile",
+      "label": "Population age 60 years and above (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 14.6,
+      "nfhs6_raw": "14.6",
+      "nfhs5_in_nfhs6_sheet": 13.3,
+      "nfhs5_raw": "13.3",
+      "delta_pts": 1.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 4,
+      "category": "Population and Household Profile",
+      "label": "Population living in households with electricity (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 99.4,
+      "nfhs6_raw": "99.4",
+      "nfhs5_in_nfhs6_sheet": 96.4,
+      "nfhs5_raw": "96.4",
+      "delta_pts": 3.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 5,
+      "category": "Population and Household Profile",
+      "label": "Population living in households with an improved drinking-water source1 (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 93.3,
+      "nfhs6_raw": "93.3",
+      "nfhs5_in_nfhs6_sheet": 94.8,
+      "nfhs5_raw": "94.8",
+      "delta_pts": -1.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 6,
+      "category": "Population and Household Profile",
+      "label": "Households using iodized salt (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 99.7,
+      "nfhs6_raw": "99.7",
+      "nfhs5_in_nfhs6_sheet": 96.9,
+      "nfhs5_raw": "96.9",
+      "delta_pts": 2.8,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 7,
+      "category": "Population and Household Profile",
+      "label": "Households with any usual member covered under a health insurance/financing scheme (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 16.3,
+      "nfhs6_raw": "16.3",
+      "nfhs5_in_nfhs6_sheet": 18.8,
+      "nfhs5_raw": "18.8",
+      "delta_pts": -2.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": "In our nfhs5-nanded.json (#12), NFHS-5 health insurance is 15.7%. This provisional NFHS-6 CSV prints NFHS-5 = 18.8% (NFHS-6 = 16.3%). Both values are preserved verbatim pending primary IIPS PDF verification."
+    },
+    {
+      "num": 8,
+      "category": "Population and Household Profile",
+      "label": "Households with any usual member having a bank account/post office account (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 97.5,
+      "nfhs6_raw": "97.5",
+      "nfhs5_in_nfhs6_sheet": 91.0,
+      "nfhs5_raw": "91.0",
+      "delta_pts": 6.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 9,
+      "category": "Population and Household Profile",
+      "label": "Female population age 6 years and above who ever attended school (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 72.3,
+      "nfhs6_raw": "72.3",
+      "nfhs5_in_nfhs6_sheet": 68.1,
+      "nfhs5_raw": "68.1",
+      "delta_pts": 4.2,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 10,
+      "category": "Population and Household Profile",
+      "label": "Households with any usual female members owning a house and/or land (alone or jointly with others) (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 17.0,
+      "nfhs6_raw": "17.0",
+      "nfhs5_in_nfhs6_sheet": 13.2,
+      "nfhs5_raw": "13.2",
+      "delta_pts": 3.8,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 11,
+      "category": "Population and Household Profile",
+      "label": "Children age 2-4 years who attended pre-school (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 70.4,
+      "nfhs6_raw": "70.4",
+      "nfhs5_in_nfhs6_sheet": 70.1,
+      "nfhs5_raw": "70.1",
+      "delta_pts": 0.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 12,
+      "category": "Characteristics of Adults (age 15-49 years)",
+      "label": "Women with 10 or more years of schooling (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 43.0,
+      "nfhs6_raw": "43.0",
+      "nfhs5_in_nfhs6_sheet": 31.6,
+      "nfhs5_raw": "31.6",
+      "delta_pts": 11.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 13,
+      "category": "Characteristics of Adults (age 15-49 years)",
+      "label": "Men with 10 or more years of schooling (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 59.8,
+      "nfhs6_raw": "59.8",
+      "nfhs5_in_nfhs6_sheet": 48.0,
+      "nfhs5_raw": "48.0",
+      "delta_pts": 11.8,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 14,
+      "category": "Characteristics of Adults (age 15-49 years)",
+      "label": "Women who have ever used the internet (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 36.7,
+      "nfhs6_raw": "36.7",
+      "nfhs5_in_nfhs6_sheet": 14.0,
+      "nfhs5_raw": "14.0",
+      "delta_pts": 22.7,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 15,
+      "category": "Characteristics of Adults (age 15-49 years)",
+      "label": "Men who have ever used the internet (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 56.3,
+      "nfhs6_raw": "56.3",
+      "nfhs5_in_nfhs6_sheet": 45.0,
+      "nfhs5_raw": "45.0",
+      "delta_pts": 11.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 16,
+      "category": "Marriage and Fertility",
+      "label": "Women age 20-24 years married before age 18 years (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 27.2,
+      "nfhs6_raw": "27.2",
+      "nfhs5_in_nfhs6_sheet": 32.2,
+      "nfhs5_raw": "32.2",
+      "delta_pts": -5.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 17,
+      "category": "Marriage and Fertility",
+      "label": "Men age 25-29 years married before age 21 years (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 14.5,
+      "nfhs6_raw": "14.5",
+      "nfhs5_in_nfhs6_sheet": null,
+      "nfhs5_raw": "*",
+      "delta_pts": null,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 18,
+      "category": "Marriage and Fertility",
+      "label": "Three or more births in the 5 years preceding the survey (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 1.9,
+      "nfhs6_raw": "1.9",
+      "nfhs5_in_nfhs6_sheet": 1.7,
+      "nfhs5_raw": "1.7",
+      "delta_pts": 0.2,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 19,
+      "category": "Marriage and Fertility",
+      "label": "Women age 15-19 years who were already mothers or pregnant at the time of the survey (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 7.3,
+      "nfhs6_raw": "7.3",
+      "nfhs5_in_nfhs6_sheet": 8.7,
+      "nfhs5_raw": "8.7",
+      "delta_pts": -1.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 20,
+      "category": "Marriage and Fertility",
+      "label": "Any method2 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 79.2,
+      "nfhs6_raw": "79.2",
+      "nfhs5_in_nfhs6_sheet": 68.1,
+      "nfhs5_raw": "68.1",
+      "delta_pts": 11.1,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 21,
+      "category": "Marriage and Fertility",
+      "label": "Any modern method2 (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 73.4,
+      "nfhs6_raw": "73.4",
+      "nfhs5_in_nfhs6_sheet": 67.3,
+      "nfhs5_raw": "67.3",
+      "delta_pts": 6.1,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 22,
+      "category": "Marriage and Fertility",
+      "label": "Any traditional method (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 5.8,
+      "nfhs6_raw": "5.8",
+      "nfhs5_in_nfhs6_sheet": 0.8,
+      "nfhs5_raw": "0.8",
+      "delta_pts": 5.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 23,
+      "category": "Marriage and Fertility",
+      "label": "Female sterilization (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 60.9,
+      "nfhs6_raw": "60.9",
+      "nfhs5_in_nfhs6_sheet": 58.5,
+      "nfhs5_raw": "58.5",
+      "delta_pts": 2.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 24,
+      "category": "Marriage and Fertility",
+      "label": "Male sterilization (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 0.1,
+      "nfhs6_raw": "0.1",
+      "nfhs5_in_nfhs6_sheet": 0.0,
+      "nfhs5_raw": "0.0",
+      "delta_pts": 0.1,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 25,
+      "category": "Marriage and Fertility",
+      "label": "Total unmet need3 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 6.2,
+      "nfhs6_raw": "6.2",
+      "nfhs5_in_nfhs6_sheet": 9.2,
+      "nfhs5_raw": "9.2",
+      "delta_pts": -3.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 26,
+      "category": "Marriage and Fertility",
+      "label": "Unmet need for spacing3 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 4.0,
+      "nfhs6_raw": "4.0",
+      "nfhs5_in_nfhs6_sheet": 4.3,
+      "nfhs5_raw": "4.3",
+      "delta_pts": -0.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 27,
+      "category": "Marriage and Fertility",
+      "label": "Unmet need for limiting3 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 2.2,
+      "nfhs6_raw": "2.2",
+      "nfhs5_in_nfhs6_sheet": 4.9,
+      "nfhs5_raw": "4.9",
+      "delta_pts": -2.7,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 28,
+      "category": "Antenatal Care (for last birth in the 5 years before the survey)",
+      "label": "Mothers who had an antenatal check-up in the first trimester (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 75.9,
+      "nfhs6_raw": "75.9",
+      "nfhs5_in_nfhs6_sheet": 62.5,
+      "nfhs5_raw": "62.5",
+      "delta_pts": 13.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 29,
+      "category": "Antenatal Care (for last birth in the 5 years before the survey)",
+      "label": "Mothers who had any antenatal care visits (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 95.6,
+      "nfhs6_raw": "95.6",
+      "nfhs5_in_nfhs6_sheet": 87.2,
+      "nfhs5_raw": "87.2",
+      "delta_pts": 8.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 30,
+      "category": "Antenatal Care (for last birth in the 5 years before the survey)",
+      "label": "Mothers who had at least 4 antenatal care visits (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 75.7,
+      "nfhs6_raw": "75.7",
+      "nfhs5_in_nfhs6_sheet": 53.5,
+      "nfhs5_raw": "53.5",
+      "delta_pts": 22.2,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 31,
+      "category": "Antenatal Care (for last birth in the 5 years before the survey)",
+      "label": "Mothers whose last birth was protected against neonatal tetanus4 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 88.4,
+      "nfhs6_raw": "88.4",
+      "nfhs5_in_nfhs6_sheet": 89.8,
+      "nfhs5_raw": "89.8",
+      "delta_pts": -1.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 32,
+      "category": "Antenatal Care (for last birth in the 5 years before the survey)",
+      "label": "Mothers who consumed iron folic acid for 100 days or more when they were pregnant (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 46.8,
+      "nfhs6_raw": "46.8",
+      "nfhs5_in_nfhs6_sheet": 21.7,
+      "nfhs5_raw": "21.7",
+      "delta_pts": 25.1,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 33,
+      "category": "Antenatal Care (for last birth in the 5 years before the survey)",
+      "label": "Mothers who consumed iron folic acid for 180 days or more when they were pregnant (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 32.8,
+      "nfhs6_raw": "32.8",
+      "nfhs5_in_nfhs6_sheet": 8.8,
+      "nfhs5_raw": "8.8",
+      "delta_pts": 24.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 34,
+      "category": "Antenatal Care (for last birth in the 5 years before the survey)",
+      "label": "Registered pregnancies for which the mother received a Mother and Child Protection (MCP) card (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 95.2,
+      "nfhs6_raw": "95.2",
+      "nfhs5_in_nfhs6_sheet": 96.7,
+      "nfhs5_raw": "96.7",
+      "delta_pts": -1.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 35,
+      "category": "Delivery Care (for births in the 5 years before the survey)",
+      "label": "Institutional births (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 97.9,
+      "nfhs6_raw": "97.9",
+      "nfhs5_in_nfhs6_sheet": 94.8,
+      "nfhs5_raw": "94.8",
+      "delta_pts": 3.1,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 36,
+      "category": "Delivery Care (for births in the 5 years before the survey)",
+      "label": "Institutional births in public facility (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 57.2,
+      "nfhs6_raw": "57.2",
+      "nfhs5_in_nfhs6_sheet": 66.7,
+      "nfhs5_raw": "66.7",
+      "delta_pts": -9.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 37,
+      "category": "Delivery Care (for births in the 5 years before the survey)",
+      "label": "Births attended by skilled health personnel5 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 97.4,
+      "nfhs6_raw": "97.4",
+      "nfhs5_in_nfhs6_sheet": 92.6,
+      "nfhs5_raw": "92.6",
+      "delta_pts": 4.8,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 38,
+      "category": "Delivery Care (for births in the 5 years before the survey)",
+      "label": "Births delivered by caesarean section (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 28.0,
+      "nfhs6_raw": "28.0",
+      "nfhs5_in_nfhs6_sheet": 14.0,
+      "nfhs5_raw": "14.0",
+      "delta_pts": 14.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 39,
+      "category": "Delivery Care (for births in the 5 years before the survey)",
+      "label": "Births in a private health facility that were delivered by caesarean section (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 49.5,
+      "nfhs6_raw": "49.5",
+      "nfhs5_in_nfhs6_sheet": 28.8,
+      "nfhs5_raw": "28.8",
+      "delta_pts": 20.7,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 40,
+      "category": "Delivery Care (for births in the 5 years before the survey)",
+      "label": "Births in a public health facility that were delivered by caesarean section (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 13.8,
+      "nfhs6_raw": "13.8",
+      "nfhs5_in_nfhs6_sheet": 8.9,
+      "nfhs5_raw": "8.9",
+      "delta_pts": 4.9,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 41,
+      "category": "Postnatal Care (for last birth in the 5 years before the survey)",
+      "label": "Mothers who received postnatal care from a doctor/nurse/LHV/ANM/midwife/other health personnel within 2",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 80.1,
+      "nfhs6_raw": "80.1",
+      "nfhs5_in_nfhs6_sheet": 76.1,
+      "nfhs5_raw": "76.1",
+      "delta_pts": 4.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 42,
+      "category": "Postnatal Care (for last birth in the 5 years before the survey)",
+      "label": "Children born at home who were taken to a health facility for a check-up within 24 hours of birth (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": null,
+      "nfhs6_raw": "*",
+      "nfhs5_in_nfhs6_sheet": null,
+      "nfhs5_raw": "*",
+      "delta_pts": null,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 43,
+      "category": "Postnatal Care (for last birth in the 5 years before the survey)",
+      "label": "Children who received postnatal care from a doctor/nurse/LHV/ANM/midwife/other health personnel within 2",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 83.0,
+      "nfhs6_raw": "83.0",
+      "nfhs5_in_nfhs6_sheet": 79.3,
+      "nfhs5_raw": "79.3",
+      "delta_pts": 3.7,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 44,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months fully vaccinated based on information from either vaccination card or mother's",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 69.5,
+      "nfhs6_raw": "69.5",
+      "nfhs5_in_nfhs6_sheet": 75.7,
+      "nfhs5_raw": "75.7",
+      "delta_pts": -6.2,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 45,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months fully vaccinated based on information from vaccination card only7 (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 72.4,
+      "nfhs6_raw": "72.4",
+      "nfhs5_in_nfhs6_sheet": 84.9,
+      "nfhs5_raw": "84.9",
+      "delta_pts": -12.5,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 46,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months who have received any vaccine (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 94.0,
+      "nfhs6_raw": "94.0",
+      "nfhs5_in_nfhs6_sheet": 93.8,
+      "nfhs5_raw": "93.8",
+      "delta_pts": 0.2,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 47,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months who have received BCG (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 91.9,
+      "nfhs6_raw": "91.9",
+      "nfhs5_in_nfhs6_sheet": 93.8,
+      "nfhs5_raw": "93.8",
+      "delta_pts": -1.9,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 48,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months who have received 3 doses of polio vaccine8 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 70.8,
+      "nfhs6_raw": "70.8",
+      "nfhs5_in_nfhs6_sheet": 82.3,
+      "nfhs5_raw": "82.3",
+      "delta_pts": -11.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 49,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months who have received 3 doses of pentavalent vaccine (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 83.3,
+      "nfhs6_raw": "83.3",
+      "nfhs5_in_nfhs6_sheet": 79.9,
+      "nfhs5_raw": "79.9",
+      "delta_pts": 3.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 50,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months who have received the first dose of measles-containing vaccine (MCV) (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 82.0,
+      "nfhs6_raw": "82.0",
+      "nfhs5_in_nfhs6_sheet": 81.2,
+      "nfhs5_raw": "81.2",
+      "delta_pts": 0.8,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 51,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 24-35 months who have received a second dose of measles-containing vaccine (MCV) (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 66.9,
+      "nfhs6_raw": "66.9",
+      "nfhs5_in_nfhs6_sheet": 52.2,
+      "nfhs5_raw": "52.2",
+      "delta_pts": 14.7,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 52,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months who have received birth dose of hepatitis B vaccine (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 59.7,
+      "nfhs6_raw": "59.7",
+      "nfhs5_in_nfhs6_sheet": 30.7,
+      "nfhs5_raw": "30.7",
+      "delta_pts": 29.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 53,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months who have received 3 doses of rotavirus vaccine (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 74.4,
+      "nfhs6_raw": "74.4",
+      "nfhs5_in_nfhs6_sheet": 2.5,
+      "nfhs5_raw": "2.5",
+      "delta_pts": 71.9,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 54,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 9-35 months who received a vitamin A dose in the last 6 months (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 81.8,
+      "nfhs6_raw": "81.8",
+      "nfhs5_in_nfhs6_sheet": 70.5,
+      "nfhs5_raw": "70.5",
+      "delta_pts": 11.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 55,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months who received most of their vaccinations in a public health facility (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 95.7,
+      "nfhs6_raw": "95.7",
+      "nfhs5_in_nfhs6_sheet": 93.0,
+      "nfhs5_raw": "93.0",
+      "delta_pts": 2.7,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 56,
+      "category": "Child Vaccinations and Vitamin A Supplementation",
+      "label": "Children age 12-23 months who received most of their vaccinations in a private health facility (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 2.1,
+      "nfhs6_raw": "2.1",
+      "nfhs5_in_nfhs6_sheet": 7.0,
+      "nfhs5_raw": "7.0",
+      "delta_pts": -4.9,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 57,
+      "category": "Treatment of Childhood Diseases (children under age 5 years)",
+      "label": "Prevalence of diarrhoea in the 2 weeks preceding the survey (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 11.6,
+      "nfhs6_raw": "11.6",
+      "nfhs5_in_nfhs6_sheet": 14.4,
+      "nfhs5_raw": "14.4",
+      "delta_pts": -2.8,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 58,
+      "category": "Treatment of Childhood Diseases (children under age 5 years)",
+      "label": "Prevalence of symptoms of acute respiratory infection (ARI) in the 2 weeks preceding the survey (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 2.9,
+      "nfhs6_raw": "2.9",
+      "nfhs5_in_nfhs6_sheet": 1.0,
+      "nfhs5_raw": "1.0",
+      "delta_pts": 1.9,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 59,
+      "category": "Treatment of Childhood Diseases (children under age 5 years)",
+      "label": "Children with fever or symptoms of ARI in the 2 weeks preceding the survey taken to a health facility or",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 67.7,
+      "nfhs6_raw": "67.7",
+      "nfhs5_in_nfhs6_sheet": 81.6,
+      "nfhs5_raw": "81.6",
+      "delta_pts": -13.9,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 60,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children under age 3 years breastfed within one hour of birth9 (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 52.2,
+      "nfhs6_raw": "52.2",
+      "nfhs5_in_nfhs6_sheet": 52.7,
+      "nfhs5_raw": "52.7",
+      "delta_pts": -0.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 61,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children under age 6 months exclusively breastfed10 (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 85.8,
+      "nfhs6_raw": "85.8",
+      "nfhs5_in_nfhs6_sheet": null,
+      "nfhs5_raw": "*",
+      "delta_pts": null,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 62,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children under age 6 months currently breastfeeding10 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 100.0,
+      "nfhs6_raw": "100.0",
+      "nfhs5_in_nfhs6_sheet": null,
+      "nfhs5_raw": "*",
+      "delta_pts": null,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 63,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children under age 6 months exclusively breastfed or breastfeeding and consuming plain water/other",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 92.9,
+      "nfhs6_raw": "92.9",
+      "nfhs5_in_nfhs6_sheet": null,
+      "nfhs5_raw": "*",
+      "delta_pts": null,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 64,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children age 6-8 months receiving solid or semi-solid food and breastmilk10 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": null,
+      "nfhs6_raw": "*",
+      "nfhs5_in_nfhs6_sheet": null,
+      "nfhs5_raw": "*",
+      "delta_pts": null,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 65,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Breastfeeding children age 6-23 months receiving an adequate diet10, 11 (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 5.5,
+      "nfhs6_raw": "5.5",
+      "nfhs5_in_nfhs6_sheet": 4.7,
+      "nfhs5_raw": "4.7",
+      "delta_pts": 0.8,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 66,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Non-breastfeeding children age 6-23 months receiving an adequate diet10, 11 (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": null,
+      "nfhs6_raw": "*",
+      "nfhs5_in_nfhs6_sheet": null,
+      "nfhs5_raw": "*",
+      "delta_pts": null,
+      "small_sample_flag": true,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 67,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Total children age 6-23 months receiving an adequate diet10, 11 (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 5.1,
+      "nfhs6_raw": "5.1",
+      "nfhs5_in_nfhs6_sheet": 3.8,
+      "nfhs5_raw": "3.8",
+      "delta_pts": 1.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 68,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children under 5 years who are stunted (height-for-age)12 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 33.5,
+      "nfhs6_raw": "33.5",
+      "nfhs5_in_nfhs6_sheet": 36.0,
+      "nfhs5_raw": "36.0",
+      "delta_pts": -2.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 69,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children under 5 years who are wasted (weight-for-height)12 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 18.5,
+      "nfhs6_raw": "18.5",
+      "nfhs5_in_nfhs6_sheet": 19.0,
+      "nfhs5_raw": "19.0",
+      "delta_pts": -0.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 70,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children under 5 years who are severely wasted (weight-for-height)13 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 6.7,
+      "nfhs6_raw": "6.7",
+      "nfhs5_in_nfhs6_sheet": 8.7,
+      "nfhs5_raw": "8.7",
+      "delta_pts": -2.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 71,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children under 5 years who are underweight (weight-for-age)12 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 31.5,
+      "nfhs6_raw": "31.5",
+      "nfhs5_in_nfhs6_sheet": 35.2,
+      "nfhs5_raw": "35.2",
+      "delta_pts": -3.7,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 72,
+      "category": "Child Feeding Practices and Nutritional Status of Children",
+      "label": "Children under 5 years who are overweight (weight-for-height)14 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 0.4,
+      "nfhs6_raw": "0.4",
+      "nfhs5_in_nfhs6_sheet": 3.5,
+      "nfhs5_raw": "3.5",
+      "delta_pts": -3.1,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 73,
+      "category": "Nutritional Status of Adults (age 15-49 years)",
+      "label": "Women whose Body Mass Index (BMI) is below normal (BMI <18.5 kg/m2)15 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 19.5,
+      "nfhs6_raw": "19.5",
+      "nfhs5_in_nfhs6_sheet": 22.9,
+      "nfhs5_raw": "22.9",
+      "delta_pts": -3.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 74,
+      "category": "Nutritional Status of Adults (age 15-49 years)",
+      "label": "Women who are overweight or obese (BMI ≥25.0 kg/m2)15 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 22.7,
+      "nfhs6_raw": "22.7",
+      "nfhs5_in_nfhs6_sheet": 19.2,
+      "nfhs5_raw": "19.2",
+      "delta_pts": 3.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 75,
+      "category": "Women",
+      "label": "Blood sugar level - high (141-160 mg/dl)16 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 7.5,
+      "nfhs6_raw": "7.5",
+      "nfhs5_in_nfhs6_sheet": 4.9,
+      "nfhs5_raw": "4.9",
+      "delta_pts": 2.6,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 76,
+      "category": "Women",
+      "label": "Blood sugar level - very high (>160 mg/dl)16 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 5.3,
+      "nfhs6_raw": "5.3",
+      "nfhs5_in_nfhs6_sheet": 3.6,
+      "nfhs5_raw": "3.6",
+      "delta_pts": 1.7,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 77,
+      "category": "Women",
+      "label": "Blood sugar level - high or very high (>140 mg/dl) or taking medicine to control blood sugar level16 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 13.6,
+      "nfhs6_raw": "13.6",
+      "nfhs5_in_nfhs6_sheet": 9.1,
+      "nfhs5_raw": "9.1",
+      "delta_pts": 4.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 78,
+      "category": "Men",
+      "label": "Blood sugar level - high (141-160 mg/dl)16 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 8.3,
+      "nfhs6_raw": "8.3",
+      "nfhs5_in_nfhs6_sheet": 5.5,
+      "nfhs5_raw": "5.5",
+      "delta_pts": 2.8,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 79,
+      "category": "Men",
+      "label": "Blood sugar level - very high (>160 mg/dl)16 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 7.3,
+      "nfhs6_raw": "7.3",
+      "nfhs5_in_nfhs6_sheet": 5.8,
+      "nfhs5_raw": "5.8",
+      "delta_pts": 1.5,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 80,
+      "category": "Men",
+      "label": "Blood sugar level - high or very high (>140 mg/dl) or taking medicine to control blood sugar level16 (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 16.5,
+      "nfhs6_raw": "16.5",
+      "nfhs5_in_nfhs6_sheet": 12.1,
+      "nfhs5_raw": "12.1",
+      "delta_pts": 4.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 81,
+      "category": "Women",
+      "label": "Mildly elevated blood pressure (Systolic 140-159 mm of Hg and/or Diastolic 90-99 mm of Hg) (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 11.2,
+      "nfhs6_raw": "11.2",
+      "nfhs5_in_nfhs6_sheet": 8.8,
+      "nfhs5_raw": "8.8",
+      "delta_pts": 2.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 82,
+      "category": "Women",
+      "label": "Moderately or severely elevated blood pressure (Systolic ≥160 mm of Hg and/or Diastolic ≥100 mm",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 4.3,
+      "nfhs6_raw": "4.3",
+      "nfhs5_in_nfhs6_sheet": 4.6,
+      "nfhs5_raw": "4.6",
+      "delta_pts": -0.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 83,
+      "category": "Women",
+      "label": "Elevated blood pressure (Systolic ≥140 mm of Hg and/or Diastolic ≥90 mm of Hg) or taking medicine to",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 19.0,
+      "nfhs6_raw": "19.0",
+      "nfhs5_in_nfhs6_sheet": 16.7,
+      "nfhs5_raw": "16.7",
+      "delta_pts": 2.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 84,
+      "category": "Men",
+      "label": "Mildly elevated blood pressure (Systolic 140-159 mm of Hg and/or Diastolic 90-99 mm of Hg) (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 15.5,
+      "nfhs6_raw": "15.5",
+      "nfhs5_in_nfhs6_sheet": 10.2,
+      "nfhs5_raw": "10.2",
+      "delta_pts": 5.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 85,
+      "category": "Men",
+      "label": "Moderately or severely elevated blood pressure (Systolic ≥160 mm of Hg and/or Diastolic ≥100 mm",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 4.9,
+      "nfhs6_raw": "4.9",
+      "nfhs5_in_nfhs6_sheet": 4.2,
+      "nfhs5_raw": "4.2",
+      "delta_pts": 0.7,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 86,
+      "category": "Men",
+      "label": "Elevated blood pressure (Systolic ≥140 mm of Hg and/or Diastolic ≥90 mm of Hg) or taking medicine to",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 23.3,
+      "nfhs6_raw": "23.3",
+      "nfhs5_in_nfhs6_sheet": 17.3,
+      "nfhs5_raw": "17.3",
+      "delta_pts": 6.0,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 87,
+      "category": "Men",
+      "label": "Women having a bank or savings account that they themselves use (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 72.7,
+      "nfhs6_raw": "72.7",
+      "nfhs5_in_nfhs6_sheet": 68.4,
+      "nfhs5_raw": "68.4",
+      "delta_pts": 4.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 88,
+      "category": "Men",
+      "label": "Women having a mobile phone that they themselves use (%)",
+      "polarity": "higher_better",
+      "nfhs6_2023_24": 45.4,
+      "nfhs6_raw": "45.4",
+      "nfhs5_in_nfhs6_sheet": 34.7,
+      "nfhs5_raw": "34.7",
+      "delta_pts": 10.7,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 89,
+      "category": "Men",
+      "label": "Women age 15-24 years who use hygienic methods of protection during their menstrual period17 (%)",
+      "polarity": "neutral",
+      "nfhs6_2023_24": 87.1,
+      "nfhs6_raw": "87.1",
+      "nfhs5_in_nfhs6_sheet": 76.8,
+      "nfhs5_raw": "76.8",
+      "delta_pts": 10.3,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 90,
+      "category": "Tobacco Use and Alcohol Consumption among Adults (age 15 years and above)",
+      "label": "Women age 15 years and above who use any kind of tobacco (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 6.1,
+      "nfhs6_raw": "6.1",
+      "nfhs5_in_nfhs6_sheet": 5.7,
+      "nfhs5_raw": "5.7",
+      "delta_pts": 0.4,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 91,
+      "category": "Tobacco Use and Alcohol Consumption among Adults (age 15 years and above)",
+      "label": "Men age 15 years and above who use any kind of tobacco (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 34.5,
+      "nfhs6_raw": "34.5",
+      "nfhs5_in_nfhs6_sheet": 36.7,
+      "nfhs5_raw": "36.7",
+      "delta_pts": -2.2,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 92,
+      "category": "Tobacco Use and Alcohol Consumption among Adults (age 15 years and above)",
+      "label": "Women age 15 years and above who consume alcohol (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 0.4,
+      "nfhs6_raw": "0.4",
+      "nfhs5_in_nfhs6_sheet": 0.2,
+      "nfhs5_raw": "0.2",
+      "delta_pts": 0.2,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    },
+    {
+      "num": 93,
+      "category": "Tobacco Use and Alcohol Consumption among Adults (age 15 years and above)",
+      "label": "Men age 15 years and above who consume alcohol (%)",
+      "polarity": "lower_better",
+      "nfhs6_2023_24": 14.0,
+      "nfhs6_raw": "14.0",
+      "nfhs5_in_nfhs6_sheet": 14.1,
+      "nfhs5_raw": "14.1",
+      "delta_pts": -0.1,
+      "small_sample_flag": false,
+      "boundary_change_single_round": false,
+      "discrepancy_note": null
+    }
+  ],
+  "state_india_four_round_benchmarks": [
+    {
+      "indicator": "Blood sugar high (141-160 mg/dl) - men (%)",
+      "section": "Blood Sugar Level among Adults (age 15+) - Men",
+      "mh": {
+        "NFHS-6": 7.8,
+        "NFHS-5": 6.54
+      },
+      "india": {
+        "NFHS-6": 8.8,
+        "NFHS-5": 7.27
+      }
+    },
+    {
+      "indicator": "Blood sugar very high (>160 mg/dl) - men (%)",
+      "section": "Blood Sugar Level among Adults (age 15+) - Men",
+      "mh": {
+        "NFHS-6": 8.8,
+        "NFHS-5": 5.87,
+        "NFHS-4": 2.5,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 10.9,
+        "NFHS-5": 7.15,
+        "NFHS-4": 3.8,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Raised blood sugar (>140 mg/dl) - men (%)",
+      "section": "Blood Sugar Level among Adults (age 15+) - Men",
+      "mh": {
+        "NFHS-6": 17.7,
+        "NFHS-5": 13.63,
+        "NFHS-4": 5.9,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 20.9,
+        "NFHS-5": 15.58,
+        "NFHS-4": 8.8,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Blood sugar high (141-160 mg/dl) - women (%)",
+      "section": "Blood Sugar Level among Adults (age 15+) - Women",
+      "mh": {
+        "NFHS-6": 7.0,
+        "NFHS-5": 5.67
+      },
+      "india": {
+        "NFHS-6": 7.5,
+        "NFHS-5": 6.12
+      }
+    },
+    {
+      "indicator": "Blood sugar very high (>160 mg/dl) - women (%)",
+      "section": "Blood Sugar Level among Adults (age 15+) - Women",
+      "mh": {
+        "NFHS-6": 7.8,
+        "NFHS-5": 5.35,
+        "NFHS-4": 2.3,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 9.1,
+        "NFHS-5": 6.25,
+        "NFHS-4": 2.8,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Raised blood sugar (>140 mg/dl) - women (%)",
+      "section": "Blood Sugar Level among Adults (age 15+) - Women",
+      "mh": {
+        "NFHS-6": 16.0,
+        "NFHS-5": 12.37,
+        "NFHS-4": 5.0,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 17.8,
+        "NFHS-5": 13.51,
+        "NFHS-4": 5.8,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Men (15-49) with 10+ years schooling (%)",
+      "section": "Characteristics of Adults (age 15-49 years)",
+      "mh": {
+        "NFHS-6": 66.3,
+        "NFHS-5": 61.0
+      },
+      "india": {
+        "NFHS-6": 54.6,
+        "NFHS-5": 50.21
+      }
+    },
+    {
+      "indicator": "Men who ever used the internet (%)",
+      "section": "Characteristics of Adults (age 15-49 years)",
+      "mh": {
+        "NFHS-6": 82.6,
+        "NFHS-5": 61.49
+      },
+      "india": {
+        "NFHS-6": 80.5,
+        "NFHS-5": 57.14
+      }
+    },
+    {
+      "indicator": "Women (15-49) with 10+ years schooling (%)",
+      "section": "Characteristics of Adults (age 15-49 years)",
+      "mh": {
+        "NFHS-6": 55.4,
+        "NFHS-5": 50.44,
+        "NFHS-4": 42.0,
+        "NFHS-3": 30.7
+      },
+      "india": {
+        "NFHS-6": 46.4,
+        "NFHS-5": 41.04,
+        "NFHS-4": 35.7,
+        "NFHS-3": 22.3
+      }
+    },
+    {
+      "indicator": "Women who ever used the internet (%)",
+      "section": "Characteristics of Adults (age 15-49 years)",
+      "mh": {
+        "NFHS-6": 62.6,
+        "NFHS-5": 38.04
+      },
+      "india": {
+        "NFHS-6": 64.3,
+        "NFHS-5": 33.34
+      }
+    },
+    {
+      "indicator": "Breastfed child 6-23m adequate diet (%)",
+      "section": "Child Feeding Practices and Nutritional Status of Children",
+      "mh": {
+        "NFHS-6": 8.5,
+        "NFHS-5": 11.99,
+        "NFHS-4": 12.2,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 16.3,
+        "NFHS-5": 12.72,
+        "NFHS-4": 14.3,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Child 6-8m solid/semi-solid + breastmilk (%)",
+      "section": "Child Feeding Practices and Nutritional Status of Children",
+      "mh": {
+        "NFHS-6": 53.6,
+        "NFHS-5": 52.74,
+        "NFHS-4": 43.3,
+        "NFHS-3": 45.5
+      },
+      "india": {
+        "NFHS-6": 59.5,
+        "NFHS-5": 45.91,
+        "NFHS-4": 42.7,
+        "NFHS-3": 52.6
+      }
+    },
+    {
+      "indicator": "Child <6m exclusively breastfed (%)",
+      "section": "Child Feeding Practices and Nutritional Status of Children",
+      "mh": {
+        "NFHS-6": 64.7,
+        "NFHS-5": 71.02,
+        "NFHS-4": 56.6,
+        "NFHS-3": 53.0
+      },
+      "india": {
+        "NFHS-6": 55.8,
+        "NFHS-5": 63.72,
+        "NFHS-4": 54.9,
+        "NFHS-3": 46.4
+      }
+    },
+    {
+      "indicator": "Child breastfed within 1 hour of birth (%)",
+      "section": "Child Feeding Practices and Nutritional Status of Children",
+      "mh": {
+        "NFHS-6": 53.2,
+        "NFHS-5": 53.21,
+        "NFHS-4": 57.5,
+        "NFHS-3": 51.8
+      },
+      "india": {
+        "NFHS-6": 50.1,
+        "NFHS-5": 41.75,
+        "NFHS-4": 41.6,
+        "NFHS-3": 23.4
+      }
+    },
+    {
+      "indicator": "Children under 5 severely wasted (%)",
+      "section": "Child Feeding Practices and Nutritional Status of Children",
+      "mh": {
+        "NFHS-6": 7.6,
+        "NFHS-5": 10.94,
+        "NFHS-4": 9.4,
+        "NFHS-3": 5.2
+      },
+      "india": {
+        "NFHS-6": 5.2,
+        "NFHS-5": 7.68,
+        "NFHS-4": 7.5,
+        "NFHS-3": 6.4
+      }
+    },
+    {
+      "indicator": "Children under 5 stunted (%)",
+      "section": "Child Feeding Practices and Nutritional Status of Children",
+      "mh": {
+        "NFHS-6": 29.5,
+        "NFHS-5": 35.24,
+        "NFHS-4": 34.4,
+        "NFHS-3": 46.3
+      },
+      "india": {
+        "NFHS-6": 29.3,
+        "NFHS-5": 35.47,
+        "NFHS-4": 38.4,
+        "NFHS-3": 48.0
+      }
+    },
+    {
+      "indicator": "Children under 5 underweight (%)",
+      "section": "Child Feeding Practices and Nutritional Status of Children",
+      "mh": {
+        "NFHS-6": 31.4,
+        "NFHS-5": 36.12,
+        "NFHS-4": 36.0,
+        "NFHS-3": 37.0
+      },
+      "india": {
+        "NFHS-6": 31.8,
+        "NFHS-5": 32.11,
+        "NFHS-4": 35.7,
+        "NFHS-3": 42.5
+      }
+    },
+    {
+      "indicator": "Children under 5 wasted (%)",
+      "section": "Child Feeding Practices and Nutritional Status of Children",
+      "mh": {
+        "NFHS-6": 19.9,
+        "NFHS-5": 25.6,
+        "NFHS-4": 25.6,
+        "NFHS-3": 16.5
+      },
+      "india": {
+        "NFHS-6": 19.0,
+        "NFHS-5": 19.26,
+        "NFHS-4": 21.0,
+        "NFHS-3": 19.8
+      }
+    },
+    {
+      "indicator": "Total child 6-23m adequate diet (%)",
+      "section": "Child Feeding Practices and Nutritional Status of Children",
+      "mh": {
+        "NFHS-6": 9.3,
+        "NFHS-5": 9.04,
+        "NFHS-4": 6.5,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 15.3,
+        "NFHS-5": 11.3,
+        "NFHS-4": 9.6,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Child fully vaccinated (card or recall) (%)",
+      "section": "Child Vaccinations and Vitamin A Supplementation",
+      "mh": {
+        "NFHS-6": 83.4,
+        "NFHS-5": 73.46
+      },
+      "india": {
+        "NFHS-6": 82.6,
+        "NFHS-5": 76.44
+      }
+    },
+    {
+      "indicator": "Child received 3 doses polio (%)",
+      "section": "Child Vaccinations and Vitamin A Supplementation",
+      "mh": {
+        "NFHS-6": 85.5,
+        "NFHS-5": 78.98,
+        "NFHS-4": 67.0,
+        "NFHS-3": 73.4
+      },
+      "india": {
+        "NFHS-6": 85.0,
+        "NFHS-5": 80.45,
+        "NFHS-4": 72.8,
+        "NFHS-3": 78.2
+      }
+    },
+    {
+      "indicator": "Child received BCG (%)",
+      "section": "Child Vaccinations and Vitamin A Supplementation",
+      "mh": {
+        "NFHS-6": 94.7,
+        "NFHS-5": 93.78,
+        "NFHS-4": 90.0,
+        "NFHS-3": 95.3
+      },
+      "india": {
+        "NFHS-6": 95.0,
+        "NFHS-5": 95.2,
+        "NFHS-4": 91.9,
+        "NFHS-3": 78.2
+      }
+    },
+    {
+      "indicator": "Child received measles/MCV 1st dose (%)",
+      "section": "Child Vaccinations and Vitamin A Supplementation",
+      "mh": {
+        "NFHS-6": 93.5,
+        "NFHS-5": 84.7,
+        "NFHS-4": 82.8,
+        "NFHS-3": 84.7
+      },
+      "india": {
+        "NFHS-6": 91.7,
+        "NFHS-5": 87.85,
+        "NFHS-4": 81.1,
+        "NFHS-3": 58.8
+      }
+    },
+    {
+      "indicator": "Child received vitamin A dose (%)",
+      "section": "Child Vaccinations and Vitamin A Supplementation",
+      "mh": {
+        "NFHS-6": 84.0,
+        "NFHS-5": 72.16,
+        "NFHS-4": 70.5,
+        "NFHS-3": 23.3
+      },
+      "india": {
+        "NFHS-6": 74.6,
+        "NFHS-5": 71.2,
+        "NFHS-4": 60.2,
+        "NFHS-3": 16.5
+      }
+    },
+    {
+      "indicator": "FP: Any method (%)",
+      "section": "Current Use of Family Planning Methods (currently married women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 73.7,
+        "NFHS-4": 64.8,
+        "NFHS-3": 66.9
+      },
+      "india": {
+        "NFHS-6": 69.1,
+        "NFHS-4": 53.5,
+        "NFHS-3": 56.3
+      }
+    },
+    {
+      "indicator": "FP: Any modern method (%)",
+      "section": "Current Use of Family Planning Methods (currently married women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 66.7,
+        "NFHS-5": 63.77,
+        "NFHS-4": 62.6,
+        "NFHS-3": 64.9
+      },
+      "india": {
+        "NFHS-6": 52.7,
+        "NFHS-5": 56.45,
+        "NFHS-4": 47.8,
+        "NFHS-3": 48.5
+      }
+    },
+    {
+      "indicator": "FP: Female sterilization (%)",
+      "section": "Current Use of Family Planning Methods (currently married women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 49.0,
+        "NFHS-5": 49.09,
+        "NFHS-4": 50.7,
+        "NFHS-3": 51.1
+      },
+      "india": {
+        "NFHS-6": 36.5,
+        "NFHS-5": 37.91,
+        "NFHS-4": 36.0,
+        "NFHS-3": 37.3
+      }
+    },
+    {
+      "indicator": "FP: Male sterilization (%)",
+      "section": "Current Use of Family Planning Methods (currently married women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 1.1,
+        "NFHS-5": 0.38,
+        "NFHS-4": 0.4,
+        "NFHS-3": 2.1
+      },
+      "india": {
+        "NFHS-6": 0.5,
+        "NFHS-5": 0.3,
+        "NFHS-4": 0.3,
+        "NFHS-3": 1.0
+      }
+    },
+    {
+      "indicator": "Ever-married women experienced spousal violence (%)",
+      "section": "Gender Based Violence (age 18-49 years)",
+      "mh": {
+        "NFHS-6": 19.2,
+        "NFHS-5": 25.22,
+        "NFHS-4": 21.4,
+        "NFHS-3": 30.7
+      },
+      "india": {
+        "NFHS-6": 22.3,
+        "NFHS-5": 29.31,
+        "NFHS-4": 28.9,
+        "NFHS-3": 37.2
+      }
+    },
+    {
+      "indicator": "Elevated blood pressure or on medication - men (%)",
+      "section": "Hypertension among Adults (age 15+) - Men",
+      "mh": {
+        "NFHS-6": 27.7,
+        "NFHS-5": 24.41
+      },
+      "india": {
+        "NFHS-6": 22.1,
+        "NFHS-5": 23.98
+      }
+    },
+    {
+      "indicator": "Mildly elevated blood pressure (140-159/90-99) - men (%)",
+      "section": "Hypertension among Adults (age 15+) - Men",
+      "mh": {
+        "NFHS-6": 17.0,
+        "NFHS-5": 16.0,
+        "NFHS-4": 11.5,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 12.4,
+        "NFHS-5": 15.69,
+        "NFHS-4": 10.3,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Moderately/severely elevated blood pressure - men (%)",
+      "section": "Hypertension among Adults (age 15+) - Men",
+      "mh": {
+        "NFHS-6": 3.9,
+        "NFHS-5": 5.28
+      },
+      "india": {
+        "NFHS-6": 3.3,
+        "NFHS-5": 5.66
+      }
+    },
+    {
+      "indicator": "Elevated blood pressure or on medication - women (%)",
+      "section": "Hypertension among Adults (age 15+) - Women",
+      "mh": {
+        "NFHS-6": 24.9,
+        "NFHS-5": 23.14
+      },
+      "india": {
+        "NFHS-6": 19.4,
+        "NFHS-5": 21.28
+      }
+    },
+    {
+      "indicator": "Mildly elevated blood pressure (140-159/90-99) - women (%)",
+      "section": "Hypertension among Adults (age 15+) - Women",
+      "mh": {
+        "NFHS-6": 13.2,
+        "NFHS-5": 13.69,
+        "NFHS-4": 7.1,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 9.4,
+        "NFHS-5": 12.44,
+        "NFHS-4": 6.7,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Moderately/severely elevated blood pressure - women (%)",
+      "section": "Hypertension among Adults (age 15+) - Women",
+      "mh": {
+        "NFHS-6": 5.8,
+        "NFHS-5": 5.02
+      },
+      "india": {
+        "NFHS-6": 4.8,
+        "NFHS-5": 5.19
+      }
+    },
+    {
+      "indicator": "Men 25-29 married before age 21 (%)",
+      "section": "Marriage and Fertility",
+      "mh": {
+        "NFHS-6": 9.2,
+        "NFHS-5": 10.51,
+        "NFHS-4": 16.7,
+        "NFHS-3": 20.7
+      },
+      "india": {
+        "NFHS-6": 15.9,
+        "NFHS-5": 17.67,
+        "NFHS-4": 20.4,
+        "NFHS-3": 32.3
+      }
+    },
+    {
+      "indicator": "Total fertility rate (children per woman)",
+      "section": "Marriage and Fertility",
+      "mh": {
+        "NFHS-6": 1.8,
+        "NFHS-5": 1.71,
+        "NFHS-4": 1.9,
+        "NFHS-3": 2.1
+      },
+      "india": {
+        "NFHS-6": 2.0,
+        "NFHS-5": 1.99,
+        "NFHS-4": 2.2,
+        "NFHS-3": 2.7
+      }
+    },
+    {
+      "indicator": "Women 15-19 already mothers/pregnant (%)",
+      "section": "Marriage and Fertility",
+      "mh": {
+        "NFHS-6": 7.1,
+        "NFHS-5": 7.59,
+        "NFHS-4": 8.3,
+        "NFHS-3": 13.8
+      },
+      "india": {
+        "NFHS-6": 6.7,
+        "NFHS-5": 6.78,
+        "NFHS-4": 7.9,
+        "NFHS-3": 16.0
+      }
+    },
+    {
+      "indicator": "Women 20-24 married before age 18 (%)",
+      "section": "Marriage and Fertility",
+      "mh": {
+        "NFHS-6": 19.7,
+        "NFHS-5": 21.89,
+        "NFHS-4": 25.1,
+        "NFHS-3": 39.0
+      },
+      "india": {
+        "NFHS-6": 20.1,
+        "NFHS-5": 23.25,
+        "NFHS-4": 26.8,
+        "NFHS-3": 47.4
+      }
+    },
+    {
+      "indicator": "ANC visit in first trimester (%)",
+      "section": "Maternal and Child Health - Antenatal Care",
+      "mh": {
+        "NFHS-6": 85.4,
+        "NFHS-5": 70.88,
+        "NFHS-4": 67.6,
+        "NFHS-3": 62.1
+      },
+      "india": {
+        "NFHS-6": 76.2,
+        "NFHS-5": 70.04,
+        "NFHS-4": 58.6,
+        "NFHS-3": 43.9
+      }
+    },
+    {
+      "indicator": "ANC: 4+ visits (%)",
+      "section": "Maternal and Child Health - Antenatal Care",
+      "mh": {
+        "NFHS-6": 77.5,
+        "NFHS-5": 70.26,
+        "NFHS-4": 72.2,
+        "NFHS-3": 59.8
+      },
+      "india": {
+        "NFHS-6": 65.2,
+        "NFHS-5": 58.13,
+        "NFHS-4": 51.2,
+        "NFHS-3": 37.0
+      }
+    },
+    {
+      "indicator": "Last birth protected vs neonatal tetanus (%)",
+      "section": "Maternal and Child Health - Antenatal Care",
+      "mh": {
+        "NFHS-6": 93.2,
+        "NFHS-5": 90.12,
+        "NFHS-4": 90.4,
+        "NFHS-3": 85.1
+      },
+      "india": {
+        "NFHS-6": 93.8,
+        "NFHS-5": 91.95,
+        "NFHS-4": 89.0,
+        "NFHS-3": 76.3
+      }
+    },
+    {
+      "indicator": "Mother received MCP card (%)",
+      "section": "Maternal and Child Health - Antenatal Care",
+      "mh": {
+        "NFHS-6": 97.5,
+        "NFHS-5": 95.45,
+        "NFHS-4": 90.9,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 95.6,
+        "NFHS-5": 95.91,
+        "NFHS-4": 89.3,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Mother took IFA 100+ days (%)",
+      "section": "Maternal and Child Health - Antenatal Care",
+      "mh": {
+        "NFHS-6": 71.2,
+        "NFHS-5": 48.22,
+        "NFHS-4": 40.6,
+        "NFHS-3": 18.6
+      },
+      "india": {
+        "NFHS-6": 54.9,
+        "NFHS-5": 44.07,
+        "NFHS-4": 30.3,
+        "NFHS-3": 15.2
+      }
+    },
+    {
+      "indicator": "Births delivered by caesarean section (%)",
+      "section": "Maternal and Child Health - Delivery Care",
+      "mh": {
+        "NFHS-6": 33.6,
+        "NFHS-5": 25.41,
+        "NFHS-4": 20.1,
+        "NFHS-3": 11.6
+      },
+      "india": {
+        "NFHS-6": 27.2,
+        "NFHS-5": 21.5,
+        "NFHS-4": 17.2,
+        "NFHS-3": 8.5
+      }
+    },
+    {
+      "indicator": "C-section in private facility (%)",
+      "section": "Maternal and Child Health - Delivery Care",
+      "mh": {
+        "NFHS-6": 48.5,
+        "NFHS-5": 39.13,
+        "NFHS-4": 33.1,
+        "NFHS-3": 22.3
+      },
+      "india": {
+        "NFHS-6": 54.1,
+        "NFHS-5": 47.37,
+        "NFHS-4": 40.9,
+        "NFHS-3": 27.7
+      }
+    },
+    {
+      "indicator": "C-section in public facility (%)",
+      "section": "Maternal and Child Health - Delivery Care",
+      "mh": {
+        "NFHS-6": 23.8,
+        "NFHS-5": 18.27,
+        "NFHS-4": 13.1,
+        "NFHS-3": 11.6
+      },
+      "india": {
+        "NFHS-6": 16.9,
+        "NFHS-5": 14.31,
+        "NFHS-4": 11.9,
+        "NFHS-3": 15.2
+      }
+    },
+    {
+      "indicator": "Institutional births (%)",
+      "section": "Maternal and Child Health - Delivery Care",
+      "mh": {
+        "NFHS-6": 96.4,
+        "NFHS-5": 94.67,
+        "NFHS-4": 90.3,
+        "NFHS-3": 64.6
+      },
+      "india": {
+        "NFHS-6": 90.6,
+        "NFHS-5": 88.59,
+        "NFHS-4": 78.9,
+        "NFHS-3": 38.7
+      }
+    },
+    {
+      "indicator": "Institutional births in public facility (%)",
+      "section": "Maternal and Child Health - Delivery Care",
+      "mh": {
+        "NFHS-6": 53.3,
+        "NFHS-5": 55.77,
+        "NFHS-4": 48.9,
+        "NFHS-3": 26.5
+      },
+      "india": {
+        "NFHS-6": 58.6,
+        "NFHS-5": 61.91,
+        "NFHS-4": 52.1,
+        "NFHS-3": 18.0
+      }
+    },
+    {
+      "indicator": "PNC for mother within 2 days (%)",
+      "section": "Maternal and Child Health - Postnatal Care",
+      "mh": {
+        "NFHS-6": 91.1,
+        "NFHS-5": 85.36,
+        "NFHS-4": 78.5,
+        "NFHS-3": 57.1
+      },
+      "india": {
+        "NFHS-6": 82.8,
+        "NFHS-5": 78.01,
+        "NFHS-4": 62.4,
+        "NFHS-3": 34.6
+      }
+    },
+    {
+      "indicator": "Men BMI below normal (%)",
+      "section": "Nutritional Status of Adults (age 15-49 years)",
+      "mh": {
+        "NFHS-6": 17.1,
+        "NFHS-5": 16.16,
+        "NFHS-4": 19.1,
+        "NFHS-3": 33.5
+      },
+      "india": {
+        "NFHS-6": 19.7,
+        "NFHS-5": 16.19,
+        "NFHS-4": 20.2,
+        "NFHS-3": 34.2
+      }
+    },
+    {
+      "indicator": "Men overweight/obese (%)",
+      "section": "Nutritional Status of Adults (age 15-49 years)",
+      "mh": {
+        "NFHS-6": 32.8,
+        "NFHS-5": 24.66,
+        "NFHS-4": 23.8,
+        "NFHS-3": 11.9
+      },
+      "india": {
+        "NFHS-6": 27.3,
+        "NFHS-5": 22.88,
+        "NFHS-4": 18.6,
+        "NFHS-3": 9.3
+      }
+    },
+    {
+      "indicator": "Women BMI below normal (%)",
+      "section": "Nutritional Status of Adults (age 15-49 years)",
+      "mh": {
+        "NFHS-6": 18.4,
+        "NFHS-5": 20.78,
+        "NFHS-4": 23.5,
+        "NFHS-3": 36.2
+      },
+      "india": {
+        "NFHS-6": 19.7,
+        "NFHS-5": 18.67,
+        "NFHS-4": 22.9,
+        "NFHS-3": 35.5
+      }
+    },
+    {
+      "indicator": "Women overweight/obese (%)",
+      "section": "Nutritional Status of Adults (age 15-49 years)",
+      "mh": {
+        "NFHS-6": 31.1,
+        "NFHS-5": 23.43,
+        "NFHS-4": 23.4,
+        "NFHS-3": 14.5
+      },
+      "india": {
+        "NFHS-6": 30.7,
+        "NFHS-5": 24.02,
+        "NFHS-4": 20.7,
+        "NFHS-3": 12.6
+      }
+    },
+    {
+      "indicator": "Female population age 6+ who ever attended school (%)",
+      "section": "Population and Household Profile",
+      "mh": {
+        "NFHS-6": 81.4,
+        "NFHS-5": 79.61,
+        "NFHS-4": 77.4,
+        "NFHS-3": 70.3
+      },
+      "india": {
+        "NFHS-6": 73.7,
+        "NFHS-5": 71.76,
+        "NFHS-4": 68.8,
+        "NFHS-3": 58.3
+      }
+    },
+    {
+      "indicator": "HH member covered by health insurance/scheme (%)",
+      "section": "Population and Household Profile",
+      "mh": {
+        "NFHS-6": 38.3,
+        "NFHS-5": 19.97,
+        "NFHS-4": 15.0,
+        "NFHS-3": 7.1
+      },
+      "india": {
+        "NFHS-6": 60.2,
+        "NFHS-5": 40.99,
+        "NFHS-4": 28.7,
+        "NFHS-3": 4.8
+      }
+    },
+    {
+      "indicator": "Households using iodized salt (%)",
+      "section": "Population and Household Profile",
+      "mh": {
+        "NFHS-6": 98.6,
+        "NFHS-5": 96.17,
+        "NFHS-4": 96.4,
+        "NFHS-3": 74.2
+      },
+      "india": {
+        "NFHS-6": 94.2,
+        "NFHS-5": 94.28,
+        "NFHS-4": 93.1,
+        "NFHS-3": 76.1
+      }
+    },
+    {
+      "indicator": "Households with electricity (%)",
+      "section": "Population and Household Profile",
+      "mh": {
+        "NFHS-6": 98.9,
+        "NFHS-5": 97.81,
+        "NFHS-4": 92.5,
+        "NFHS-3": 83.5
+      },
+      "india": {
+        "NFHS-6": 98.3,
+        "NFHS-5": 96.77,
+        "NFHS-4": 88.2,
+        "NFHS-3": 67.9
+      }
+    },
+    {
+      "indicator": "Households with improved drinking-water source (%)",
+      "section": "Population and Household Profile",
+      "mh": {
+        "NFHS-6": 95.6,
+        "NFHS-5": 93.49,
+        "NFHS-4": 91.5,
+        "NFHS-3": 92.7
+      },
+      "india": {
+        "NFHS-6": 96.5,
+        "NFHS-5": 95.87,
+        "NFHS-4": 89.9,
+        "NFHS-3": 87.6
+      }
+    },
+    {
+      "indicator": "Population below age 15 years (%)",
+      "section": "Population and Household Profile",
+      "mh": {
+        "NFHS-6": 21.8,
+        "NFHS-5": 22.79,
+        "NFHS-4": 24.5,
+        "NFHS-3": 30.6
+      },
+      "india": {
+        "NFHS-6": 25.5,
+        "NFHS-5": 26.52,
+        "NFHS-4": 28.6,
+        "NFHS-3": 34.9
+      }
+    },
+    {
+      "indicator": "Men who consume alcohol (%)",
+      "section": "Tobacco Use and Alcohol Consumption among Adults (age 15+)",
+      "mh": {
+        "NFHS-6": 12.2,
+        "NFHS-5": 13.93,
+        "NFHS-4": 20.5,
+        "NFHS-3": 24.0
+      },
+      "india": {
+        "NFHS-6": 18.9,
+        "NFHS-5": 18.77,
+        "NFHS-4": 29.3,
+        "NFHS-3": 31.9
+      }
+    },
+    {
+      "indicator": "Men who use any tobacco (%)",
+      "section": "Tobacco Use and Alcohol Consumption among Adults (age 15+)",
+      "mh": {
+        "NFHS-6": 31.3,
+        "NFHS-5": 33.8,
+        "NFHS-4": 36.5,
+        "NFHS-3": 48.3
+      },
+      "india": {
+        "NFHS-6": 36.3,
+        "NFHS-5": 37.99,
+        "NFHS-4": 44.8,
+        "NFHS-3": 57.0
+      }
+    },
+    {
+      "indicator": "Women who consume alcohol (%)",
+      "section": "Tobacco Use and Alcohol Consumption among Adults (age 15+)",
+      "mh": {
+        "NFHS-6": 0.3,
+        "NFHS-5": 0.43,
+        "NFHS-4": 0.2,
+        "NFHS-3": 0.4
+      },
+      "india": {
+        "NFHS-6": 1.1,
+        "NFHS-5": 1.28,
+        "NFHS-4": 1.2,
+        "NFHS-3": 2.2
+      }
+    },
+    {
+      "indicator": "Women who use any tobacco (%)",
+      "section": "Tobacco Use and Alcohol Consumption among Adults (age 15+)",
+      "mh": {
+        "NFHS-6": 8.8,
+        "NFHS-5": 10.94,
+        "NFHS-4": 5.8,
+        "NFHS-3": 10.5
+      },
+      "india": {
+        "NFHS-6": 8.4,
+        "NFHS-5": 8.85,
+        "NFHS-4": 6.8,
+        "NFHS-3": 10.8
+      }
+    },
+    {
+      "indicator": "Child ARI/fever taken to facility (%)",
+      "section": "Treatment of Childhood Diseases (children under age 5 years)",
+      "mh": {
+        "NFHS-6": 75.6,
+        "NFHS-5": 77.47,
+        "NFHS-4": 84.7,
+        "NFHS-3": 79.6
+      },
+      "india": {
+        "NFHS-6": 68.8,
+        "NFHS-5": 69.01,
+        "NFHS-4": 73.2,
+        "NFHS-3": 69.6
+      }
+    },
+    {
+      "indicator": "Prevalence of ARI symptoms (%)",
+      "section": "Treatment of Childhood Diseases (children under age 5 years)",
+      "mh": {
+        "NFHS-6": 1.8,
+        "NFHS-5": 3.17,
+        "NFHS-4": 2.4,
+        "NFHS-3": 4.6
+      },
+      "india": {
+        "NFHS-6": 1.9,
+        "NFHS-5": 2.79,
+        "NFHS-4": 2.7,
+        "NFHS-3": 5.8
+      }
+    },
+    {
+      "indicator": "Prevalence of diarrhoea, last 2 weeks (%)",
+      "section": "Treatment of Childhood Diseases (children under age 5 years)",
+      "mh": {
+        "NFHS-6": 5.9,
+        "NFHS-5": 8.91,
+        "NFHS-4": 8.5,
+        "NFHS-3": 8.1
+      },
+      "india": {
+        "NFHS-6": 7.9,
+        "NFHS-5": 7.3,
+        "NFHS-4": 9.2,
+        "NFHS-3": 9.0
+      }
+    },
+    {
+      "indicator": "Total unmet need for FP (%)",
+      "section": "Unmet Need for Family Planning (currently married women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 6.9,
+        "NFHS-5": 9.56,
+        "NFHS-4": 9.7,
+        "NFHS-3": 10.0
+      },
+      "india": {
+        "NFHS-6": 8.5,
+        "NFHS-5": 9.42,
+        "NFHS-4": 12.9,
+        "NFHS-3": 13.9
+      }
+    },
+    {
+      "indicator": "Unmet need for spacing (%)",
+      "section": "Unmet Need for Family Planning (currently married women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 4.1,
+        "NFHS-5": 3.85,
+        "NFHS-4": 4.3,
+        "NFHS-3": 5.3
+      },
+      "india": {
+        "NFHS-6": 4.5,
+        "NFHS-5": 4.04,
+        "NFHS-4": 5.7,
+        "NFHS-3": 6.1
+      }
+    },
+    {
+      "indicator": "Married women participate in HH decisions (%)",
+      "section": "Women's Empowerment (women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 93.1,
+        "NFHS-5": 89.82,
+        "NFHS-4": 89.3,
+        "NFHS-3": 84.9
+      },
+      "india": {
+        "NFHS-6": 89.0,
+        "NFHS-5": 88.7,
+        "NFHS-4": 84.0,
+        "NFHS-3": 76.5
+      }
+    },
+    {
+      "indicator": "Women 15-24 hygienic menstrual protection (%)",
+      "section": "Women's Empowerment (women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 90.4,
+        "NFHS-5": 84.8,
+        "NFHS-4": 66.1,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 79.2,
+        "NFHS-5": 77.33,
+        "NFHS-4": 57.6,
+        "NFHS-3": null
+      }
+    },
+    {
+      "indicator": "Women paid in cash for work (%)",
+      "section": "Women's Empowerment (women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 39.5,
+        "NFHS-5": 34.7,
+        "NFHS-4": 28.9,
+        "NFHS-3": 35.2
+      },
+      "india": {
+        "NFHS-6": 30.8,
+        "NFHS-5": 25.37,
+        "NFHS-4": 24.6,
+        "NFHS-3": 28.6
+      }
+    },
+    {
+      "indicator": "Women with own bank/savings account (%)",
+      "section": "Women's Empowerment (women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 84.0,
+        "NFHS-5": 72.81,
+        "NFHS-4": 45.3,
+        "NFHS-3": 20.3
+      },
+      "india": {
+        "NFHS-6": 89.0,
+        "NFHS-5": 78.56,
+        "NFHS-4": 53.0,
+        "NFHS-3": 15.1
+      }
+    },
+    {
+      "indicator": "Women with own mobile phone (%)",
+      "section": "Women's Empowerment (women age 15-49 years)",
+      "mh": {
+        "NFHS-6": 63.5,
+        "NFHS-5": 54.8,
+        "NFHS-4": 45.6,
+        "NFHS-3": null
+      },
+      "india": {
+        "NFHS-6": 63.6,
+        "NFHS-5": 53.95,
+        "NFHS-4": 45.9,
+        "NFHS-3": null
+      }
+    }
+  ]
+}

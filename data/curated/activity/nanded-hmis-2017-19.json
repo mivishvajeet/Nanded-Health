@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "dataset_id": "nanded-hmis-fy2017-19-provisional",
+  "source_id": "DHAVALPOTDAR-MH-HMIS-2018-19",
+  "reporting_period": "FY 2018–19 (Apr–Dec provisional) vs FY 2017–18 (same period)",
+  "geography_grain": "district",
+  "warning": "Historical FY 2017–18 / 2018–19 Apr–Dec provisional HMIS snapshot (secondary mirror of MoHFW/MH HMIS). Do NOT present as current 2025–26 hospital activity.",
+  "indicator_count": 54,
+  "indicators": [
+    {
+      "num": 1,
+      "indicator": "Total number of pregnant women Registered for ANC",
+      "nanded_2018_19": 50340.0,
+      "nanded_2017_18": 50786.0,
+      "mh_2018_19": 1654843.0,
+      "mh_2017_18": 1627916.0,
+      "dq_note": null
+    },
+    {
+      "num": 4,
+      "indicator": "Number of pregnant women received 4 or more ANC check ups",
+      "nanded_2018_19": 45385.0,
+      "nanded_2017_18": 45537.0,
+      "mh_2018_19": 1419231.0,
+      "mh_2017_18": 1367131.0,
+      "dq_note": null
+    },
+    {
+      "num": 9,
+      "indicator": "Number of Pregnant women given 180 IFA tablets",
+      "nanded_2018_19": 46871.0,
+      "nanded_2017_18": 45120.0,
+      "mh_2018_19": 1538546.0,
+      "mh_2017_18": 1348883.0,
+      "dq_note": null
+    },
+    {
+      "num": 10,
+      "indicator": "% Pregnant women given 180 IFA to Total ANC Registration",
+      "nanded_2018_19": 93.1,
+      "nanded_2017_18": 88.8,
+      "mh_2018_19": 93.0,
+      "mh_2017_18": 82.9,
+      "dq_note": null
+    },
+    {
+      "num": 12,
+      "indicator": "Number of Pregnant Women having severe anaemia (Hb<7) treated at institution",
+      "nanded_2018_19": 1924.0,
+      "nanded_2017_18": 2526.0,
+      "mh_2018_19": 52175.0,
+      "mh_2017_18": 36936.0,
+      "dq_note": null
+    },
+    {
+      "num": 13,
+      "indicator": "% Pregnant women having severe anaemia (Hb<7) treated at institution to women having hb level<7",
+      "nanded_2018_19": 87.3,
+      "nanded_2017_18": 57.0,
+      "mh_2018_19": 83.1,
+      "mh_2017_18": 66.2,
+      "dq_note": null
+    },
+    {
+      "num": 15,
+      "indicator": "Number of Home deliveries",
+      "nanded_2018_19": 85.0,
+      "nanded_2017_18": 109.0,
+      "mh_2018_19": 10278.0,
+      "mh_2017_18": 12659.0,
+      "dq_note": null
+    },
+    {
+      "num": 19,
+      "indicator": "Deliveries Conducted at Public Institutions",
+      "nanded_2018_19": 32093.0,
+      "nanded_2017_18": 32686.0,
+      "mh_2018_19": 685135.0,
+      "mh_2017_18": 735538.0,
+      "dq_note": null
+    },
+    {
+      "num": 22,
+      "indicator": "Deliveries Conducted at Private Institutions",
+      "nanded_2018_19": 16240.0,
+      "nanded_2017_18": 17280.0,
+      "mh_2018_19": 539646.0,
+      "mh_2017_18": 599286.0,
+      "dq_note": null
+    },
+    {
+      "num": 25,
+      "indicator": "Institutional deliveries (Public Insts.+Pvt. Insts.)",
+      "nanded_2018_19": 48333.0,
+      "nanded_2017_18": 49966.0,
+      "mh_2018_19": 1224781.0,
+      "mh_2017_18": 1334824.0,
+      "dq_note": null
+    },
+    {
+      "num": 27,
+      "indicator": "Total reported deliveries",
+      "nanded_2018_19": 48418.0,
+      "nanded_2017_18": 50075.0,
+      "mh_2018_19": 1235059.0,
+      "mh_2017_18": 1347483.0,
+      "dq_note": null
+    },
+    {
+      "num": 28,
+      "indicator": "% Institutional deliveries to Total Reported Deliveries",
+      "nanded_2018_19": 99.8,
+      "nanded_2017_18": 99.8,
+      "mh_2018_19": 99.2,
+      "mh_2017_18": 99.1,
+      "dq_note": null
+    },
+    {
+      "num": 30,
+      "indicator": "% Home deliveries to Total Reported Deliveries",
+      "nanded_2018_19": 0.2,
+      "nanded_2017_18": 0.2,
+      "mh_2018_19": 0.8,
+      "mh_2017_18": 0.9,
+      "dq_note": null
+    },
+    {
+      "num": 31,
+      "indicator": "Number of C-section deliveries conducted at public facilities",
+      "nanded_2018_19": 1776.0,
+      "nanded_2017_18": 965.0,
+      "mh_2018_19": 133187.0,
+      "mh_2017_18": 122060.0,
+      "dq_note": null
+    },
+    {
+      "num": 32,
+      "indicator": "Number of C-section deliveries conducted at private facilities",
+      "nanded_2018_19": 1633.0,
+      "nanded_2017_18": 1801.0,
+      "mh_2018_19": 166395.0,
+      "mh_2017_18": 143432.0,
+      "dq_note": null
+    },
+    {
+      "num": 33,
+      "indicator": "% C-section deliveries (Public + Pvt.) to reported institutional (Public + Pvt.) deliveries",
+      "nanded_2018_19": 7.1,
+      "nanded_2017_18": 5.5,
+      "mh_2018_19": 24.5,
+      "mh_2017_18": 19.9,
+      "dq_note": null
+    },
+    {
+      "num": 34,
+      "indicator": "% C-sections conducted at public facilities to Deliveries conducted at public facilities",
+      "nanded_2018_19": 5.5,
+      "nanded_2017_18": 3.0,
+      "mh_2018_19": 19.4,
+      "mh_2017_18": 16.6,
+      "dq_note": null
+    },
+    {
+      "num": 35,
+      "indicator": "% C-sections conducted at Private facilities to Deliveries conducted at private facilities",
+      "nanded_2018_19": 10.1,
+      "nanded_2017_18": 10.4,
+      "mh_2018_19": 30.8,
+      "mh_2017_18": 23.9,
+      "dq_note": null
+    },
+    {
+      "num": 36,
+      "indicator": "% Deliveries conducted at Public Institutions to Total Institutional Deliveries",
+      "nanded_2018_19": 66.4,
+      "nanded_2017_18": 65.4,
+      "mh_2018_19": 55.9,
+      "mh_2017_18": 55.1,
+      "dq_note": null
+    },
+    {
+      "num": 37,
+      "indicator": "% Deliveries conducted at Private Institutions to Total Institutional Deliveries",
+      "nanded_2018_19": 33.6,
+      "nanded_2017_18": 34.6,
+      "mh_2018_19": 44.1,
+      "mh_2017_18": 44.9,
+      "dq_note": null
+    },
+    {
+      "num": 42,
+      "indicator": "Total Number of reported live births",
+      "nanded_2018_19": 48269.0,
+      "nanded_2017_18": 49829.0,
+      "mh_2018_19": 1232330.0,
+      "mh_2017_18": 1343808.0,
+      "dq_note": null
+    },
+    {
+      "num": 44,
+      "indicator": "Total Number of reported Still Births",
+      "nanded_2018_19": 309.0,
+      "nanded_2017_18": 427.0,
+      "mh_2018_19": 12653.0,
+      "mh_2017_18": 12805.0,
+      "dq_note": null
+    },
+    {
+      "num": 52,
+      "indicator": "Sex Ratio at birth ( Female Live Births/ Male Live Births *1000)",
+      "nanded_2018_19": 1007.0,
+      "nanded_2017_18": 989.0,
+      "mh_2018_19": 933.0,
+      "mh_2017_18": 948.0,
+      "dq_note": null
+    },
+    {
+      "num": 68,
+      "indicator": "Total no. maternal deaths",
+      "nanded_2018_19": 16.0,
+      "nanded_2017_18": 21.0,
+      "mh_2018_19": 911.0,
+      "mh_2017_18": 1015.0,
+      "dq_note": null
+    },
+    {
+      "num": 69,
+      "indicator": "Total Facility Based Maternal Death Reviews (FBMDR) done",
+      "nanded_2018_19": 0.0,
+      "nanded_2017_18": 0.0,
+      "mh_2018_19": 442.0,
+      "mh_2017_18": 561.0,
+      "dq_note": "Zero Facility-Based Maternal Death Reviews (FBMDR) logged despite 16–21 reported maternal deaths — HMIS reporting gap flagged."
+    },
+    {
+      "num": 128,
+      "indicator": "% Newborns given Hep-B0(Birth Dose)at birth to Reported live birth",
+      "nanded_2018_19": 89.0,
+      "nanded_2017_18": 58.2,
+      "mh_2018_19": 65.8,
+      "mh_2017_18": 62.2,
+      "dq_note": null
+    },
+    {
+      "num": 132,
+      "indicator": "Number of Infants given Pentavalent 1",
+      "nanded_2018_19": 48931.0,
+      "nanded_2017_18": 48290.0,
+      "mh_2018_19": 1410351.0,
+      "mh_2017_18": 1442123.0,
+      "dq_note": null
+    },
+    {
+      "num": 134,
+      "indicator": "Number of Infants given Pentavalent 3",
+      "nanded_2018_19": 46464.0,
+      "nanded_2017_18": 45965.0,
+      "mh_2018_19": 1377874.0,
+      "mh_2017_18": 1397381.0,
+      "dq_note": null
+    },
+    {
+      "num": 135,
+      "indicator": "Number of Infants given Measles",
+      "nanded_2018_19": 34655.0,
+      "nanded_2017_18": 45744.0,
+      "mh_2018_19": 1101361.0,
+      "mh_2017_18": 1417563.0,
+      "dq_note": null
+    },
+    {
+      "num": 137,
+      "indicator": "% Infants 0 to 11 months old who received Measles+ MR vaccine to reported live births",
+      "nanded_2018_19": 71.8,
+      "nanded_2017_18": 91.8,
+      "mh_2018_19": 94.7,
+      "mh_2017_18": 106.4,
+      "dq_note": null
+    },
+    {
+      "num": 138,
+      "indicator": "Number of fully immunized children (9-11 months)",
+      "nanded_2018_19": 34080.0,
+      "nanded_2017_18": 45445.0,
+      "mh_2018_19": 1155756.0,
+      "mh_2017_18": 1410572.0,
+      "dq_note": null
+    },
+    {
+      "num": 158,
+      "indicator": "Diarrhoea treated in Inpatients in Children 0-5 Years of Age",
+      "nanded_2018_19": 371.0,
+      "nanded_2017_18": 394.0,
+      "mh_2018_19": 24461.0,
+      "mh_2017_18": 18560.0,
+      "dq_note": null
+    },
+    {
+      "num": 165,
+      "indicator": "% Adult Female Inpatients to Total Adult Inpatient",
+      "nanded_2018_19": 63.1,
+      "nanded_2017_18": 57.9,
+      "mh_2018_19": 62.9,
+      "mh_2017_18": 63.7,
+      "dq_note": null
+    },
+    {
+      "num": 166,
+      "indicator": "% Children Inpatient to Total Inpatient",
+      "nanded_2018_19": 25.5,
+      "nanded_2017_18": 25.6,
+      "mh_2018_19": 21.0,
+      "mh_2017_18": 22.7,
+      "dq_note": null
+    },
+    {
+      "num": 168,
+      "indicator": "% Inpatient Deaths to Total IPD",
+      "nanded_2018_19": 0.1,
+      "nanded_2017_18": 0.0,
+      "mh_2018_19": 0.9,
+      "mh_2017_18": 0.7,
+      "dq_note": null
+    },
+    {
+      "num": 169,
+      "indicator": "IPD (Number)",
+      "nanded_2018_19": 164106.0,
+      "nanded_2017_18": 172282.0,
+      "mh_2018_19": 4246903.0,
+      "mh_2017_18": 4171129.0,
+      "dq_note": null
+    },
+    {
+      "num": 170,
+      "indicator": "OPD (Allopathic)",
+      "nanded_2018_19": 1992229.0,
+      "nanded_2017_18": 1868768.0,
+      "mh_2018_19": 69282645.0,
+      "mh_2017_18": 67740462.0,
+      "dq_note": null
+    },
+    {
+      "num": 171,
+      "indicator": "Ayush OPD (Number)",
+      "nanded_2018_19": 207085.0,
+      "nanded_2017_18": 174731.0,
+      "mh_2018_19": 4368985.0,
+      "mh_2017_18": 4359392.0,
+      "dq_note": null
+    },
+    {
+      "num": 172,
+      "indicator": "OPD(Ayush+Allopathic)",
+      "nanded_2018_19": 2199314.0,
+      "nanded_2017_18": 2043499.0,
+      "mh_2018_19": 73651630.0,
+      "mh_2017_18": 72099854.0,
+      "dq_note": null
+    },
+    {
+      "num": 173,
+      "indicator": "% IPD to OPD",
+      "nanded_2018_19": 7.5,
+      "nanded_2017_18": 8.4,
+      "mh_2018_19": 5.8,
+      "mh_2017_18": 5.8,
+      "dq_note": null
+    },
+    {
+      "num": 174,
+      "indicator": "Number of Major Operations",
+      "nanded_2018_19": 6628.0,
+      "nanded_2017_18": 4265.0,
+      "mh_2018_19": 243891.0,
+      "mh_2017_18": 220982.0,
+      "dq_note": null
+    },
+    {
+      "num": 175,
+      "indicator": "Number of Minor Operations",
+      "nanded_2018_19": 10410.0,
+      "nanded_2017_18": 7345.0,
+      "mh_2018_19": 391845.0,
+      "mh_2017_18": 339436.0,
+      "dq_note": null
+    },
+    {
+      "num": 176,
+      "indicator": "% Major Operations to Total Operation",
+      "nanded_2018_19": 38.9,
+      "nanded_2017_18": 36.7,
+      "mh_2018_19": 38.4,
+      "mh_2017_18": 39.4,
+      "dq_note": null
+    },
+    {
+      "num": 178,
+      "indicator": "% Hysterectomy Surgeries to Total Major Operations",
+      "nanded_2018_19": 0.1,
+      "nanded_2017_18": 26.3,
+      "mh_2018_19": 13.9,
+      "mh_2017_18": 16.7,
+      "dq_note": "Sharp drop (26.3% -> 0.1%) likely reflects HMIS reporting/definition shift; preserved verbatim as a data-quality flag."
+    },
+    {
+      "num": 179,
+      "indicator": "% AYUSH OPD to Total OPD",
+      "nanded_2018_19": 9.4,
+      "nanded_2017_18": 8.6,
+      "mh_2018_19": 5.9,
+      "mh_2017_18": 6.0,
+      "dq_note": null
+    },
+    {
+      "num": 180,
+      "indicator": "Dental OPD (Number)",
+      "nanded_2018_19": 38854.0,
+      "nanded_2017_18": 27759.0,
+      "mh_2018_19": 805944.0,
+      "mh_2017_18": 707194.0,
+      "dq_note": null
+    },
+    {
+      "num": 181,
+      "indicator": "% Dental OPD to Total OPD",
+      "nanded_2018_19": 1.8,
+      "nanded_2017_18": 1.4,
+      "mh_2018_19": 1.1,
+      "mh_2017_18": 1.0,
+      "dq_note": null
+    },
+    {
+      "num": 189,
+      "indicator": "Total Number of Infant Deaths reported",
+      "nanded_2018_19": 375.0,
+      "nanded_2017_18": 443.0,
+      "mh_2018_19": 12913.0,
+      "mh_2017_18": 13499.0,
+      "dq_note": null
+    },
+    {
+      "num": 190,
+      "indicator": "% Deaths due to Sepsis to Total Reported Infant Deaths",
+      "nanded_2018_19": 3.5,
+      "nanded_2017_18": 6.1,
+      "mh_2018_19": 9.2,
+      "mh_2017_18": 8.5,
+      "dq_note": null
+    },
+    {
+      "num": 191,
+      "indicator": "% Deaths due to Asphyxia to Total Reported Infant Deaths",
+      "nanded_2018_19": 7.7,
+      "nanded_2017_18": 9.0,
+      "mh_2018_19": 10.8,
+      "mh_2017_18": 10.1,
+      "dq_note": null
+    },
+    {
+      "num": 192,
+      "indicator": "% Deaths due to Pneumonia to Total Reported Infant Deaths",
+      "nanded_2018_19": 4.8,
+      "nanded_2017_18": 7.7,
+      "mh_2018_19": 4.4,
+      "mh_2017_18": 3.6,
+      "dq_note": null
+    },
+    {
+      "num": 193,
+      "indicator": "% Deaths due to Diarrhoea to Total Reported Infant Deaths",
+      "nanded_2018_19": 0.5,
+      "nanded_2017_18": 4.5,
+      "mh_2018_19": 0.3,
+      "mh_2017_18": 0.3,
+      "dq_note": null
+    },
+    {
+      "num": 194,
+      "indicator": "% Deaths due to Fever to Total Reported Infant Deaths",
+      "nanded_2018_19": 9.1,
+      "nanded_2017_18": 9.5,
+      "mh_2018_19": 1.2,
+      "mh_2017_18": 1.7,
+      "dq_note": null
+    },
+    {
+      "num": 196,
+      "indicator": "Institutional Deliveries at Urban Heatlh Facilities i.e SC+PHC+CHC+SDH",
+      "nanded_2018_19": 487.0,
+      "nanded_2017_18": 43.0,
+      "mh_2018_19": 213449.0,
+      "mh_2017_18": 223872.0,
+      "dq_note": null
+    }
+  ]
+}
