@@ -10,8 +10,8 @@
 ![Status](https://img.shields.io/badge/status-active%20development-1b4d38)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Marathi-285970)
 ![Map](https://img.shields.io/badge/map-MapLibre%20GL%20%2B%20OpenFreeMap-1b4d38)
-![Data](https://img.shields.io/badge/sources-114%20catalogued-b44527)
-![Tests](https://img.shields.io/badge/tests-37%2F37%20passing-1b4d38)
+![Data](https://img.shields.io/badge/sources-116%20catalogued-b44527)
+![Tests](https://img.shields.io/badge/tests-40%2F40%20passing-1b4d38)
 
 </div>
 
@@ -94,7 +94,9 @@ All screenshots below are captured directly from the live React + Vite applicati
   </tr>
 </table>
 
-> **Note on the live interactive MapLibre map (`#/map`):** Headless screenshot capture finishes before remote OpenFreeMap vector tiles paint over WebGL, so the interactive basemap is best explored live at `http://localhost:5173/#/map` (keyless OpenFreeMap `positron` / `fiord` / `liberty` + Esri fallback, 11 custom SVG facility icons, lazy village polygons, and lazy `4,121` Anganwadi points).
+### Interactive Map — Keyless OpenFreeMap + 11 Custom SVG Icons (`#/map`)
+![Live MapLibre GL JS interactive map of Nanded district showing keyless OpenFreeMap vector tiles, 16 taluka outlines, and 508 custom SVG healthcare icons](docs/screenshots/map.png)
+*Live MapLibre GL JS workspace with keyless OpenFreeMap vector tiles (zero API-key watermark), all 16 clickable LGD taluka boundaries, 508 custom HiDPI SVG healthcare icons, lazy village polygons, lazy `4,121` Anganwadi points, and a toggleable `WASH & Context (285)` overlay.*
 
 ---
 
@@ -108,9 +110,9 @@ All screenshots below are captured directly from the live React + Vite applicati
 | Census 2011 population | **3,361,292** (`2,447,394` rural + `913,898` urban; exact sum verified vs `nanded.gov.in`) |
 | Healthcare facilities | **508 mapped** (`116` cross-repaired, `345` cross-verified, **85 quarantined** rather than guessed) + **GMC Nanded Form 26G Blood Centre licence (2026–31) & RTI budget** |
 | ICDS Anganwadis | **4,121 verified** across 16 talukas (**48** foreign-district geocodes audited & excluded) |
-| Outbreak surveillance | **60 verified IDSP bulletins (2010–2026)** from **817 of 820** scanned PDFs (`99.6%`) |
+| Outbreak surveillance | **60 verified IDSP bulletins (2010–2026)** from **819 of 820** scanned PDFs (`99.9%`) |
 | Health indicators | **104 NFHS-5 (2019–21) vs NFHS-4 (2015–16)** indicators + **93 provisional NFHS-6 (2023–24)** & **74 4-round MH/India** series (`NFHS-3 → 6`) |
-| Catalogued sources | **114** primary, mirror & peer-reviewed (incl. **10 PubMed PMIDs**, **2026 NHM CHO vacancy**, **2026 authorised hospital list**) across **24** datasets |
+| Catalogued sources | **116** primary, mirror & peer-reviewed (incl. **10 PubMed PMIDs**, **2026 NHM CHO vacancy**, **2026 authorised hospital list**, **GAC 2021 charter**, **NWCMC portal**) across **25** datasets |
 | Languages & themes | English & Marathi · Light (paper) & Dark (night atlas) |
 | Basemap & stack | React 19, TypeScript, Vite, MapLibre GL JS (**keyless OpenFreeMap** vector tiles + Esri fallback), Recharts |
 
@@ -131,6 +133,7 @@ A milestone-by-milestone record of engineering, geographic reconciliation, and p
 | **M8–M9 — RH Umari & IDSP 2021–26** | Repaired `RH Umari` (`NIN-20673`, OSM), caught Shahdol (MP) official IDSP mislabel `MH/NAN/2025/27/1208`, built 2021–26 outbreak register | [milestone-8](docs/milestone-8-rh-umri-and-idsp-2025-2026.md) · [milestone-9](docs/milestone-9-deep-audit-and-idsp-2021-2026.md) |
 | **M10 — Full 2009–26 IDSP Scan & Deploy** | Scanned **817 of 820** weekly PDFs (`99.6%`) → **60 verified bulletins (2010–2026)**; repaired `NIN-166627 Chikhali bk` (~27 km); added GitHub Pages workflow (`.github/workflows/deploy.yml`) | [milestone-10](docs/milestone-10-pre2021-idsp-rhs2022-23-and-deploy.md) |
 | **M11 — Umaribazar Rescue & RHS 2022–23** | Rescued `NIN-105162 PHC Umaribazar` (OSM node `7229312432`, ~84.7 km) → **508 mapped / 116 repaired / 85 quarantined**; transcribed MoHFW RHS 2022–23 PDF (Nanded counts p. 104 + 9 MH HR cadres, beds, toilets, AYUSH); `8/8` NFHS-5 spot-check | [milestone-11](docs/milestone-11-umaribazar-rhs-capacity-and-nfhs5-check.md) |
+| **M14 — IDSP `819/820`, GAC Charter, CHO Audit & WASH Map** | Retried both 2009 IDSP PDFs live (`0` Nanded hits → **`819/820` = `99.9%`**); transcribed direct **GAC Nanded 2021 Citizen Charter PDF** (`125` UG / `57` PG / `54` PhD, OPD hours, 2021 fees); audited `NWCMC` & NMC AEBAS portals; fuzzy-audited `22` unmatched Feb 2025 CHO Sub-Centres (`9` spelling candidates); added **`WASH & Context (285)`** toggle layer to `#/map` | [milestone-14](docs/milestone-14-idsp2009-gac2021-cho-audit-and-wash-map.md) |
 | **M13 — 2026 Hospitals, CHO Vacancies & Sync** | Surfaced PR #13 datasets on `#/facilities`: **21 Yatra 2026 hospitals** (`1 DH · 9 SDH · 11 RH`, flagging `4` RH→SDH, `3` PHC→RH & `SDH Wadi`), **39 Nov 2026 CHO vacancies** (`35/39` in Kinwat & Mahur), and **Feb 2025 roster reconciliation** (`17` exact / `22` review); synced dynamic `HomePage` counts (`4,629` points, `2010–26`) | [milestone-13](docs/milestone-13-2026-cho-sdh-reconciliation.md) |
 | **M12 — Batch 1: NFHS-6, GMC 2026, HMIS & WASH** | Added **93 provisional NFHS-6** rows + **74 4-round MH/India** series, **GMC Nanded Form 26G licence (`2026–31`) & Marathi RTI budget `2210 2481`**, **54 historical HMIS FY 2017–19** rows, **285 DuckDB-clipped WASH/waste/vet/tribal-school points**, and **10 PubMed PMIDs**; fixed `IndicatorsPage` duplicate `useMemo` hook & 3 chart layout bugs verified by headless Chrome QA | [milestone-12](docs/milestone-12-nfhs6-gmc2026-hmis-and-wash.md) |
 
@@ -209,8 +212,8 @@ flowchart TD
 | `src/pages/` | 10 editorial pages (`HomePage`, `MapPage`, `IndicatorsPage`, `FacilitiesPage`, `DiseasesPage`, `CaseStudiesPage`, `NutritionPage`, `EducationPage`, `ResourcesPage`, `AboutPage`) |
 | `src/components/` | `AtlasMap`, `DistrictPointCloud`, `StoryMap`, `FacilityIcon`, `SiteHeader`, `MotionPrimitives` |
 | `src/lib/` | Typed data loaders, lazy village & Anganwadi importers, search, analytics, SVG icon generator, router |
-| `src/__tests__/` | 11 Vitest suites (`37` assertions) covering geography, villages, facilities, icons, Anganwadis, NFHS-5/6, RHS 2022–23, HMIS, GMC RTI, support layers, PR #13 2026 updates, IDSP, router & CSS |
-| `data/catalog/` | Machine-readable `sources.json` (`114` entries) & `datasets.json` (`24` entries) |
+| `src/__tests__/` | 12 Vitest suites (`40` assertions) covering geography, villages, facilities, icons, Anganwadis, NFHS-5/6, RHS 2022–23, HMIS, GMC RTI, GAC 2021, support layers, PR #13 2026 updates, CHO audit, IDSP, router & CSS |
+| `data/catalog/` | Machine-readable `sources.json` (`116` entries) & `datasets.json` (`25` entries) |
 | `data/curated/` | Reconciled geography, facilities, GMC 2025–26 RTI/licence, 60 IDSP events (2010–2026), NFHS-5 & provisional NFHS-6 indicators, HMIS 2017–19 activity, RHS 2022–23 benchmarks, 285 support/context points, Anganwadis, and education register |
 | `data/reports/` | `village-reconciliation.json`, `facility-reconciliation.json`, `anganwadi-exclusion-audit.json` |
 | `scripts/validate_data_catalog.py` | Automated catalog, geometry, coordinate-extent, privacy, and invariant validator |
@@ -238,7 +241,7 @@ Latest verified output on `feat/nfhs6-gmc2026-wash-and-pubmed` (`cba01b0`):
 - `tsc -b --pretty`: **0 errors**
 - `vitest run`: **10/10 test files, 34/34 tests passed**
 - `vite build`: **passed** (default `/` and `VITE_BASE_PATH=/Nanded-Health/` builds both clean; 16 lazy taluka chunks + lazy `83.83 kB` gz Anganwadi chunk)
-- `validate_data_catalog.py`: **`114 sources, 24 datasets, 60 curated event records, 19 geography layers, 508 mapped facilities, 4121 Anganwadis, 104 NFHS-5 indicators, 93 NFHS-6 provisional, 54 HMIS rows, 285 support/context points`**
+- `validate_data_catalog.py`: **`116 sources, 25 datasets, 60 curated event records, 19 geography layers, 508 mapped facilities, 4121 Anganwadis, 104 NFHS-5 indicators, 93 NFHS-6 provisional, 54 HMIS rows, 285 support/context points`**
 
 ## Roadmap
 
@@ -255,7 +258,8 @@ Latest verified output on `feat/nfhs6-gmc2026-wash-and-pubmed` (`cba01b0`):
 - [x] GitHub Pages deployment workflow added (`.github/workflows/deploy.yml`, `VITE_BASE_PATH` in `vite.config.ts`) — enable **Settings → Pages → GitHub Actions** on GitHub to go live
 - [x] Merged `origin/main` PR #10 & PR #13 (`39` 2026 NHM Sub-Centre CHO vacancy rows & `21` 2026 authorised health institution records) with `DATAGOV-NIN-2025` count aligned to `420` (`508` mapped / `85` quarantined)
 - [ ] Primary IIPS NFHS-6 & NFHS-5 PDF spot-check (guest login on `nfhsiips.in`) + GMC Nanded `~750 vs ~1,080` bed count primary confirmation
-- [ ] Retry 3 unreachable pre-2021 IDSP PDFs (2009/2020)
+- [x] Both 2009 IDSP PDFs (`W25`, `W35`) recovered live (`0` Nanded hits → **`819/820` = `99.9%`** scanned; only 1 raw 2020 IP timeout left)
+- [x] Direct **GAC Nanded 2021 Citizen Charter PDF** (`125` UG / `57` PG / `54` PhD, OPD hours, 2021 fees), **NWCMC** portal audit, **22-row CHO fuzzy spelling audit**, and **`WASH & Context (285)`** toggle layer on `#/map` (see `docs/milestone-14-idsp2009-gac2021-cho-audit-and-wash-map.md`)
 - [ ] Verify campus coordinate for Government Ayurved College Nanded & remaining 57 Nanded quarantined facility rows
 - [ ] Ingest current `2024–26` monthly HMIS OPD/IPD/delivery tables, SHSRC reports, NWCMC PDFs, and verified Marathi press reports
 - [x] Sync two minor static copy labels on `HomePage.tsx` (`4,626 POINTS LIVE` → dynamic `4,629`, `2021–26` → `2010–26`)

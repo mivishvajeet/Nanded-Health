@@ -1244,10 +1244,22 @@ header {
 .facility-filter-bar {
   bottom: 34px;
   left: 12px;
-  gap: 6px;
+  gap: 5px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: calc(100% - 24px);
+}
+
+.facility-filter-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .chip {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 8px;
+  font-size: 11px;
   backdrop-filter: blur(6px);
   transition: transform 120ms ease, opacity 120ms ease, box-shadow 120ms ease;
 }

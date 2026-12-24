@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "title": "Fuzzy spelling-variant audit of 22 unmatched Feb 2025 CHO Sub-Centres",
+  "audit_date": "2026-12-24",
+  "method": "Same-taluka SequenceMatcher ratio against nanded-facilities-map.json; NO rows auto-merged. Requires manual parent-PHC confirmation before linking.",
+  "unmatched_reviewed": 22,
+  "strong_spelling_candidates": 9,
+  "no_close_match": 13,
+  "candidates": [
+    { "record_id": "NAN-SC-CHO-2025-11", "taluka": "Hadgaon", "roster_name": "Newri", "parent_phc": "Koli", "candidate_id": "NIN-54145", "candidate_name": "Nevri", "similarity": 0.80, "status": "spelling_variant_candidate" },
+    { "record_id": "NAN-SC-CHO-2025-17", "taluka": "Kandhar", "roster_name": "Hadoli Brahma", "parent_phc": "Kurula", "candidate_id": "NIN-144572", "candidate_name": "Hadoli", "similarity": 0.67, "status": "spelling_variant_candidate" },
+    { "record_id": "NAN-SC-CHO-2025-18", "taluka": "Kandhar", "roster_name": "Umaraj", "parent_phc": "Kurula", "candidate_id": "NIN-136653", "candidate_name": "Umraj", "similarity": 0.91, "status": "spelling_variant_candidate" },
+    { "record_id": "NAN-SC-CHO-2025-24", "taluka": "Kinwat", "roster_name": "Mandava", "parent_phc": "Bodhadi Bk", "candidate_id": "NIN-190337", "candidate_name": "Mandva", "similarity": 0.92, "status": "spelling_variant_candidate" },
+    { "record_id": "NAN-SC-CHO-2025-26", "taluka": "Kinwat", "roster_name": "Salaiguda", "parent_phc": "Dahelitanda", "candidate_id": "NIN-51019", "candidate_name": "Talai Guda", "similarity": 0.89, "status": "manual_review_possible_typo" },
+    { "record_id": "NAN-SC-CHO-2025-27", "taluka": "Kinwat", "roster_name": "Dhanora Bellori", "parent_phc": "Jaldhara", "candidate_id": "NIN-130176", "candidate_name": "Bellori", "similarity": 0.67, "status": "spelling_variant_candidate" },
+    { "record_id": "NAN-SC-CHO-2025-28", "taluka": "Kinwat", "roster_name": "Thara", "parent_phc": "Jaldhara", "candidate_id": "NIN-56073", "candidate_name": "Tahara", "similarity": 0.91, "status": "spelling_variant_candidate" },
+    { "record_id": "NAN-SC-CHO-2025-32", "taluka": "Loha", "roster_name": "Ashtur", "parent_phc": "Malakoli", "candidate_id": "NIN-89133", "candidate_name": "Aashtur", "similarity": 0.92, "status": "spelling_variant_candidate" },
+    { "record_id": "NAN-SC-CHO-2025-39", "taluka": "Mahur", "roster_name": "Vadasa", "parent_phc": "Ashta", "candidate_id": "NIN-112724", "candidate_name": "Wadasa", "similarity": 0.83, "status": "spelling_variant_candidate" }
+  ],
+  "no_close_match_records": [
+    { "record_id": "NAN-SC-CHO-2025-01", "taluka": "Bhokar", "roster_name": "Raikhod", "parent_phc": "Moghali" },
+    { "record_id": "NAN-SC-CHO-2025-02", "taluka": "Bhokar", "roster_name": "Kolgaon", "parent_phc": "Kini" },
+    { "record_id": "NAN-SC-CHO-2025-14", "taluka": "Hadgaon", "roster_name": "Talni", "parent_phc": "Koli" },
+    { "record_id": "NAN-SC-CHO-2025-15", "taluka": "Hadgaon", "roster_name": "Talegaon", "parent_phc": "Tamsa" },
+    { "record_id": "NAN-SC-CHO-2025-22", "taluka": "Kinwat", "roster_name": "Kosmet", "parent_phc": "Islapur" },
+    { "record_id": "NAN-SC-CHO-2025-23", "taluka": "Kinwat", "roster_name": "Nandgaon", "parent_phc": "Islapur" },
+    { "record_id": "NAN-SC-CHO-2025-30", "taluka": "Loha", "roster_name": "Malegaon Yatra", "parent_phc": "Malakoli" },
+    { "record_id": "NAN-SC-CHO-2025-31", "taluka": "Loha", "roster_name": "Hadoli", "parent_phc": "Malakoli" },
+    { "record_id": "NAN-SC-CHO-2025-34", "taluka": "Loha", "roster_name": "Sunegaon", "parent_phc": "Penur" },
+    { "record_id": "NAN-SC-CHO-2025-35", "taluka": "Loha", "roster_name": "Dhanora", "parent_phc": "Penur" },
+    { "record_id": "NAN-SC-CHO-2025-36", "taluka": "Loha", "roster_name": "Golegaon P K", "parent_phc": "Penur" },
+    { "record_id": "NAN-SC-CHO-2025-37", "taluka": "Loha", "roster_name": "Dagadgaon", "parent_phc": "Sonkhed" },
+    { "record_id": "NAN-SC-CHO-2025-38", "taluka": "Loha", "roster_name": "Karegaon", "parent_phc": "Sonkhed" }
+  ]
+}

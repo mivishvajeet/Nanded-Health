@@ -13,6 +13,7 @@ import { ArrowUpRight, Droplet, MapPin, Phone, ShieldCheck } from "lucide-react"
 import { COLLEGES_DOC } from "../lib/anganwadis";
 import { navigateTo } from "../lib/router";
 import gmcRtiRaw from "../../data/curated/facilities/gmc-nanded-rti-2025-26.json";
+import gacCharterRaw from "../../data/curated/education/gac-nanded-charter-2021.json";
 import type { Lang } from "../types/atlas";
 
 const GMC_PDF_URLS = {
@@ -281,6 +282,53 @@ export function EducationPage({ lang }: { lang: Lang }) {
             )}
           </div>
         </div>
+      </section>
+
+      {/* Government Ayurved College Nanded — 2021 Citizen Charter (Direct Primary PDF) */}
+      <section style={{ marginTop: "24px" }} aria-labelledby="gac-charter-heading">
+        <article className="edu-card">
+          <div className="df-top">
+            <span className="pill ok">Historical 2021 Citizen Charter · Direct Primary PDF</span>
+            <code>AYUSH · {gacCharterRaw.pin}</code>
+          </div>
+          <h2 id="gac-charter-heading" style={{ fontSize: "1.18rem", margin: "4px 0" }}>
+            {gacCharterRaw.institution_name}
+          </h2>
+          <p className="edu-disc">
+            {gacCharterRaw.directorate} · Desk:{" "}
+            <strong>{gacCharterRaw.contacts_institutional_only.college_phone}</strong> / Hospital:{" "}
+            <strong>{gacCharterRaw.contacts_institutional_only.hospital_desk_phone}</strong>
+          </p>
+          <dl className="edu-dl">
+            <div>
+              <dt>Approved intake (2021)</dt>
+              <dd>
+                <strong>{gacCharterRaw.approved_intake_2021_charter.ug_bams} UG (BAMS)</strong> ·{" "}
+                <strong>{gacCharterRaw.approved_intake_2021_charter.pg_md_ms_ayu} PG</strong> (
+                {gacCharterRaw.approved_intake_2021_charter.pg_subjects_count} subjects) ·{" "}
+                <strong>{gacCharterRaw.approved_intake_2021_charter.phd_seats} PhD</strong>
+              </dd>
+            </div>
+            <div>
+              <dt>OPD / IPD timings</dt>
+              <dd>
+                OPD: {gacCharterRaw.service_hours.opd_regular} (Summer: {gacCharterRaw.service_hours.opd_summer}) · IPD: {gacCharterRaw.service_hours.ipd}
+              </dd>
+            </div>
+            <div>
+              <dt>Published fees (2021)</dt>
+              <dd>
+                Reg. ₹{gacCharterRaw.published_fees_inr_2021.registration} · IPD ₹{gacCharterRaw.published_fees_inr_2021.ipd_per_day}/day · Diet ₹{gacCharterRaw.published_fees_inr_2021.diet_per_day}/day · Lab ₹{gacCharterRaw.published_fees_inr_2021.lab_test} · X-ray/ECG ₹{gacCharterRaw.published_fees_inr_2021.xray} · Major/Minor op ₹{gacCharterRaw.published_fees_inr_2021.major_surgery}/₹{gacCharterRaw.published_fees_inr_2021.minor_surgery} · 1st delivery free
+              </dd>
+            </div>
+          </dl>
+          <div className="warn-banner" style={{ marginBottom: "8px" }}>{gacCharterRaw.caveat}</div>
+          <div className="hm-actions">
+            <a href={gacCharterRaw.source_url} target="_blank" rel="noreferrer" className="text-cta">
+              Direct Citizen Charter PDF (12 pp.) <ArrowUpRight size={13} />
+            </a>
+          </div>
+        </article>
       </section>
     </div>
   );

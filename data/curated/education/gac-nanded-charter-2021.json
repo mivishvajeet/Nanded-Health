@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "dataset_id": "gac-nanded-charter-2021",
+  "source_id": "GAC-NANDED-SANAD-2021",
+  "institution_name": "Government Ayurved College & Hospital, Vazirabad, Nanded",
+  "pin": "431601",
+  "charter_year": 2021,
+  "source_url": "https://gacnanded.com/Sanad/nagarikaanchee_Sanad2021.pdf",
+  "directorate": "Directorate of AYUSH, Government of Maharashtra, Mumbai",
+  "affiliation": "Maharashtra University of Health Sciences (MUHS), Nashik",
+  "regulator": "CCIM / NCISM, New Delhi",
+  "established_year": 1956,
+  "contacts_institutional_only": {
+    "college_phone": "02462-234026",
+    "hospital_desk_phone": "02462-232867",
+    "email": "gac.nanded@gmail.com"
+  },
+  "approved_intake_2021_charter": {
+    "ug_bams": 125,
+    "pg_md_ms_ayu": 57,
+    "pg_subjects_count": 12,
+    "phd_seats": 54,
+    "phd_subjects": [
+      "Shalya Tantra",
+      "Swasthavritta",
+      "Kriya Sharir",
+      "Rasashastra",
+      "Kayachikitsa"
+    ]
+  },
+  "service_hours": {
+    "opd_regular": "08:45–12:45 and 15:00–17:00 (excl. public/local holidays)",
+    "opd_summer": "08:30–12:30",
+    "ipd": "24x7",
+    "ambulance": "Available per 2021 charter"
+  },
+  "published_fees_inr_2021": {
+    "registration": 5,
+    "ipd_per_day": 7,
+    "diet_per_day": 10,
+    "lab_test": 10,
+    "xray": 30,
+    "ecg": 30,
+    "major_surgery": 200,
+    "minor_surgery": 75,
+    "first_delivery": 0,
+    "second_delivery": 25,
+    "third_delivery": 125,
+    "exempt_categories": "Senior citizens, BPL, persons with disabilities, freedom fighters, govt staff, elected representatives"
+  },
+  "caveat": "Historical 2021 Citizen Charter PDF (12 pp., visually transcribed from scanned Marathi pages). Individual doctor names and mobile numbers are intentionally omitted for privacy. Current 2026 fee schedule may differ; campus coordinates remain unverified/unmapped."
+}

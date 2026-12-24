@@ -384,6 +384,19 @@
       "measure_class": "wash_one_health_and_context",
       "status": "spatially_verified_in_taluka",
       "contains_person_level_data": false
+    },
+    {
+      "dataset_id": "gac-nanded-charter-2021",
+      "title": "Government Ayurved College Nanded — 2021 Citizen Charter (Seats, OPD, Fees)",
+      "source_ids": [
+        "GAC-NANDED-SANAD-2021"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "facility",
+      "measure_class": "education_capacity_and_charter",
+      "status": "verified_primary_pdf_transcribed_historical_2021",
+      "contains_person_level_data": false
     }
   ]
 }
