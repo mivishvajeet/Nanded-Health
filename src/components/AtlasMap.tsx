@@ -46,6 +46,7 @@ import {
   type AnganwadiPointProps,
 } from "../lib/anganwadis";
 import { buildAnganwadiIconSvg, registerFacilityMapIcons } from "../lib/mapIcons";
+import supportRaw from "../../data/curated/context/nanded-support-layers.json";
 import {
   formatInteger,
   getVillageByLgd,
@@ -87,7 +88,33 @@ const TALUKA_SOURCE_ID = "nanded-talukas";
 const VILLAGE_SOURCE_ID = "nanded-villages";
 const FACILITY_SOURCE_ID = "nanded-facilities";
 const ANGANWADI_SOURCE_ID = "nanded-anganwadis";
+const SUPPORT_SOURCE_ID = "nanded-support-wash";
 const REPAIR_ARC_SOURCE_ID = "nanded-repair-arc";
+
+const SUPPORT_LABELS: Record<string, string> = {
+  waste_processing_plant: "SBM Waste Processing Plant",
+  public_toilet: "SBM Public / Community Toilet",
+  veterinary_hospital: "Veterinary Hospital (One Health)",
+  dumpsite: "SBM Dumpsite",
+  landfill: "SBM Landfill",
+  tribal_welfare_school: "Tribal Welfare School",
+  child_care_institute: "Child Care Institute",
+};
+
+const SUPPORT_GEOJSON: GeoJSON.FeatureCollection = {
+  type: "FeatureCollection",
+  features: supportRaw.points.map((p) => ({
+    type: "Feature",
+    geometry: { type: "Point", coordinates: [p.lon, p.lat] },
+    properties: {
+      layer: p.layer,
+      name: p.name,
+      subtype: p.subtype ?? "",
+      taluka: p.taluka,
+      source_id: p.source_id,
+    },
+  })),
+};
 
 const AWC_ICON_SRC = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
   buildAnganwadiIconSvg(32)
@@ -256,6 +283,7 @@ function addAtlasLayers(
   villageData: BoundaryFeatureCollection<VillageFeatureProperties> | null,
   anganwadiData: GeoJSON.FeatureCollection<GeoJSON.Point, AnganwadiPointProps> | null,
   showAnganwadis: boolean,
+  showSupport: boolean,
   activeGroups: Record<FacilityFilterGroup, boolean>,
   highlightDiseaseEvents: boolean,
   choropleth: ChoroplethMode,
@@ -300,6 +328,12 @@ function addAtlasLayers(
       clusterRadius: 48,
     });
   }
+  if (!map.getSource(SUPPORT_SOURCE_ID)) {
+    map.addSource(SUPPORT_SOURCE_ID, {
+      type: "geojson",
+      data: SUPPORT_GEOJSON,
+    });
+  }
   if (!map.getSource(REPAIR_ARC_SOURCE_ID)) {
     map.addSource(REPAIR_ARC_SOURCE_ID, {
       type: "geojson",
@@ -312,6 +346,7 @@ function addAtlasLayers(
   const districtVis = visibility.districtOutline ? "visible" : "none";
   const facVis = visibility.facilities ? "visible" : "none";
   const awcVis = showAnganwadis ? "visible" : "none";
+  const supVis = showSupport ? "visible" : "none";
   const isDark = theme === "dark";
 
   // Soft outside-district focus mask so Nanded stands out cleanly
@@ -582,6 +617,35 @@ function addAtlasLayers(
     });
   }
 
+  // Toggleable WASH, Waste, Veterinary & Tribal-School Context Points (285 ST_Within-clipped)
+  if (!map.getLayer("support-wash-points")) {
+    map.addLayer({
+      id: "support-wash-points",
+      type: "circle",
+      source: SUPPORT_SOURCE_ID,
+      layout: { visibility: supVis },
+      paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 4, 12, 6.5, 15, 8.5],
+        "circle-color": [
+          "match",
+          ["get", "layer"],
+          "public_toilet",
+          "#2d5f78",
+          "veterinary_hospital",
+          "#4d7c3f",
+          "tribal_welfare_school",
+          "#b44527",
+          "child_care_institute",
+          "#8d3f5b",
+          "#8c6239",
+        ],
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 1.6,
+        "circle-opacity": 0.92,
+      },
+    });
+  }
+
   // Selected facility ring (under the custom SVG icon!)
   if (!map.getLayer("facilities-selected-ring")) {
     map.addLayer({
@@ -779,7 +843,8 @@ type HoverState =
   | { kind: "taluka"; props: TalukaProperties; x: number; y: number }
   | { kind: "village"; props: VillageFeatureProperties; x: number; y: number }
   | { kind: "facility"; record: FacilityRecord; x: number; y: number }
-  | { kind: "anganwadi"; props: AnganwadiPointProps; x: number; y: number };
+  | { kind: "anganwadi"; props: AnganwadiPointProps; x: number; y: number }
+  | { kind: "support"; props: { layer: string; name: string; subtype: string; taluka: string; source_id: string }; x: number; y: number };
 
 const ELEGAON_COORD: [number, number] = [77.7127, 19.10946];
 
@@ -813,6 +878,7 @@ export function AtlasMap({
   const villageDataRef = useRef<BoundaryFeatureCollection<VillageFeatureProperties> | null>(null);
   const anganwadiDataRef = useRef<GeoJSON.FeatureCollection<GeoJSON.Point, AnganwadiPointProps> | null>(null);
   const showAnganwadisRef = useRef(false);
+  const showSupportRef = useRef(false);
   const viewRef = useRef<View>(view);
   const activeGroupsRef = useRef<Record<FacilityFilterGroup, boolean>>(DEFAULT_ACTIVE_GROUPS);
   const choroplethRef = useRef<ChoroplethMode>("none");
@@ -836,6 +902,7 @@ export function AtlasMap({
     useState<Record<FacilityFilterGroup, boolean>>(DEFAULT_ACTIVE_GROUPS);
   const [loadingVillages, setLoadingVillages] = useState(false);
   const [showAnganwadis, setShowAnganwadis] = useState(false);
+  const [showSupport, setShowSupport] = useState(false);
   const [loadingAwc, setLoadingAwc] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(8);
   const [hovered, setHovered] = useState<HoverState | null>(null);
@@ -867,6 +934,7 @@ export function AtlasMap({
     themeRef.current = theme;
     layersRef.current = layers;
     showAnganwadisRef.current = showAnganwadis;
+    showSupportRef.current = showSupport;
   }, [
     onSelectTaluka,
     onSelectVillage,
@@ -880,6 +948,7 @@ export function AtlasMap({
     theme,
     layers,
     showAnganwadis,
+    showSupport,
   ]);
 
   // Initialize MapLibre once with keyless OpenFreeMap vector tiles + smooth transitions
@@ -978,6 +1047,28 @@ export function AtlasMap({
         if (!feat?.properties) return;
         const vCode = String(feat.properties.v ?? "");
         if (vCode) onSelectVillageRef.current(vCode);
+      });
+
+      map.on("mousemove", "support-wash-points", (e: MapLayerMouseEvent) => {
+        const feat = e.features?.[0];
+        if (!feat?.properties) return;
+        map.getCanvas().style.cursor = "pointer";
+        setHovered({
+          kind: "support",
+          props: {
+            layer: String(feat.properties.layer ?? ""),
+            name: String(feat.properties.name ?? "Context site"),
+            subtype: String(feat.properties.subtype ?? ""),
+            taluka: String(feat.properties.taluka ?? ""),
+            source_id: String(feat.properties.source_id ?? ""),
+          },
+          x: e.point.x,
+          y: e.point.y,
+        });
+      });
+      map.on("mouseleave", "support-wash-points", () => {
+        map.getCanvas().style.cursor = "";
+        setHovered(null);
       });
 
       map.on("mousemove", "villages-fill", (e: MapLayerMouseEvent) => {
@@ -1083,6 +1174,7 @@ export function AtlasMap({
           villageDataRef.current,
           anganwadiDataRef.current,
           showAnganwadisRef.current,
+          showSupportRef.current,
           activeGroupsRef.current,
           viewRef.current === "disease",
           choroplethRef.current,
@@ -1217,12 +1309,17 @@ export function AtlasMap({
     for (const id of ["anganwadi-clusters", "anganwadi-cluster-count", "anganwadi-points"]) {
       if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", awcVis);
     }
+
+    if (map.getLayer("support-wash-points")) {
+      map.setLayoutProperty("support-wash-points", "visibility", showSupport ? "visible" : "none");
+    }
   }, [
     layers.districtOutline,
     layers.talukaBoundaries,
     layers.villages,
     layers.facilities,
     showAnganwadis,
+    showSupport,
     view,
     styleRevision,
   ]);
@@ -1786,6 +1883,13 @@ export function AtlasMap({
               </small>
               <small>AWC ID {hovered.props.id} · {t.clickHint}</small>
             </>
+          ) : hovered.kind === "support" ? (
+            <>
+              <strong>{hovered.props.name}</strong>
+              <span>{SUPPORT_LABELS[hovered.props.layer] ?? hovered.props.layer}</span>
+              <small>{hovered.props.taluka} · {hovered.props.source_id}</small>
+              <small>Separate from 508 core human-health facilities</small>
+            </>
           ) : hovered.kind === "taluka" ? (
             <>
               <strong>{lang === "en" ? hovered.props.name_en : hovered.props.name_mr}</strong>
@@ -1863,6 +1967,27 @@ export function AtlasMap({
           <img src={AWC_ICON_SRC} alt="" width={15} height={15} className="fac-svg-icon" />
           <span>{t.anganwadis}</span>
           <b>{formatInteger(ANGANWADI_DOC.verified_in_nanded_talukas, lang)}</b>
+        </button>
+        <button
+          type="button"
+          aria-pressed={showSupport}
+          className={showSupport ? "chip active" : "chip"}
+          onClick={() => setShowSupport((v) => !v)}
+          title="SBM waste plants, toilets, dumpsites, landfills, veterinary hospitals, tribal welfare schools & CCI"
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              width: 10,
+              height: 10,
+              borderRadius: "999px",
+              background: showSupport ? "#ffffff" : "#8c6239",
+              border: "1.5px solid #2d5f78",
+              display: "inline-block",
+            }}
+          />
+          <span>{lang === "en" ? "WASH & Context" : "स्वच्छता व पूरक"}</span>
+          <b>{supportRaw.total_count}</b>
         </button>
       </div>
         </>

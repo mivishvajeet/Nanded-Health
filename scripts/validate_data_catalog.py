@@ -335,6 +335,17 @@ def main() -> int:
         r_recs = r_doc.get("records", [])
         require(len(r_recs) == r_doc.get("comparison", {}).get("roster_count") == 39, f"subcentre-cho-map-reconciliation.json: expected 39 records, got {len(r_recs)}", errors)
 
+    gac_path = ROOT / "data/curated/education/gac-nanded-charter-2021.json"
+    if gac_path.exists():
+        gac_doc = load_json(gac_path)
+        require(gac_doc.get("source_id") in source_id_set, "gac-nanded-charter-2021.json: unknown source_id", errors)
+        require(gac_doc.get("approved_intake_2021_charter", {}).get("ug_bams") == 125, "gac-nanded-charter-2021.json: expected 125 UG BAMS seats", errors)
+
+    cho_audit_path = FACILITIES / "cho-2025-unmatched-audit.json"
+    if cho_audit_path.exists():
+        ca_doc = load_json(cho_audit_path)
+        require(len(ca_doc.get("candidates", [])) + len(ca_doc.get("no_close_match_records", [])) == 22, "cho-2025-unmatched-audit.json: expected 22 audited records", errors)
+
     if errors:
         print("DATA CATALOG VALIDATION FAILED")
         for error in errors:

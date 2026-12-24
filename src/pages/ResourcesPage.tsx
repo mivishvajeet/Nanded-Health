@@ -88,7 +88,7 @@ function categorise(src: SourceRecord): Exclude<ResourceCat, "all"> {
   if (id.includes("OPENFREEMAP")) return "basemap";
   if (id.includes("CENSUS") || id.includes("LGD") || id.includes("DATAMEET") || id.includes("BOUNDAR") || (id.includes("SOI") && !id.includes("VET"))) return "census";
   if (id.includes("NFHS") || id.includes("RHS") || id.includes("HMIS") || txt.includes("survey")) return "statistics";
-  if (id.includes("NANDED-GOV") || txt.includes("collector") || txt.includes("district administration")) return "admin";
+  if (id.includes("NANDED-GOV") || id.includes("NWCMC") || txt.includes("collector") || txt.includes("district administration")) return "admin";
   return "infrastructure";
 }
 

@@ -1977,6 +1977,37 @@
         "PDF rows 197–217; printed annexure page 9"
       ],
       "notes": "The Maharashtra annexure names a District Hospital, nine Sub-District Hospitals and eleven Rural Hospitals in Nanded and designates responsible medical-superintendent/civil-surgeon roles. This is an authorised-doctor directory, not a comprehensive facility census or facility inspection. Use as current administrative corroboration only; do not infer services, beds, coordinates or current operation."
+    },
+    {
+      "source_id": "GAC-NANDED-SANAD-2021",
+      "publisher": "Government Ayurved College & Hospital, Nanded (Directorate of AYUSH, Maharashtra)",
+      "title": "Citizen Charter (नागरिकांची सनद २०२१) — Direct PDF",
+      "landing_url": "https://gacnanded.com/Sanad/nagarikaanchee_Sanad2021.pdf",
+      "source_type": "official_citizen_charter_pdf",
+      "publication_date": "2021",
+      "geography_level": [
+        "facility"
+      ],
+      "reuse_status": "public_government_disclosure",
+      "verification_status": "verified_primary_pdf_page_reviewed",
+      "verified_locators": [
+        "PDF pp. 1–2 (intake/affiliation), pp. 8–9 (services/fees)"
+      ],
+      "notes": "Direct PDF behind gacnanded.com/viewPDF.aspx iframe. Confirms 125 UG (BAMS), 57 PG (12 subjects), 54 PhD seats, OPD timings, institutional desk phones (02462-234026 / 232867), and 2021 fee schedule. Individual doctor names/mobiles omitted."
+    },
+    {
+      "source_id": "NWCMC-OFFICIAL-PORTAL",
+      "publisher": "Nanded-Waghala City Municipal Corporation (NWCMC)",
+      "title": "NWCMC Official Municipal Portal & Officer Directory (EPBAX)",
+      "landing_url": "https://nwcmc.gov.in/",
+      "source_type": "municipal_portal",
+      "publication_date": "2026",
+      "geography_level": [
+        "urban_local_body"
+      ],
+      "reuse_status": "public_government_portal",
+      "verification_status": "reviewed_no_public_uphc_roster_pdf",
+      "notes": "Reviewed NWCMC.pdf (officer mobile directory; EPBAX 02462-234710 / 234404 / 234577) and sss.pdf (corporator ward list). Personal mobile numbers intentionally omitted; no public UPHC/ward dengue PDF linked on homepage."
     }
   ]
 }
