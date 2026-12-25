@@ -2008,6 +2008,51 @@
       "reuse_status": "public_government_portal",
       "verification_status": "reviewed_no_public_uphc_roster_pdf",
       "notes": "Reviewed NWCMC.pdf (officer mobile directory; EPBAX 02462-234710 / 234404 / 234577) and sss.pdf (corporator ward list). Personal mobile numbers intentionally omitted; no public UPHC/ward dengue PDF linked on homepage."
+    },
+    {
+      "source_id": "NFHS5-IIPS-NANDED-PDF-PRIMARY",
+      "publisher": "International Institute for Population Sciences (IIPS) & MoHFW (archived mirror)",
+      "title": "NFHS-5 (2019–21) District Fact Sheet — Nanded, Maharashtra (Primary PDF)",
+      "landing_url": "https://raw.githubusercontent.com/SaiSiddhardhaKalla/NFHS/3403a17c5717fe08dc6414980965e5af83209411/pdfs/maharashtra/nanded",
+      "source_type": "official_primary_survey_pdf",
+      "publication_date": "2021",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "public_government_publication",
+      "verification_status": "verified_primary_pdf_sha256_checked",
+      "verified_locators": [
+        "6-page PDF, SHA-256 1c297de6f88fdcad5609519ad3a00372c96728878738a07b2426dd3829ce9b1f"
+      ],
+      "notes": "Resolved earlier rchiips.org 404. 15/15 key rows verified verbatim, including #12 Health Insurance = 15.7% (NFHS-4: 18.9%), #33 4+ ANC = 53.5%, #81 child anaemia = 76.1%, #84 women anaemia = 57.3%."
+    },
+    {
+      "source_id": "INDIA-GEODATA-NFHS5-AUDIT",
+      "publisher": "India Geodata (yashveeeeeeer/india-geodata)",
+      "title": "District Health and Nutrition (NFHS-5) — 12-indicator cross-check CSV",
+      "landing_url": "https://yashveeeeeeer.github.io/india-geodata/datasets/health-nfhs5-districts/",
+      "source_type": "open_derived_mirror",
+      "publication_date": "2026-12",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "cc_by_4_0",
+      "verification_status": "cross_verified_12_of_12_exact",
+      "notes": "All 12 Nanded indicators match our 104-row nfhs5-nanded.json identically; also surfaced the archived primary IIPS PDF."
+    },
+    {
+      "source_id": "HEIGIT-INDIA-ACCESS-2026",
+      "publisher": "HeiGIT (via HDX / yashveeeeeeer/india-geodata)",
+      "title": "India Accessibility Indicators — Road Travel Time to Hospitals (Feb 2026)",
+      "landing_url": "https://data.humdata.org/dataset/india-accessibility-indicators",
+      "source_type": "modeled_geospatial_access_dataset",
+      "publication_date": "2026-02",
+      "geography_level": [
+        "district"
+      ],
+      "reuse_status": "cc_by_sa",
+      "verification_status": "ingested_with_osm_completeness_caveat",
+      "notes": "Modeled road travel time (10–120 min) to OSM-mapped hospitals; Nanded has 0 rows in primary-access.csv and severe OSM building under-mapping (verified via Nov 2026 OSM snapshot)."
     }
   ]
 }

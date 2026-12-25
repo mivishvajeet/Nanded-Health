@@ -346,6 +346,13 @@ def main() -> int:
         ca_doc = load_json(cho_audit_path)
         require(len(ca_doc.get("candidates", [])) + len(ca_doc.get("no_close_match_records", [])) == 22, "cho-2025-unmatched-audit.json: expected 22 audited records", errors)
 
+    heigit_path = ROOT / "data/curated/indicators/heigit-travel-time-2026.json"
+    if heigit_path.exists():
+        hg_doc = load_json(heigit_path)
+        require(hg_doc.get("source_id") in source_id_set, "heigit-travel-time-2026.json: unknown source_id", errors)
+        require(len(hg_doc.get("nanded_by_minute", [])) == 12, "heigit-travel-time-2026.json: expected 12 time buckets", errors)
+        require(hg_doc.get("primary_care_nanded_present") is False, "heigit-travel-time-2026.json: primary_care_nanded_present must remain False", errors)
+
     if errors:
         print("DATA CATALOG VALIDATION FAILED")
         for error in errors:

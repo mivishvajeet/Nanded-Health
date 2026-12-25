@@ -103,7 +103,7 @@
       "delta_pts": -2.5,
       "small_sample_flag": false,
       "boundary_change_single_round": false,
-      "discrepancy_note": "In our nfhs5-nanded.json (#12), NFHS-5 health insurance is 15.7%. This provisional NFHS-6 CSV prints NFHS-5 = 18.8% (NFHS-6 = 16.3%). Both values are preserved verbatim pending primary IIPS PDF verification."
+      "discrepancy_note": "Verified against the primary IIPS NFHS-5 Nanded PDF (SHA-256 1c297de6..., #12 = 15.7%, NFHS-4 = 18.9%). This provisional NFHS-6 CSV prints NFHS-5 = 18.8% (NFHS-6 = 16.3%). Both values are preserved verbatim pending primary IIPS NFHS-6 PDF verification."
     },
     {
       "num": 8,

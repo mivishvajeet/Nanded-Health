@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "dataset_id": "heigit-nanded-hospital-access-2026",
+  "source_id": "HEIGIT-INDIA-ACCESS-2026",
+  "release": "February 2026 (via yashveeeeeeer/india-geodata, CC BY-SA)",
+  "source_url": "https://data.humdata.org/dataset/india-accessibility-indicators",
+  "nanded_shape_id": "76128533B63783580004876",
+  "modeled_total_population_2026": 3784759,
+  "primary_care_nanded_present": false,
+  "caveat": "Modeled road travel times (HeiGIT/HDX Feb 2026) rely strictly on OpenStreetMap-mapped hospitals and roads. Nanded district has severe OSM building-polygon under-mapping (only ~2 non-private hospital polygons in the Nov 2026 OSM snapshot) and 0 primary-care rows in primary-access.csv. Therefore, 6.5% within 30 min does NOT mean 93.5% lack real-world care — it measures OSM-mapped hospital reach vs better-mapped districts like Pune (95.3%).",
+  "osm_2026_11_27_audit": {
+    "total_india_features": 6855,
+    "features_in_nanded_bbox": 38,
+    "nanded_quarantined_rows_rescued": 0,
+    "note": "Nearly all 38 bbox building polygons sit in neighbouring Hingoli/Basmath/Nizamabad/Udgir. No OSM building polygon found for Government Ayurved College Nanded or SDH Wadi Budruk."
+  },
+  "nanded_by_minute": [
+    {
+      "time_min": 10,
+      "population": 0,
+      "population_share_pct": 0.0,
+      "under_5_share_pct": 0.0,
+      "women_childbearing_share_pct": 0.0,
+      "elderly_share_pct": 0.0
+    },
+    {
+      "time_min": 20,
+      "population": 43038,
+      "population_share_pct": 1.14,
+      "under_5_share_pct": 1.14,
+      "women_childbearing_share_pct": 1.14,
+      "elderly_share_pct": 1.14
+    },
+    {
+      "time_min": 30,
+      "population": 245155,
+      "population_share_pct": 6.48,
+      "under_5_share_pct": 6.48,
+      "women_childbearing_share_pct": 6.48,
+      "elderly_share_pct": 6.48
+    },
+    {
+      "time_min": 40,
+      "population": 1196175,
+      "population_share_pct": 31.61,
+      "under_5_share_pct": 31.63,
+      "women_childbearing_share_pct": 31.6,
+      "elderly_share_pct": 31.6
+    },
+    {
+      "time_min": 50,
+      "population": 1987542,
+      "population_share_pct": 52.51,
+      "under_5_share_pct": 52.56,
+      "women_childbearing_share_pct": 52.5,
+      "elderly_share_pct": 52.51
+    },
+    {
+      "time_min": 60,
+      "population": 2697430,
+      "population_share_pct": 71.27,
+      "under_5_share_pct": 71.32,
+      "women_childbearing_share_pct": 71.25,
+      "elderly_share_pct": 71.26
+    },
+    {
+      "time_min": 70,
+      "population": 3220963,
+      "population_share_pct": 85.1,
+      "under_5_share_pct": 85.15,
+      "women_childbearing_share_pct": 85.09,
+      "elderly_share_pct": 85.09
+    },
+    {
+      "time_min": 80,
+      "population": 3502755,
+      "population_share_pct": 92.55,
+      "under_5_share_pct": 92.59,
+      "women_childbearing_share_pct": 92.53,
+      "elderly_share_pct": 92.54
+    },
+    {
+      "time_min": 90,
+      "population": 3681170,
+      "population_share_pct": 97.26,
+      "under_5_share_pct": 97.29,
+      "women_childbearing_share_pct": 97.25,
+      "elderly_share_pct": 97.26
+    },
+    {
+      "time_min": 100,
+      "population": 3780839,
+      "population_share_pct": 99.9,
+      "under_5_share_pct": 99.9,
+      "women_childbearing_share_pct": 99.9,
+      "elderly_share_pct": 99.9
+    },
+    {
+      "time_min": 110,
+      "population": 3784759,
+      "population_share_pct": 100.0,
+      "under_5_share_pct": 100.0,
+      "women_childbearing_share_pct": 100.0,
+      "elderly_share_pct": 100.0
+    },
+    {
+      "time_min": 120,
+      "population": 3784759,
+      "population_share_pct": 100.0,
+      "under_5_share_pct": 100.0,
+      "women_childbearing_share_pct": 100.0,
+      "elderly_share_pct": 100.0
+    }
+  ],
+  "district_comparison_pct": [
+    {
+      "time_min": 10,
+      "Nanded": 0.0,
+      "Latur": 2.21,
+      "Parbhani": 1.2,
+      "Hingoli": null,
+      "Yavatmal": 9.36,
+      "Pune": 58.65
+    },
+    {
+      "time_min": 20,
+      "Nanded": 1.14,
+      "Latur": 9.4,
+      "Parbhani": 7.96,
+      "Hingoli": null,
+      "Yavatmal": 12.4,
+      "Pune": 84.65
+    },
+    {
+      "time_min": 30,
+      "Nanded": 6.48,
+      "Latur": 43.75,
+      "Parbhani": 15.05,
+      "Hingoli": null,
+      "Yavatmal": 17.54,
+      "Pune": 95.27
+    },
+    {
+      "time_min": 40,
+      "Nanded": 31.61,
+      "Latur": 73.45,
+      "Parbhani": 29.03,
+      "Hingoli": 0.47,
+      "Yavatmal": 27.89,
+      "Pune": 98.7
+    },
+    {
+      "time_min": 50,
+      "Nanded": 52.51,
+      "Latur": 91.81,
+      "Parbhani": 51.85,
+      "Hingoli": 3.04,
+      "Yavatmal": 41.04,
+      "Pune": 99.54
+    },
+    {
+      "time_min": 60,
+      "Nanded": 71.27,
+      "Latur": 97.91,
+      "Parbhani": 60.36,
+      "Hingoli": 18.81,
+      "Yavatmal": 54.07,
+      "Pune": 99.78
+    },
+    {
+      "time_min": 70,
+      "Nanded": 85.1,
+      "Latur": 100.0,
+      "Parbhani": 74.89,
+      "Hingoli": 28.58,
+      "Yavatmal": 64.39,
+      "Pune": 99.9
+    },
+    {
+      "time_min": 80,
+      "Nanded": 92.55,
+      "Latur": 100.0,
+      "Parbhani": 89.84,
+      "Hingoli": 38.61,
+      "Yavatmal": 76.11,
+      "Pune": 99.91
+    },
+    {
+      "time_min": 90,
+      "Nanded": 97.26,
+      "Latur": 100.0,
+      "Parbhani": 94.68,
+      "Hingoli": 52.4,
+      "Yavatmal": 89.43,
+      "Pune": 99.96
+    },
+    {
+      "time_min": 100,
+      "Nanded": 99.9,
+      "Latur": 100.0,
+      "Parbhani": 96.19,
+      "Hingoli": 88.74,
+      "Yavatmal": 95.08,
+      "Pune": 99.97
+    },
+    {
+      "time_min": 110,
+      "Nanded": 100.0,
+      "Latur": 100.0,
+      "Parbhani": 100.0,
+      "Hingoli": 96.51,
+      "Yavatmal": 96.95,
+      "Pune": 99.99
+    },
+    {
+      "time_min": 120,
+      "Nanded": 100.0,
+      "Latur": 100.0,
+      "Parbhani": 100.0,
+      "Hingoli": 97.48,
+      "Yavatmal": 99.56,
+      "Pune": 100.0
+    }
+  ]
+}

@@ -397,6 +397,19 @@
       "measure_class": "education_capacity_and_charter",
       "status": "verified_primary_pdf_transcribed_historical_2021",
       "contains_person_level_data": false
+    },
+    {
+      "dataset_id": "heigit-nanded-hospital-access-2026",
+      "title": "HeiGIT Road Travel Time to Hospitals — Nanded vs Peer Districts (Feb 2026)",
+      "source_ids": [
+        "HEIGIT-INDIA-ACCESS-2026"
+      ],
+      "storage_layer": "curated",
+      "format": "json",
+      "geography_grain": "district",
+      "measure_class": "modeled_hospital_travel_time",
+      "status": "ingested_with_osm_completeness_caveat",
+      "contains_person_level_data": false
     }
   ]
 }

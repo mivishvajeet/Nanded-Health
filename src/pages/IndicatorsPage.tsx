@@ -14,6 +14,7 @@ import {
 import { AlertCircle, ArrowUpRight, ChevronDown, Search } from "lucide-react";
 import { getDeltaTone, NFHS_DOC, NFHS_INDICATORS } from "../lib/indicators";
 import nfhs6Raw from "../../data/curated/indicators/nfhs6-nanded-provisional.json";
+import heigitRaw from "../../data/curated/indicators/heigit-travel-time-2026.json";
 import type { Lang, NfhsGroup, NfhsIndicator } from "../types/atlas";
 
 interface Nfhs6IndicatorRow {
@@ -548,6 +549,9 @@ export function IndicatorsPage({ lang }: IndicatorsPageProps) {
             )}{" "}
             <a href="https://github.com/nabinpatra007/nfhs6-district-data-india" target="_blank" rel="noreferrer" className="inline-link">
               Source repository <ArrowUpRight size={12} />
+            </a> ·{" "}
+            <a href="https://raw.githubusercontent.com/SaiSiddhardhaKalla/NFHS/3403a17c5717fe08dc6414980965e5af83209411/pdfs/maharashtra/nanded" target="_blank" rel="noreferrer" className="inline-link">
+              Primary IIPS NFHS-5 PDF (6 pp.) <ArrowUpRight size={12} />
             </a>
           </div>
         </div>
@@ -742,6 +746,82 @@ export function IndicatorsPage({ lang }: IndicatorsPageProps) {
               </div>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* HeiGIT (Feb 2026) Modeled Road Travel Time to Hospitals */}
+      <section style={{ marginTop: "36px" }} aria-labelledby="heigit-heading">
+        <div className="page-header" style={{ marginBottom: "14px" }}>
+          <p className="eyebrow">
+            {lang === "en"
+              ? "MODELED ACCESS · HEIGIT / HDX (FEB 2026) · CC BY-SA"
+              : "रस्ता प्रवास वेळ · HeiGIT / HDX (फेब्रुवारी २०२६)"}
+          </p>
+          <h2 id="heigit-heading" style={{ fontSize: "1.4rem", margin: "4px 0 8px" }}>
+            {lang === "en"
+              ? "Road travel time to OSM-mapped hospitals: Nanded vs peer districts"
+              : "OSM रुग्णालयांपर्यंतचा रस्ता प्रवास वेळ: नांदेड विरुद्ध इतर जिल्हे"}
+          </h2>
+          <p className="page-lead">
+            {lang === "en"
+              ? "Cumulative share of modeled population (3.78M) reaching a mapped hospital by road within 10 to 120 minutes, compared with neighbouring Marathwada districts and Pune."
+              : "१० ते १२० मिनिटांत रस्त्याने रुग्णालयात पोहोचू शकणारी अंदाजित लोकसंख्या (%)."}
+          </p>
+        </div>
+
+        <div className="warn-banner" style={{ marginBottom: "14px" }}>
+          <AlertCircle size={15} style={{ flexShrink: 0, marginTop: "2px" }} />
+          <div>
+            <strong>OSM-completeness caveat (read before citing):</strong> {heigitRaw.caveat}{" "}
+            <a href={heigitRaw.source_url} target="_blank" rel="noreferrer" className="inline-link">
+              HDX / HeiGIT dataset <ArrowUpRight size={12} />
+            </a>
+          </div>
+        </div>
+
+        <div className="viz-card">
+          <div className="cs-nums-grid" style={{ marginBottom: "14px", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>
+            <div><strong>{heigitRaw.nanded_by_minute[2].population_share_pct}%</strong><span>Within 30 min (OSM-mapped)</span></div>
+            <div><strong>{heigitRaw.nanded_by_minute[5].population_share_pct}%</strong><span>Within 60 min (OSM-mapped)</span></div>
+            <div><strong>{heigitRaw.nanded_by_minute[8].population_share_pct}%</strong><span>Within 90 min (OSM-mapped)</span></div>
+            <div><strong>{(heigitRaw.modeled_total_population_2026 / 1e6).toFixed(2)}M</strong><span>Modeled 2026 grid pop.</span></div>
+            <div><strong>0 rows</strong><span>Nanded primary-care file</span></div>
+          </div>
+          <div style={{ width: "100%", height: 290 }}>
+            <ResponsiveContainer>
+              <LineChart data={heigitRaw.district_comparison_pct} margin={{ top: 8, right: 20, left: -4, bottom: 8 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--ed-line)" vertical={false} />
+                <XAxis dataKey="time_min" unit="m" tick={{ fill: "var(--ed-ink-soft)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <YAxis domain={[0, 100]} unit="%" tick={{ fill: "var(--ed-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                <Tooltip
+                  content={({ active, payload, label }) => {
+                    if (!active || !payload?.length) return null;
+                    return (
+                      <div className="recharts-custom-tip">
+                        <strong>Within {label} min by road</strong>
+                        {payload.map((p, i) => (
+                          <div key={i} className="tip-row">
+                            <span><i style={{ background: p.color ?? "#1d4d3a" }} />{p.name}</span>
+                            <b>{p.value ?? "—"}%</b>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  }}
+                />
+                <Legend verticalAlign="top" height={30} wrapperStyle={{ fontSize: 11 }} />
+                <Line type="monotone" dataKey="Nanded" stroke="#b44527" strokeWidth={3} dot={{ r: 3 }} isAnimationActive={false} connectNulls />
+                <Line type="monotone" dataKey="Latur" stroke="#1d4d3a" strokeWidth={2} dot={false} isAnimationActive={false} connectNulls />
+                <Line type="monotone" dataKey="Parbhani" stroke="#2d5f78" strokeWidth={2} dot={false} isAnimationActive={false} connectNulls />
+                <Line type="monotone" dataKey="Hingoli" stroke="#8c6239" strokeWidth={2} strokeDasharray="4 3" dot={false} isAnimationActive={false} connectNulls />
+                <Line type="monotone" dataKey="Yavatmal" stroke="#6d4270" strokeWidth={1.8} strokeDasharray="4 3" dot={false} isAnimationActive={false} connectNulls />
+                <Line type="monotone" dataKey="Pune" stroke="#6e7770" strokeWidth={1.8} strokeDasharray="2 3" dot={false} isAnimationActive={false} connectNulls />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <p className="micro-note" style={{ marginTop: "6px", marginBottom: 0 }}>
+            Nov 2026 OSM building-polygon check (<code>osm-healthcare-2026-11-27</code>): <code>{heigitRaw.osm_2026_11_27_audit.features_in_nanded_bbox}</code> features inside Nanded bbox (mostly neighbouring Hingoli/Basmath/Nizamabad/Udgir); <strong>{heigitRaw.osm_2026_11_27_audit.nanded_quarantined_rows_rescued}</strong> quarantined rows rescued — confirming OSM under-mapping drives part of the gap.
+          </p>
         </div>
       </section>
     </div>
